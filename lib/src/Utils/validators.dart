@@ -1,0 +1,133 @@
+import 'package:another_flushbar/flushbar.dart';
+import 'package:flutter/material.dart';
+import 'package:toc_toc/src/UI/Widgets/dialog_default.dart';
+import 'package:toc_toc/src/Utils/colors.dart';
+import 'package:toc_toc/src/Utils/functions.dart';
+import 'package:toc_toc/src/Utils/strings.dart';
+import 'package:toc_toc/src/Utils/utils.dart';
+
+class Validators {
+
+  var expRegEmail = RegExp(r"^[a-zA-Z0-9._-]+@[a-zA-Z0-9]+\.[a-zA-Z]+");
+
+  /*Validator connection status*/
+  connectionStatus(BuildContext context, Function function) async{
+    if(!await utils.connectionStatus()){
+      function();
+    }else{
+      if(functions.flushStatus==FlushbarStatus.DISMISSED){functions.openSnackBarInfo(context, Strings.no_internet, CustomColors.red, 'ic_sad.png');}
+    }
+  }
+
+  /*Validator login*/
+  login(BuildContext context, String email, String pwd, Function function) {
+    if(email.trim().isEmpty){
+      if(functions.flushStatus==FlushbarStatus.DISMISSED){functions.openSnackBarInfo(context, Strings.empty_email, CustomColors.red, 'ic_sad.png');}
+    } else if(!expRegEmail.hasMatch(email)) {
+      if(functions.flushStatus==FlushbarStatus.DISMISSED){functions.openSnackBarInfo(context, Strings.invalid_email, CustomColors.red, 'ic_sad.png');}
+    } else if(pwd.trim().isEmpty) {
+      if(functions.flushStatus==FlushbarStatus.DISMISSED){functions.openSnackBarInfo(context, Strings.empty_pwd, CustomColors.red, 'ic_sad.png');}
+    } else {
+      FocusScope.of(context).requestFocus(new FocusNode());
+      function();
+    }
+  }
+
+  /*Validator recovery pwd*/
+  recoveryPwd(BuildContext context, String email, Function function) {
+    if(email.trim().isEmpty){
+      if(functions.flushStatus==FlushbarStatus.DISMISSED){functions.openSnackBarInfo(context, Strings.empty_email, CustomColors.red, 'ic_sad.png');}
+    } else if(!expRegEmail.hasMatch(email)) {
+      if(functions.flushStatus==FlushbarStatus.DISMISSED){functions.openSnackBarInfo(context, Strings.invalid_email, CustomColors.red, 'ic_sad.png');}
+    } else {
+      FocusScope.of(context).requestFocus(new FocusNode());
+      function();
+    }
+  }
+
+  /*Verify code restore pwd*/
+  verifyCode(BuildContext context, String code, Function function) {
+    if(code.trim().isEmpty){
+      functions.openSnackBarInfo(context, Strings.invalid_code, CustomColors.red, 'ic_sad.png');
+    } else if(code.trim().length<4) {
+      functions.openSnackBarInfo(context, Strings.invalid_code, CustomColors.red, 'ic_sad.png');
+    } else {
+      FocusScope.of(context).requestFocus(new FocusNode());
+      function();
+    }
+  }
+
+  /*Create New Pwd*/
+  createNewPwd(BuildContext context, String pwd, String pwdConfirm, Function function) {
+    if(pwd.trim().isEmpty) {
+      functions.openSnackBarInfo(context, Strings.empty_pwd_new, CustomColors.red, 'ic_sad.png');
+    } else if(pwdConfirm.trim().isEmpty) {
+      functions.openSnackBarInfo(context, Strings.empty_pwd_repeat, CustomColors.red, 'ic_sad.png');
+    } else if(pwd.trim().length<6) {
+      functions.openSnackBarInfo(context, Strings.min_length_pwd, CustomColors.red, 'ic_sad.png');
+    } else if(pwdConfirm.trim().length<6) {
+      functions.openSnackBarInfo(context, Strings.min_length_pwd, CustomColors.red, 'ic_sad.png');
+    } else if(pwd.trim()!=pwdConfirm.trim()) {
+      functions.openSnackBarInfo(context, Strings.incorrect_pwd, CustomColors.red, 'ic_sad.png');
+    } else {
+      FocusScope.of(context).requestFocus(new FocusNode());
+      function();
+    }
+  }
+
+  /*Validator register name user*/
+  registerNameUser(BuildContext context, String fullName, Function function) {
+    if(fullName.trim().isEmpty){
+      if(functions.flushStatus==FlushbarStatus.DISMISSED){functions.openSnackBarInfo(context, Strings.empty_name, CustomColors.red, 'ic_sad.png');}
+    } else {
+      FocusScope.of(context).requestFocus(new FocusNode());
+      function();
+    }
+  }
+
+  /*Validator register email user*/
+  registerEmailUser(BuildContext context, String email, Function function) {
+    if(email.trim().isEmpty){
+      if(functions.flushStatus==FlushbarStatus.DISMISSED){functions.openSnackBarInfo(context, Strings.empty_email, CustomColors.red, 'ic_sad.png');}
+    } else if(!expRegEmail.hasMatch(email)) {
+      if(functions.flushStatus==FlushbarStatus.DISMISSED){functions.openSnackBarInfo(context, Strings.invalid_email, CustomColors.red, 'ic_sad.png');}
+    } else {
+      FocusScope.of(context).requestFocus(new FocusNode());
+      function();
+    }
+  }
+
+  /*Validator register phone user*/
+  registerPhoneUser(BuildContext context, String phone, Function function) {
+    if(phone.trim().isEmpty||phone.trim().length<10){
+      if(functions.flushStatus==FlushbarStatus.DISMISSED){functions.openSnackBarInfo(context, Strings.invalid_phone, CustomColors.red, 'ic_sad.png');}
+    } else {
+      FocusScope.of(context).requestFocus(new FocusNode());
+      function();
+    }
+  }
+
+  /*Create New Pwd User*/
+  createNewPwdUser(BuildContext context, String pwd, String pwdConfirm, bool acceptTerms, Function function) {
+    _closeDialog(){Navigator.pop(context);}
+    if(!acceptTerms) {
+      dialogDefault(context, '', Strings.no_select_terms, Strings.accept, _closeDialog);
+    } else if(pwd.trim().isEmpty) {
+      functions.openSnackBarInfo(context, Strings.empty_pwd_new, CustomColors.red, 'ic_sad.png');
+    } else if(pwdConfirm.trim().isEmpty) {
+      functions.openSnackBarInfo(context, Strings.empty_pwd_repeat, CustomColors.red, 'ic_sad.png');
+    } else if(pwd.trim().length<6) {
+      functions.openSnackBarInfo(context, Strings.min_length_pwd, CustomColors.red, 'ic_sad.png');
+    } else if(pwdConfirm.trim().length<6) {
+      functions.openSnackBarInfo(context, Strings.min_length_pwd, CustomColors.red, 'ic_sad.png');
+    } else if(pwd.trim()!=pwdConfirm.trim()) {
+      functions.openSnackBarInfo(context, Strings.incorrect_pwd, CustomColors.red, 'ic_sad.png');
+    } else {
+      FocusScope.of(context).requestFocus(new FocusNode());
+      function();
+    }
+  }
+
+}
+
+final validators = Validators();

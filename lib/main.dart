@@ -1,0 +1,85 @@
+import 'package:flutter/cupertino.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:provider/provider.dart';
+import 'package:toc_toc/src/Providers/provider_global.dart';
+import 'package:toc_toc/src/Providers/provider_onboarding.dart';
+import 'package:toc_toc/src/Services/services_onboarding.dart';
+import 'package:toc_toc/src/UI/Onboarding/splash.dart';
+import 'package:toc_toc/src/Utils/colors.dart';
+import 'package:toc_toc/src/Utils/preferences_user.dart';
+import 'package:toc_toc/src/Utils/singleton.dart';
+import 'package:toc_toc/src/Utils/utils.dart';
+
+void main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  final prefs = PreferencesUser();
+  await prefs.initPrefs();
+  final servicesOnboarding = new ServicesOnboarding();
+  //await servicesOnboarding.accessToken();
+  runApp(MyApp());
+}
+
+class MyApp extends StatefulWidget{
+  StateMyApp createState() => StateMyApp();
+}
+
+class StateMyApp extends State<MyApp>{
+  final singleton = Singleton();
+  final prefs     = PreferencesUser();
+
+  @override
+  void initState() {
+    utils.versionApp();
+    super.initState();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    singleton.contextGlobal = context;
+    SystemChrome.setSystemUIOverlayStyle(SystemUiOverlayStyle(
+        statusBarColor: CustomColors.transparent,
+        statusBarIconBrightness: Brightness.light
+    ));
+    SystemChrome.setPreferredOrientations(
+        [DeviceOrientation.portraitUp, DeviceOrientation.portraitDown]
+    );
+    return MultiProvider(
+      providers: [
+        ChangeNotifierProvider(create: (_) => ProviderGlobal(),),
+        ChangeNotifierProvider(create: (_) => ProviderOnboarding(),),
+      ],
+      child: MaterialApp(
+        builder: (BuildContext context, Widget child) {
+          final MediaQueryData data = MediaQuery.of(context);
+          return MediaQuery(
+            data: data.copyWith(textScaleFactor: 1.0),
+            child: child,
+          );
+        },
+        debugShowCheckedModeBanner: false,
+        localizationsDelegates: [
+          // this line is important
+          //RefreshLocalizations.delegate,
+          DefaultCupertinoLocalizations.delegate,
+          GlobalWidgetsLocalizations.delegate,
+          GlobalMaterialLocalizations.delegate,
+          GlobalCupertinoLocalizations.delegate,
+        ],
+        locale: Locale('es', 'ES'),
+        supportedLocales: [
+          const Locale('en', 'US'),
+          const Locale('es', 'ES'),
+        ],
+        localeResolutionCallback:
+            (Locale locale, Iterable<Locale> supportedLocales) {
+          return locale;
+        },
+        //theme: ThemeData(primarySwatch: Colors.white),
+        home: SplashPage(),
+      ),
+    );
+  }
+
+}

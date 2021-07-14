@@ -1,0 +1,256 @@
+import 'package:animate_do/animate_do.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_staggered_animations/flutter_staggered_animations.dart';
+import 'package:provider/provider.dart';
+import 'package:toc_toc/src/Providers/provider_onboarding.dart';
+import 'package:toc_toc/src/UI/Onboarding/Widgets/widgets_onboarding.dart';
+import 'package:toc_toc/src/UI/Widgets/widgets_custom.dart';
+import 'package:toc_toc/src/Utils/colors.dart';
+import 'package:toc_toc/src/Utils/dimens.dart';
+import 'package:toc_toc/src/Utils/functions.dart';
+import 'package:toc_toc/src/Utils/preferences_user.dart';
+import 'package:toc_toc/src/Utils/strings.dart';
+import 'package:toc_toc/src/Utils/validators.dart';
+
+class LoginPage extends StatefulWidget {
+  Login createState() => Login();
+}
+class Login extends State<LoginPage> {
+  final prefs = PreferencesUser();
+  final GlobalKey<ScaffoldState> _scaffoldKey = new GlobalKey<ScaffoldState>();
+  BuildContext scaffoldContext;
+  var _controllerEmail = TextEditingController();
+  var _controllerPassword = TextEditingController();
+  var _emailFocus = FocusNode();
+  var _passwordFocus = FocusNode();
+  ProviderOnboarding provider;
+
+  @override
+  void initState() {
+    provider = Provider.of<ProviderOnboarding>(this.context,listen: false);
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      provider.viewPwd = true;
+      provider.loadingBtn = false;
+    });
+    super.initState();
+  }
+
+  @override
+  void dispose() {
+    _controllerEmail.dispose();
+    _controllerPassword.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    provider = Provider.of<ProviderOnboarding>(this.context);
+    return Scaffold(
+      key: _scaffoldKey,
+      body: Builder(
+        builder: (context){
+          scaffoldContext = context;
+          return _body(context);
+        },
+      ),
+      backgroundColor: CustomColors.white,
+    );
+  }
+
+  Widget _body(BuildContext context) {
+    return Container(
+      height: MediaQuery.of(context).size.height,
+      width: MediaQuery.of(context).size.width,
+      child: Stack(
+        children: [
+          /*Background*/
+          Image(
+              height: MediaQuery.of(context).size.height,
+              width: MediaQuery.of(context).size.width,
+              fit: BoxFit.cover,
+              image: AssetImage('assets/images/img_background_login.png')
+          ),
+          /*Logo*/
+          Align(
+            alignment: Alignment.topCenter,
+            child: Padding(
+              padding: const EdgeInsets.only(top: 60),
+              child: FadeIn(
+                duration: Duration(milliseconds: 500),
+                delay: Duration(milliseconds: 100),
+                child: Image(
+                    height: 40, width: 160,
+                    fit: BoxFit.fill,
+                    image: AssetImage('assets/images/img_logo_toctoc.png')
+                ),
+              ),
+            ),
+          ),
+          /*Container Options*/
+          FadeIn(
+            duration: Duration(milliseconds: 500),
+            delay: Duration(milliseconds: 100),
+            child: Align(
+              alignment: Alignment.bottomCenter,
+              child: Padding(
+                padding: EdgeInsets.only(left: 25, right: 25,),
+                child: ClipRRect(
+                  borderRadius: BorderRadius.only(topLeft: Radius.circular(15), topRight: Radius.circular(15)),
+                  child: Container(
+                    height: MediaQuery.of(context).size.height*.60,
+                    decoration: BoxDecoration(
+                        color: CustomColors.white.withOpacity(.3),
+                        borderRadius: BorderRadius.only(topLeft: Radius.circular(15), topRight: Radius.circular(15))
+                    ),
+                    child: SingleChildScrollView(physics:BouncingScrollPhysics(),child: _items()),
+                  ),
+                ),
+              ),
+            ),
+          )
+        ],
+      ),
+    );
+  }
+
+  Widget _items() {
+    return Container(
+      padding: const EdgeInsets.only(top: 15, bottom: 15),
+      child: AnimationLimiter(
+        child: Column(
+          children: AnimationConfiguration.toStaggeredList(
+            duration: const Duration(milliseconds: 220),
+            delay: Duration(milliseconds: 70),
+            childAnimationBuilder: (widget) => SlideAnimation(
+              verticalOffset: 50.0,
+              child: FadeInAnimation(
+                child: widget,
+              ),
+            ),
+            children: [
+              labelText(context, Strings.welcome, Strings.font_bold, Dimens.fontSize23, TextAlign.center, Alignment.center, CustomColors.blueDark),
+              labelText(context, Strings.please_email, Strings.font_medium, Dimens.fontSize14, TextAlign.center, Alignment.center, CustomColors.blueDark),
+              SizedBox(height: 20),
+              Padding(padding: const EdgeInsets.only(left: 20, right: 20),child: textField(context, CustomColors.white.withOpacity(.4), CustomColors.white, 'assets/images/ic_email.png', textFieldEmail(context))),
+              SizedBox(height: 10),
+              Padding(padding: const EdgeInsets.only(left: 20, right: 20),child: textFieldPwd(context, CustomColors.white.withOpacity(.4), CustomColors.white, CustomColors.blue, 'assets/images/ic_pwd.png', provider.viewPwd, textFieldPassword(context), _showPwd)),
+              SizedBox(height: 3),
+              Padding(padding: const EdgeInsets.only(left: 20, right: 20),child: labelTextOnTap(context, Strings.remember_pwd, Strings.font_medium, Dimens.fontSize15, TextAlign.end, Alignment.centerRight, CustomColors.blueDark, _openRememberPwd)),
+              SizedBox(height: 20),
+              Padding(
+                padding: const EdgeInsets.only(left: 20, right: 20),
+                child: Row(
+                  children: [
+                    Expanded(child: btnCustom(context, _login, Strings.continue_tour, CustomColors.blueDark, CustomColors.blueDark, CustomColors.white, Strings.font_medium, Dimens.fontSize16, TextAlign.center, 40, provider.loadingBtn)),
+                  ],
+                ),
+              ),
+              SizedBox(height: 10),
+              Padding(
+                padding: const EdgeInsets.only(left: 20, right: 20),
+                child: Row(
+                  children: [
+                    Expanded(child: btnCustom(context, _openRegister, Strings.register, CustomColors.blue, CustomColors.white, CustomColors.white, Strings.font_medium, Dimens.fontSize16, TextAlign.center, 40, false)),
+                  ],
+                ),
+              ),
+              SizedBox(height: 20),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  /*Widget text field email*/
+  Widget textFieldEmail (BuildContext context) {
+    return TextFormField(
+      controller: _controllerEmail,
+      decoration: InputDecoration(
+          contentPadding: EdgeInsets.all(0),
+          fillColor: CustomColors.transparent,
+          border: InputBorder.none,
+          filled: true,
+          hintText: Strings.email,
+          hintStyle: TextStyle(
+              fontFamily: Strings.font_book,
+              fontSize: Dimens.fontSize15,
+              color: CustomColors.blueDark
+          )
+      ),
+      style: TextStyle(
+          fontFamily: Strings.font_book,
+          fontSize: Dimens.fontSize15,
+          color: CustomColors.blueDark
+      ),
+      maxLines: 1,
+      textAlign: TextAlign.start,
+      keyboardType: TextInputType.emailAddress,
+      focusNode: _emailFocus,
+    );
+  }
+
+  /*Widget text field password*/
+  Widget textFieldPassword (BuildContext context) {
+    return TextFormField(
+      controller: _controllerPassword,
+      decoration: InputDecoration(
+          contentPadding: EdgeInsets.all(0),
+          fillColor: CustomColors.transparent,
+          border: InputBorder.none,
+          filled: true,
+          hintText: Strings.password,
+          hintStyle: TextStyle(
+              fontFamily: Strings.font_book,
+              fontSize: Dimens.fontSize15,
+              color: CustomColors.blueDark
+          )
+      ),
+      style: TextStyle(
+          fontFamily: Strings.font_book,
+          fontSize: Dimens.fontSize15,
+          color: CustomColors.blueDark
+      ),
+      maxLines: 1,
+      textAlign: TextAlign.start,
+      obscureText: provider.viewPwd,
+      keyboardType: TextInputType.text,
+      focusNode: _passwordFocus,
+    );
+  }
+
+  /*Show password*/
+  _showPwd() {
+    provider.viewPwd=!provider.viewPwd;
+  }
+
+  /*View remember pwd*/
+  _openRememberPwd() {
+    functions.openRecoveryPwd(context);
+  }
+
+  _login() {
+    if(!provider.loadingBtn){
+      validators.connectionStatus(context, _validatorLogin);
+    }
+  }
+
+  _validatorLogin() {
+    validators.login(context, _controllerEmail.text, _controllerPassword.text, _eventLogin);
+  }
+
+  /*Event for login user*/
+  _eventLogin() async {
+    functions.openLoading(context);
+    provider.loadingBtn = true;
+    await Future.delayed(Duration(milliseconds: 3000));
+    Navigator.pop(context);
+    provider.loadingBtn = false;
+  }
+
+  /*View register*/
+  _openRegister() {
+    functions.openRegisterName(context);
+  }
+
+}

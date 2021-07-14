@@ -1,0 +1,170 @@
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_staggered_animations/flutter_staggered_animations.dart';
+import 'package:pinput/pin_put/pin_put.dart';
+import 'package:provider/provider.dart';
+import 'package:toc_toc/src/Providers/provider_onboarding.dart';
+import 'package:toc_toc/src/UI/Onboarding/Widgets/widgets_onboarding.dart';
+import 'package:toc_toc/src/UI/Widgets/widgets_custom.dart';
+import 'package:toc_toc/src/Utils/colors.dart';
+import 'package:toc_toc/src/Utils/dimens.dart';
+import 'package:toc_toc/src/Utils/functions.dart';
+import 'package:toc_toc/src/Utils/preferences_user.dart';
+import 'package:toc_toc/src/Utils/strings.dart';
+import 'package:toc_toc/src/Utils/validators.dart';
+
+class CodeVerificationPwdPage extends StatefulWidget {
+  CodeVerificationPwd createState() => CodeVerificationPwd();
+}
+class CodeVerificationPwd extends State<CodeVerificationPwdPage> {
+  final prefs = PreferencesUser();
+  final GlobalKey<ScaffoldState> _scaffoldKey = new GlobalKey<ScaffoldState>();
+  ProviderOnboarding provider;
+  var _codeController = TextEditingController();
+  var _codeFocus = FocusNode();
+
+  @override
+  void initState() {
+    provider = Provider.of<ProviderOnboarding>(this.context,listen: false);
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      provider.loadingBtn = false;
+    });
+    super.initState();
+  }
+
+  @override
+  void dispose() {
+    _codeController.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    provider = Provider.of<ProviderOnboarding>(this.context);
+    return Scaffold(
+      key: _scaffoldKey,
+      body: Builder(
+        builder: (context){
+          return _body(context);
+        },
+      ),
+      backgroundColor: CustomColors.blue,
+    );
+  }
+
+  Widget _body(BuildContext context) {
+    return SafeArea(
+      child: Container(
+        width: MediaQuery.of(context).size.width,
+        child: Stack(
+          children: [
+            /*Background*/
+            Container(
+              height: MediaQuery.of(context).size.height,
+              width: MediaQuery.of(context).size.width,
+              color: CustomColors.blue,
+            ),
+            /*Header*/
+            SingleChildScrollView(child: bodyFormRecovery(context,_items(),provider.loadingBtn)),
+          ],
+        ),
+      ),
+    );
+  }
+
+  _items() {
+    return Container(
+      child: Column(
+        children: AnimationConfiguration.toStaggeredList(
+          duration: const Duration(milliseconds: 220),
+          delay: Duration(milliseconds: 70),
+          childAnimationBuilder: (widget) => SlideAnimation(
+            verticalOffset: 0.0,
+            child: FadeInAnimation(
+              child: widget,
+            ),
+          ),
+          children: [
+            labelText(context, Strings.recovery_pwd, Strings.font_semiBold, Dimens.fontSize23, TextAlign.center, Alignment.center, CustomColors.white),
+            SizedBox(height: 15),
+            labelText(context, Strings.message_code_email, Strings.font_medium, Dimens.fontSize14, TextAlign.center, Alignment.center, CustomColors.white),
+            SizedBox(height: 35),
+            Padding(padding: const EdgeInsets.only(left: 10, right: 10),child: textFieldCode(context)),
+            SizedBox(height: 35),
+            Padding(
+              padding: const EdgeInsets.only(left: 10, right: 10),
+              child: Row(
+                children: [
+                  Expanded(child: btnCustom(context, _sendCodeVerification, Strings.verify, CustomColors.blueDark, CustomColors.blueDark, CustomColors.white, Strings.font_semiBold, Dimens.fontSize19, TextAlign.center, 20, provider.loadingBtn)),
+                ],
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  /*Widget text fields code*/
+  Widget textFieldCode (BuildContext context) {
+    return Container(
+      child: PinPut(
+        fieldsCount: 4,
+        autofocus: true,
+        inputFormatters: <TextInputFormatter>[
+          WhitelistingTextInputFormatter.digitsOnly,
+        ],
+        fieldsAlignment: MainAxisAlignment.center,
+        onSubmit: (String pin) => print('object'),
+        focusNode: _codeFocus,
+        controller: _codeController,
+        textStyle: TextStyle(
+            fontSize: Dimens.fontSize35,
+            fontFamily: Strings.font_book,
+            color: CustomColors.white
+        ),
+        eachFieldPadding: EdgeInsets.all(10),
+        eachFieldMargin: EdgeInsets.all(7),
+        eachFieldHeight: 60,
+        eachFieldWidth: 60,
+        submittedFieldDecoration: decorationTextFieldCode.copyWith(
+          borderRadius: BorderRadius.circular(5.0),
+        ),
+        selectedFieldDecoration: decorationTextFieldCode,
+        followingFieldDecoration: decorationTextFieldCode.copyWith(
+          borderRadius: BorderRadius.circular(5.0),
+          border: Border.all(
+            color: CustomColors.blueOpaque,
+          ),
+        ),
+      ),
+    );
+  }
+
+  /*Send code verification*/
+  _sendCodeVerification() {
+    if(!provider.loadingBtn){
+      validators.connectionStatus(context, _validatorCodeVerification);
+    }
+  }
+
+  _validatorCodeVerification() {
+    validators.verifyCode(context, _codeController.text, _eventVerificationCode);
+  }
+
+  /*Event for verify code*/
+  _eventVerificationCode() async {
+    functions.openLoading(context);
+    provider.loadingBtn = true;
+    await Future.delayed(Duration(milliseconds: 3000));
+    Navigator.pop(context);
+    provider.loadingBtn = false;
+    _openRestorePassword();
+  }
+
+  /*View Restore password*/
+  _openRestorePassword() {
+    functions.openRestorePwd(context);
+  }
+
+}

@@ -1,0 +1,23 @@
+import 'dart:ui';
+
+class CustomColors {
+
+  static final white =                    const Color(0xFFFFFFFF);
+  static final black =                    const Color(0xFF000000);
+  static final transparent =              const Color(0x00FFFFFF);
+  static final blue =                     const Color(0xFF1DB7D3);
+  static final blueOpaque =               const Color(0xFF19A4BC);
+  static final whiteBorder =              const Color(0xFFFFFCFC);
+  static final blueDark =                 const Color(0xFF111B38);
+  static final blueText =                 const Color(0xFF113080);
+  static final red =                      const Color(0xFFFF5151);
+  static final green =                    const Color(0xFF14C436);
+  static final blackText =                const Color(0xFF2B2B2B);
+  static final grayBackground =           const Color(0xFFF8F8F8);
+  static final grayLightBackground =      const Color(0xFFF9F9FB);
+  static final grayBorder =               const Color(0xFFEAEAEA);
+
+  /*Shadow*/
+  static final shadowGray =               const Color(0x26000000);
+
+}
