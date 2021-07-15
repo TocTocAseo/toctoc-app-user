@@ -82,4 +82,28 @@ class Strings {
   static const String msg_verification_user_2 =   ' para la verificación del mismo.';
   static const String log_in =                    'Iniciar sesión';
   static const String edit_photo =                'Editar foto';
+  static const String request_service =           'SOLICITA TU SERVICIO DE LIMPIEZA';
+  static const String request_here =              '¡Solicítalo aquí!';
+  static const String remember_request =          'Recuerda pedir tu servicio 24 horas antes';
+
+  /*Home*/
+  static const String schedule_service =          'Programa tu servicio';
+  static const String select_type_service =       'Selecciona el tipo de servicio que deseas';
+  static const String house =                     'Hogar';
+  static const String house_message =             'Para los que quieren que su casa esté linda y desinfectada';
+  static const String office =                    'Oficina';
+  static const String office_message =            'Para los que quieren un servicio eficaz y duradero en sus oficinas';
+  static const String brigade =                   'Brigada';
+  static const String brigade_message =           'Para los que quieren un servicio profundo y rápido';
+  static const String punctual_services =         'Servicios puntuales';
+  static const String punctual_services_message = 'Para lo que quieren un servicio de limpieza y desinfección express';
+  static const String my_profile =                'Mi perfil';
+  static const String home =                      'Home';
+  static const String notifications =             'Notificaciones';
+  static const String my_reserves =               'Mis reservas';
+  static const String my_orders =                 'Mis órdenes de compra';
+  static const String my_address =                'Mis direcciones';
+  static const String center_help =               'Centro de ayuda';
+  static const String you_know =                  'Te queremos conocer';
+  static const String log_out =                   'Cerrar sesión';
 }

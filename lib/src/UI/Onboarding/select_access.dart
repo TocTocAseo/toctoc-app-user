@@ -168,6 +168,7 @@ class SelectAccess extends State<SelectAccessPage> {
 
   /*View home*/
   _openHome() {
+    functions.openWelcomeHome(context);
   }
 
   /*View register*/

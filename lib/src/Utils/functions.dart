@@ -1,6 +1,8 @@
 import 'package:another_flushbar/flushbar.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_page_transition/flutter_page_transition.dart';
+import 'package:toc_toc/src/UI/Home/home.dart';
+import 'package:toc_toc/src/UI/Home/welcome_home.dart';
 import 'package:toc_toc/src/UI/Onboarding/code_verification_pwd.dart';
 import 'package:toc_toc/src/UI/Onboarding/login.dart';
 import 'package:toc_toc/src/UI/Onboarding/recovery_password.dart';
@@ -16,9 +18,12 @@ import 'package:toc_toc/src/UI/Onboarding/welcome.dart';
 import 'package:toc_toc/src/UI/Widgets/loading.dart';
 import 'package:toc_toc/src/Utils/colors.dart';
 import 'package:toc_toc/src/Utils/dimens.dart';
+import 'package:toc_toc/src/Utils/singleton.dart';
 import 'package:toc_toc/src/Utils/strings.dart';
 
 class Functions {
+
+  Singleton singleton = Singleton();
 
   /*View loading*/
   openLoading(BuildContext context) {
@@ -194,6 +199,68 @@ class Functions {
   openWelcomeUser(BuildContext context) {
     Navigator.of(context).push(PageTransition(type: PageTransitionType.fadeIn,
         curve: Curves.decelerate, duration: Duration(milliseconds: 500), child: WelcomePage()));
+  }
+
+  /*View Welcome Home*/
+  openWelcomeHome(BuildContext context) {
+    Navigator.of(context).push(PageTransition(type: PageTransitionType.slideInLeft,
+        curve: Curves.decelerate, duration: Duration(milliseconds: 500), child: WelcomeHomePage()));
+  }
+
+  /*View Home*/
+  openHomeSinceWelcome(BuildContext context) {
+    Navigator.of(context).push(PageTransition(type: PageTransitionType.rippleMiddle,
+        curve: Curves.decelerate, duration: Duration(milliseconds: 500), child: HomePage()));
+  }
+
+  /*View Home*/
+  openHome(BuildContext context) {
+    Navigator.of(context).push(PageTransition(type: PageTransitionType.slideInLeft,
+        curve: Curves.decelerate, duration: Duration(milliseconds: 500), child: HomePage()));
+  }
+
+  /*View item menu*/
+  openItemMenu(BuildContext context,int idItem) {
+    if(idItem!=singleton.idItemMenu) {
+      switch(idItem) {
+        case 1:
+          openHome(context);
+          singleton.idItemMenu=1;
+          break;
+        case 2:
+          //openNotifications(context);
+          openHome(context);
+          singleton.idItemMenu=2;
+          break;
+        case 3:
+          //openBookings(context);
+          openHome(context);
+          singleton.idItemMenu=3;
+          break;
+        case 4:
+          //openOrders(context);
+          openHome(context);
+          singleton.idItemMenu=4;
+          break;
+        case 5:
+          //openAddress(context);
+          openHome(context);
+          singleton.idItemMenu=5;
+          break;
+        case 6:
+          //openHelpCenter(context);
+          openHome(context);
+          singleton.idItemMenu=6;
+          break;
+        case 7:
+          //openKnow(context);
+          openHome(context);
+          singleton.idItemMenu=7;
+          break;
+      }
+    }else{
+      Navigator.pop(context);
+    }
   }
 
 }

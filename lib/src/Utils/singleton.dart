@@ -13,5 +13,7 @@ class Singleton {
   String versionApp;
   /*Has connection*/
   bool hasConnection = true;
+  /*Id item menu select*/
+  int idItemMenu=1;
 
 }

@@ -68,23 +68,7 @@ class Login extends State<LoginPage> {
               height: MediaQuery.of(context).size.height,
               width: MediaQuery.of(context).size.width,
               fit: BoxFit.cover,
-              image: AssetImage('assets/images/img_background_login.png')
-          ),
-          /*Logo*/
-          Align(
-            alignment: Alignment.topCenter,
-            child: Padding(
-              padding: const EdgeInsets.only(top: 60),
-              child: FadeIn(
-                duration: Duration(milliseconds: 500),
-                delay: Duration(milliseconds: 100),
-                child: Image(
-                    height: 40, width: 160,
-                    fit: BoxFit.fill,
-                    image: AssetImage('assets/images/img_logo_toctoc.png')
-                ),
-              ),
-            ),
+              image: AssetImage('assets/images/img_background_login_logo.png')
           ),
           /*Container Options*/
           FadeIn(

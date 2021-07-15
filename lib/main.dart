@@ -4,6 +4,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:provider/provider.dart';
 import 'package:toc_toc/src/Providers/provider_global.dart';
+import 'package:toc_toc/src/Providers/provider_home.dart';
 import 'package:toc_toc/src/Providers/provider_onboarding.dart';
 import 'package:toc_toc/src/Services/services_onboarding.dart';
 import 'package:toc_toc/src/UI/Onboarding/splash.dart';
@@ -49,6 +50,7 @@ class StateMyApp extends State<MyApp>{
       providers: [
         ChangeNotifierProvider(create: (_) => ProviderGlobal(),),
         ChangeNotifierProvider(create: (_) => ProviderOnboarding(),),
+        ChangeNotifierProvider(create: (_) => ProviderHome(),),
       ],
       child: MaterialApp(
         builder: (BuildContext context, Widget child) {

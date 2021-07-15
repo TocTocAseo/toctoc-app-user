@@ -3,8 +3,14 @@ import 'package:animate_do/animate_do.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_spinkit/flutter_spinkit.dart';
+import 'package:toc_toc/src/Models/data_item_menu.dart';
 import 'package:toc_toc/src/Utils/colors.dart';
 import 'package:flutter_bounce/flutter_bounce.dart' as animBtn;
+import 'package:toc_toc/src/Utils/dimens.dart';
+import 'package:toc_toc/src/Utils/singleton.dart';
+import 'package:toc_toc/src/Utils/strings.dart';
+
+Singleton singleton = Singleton();
 
 Widget btnCustom(BuildContext context, Function function, String text, Color colorBtn, Color colorBorder,
     Color colorText, String fontFamily, double fontSize, TextAlign textAlign, double marginHorizontal, bool loading) {
@@ -149,6 +155,119 @@ Widget aapBarOnlyBack (BuildContext context) {
           ),
         ),
       ],
+    ),
+  );
+}
+
+/*App bar only logo*/
+Widget appBarOnlyLogo (BuildContext context) {
+  return FadeInDown(
+    duration: Duration(milliseconds: 500),
+    delay: Duration(milliseconds: 100),
+    child: Container(
+      width: MediaQuery.of(context).size.width,
+      height: 60,
+      color: CustomColors.blue,
+      child: Center(
+        child: FadeIn(
+          duration: Duration(milliseconds: 400),
+          delay: Duration(milliseconds: 500),
+          child: Image(
+            height: 30, width: 130,
+            fit: BoxFit.cover,
+            image: AssetImage('assets/images/img_logo_toctoc_white.png'),
+          ),
+        ),
+      ),
+    ),
+  );
+}
+
+/*App bar menu*/
+Widget appBar (BuildContext context,String title,Function function) {
+  return FadeInDown(
+    duration: Duration(milliseconds: 450),
+    delay: Duration(milliseconds: 50),
+    child: Container(
+      height: 70, width: MediaQuery.of(context).size.width,
+      padding: EdgeInsets.only(left: 12, right: 12, top: 20, bottom: 20),
+      decoration: BoxDecoration(
+        color: CustomColors.blue
+      ),
+      child: Stack(
+        children: [
+          Center(
+            child: Padding(
+              padding: const EdgeInsets.only(left: 40, right: 20),
+              child: FadeIn(
+                duration: Duration(milliseconds: 400),
+                delay: Duration(milliseconds: 500),
+                child: Text(
+                  title,
+                  textAlign: TextAlign.center,
+                  maxLines: 1,
+                  style: TextStyle(
+                      fontFamily: Strings.font_semiBold,
+                      fontSize: Dimens.fontSize23,
+                      color: CustomColors.white
+                  ),
+                ),
+              ),
+            ),
+          ),
+          InkWell(
+            onTap: (){function();},
+            child: Align(
+              alignment: Alignment.centerLeft,
+              child: Image(
+                fit: BoxFit.cover,
+                image: AssetImage('assets/images/ic_menu.png'),
+                height: 30, width: 30,
+              ),
+            ),
+          ),
+        ],
+      ),
+    ),
+  );
+}
+
+/*Item menu drawer*/
+Widget itemMenuDrawer (BuildContext context, DataItemMenu item, Function function) {
+  return InkWell(
+    onTap: (){function(item);},
+    child: Container(
+      margin: EdgeInsets.only(bottom: 7),
+      padding: EdgeInsets.only(left: 15, right:10, top: 7,bottom: 7),
+      width: MediaQuery.of(context).size.width,
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.only(topRight: Radius.circular(5), bottomRight: Radius.circular(5)),
+        color: item.idItem==singleton.idItemMenu?CustomColors.blueBackground.withOpacity(.1):CustomColors.white
+      ),
+      child: Row(
+        children: [
+          Image(
+            fit: BoxFit.cover,
+            image: AssetImage(item.iconItem),
+            height: 22, width: 22,
+          ),
+          SizedBox(width: 10),
+          Expanded(
+              child: Container(
+                child: Text(
+                  item.nameItem,
+                  textAlign: TextAlign.start,
+                  maxLines: 1,
+                  style: TextStyle(
+                    fontFamily: Strings.font_medium,
+                    fontSize: Dimens.fontSize16,
+                    color: CustomColors.blackText
+                  ),
+                ),
+              )
+          )
+        ],
+      ),
     ),
   );
 }

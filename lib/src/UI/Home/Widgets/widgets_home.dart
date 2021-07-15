@@ -1,0 +1,90 @@
+import 'package:flutter/material.dart';
+import 'package:toc_toc/src/Utils/colors.dart';
+import 'package:toc_toc/src/Utils/dimens.dart';
+import 'package:toc_toc/src/Utils/strings.dart';
+
+/*Item home*/
+Widget itemHome (BuildContext context, GlobalKey key, String title, String message, String icon, Function function) {
+  return Container(
+    padding: EdgeInsets.only(left: 20),
+    decoration: BoxDecoration(
+      border: Border.all(width: 1, color: CustomColors.grayBorder),
+      borderRadius: BorderRadius.all(Radius.circular(5)),
+      color: CustomColors.white,
+      boxShadow: [
+        BoxShadow(
+            color: CustomColors.shadowGray,
+            blurRadius: 6.0,
+            spreadRadius: 0.0,
+            offset: Offset(0.0, 3.0)),
+      ],
+    ),
+    child: Row(
+      children: [
+        /*Info*/
+        Expanded(
+          child: Padding(
+            padding: const EdgeInsets.only(top: 15, bottom: 15),
+            child: Row(
+              children: [
+                Image(
+                  key: key,
+                  fit: BoxFit.cover,
+                  image: AssetImage(icon),
+                  height: 55, width: 55,
+                ),
+                SizedBox(width: 12),
+                Container(color: CustomColors.grayBorder,width: 1, height: 80,),
+                SizedBox(width: 12),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        title,
+                        textAlign: TextAlign.start,
+                        maxLines: 1,
+                        style: TextStyle(
+                            fontFamily: Strings.font_bold,
+                            fontSize: Dimens.fontSize16,
+                            color: CustomColors.black
+                        ),
+                      ),
+                      Text(
+                        message,
+                        textAlign: TextAlign.start,
+                        maxLines: 3,
+                        style: TextStyle(
+                            fontFamily: Strings.font_book,
+                            fontSize: Dimens.fontSize14,
+                            color: CustomColors.blackText
+                        ),
+                      ),
+                    ],
+                  ),
+                )
+              ],
+            ),
+          ),
+        ),
+        SizedBox(width: 7),
+        /*Icon*/
+        Container(
+          width: 30,
+          height: 110,
+          decoration: BoxDecoration(
+            color: CustomColors.blue,
+            borderRadius: BorderRadius.only(topRight: Radius.circular(5),bottomRight: Radius.circular(5)),
+          ),
+          child: Center(
+            child:  Image(
+              fit: BoxFit.cover,
+              image: AssetImage('assets/images/ic_arrow_next.png'),
+              height: 15, width: 20,
+            ),
+          ),
+        )
+      ],
+    ),
+  );
+}

@@ -7,6 +7,7 @@ class CustomColors {
   static final transparent =              const Color(0x00FFFFFF);
   static final blue =                     const Color(0xFF1DB7D3);
   static final blueOpaque =               const Color(0xFF19A4BC);
+  static final blueBackground =           const Color(0xFF1CB2CE);
   static final whiteBorder =              const Color(0xFFFFFCFC);
   static final blueDark =                 const Color(0xFF111B38);
   static final blueText =                 const Color(0xFF113080);
