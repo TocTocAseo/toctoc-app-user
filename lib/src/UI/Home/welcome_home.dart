@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_staggered_animations/flutter_staggered_animations.dart';
 import 'package:provider/provider.dart';
 import 'package:toc_toc/src/Providers/provider_home.dart';
+import 'package:toc_toc/src/UI/Home/Widgets/tutorial_coach_welcome.dart';
 import 'package:toc_toc/src/UI/Onboarding/Widgets/widgets_onboarding.dart';
 import 'package:toc_toc/src/UI/Widgets/widgets_custom.dart';
 import 'package:toc_toc/src/Utils/colors.dart';
@@ -19,6 +20,7 @@ class WelcomeHome extends State<WelcomeHomePage>{
   final prefs = PreferencesUser();
   final GlobalKey<ScaffoldState> _scaffoldKey = new GlobalKey<ScaffoldState>();
   ProviderHome provider;
+  GlobalKey keyBtn = GlobalKey();
 
   @override
   void initState() {
@@ -100,7 +102,7 @@ class WelcomeHome extends State<WelcomeHomePage>{
                                     ],
                                   ),
                                 ),
-                              )
+                              ),
                             ],
                           ),
                         ),

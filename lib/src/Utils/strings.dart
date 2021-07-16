@@ -106,4 +106,15 @@ class Strings {
   static const String center_help =               'Centro de ayuda';
   static const String you_know =                  'Te queremos conocer';
   static const String log_out =                   'Cerrar sesión';
+  static const String msg_tutorial_welcome_home = '¡Solicita aquí tu primer servicio toc toc!';
+  static const String msg_tutorial_home_service = 'Elige aquí el tipo de servicio que desees.';
+  static const String msg_tutorial_home_menu =    'En este menú, podrás agendar servicios, ver notificaciones, verificar estados de tus servicios, tu información personal y más opciones.';
+  static const String msg_tutorial_menu_home =    'Agenda un servicio toc toc.';
+  static const String msg_tutorial_menu_not =     'Podrás ver las notificaciones de la aplicación toc toc.';
+  static const String msg_tutorial_menu_booking = 'Podrás ver tus servicios en curso, pendientes y cancelados.';
+  static const String msg_tutorial_menu_orders =  'Aquí verás el costo por servicio y el total del mismo.';
+  static const String msg_tutorial_menu_address = 'Aquí podrás ver tu dirección y si deseas, podrás añadir más.';
+  static const String msg_tutorial_menu_help =    'Aquí, podemos ayudarte a resolver las preguntas y problemas en la aplicación o tus servicios.';
+  static const String msg_tutorial_menu_know =    '¡Queremos conocerte! Este módulo es para que nos compartas tus gustos y preferencias y poderte conocer mucho mejor.';
+  static const String msg_tutorial_menu_logout =  'Al dar clic aquí podrás salir de la aplicación.';
 }

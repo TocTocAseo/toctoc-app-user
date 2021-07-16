@@ -59,4 +59,20 @@ class PreferencesUser {
     _prefs.setString('viewTour', value);
   }
 
+  /*Flag view tutorial home*/
+  get viewTutorialHome {
+    return _prefs.getString('viewTutorialHome') ?? "0";
+  }
+  set viewTutorialHome(String value) {
+    _prefs.setString('viewTutorialHome', value);
+  }
+
+  /*Flag view tutorial menu*/
+  get viewTutorialMenu {
+    return _prefs.getString('viewTutorialMenu') ?? "0";
+  }
+  set viewTutorialMenu(String value) {
+    _prefs.setString('viewTutorialMenu', value);
+  }
+
 }

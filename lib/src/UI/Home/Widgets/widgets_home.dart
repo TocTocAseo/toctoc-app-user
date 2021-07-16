@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:toc_toc/src/Utils/colors.dart';
 import 'package:toc_toc/src/Utils/dimens.dart';
 import 'package:toc_toc/src/Utils/strings.dart';
+import 'package:tutorial_coach_mark/tutorial_coach_mark.dart';
 
 /*Item home*/
 Widget itemHome (BuildContext context, GlobalKey key, String title, String message, String icon, Function function) {
@@ -86,5 +87,29 @@ Widget itemHome (BuildContext context, GlobalKey key, String title, String messa
         )
       ],
     ),
+  );
+}
+
+/*Widget target tutorial coach*/
+TargetContent target(String message,ContentAlign align) {
+  return TargetContent(
+      align: align,
+      child: Container(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: <Widget>[
+            Text(
+              message,
+              textAlign: TextAlign.start,
+              style: TextStyle(
+                  fontFamily: Strings.font_book,
+                  fontSize: Dimens.fontSize19,
+                  color: CustomColors.white
+              ),
+            ),
+          ],
+        ),
+      )
   );
 }

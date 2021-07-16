@@ -3,6 +3,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_staggered_animations/flutter_staggered_animations.dart';
 import 'package:toc_toc/src/Models/data_item_menu.dart';
+import 'package:toc_toc/src/UI/Home/Widgets/tutorial_coach_menu.dart';
 import 'package:toc_toc/src/UI/Widgets/widgets_custom.dart';
 import 'package:toc_toc/src/Utils/colors.dart';
 import 'package:toc_toc/src/Utils/dimens.dart';
@@ -20,6 +21,14 @@ class _MenuDrawerPage extends State<MenuDrawer> {
   var items = List<DataItemMenu>();
   var itemsHelp = List<DataItemMenu>();
   Singleton singleton = Singleton();
+  GlobalKey keyHome = GlobalKey();
+  GlobalKey keyNotifications = GlobalKey();
+  GlobalKey keyBookings = GlobalKey();
+  GlobalKey keyOrders = GlobalKey();
+  GlobalKey keyAddress = GlobalKey();
+  GlobalKey keyHelp = GlobalKey();
+  GlobalKey keyKnow = GlobalKey();
+  GlobalKey keyLogOut = GlobalKey();
 
   @override
   void initState() {
@@ -232,6 +241,7 @@ class _MenuDrawerPage extends State<MenuDrawer> {
       child: Row(
         children: [
           Image(
+            key: keyLogOut,
             fit: BoxFit.cover,
             image: AssetImage('assets/images/ic_logout.png'),
             height: 22, width: 22,
@@ -257,13 +267,17 @@ class _MenuDrawerPage extends State<MenuDrawer> {
 
   /*Add items*/
   addItems() {
-    items.add(DataItemMenu(idItem: 1,nameItem: Strings.home, iconItem: 'assets/images/ic_home.png'));
-    items.add(DataItemMenu(idItem: 2,nameItem: Strings.notifications, iconItem: 'assets/images/ic_notifications.png'));
-    items.add(DataItemMenu(idItem: 3,nameItem: Strings.my_reserves, iconItem: 'assets/images/ic_bookings.png'));
-    items.add(DataItemMenu(idItem: 4,nameItem: Strings.my_orders, iconItem: 'assets/images/ic_orders.png'));
-    items.add(DataItemMenu(idItem: 5,nameItem: Strings.my_address, iconItem: 'assets/images/ic_address.png'));
-    itemsHelp.add(DataItemMenu(idItem: 6,nameItem: Strings.center_help, iconItem: 'assets/images/ic_help_center.png'));
-    itemsHelp.add(DataItemMenu(idItem: 7,nameItem: Strings.you_know, iconItem: 'assets/images/ic_know.png'));
+    items.add(DataItemMenu(idItem: 1,key:keyHome,nameItem: Strings.home, iconItem: 'assets/images/ic_home.png'));
+    items.add(DataItemMenu(idItem: 2,key:keyNotifications,nameItem: Strings.notifications, iconItem: 'assets/images/ic_notifications.png'));
+    items.add(DataItemMenu(idItem: 3,key:keyBookings,nameItem: Strings.my_reserves, iconItem: 'assets/images/ic_bookings.png'));
+    items.add(DataItemMenu(idItem: 4,key:keyOrders,nameItem: Strings.my_orders, iconItem: 'assets/images/ic_orders.png'));
+    items.add(DataItemMenu(idItem: 5,key:keyAddress,nameItem: Strings.my_address, iconItem: 'assets/images/ic_address.png'));
+    itemsHelp.add(DataItemMenu(idItem: 6,key:keyHelp,nameItem: Strings.center_help, iconItem: 'assets/images/ic_help_center.png'));
+    itemsHelp.add(DataItemMenu(idItem: 7,key:keyKnow,nameItem: Strings.you_know, iconItem: 'assets/images/ic_know.png'));
+    if(prefs.viewTutorialMenu=='0'){
+      initTutorialMenu(keyHome, keyNotifications, keyBookings, keyOrders, keyAddress, keyHelp, keyKnow, keyLogOut);
+      showTutorialMenu(context);
+    }
   }
 
   /*Open item*/

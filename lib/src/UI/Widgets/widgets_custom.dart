@@ -247,6 +247,7 @@ Widget itemMenuDrawer (BuildContext context, DataItemMenu item, Function functio
       child: Row(
         children: [
           Image(
+            key: item.key,
             fit: BoxFit.cover,
             image: AssetImage(item.iconItem),
             height: 22, width: 22,

@@ -203,19 +203,19 @@ class Functions {
 
   /*View Welcome Home*/
   openWelcomeHome(BuildContext context) {
-    Navigator.of(context).push(PageTransition(type: PageTransitionType.slideInLeft,
+    Navigator.of(context).pushReplacement(PageTransition(type: PageTransitionType.slideInLeft,
         curve: Curves.decelerate, duration: Duration(milliseconds: 500), child: WelcomeHomePage()));
   }
 
   /*View Home*/
   openHomeSinceWelcome(BuildContext context) {
-    Navigator.of(context).push(PageTransition(type: PageTransitionType.rippleMiddle,
+    Navigator.of(context).pushReplacement(PageTransition(type: PageTransitionType.rippleMiddle,
         curve: Curves.decelerate, duration: Duration(milliseconds: 500), child: HomePage()));
   }
 
   /*View Home*/
   openHome(BuildContext context) {
-    Navigator.of(context).push(PageTransition(type: PageTransitionType.slideInLeft,
+    Navigator.of(context).pushReplacement(PageTransition(type: PageTransitionType.slideInLeft,
         curve: Curves.decelerate, duration: Duration(milliseconds: 500), child: HomePage()));
   }
 
