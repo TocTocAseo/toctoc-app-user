@@ -58,7 +58,7 @@ class SelectAccess extends State<SelectAccessPage> {
               height: MediaQuery.of(context).size.height,
               width: MediaQuery.of(context).size.width,
               fit: BoxFit.cover,
-              image: AssetImage('assets/images/img_background_login.png')
+              image: AssetImage('assets/images/img_background_login.jpg')
           ),
           /*Logo*/
           Align(
@@ -89,7 +89,7 @@ class SelectAccess extends State<SelectAccessPage> {
                   child: Container(
                     height: MediaQuery.of(context).size.height*.60,
                     decoration: BoxDecoration(
-                        color: CustomColors.white.withOpacity(.3),
+                        color: CustomColors.white.withOpacity(.5),
                         borderRadius: BorderRadius.only(topLeft: Radius.circular(15), topRight: Radius.circular(15))
                     ),
                     child: SingleChildScrollView(physics:BouncingScrollPhysics(),child: _items()),
@@ -121,11 +121,23 @@ class SelectAccess extends State<SelectAccessPage> {
             labelText(context, Strings.welcome, Strings.font_bold, Dimens.fontSize23, TextAlign.center, Alignment.center, CustomColors.blueDark),
             labelText(context, Strings.want_enter, Strings.font_medium, Dimens.fontSize14, TextAlign.center, Alignment.center, CustomColors.blueDark),
             SizedBox(height: 20),
-            btnCustom(context, _openLogin, Strings.email, CustomColors.blueDark, CustomColors.blueDark, CustomColors.white, Strings.font_medium, Dimens.fontSize17, TextAlign.center, 30, false),
+            Row(
+              children: [
+                Expanded(child: Padding(padding: EdgeInsets.only(left: 25,right: 25),child: btnCustom(context, _openLogin, Strings.email, CustomColors.blueDark, CustomColors.blueDark, CustomColors.white, Strings.font_medium, Dimens.fontSize17, TextAlign.center, 30, false))),
+              ],
+            ),
             SizedBox(height: 15),
-            btnCustom(context, _openHome, Strings.explore, CustomColors.blue, CustomColors.blue, CustomColors.white, Strings.font_medium, Dimens.fontSize17, TextAlign.center, 65, false),
+            Row(
+              children: [
+                Expanded(child: Padding(padding: EdgeInsets.only(left: 25,right: 25), child: btnCustom(context, _openHome, Strings.explore, CustomColors.blue, CustomColors.blue, CustomColors.white, Strings.font_medium, Dimens.fontSize17, TextAlign.center, 30, false),)),
+              ],
+            ),
             SizedBox(height: 15),
-            btnCustom(context, _openRegister, Strings.register, CustomColors.white, CustomColors.white, CustomColors.blue, Strings.font_medium, Dimens.fontSize17, TextAlign.center, 65, false),
+            Row(
+              children: [
+                Expanded(child: Padding(padding: EdgeInsets.only(left: 25,right: 25),child: btnCustom(context, _openRegister, Strings.register, CustomColors.white, CustomColors.white, CustomColors.blue, Strings.font_medium, Dimens.fontSize17, TextAlign.center, 65, false))),
+              ],
+            ),
             SizedBox(height: 25),
             dividerBlack(context),
             SizedBox(height: 25),

@@ -90,78 +90,89 @@ class _MenuDrawerPage extends State<MenuDrawer> {
           Padding(padding: EdgeInsets.only(left: 10, right: 10), child:Divider(color: CustomColors.grayBorder, height: 1,)),
           SizedBox(height: 25),
           /*Data user*/
-          Container(
-            color: CustomColors.grayLightBackground,
-            padding: EdgeInsets.only(top: 10, bottom: 10, left: 15, right: 15),
-            child: Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              mainAxisAlignment: MainAxisAlignment.start,
-              children: [
-                /*Photo*/
-                ZoomIn(
-                  delay: Duration(milliseconds: 150),
-                  duration: Duration(milliseconds: 400),
-                  child: Container(
-                    height: 45, width: 45,
-                    decoration: BoxDecoration(border: Border.all(color: CustomColors.blue, width: 1),shape: BoxShape.circle),
-                    child: ClipRRect(
-                      borderRadius: BorderRadius.all(Radius.circular(45)),
-                      child: Stack(
-                        children: [
-                          Image(
-                            height: 45,
-                            width: 45,
-                            fit: BoxFit.cover,
-                            image: AssetImage('assets/images/ic_photo_user.png'),
-                          ),
-                          /*FadeInImage(
-                                height: 45,
-                                width: 45,
-                                fit: BoxFit.cover,
-                                placeholder: AssetImage(''),
-                                image: provider.imageUser!=null?
-                                FileImage(provider.imageUser):AssetImage('')
-                            )*/
-                        ],
-                      ),
-                    ),
-                  ),
-                ),
-                SizedBox(width: 10),
-                /*Name User*/
-                Expanded(
-                  child: FadeIn(
-                    delay: Duration(milliseconds: 250),
-                    duration: Duration(milliseconds: 550),
+          InkWell(
+            onTap: (){
+              if(singleton.idItemMenu!=0){
+                Navigator.pop(context);
+                Future.delayed(const Duration(milliseconds: 500),(){functions.openProfile(singleton.contextGlobal);});
+                singleton.idItemMenu=0;
+              }else{
+                Navigator.pop(context);
+              }
+              },
+            child: Container(
+              color: singleton.idItemMenu==0?CustomColors.blueBackground.withOpacity(.1):CustomColors.grayLightBackground,
+              padding: EdgeInsets.only(top: 10, bottom: 10, left: 15, right: 15),
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                mainAxisAlignment: MainAxisAlignment.start,
+                children: [
+                  /*Photo*/
+                  ZoomIn(
+                    delay: Duration(milliseconds: 150),
+                    duration: Duration(milliseconds: 400),
                     child: Container(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(
-                            Strings.my_profile,
-                            textAlign: TextAlign.start,
-                            style: TextStyle(
-                                fontFamily: Strings.font_bold,
-                                fontSize: Dimens.fontSize17,
-                                color: CustomColors.black
+                      height: 45, width: 45,
+                      decoration: BoxDecoration(border: Border.all(color: CustomColors.blue, width: 1),shape: BoxShape.circle),
+                      child: ClipRRect(
+                        borderRadius: BorderRadius.all(Radius.circular(45)),
+                        child: Stack(
+                          children: [
+                            Image(
+                              height: 45,
+                              width: 45,
+                              fit: BoxFit.cover,
+                              image: AssetImage('assets/images/ic_photo_user.png'),
                             ),
-                          ),
-                          Text(
-                            'Julián Vega',
-                            textAlign: TextAlign.start,
-                            maxLines: 2,
-                            style: TextStyle(
-                                fontFamily: Strings.font_book,
-                                fontSize: Dimens.fontSize17,
-                                color: CustomColors.blackText
-                            ),
-                          )
-                        ],
+                            /*FadeInImage(
+                                  height: 45,
+                                  width: 45,
+                                  fit: BoxFit.cover,
+                                  placeholder: AssetImage(''),
+                                  image: provider.imageUser!=null?
+                                  FileImage(provider.imageUser):AssetImage('')
+                              )*/
+                          ],
+                        ),
                       ),
                     ),
                   ),
-                )
-              ],
+                  SizedBox(width: 10),
+                  /*Name User*/
+                  Expanded(
+                    child: FadeIn(
+                      delay: Duration(milliseconds: 250),
+                      duration: Duration(milliseconds: 550),
+                      child: Container(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              Strings.my_profile,
+                              textAlign: TextAlign.start,
+                              style: TextStyle(
+                                  fontFamily: Strings.font_bold,
+                                  fontSize: Dimens.fontSize17,
+                                  color: CustomColors.black
+                              ),
+                            ),
+                            Text(
+                              'Julián Vega',
+                              textAlign: TextAlign.start,
+                              maxLines: 2,
+                              style: TextStyle(
+                                  fontFamily: Strings.font_book,
+                                  fontSize: Dimens.fontSize17,
+                                  color: CustomColors.blackText
+                              ),
+                            )
+                          ],
+                        ),
+                      ),
+                    ),
+                  )
+                ],
+              ),
             ),
           )
         ],
@@ -183,9 +194,9 @@ class _MenuDrawerPage extends State<MenuDrawer> {
             var data = items[index];
             return AnimationConfiguration.staggeredList(
                 position: index,
-                duration: const Duration(milliseconds: 500),
+                duration: const Duration(milliseconds: 0),
                 child: SlideAnimation(
-                  verticalOffset: 5.0,
+                  verticalOffset: 0.0,
                   child: FadeInAnimation(
                     child: itemMenuDrawer(context,data,openMenuItem),
                   ),
@@ -219,9 +230,9 @@ class _MenuDrawerPage extends State<MenuDrawer> {
             var data = itemsHelp[index];
             return AnimationConfiguration.staggeredList(
                 position: index,
-                duration: const Duration(milliseconds: 500),
+                duration: const Duration(milliseconds: 0),
                 child: SlideAnimation(
-                  verticalOffset: 5.0,
+                  verticalOffset: 0.0,
                   child: FadeInAnimation(
                     child: itemMenuDrawer(context,data,openMenuItem),
                   ),
@@ -235,32 +246,35 @@ class _MenuDrawerPage extends State<MenuDrawer> {
 
   /*Footer*/
   Widget footer(BuildContext context) {
-    return Container(
-      width: MediaQuery.of(context).size.width,
-      padding: EdgeInsets.only(left: 15,right: 15, top: 20, bottom: 20),
-      child: Row(
-        children: [
-          Image(
-            key: keyLogOut,
-            fit: BoxFit.cover,
-            image: AssetImage('assets/images/ic_logout.png'),
-            height: 22, width: 22,
-          ),
-          SizedBox(width: 10),
-          Expanded(
-              child: Container(
-                child: Text(
-                  Strings.log_out,
-                  textAlign: TextAlign.start,
-                  style: TextStyle(
-                      fontFamily: Strings.font_medium,
-                      fontSize: Dimens.fontSize16,
-                      color: CustomColors.blackText
+    return InkWell(
+      onTap: (){_logOut();},
+      child: Container(
+        width: MediaQuery.of(context).size.width,
+        padding: EdgeInsets.only(left: 15,right: 15, top: 20, bottom: 20),
+        child: Row(
+          children: [
+            Image(
+              key: keyLogOut,
+              fit: BoxFit.cover,
+              image: AssetImage('assets/images/ic_logout.png'),
+              height: 22, width: 22,
+            ),
+            SizedBox(width: 10),
+            Expanded(
+                child: Container(
+                  child: Text(
+                    Strings.log_out,
+                    textAlign: TextAlign.start,
+                    style: TextStyle(
+                        fontFamily: Strings.font_medium,
+                        fontSize: Dimens.fontSize16,
+                        color: CustomColors.blackText
+                    ),
                   ),
-                ),
-              )
-          )
-        ],
+                )
+            )
+          ],
+        ),
       ),
     );
   }
@@ -283,6 +297,11 @@ class _MenuDrawerPage extends State<MenuDrawer> {
   /*Open item*/
   openMenuItem(DataItemMenu item) {
     functions.openItemMenu(context, item.idItem);
+  }
+
+  /*Event LogOut*/
+  _logOut() {
+    functions.openLogOut(context);
   }
 
 }

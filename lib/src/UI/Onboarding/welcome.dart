@@ -43,14 +43,17 @@ class Welcome extends State<WelcomePage> with SingleTickerProviderStateMixin{
   @override
   Widget build(BuildContext context) {
     provider = Provider.of<ProviderOnboarding>(this.context);
-    return Scaffold(
-      key: _scaffoldKey,
-      body: Builder(
-        builder: (context){
-          return _body(context);
-        },
+    return WillPopScope(
+      onWillPop: (){return;},
+      child: Scaffold(
+        key: _scaffoldKey,
+        body: Builder(
+          builder: (context){
+            return _body(context);
+          },
+        ),
+        backgroundColor: CustomColors.blue,
       ),
-      backgroundColor: CustomColors.blue,
     );
   }
 
@@ -147,7 +150,7 @@ class Welcome extends State<WelcomePage> with SingleTickerProviderStateMixin{
 
   /*View Login*/
   _openLogin() async{
-    functions.openLogin(context);
+    functions.openLoginReset(context);
   }
 
   /*Init Animation*/

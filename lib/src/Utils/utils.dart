@@ -5,6 +5,7 @@ import 'package:package_info/package_info.dart';
 import 'package:toc_toc/src/Utils/singleton.dart';
 import 'package:toc_toc/src/Utils/strings.dart';
 import 'package:toc_toc/src/Utils/api_constants.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 Singleton singleton = Singleton();
 
@@ -58,6 +59,15 @@ class _Utils {
     } on SocketException catch (_) {
       print('not connected');
       return true;
+    }
+  }
+
+  /*Open url web external*/
+  openUrlWeb(String urlWeb) async {
+    if (await canLaunch(urlWeb)) {
+      await launch(urlWeb);
+    } else {
+      throw 'Could not launch $urlWeb';
     }
   }
 

@@ -3,6 +3,7 @@ import 'package:animate_do/animate_do.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_spinkit/flutter_spinkit.dart';
+import 'package:flutter_staggered_animations/flutter_staggered_animations.dart';
 import 'package:toc_toc/src/Models/data_item_menu.dart';
 import 'package:toc_toc/src/Utils/colors.dart';
 import 'package:flutter_bounce/flutter_bounce.dart' as animBtn;
@@ -30,7 +31,7 @@ Widget btnCustom(BuildContext context, Function function, String text, Color col
         ),
         child: loading?SpinKitThreeBounce(
           color: colorText,
-          size: 24.0,
+          size: 20.0,
           ):Text(
           text,
           textAlign: textAlign,
@@ -53,7 +54,7 @@ Widget btnCustomCircular (BuildContext context, String icon, Color color, double
     child: Container(
       height: size, width: size,
       decoration: BoxDecoration(
-        color: color,
+        color: CustomColors.transparent,
         shape: BoxShape.circle,
       ),
       child: ClipRRect(
@@ -86,6 +87,24 @@ Widget textField (BuildContext context, Color color, Color colorBorder, String i
           image: AssetImage(icon),
         ),
         SizedBox(width: 5,),
+        Expanded(child: textField),
+      ],
+    ),
+  );
+}
+
+/*TextField*/
+Widget textFieldWithoutIcon (BuildContext context, Color color, Color colorBorder, Widget textField) {
+  return Container(
+    width: MediaQuery.of(context).size.width,
+    padding: EdgeInsets.only(left: 10, right: 15, top: 0, bottom: 0),
+    decoration: BoxDecoration(
+      color: color,
+      border: Border.all(color: colorBorder, width: 1),
+      borderRadius: BorderRadius.all(Radius.circular(6)),
+    ),
+    child: Row(
+      children: [
         Expanded(child: textField),
       ],
     ),
@@ -159,6 +178,40 @@ Widget aapBarOnlyBack (BuildContext context) {
   );
 }
 
+/*App bar only back transparent*/
+Widget aapBarOnlyBackWithoutSafeArea (BuildContext context) {
+  return Container(
+    width: MediaQuery.of(context).size.width, height: 60,
+    color: CustomColors.transparent,
+    alignment: Alignment.topCenter,
+    padding: EdgeInsets.only(left: 10,right: 10,top: 25),
+    child: Stack(
+      children: [
+        Align(
+          alignment: Alignment.centerLeft,
+          child: InkWell(
+            onTap: (){
+              Navigator.pop(context);
+            },
+            child: Container(
+              child: FadeIn(
+                duration: Duration(milliseconds: 600),
+                delay: Duration(milliseconds: 150),
+                child: Image(
+                  color: CustomColors.blueDark,
+                  height: 40, width: 40,
+                  fit: BoxFit.cover,
+                  image: AssetImage('assets/images/ic_back.png'),
+                ),
+              ),
+            ),
+          ),
+        ),
+      ],
+    ),
+  );
+}
+
 /*App bar only logo*/
 Widget appBarOnlyLogo (BuildContext context) {
   return FadeInDown(
@@ -192,6 +245,7 @@ Widget appBar (BuildContext context,String title,Function function) {
       height: 70, width: MediaQuery.of(context).size.width,
       padding: EdgeInsets.only(left: 12, right: 12, top: 20, bottom: 20),
       decoration: BoxDecoration(
+        borderRadius: BorderRadius.only(bottomLeft: Radius.circular(12), bottomRight: Radius.circular(12)),
         color: CustomColors.blue
       ),
       child: Stack(
@@ -222,6 +276,57 @@ Widget appBar (BuildContext context,String title,Function function) {
               child: Image(
                 fit: BoxFit.cover,
                 image: AssetImage('assets/images/ic_menu.png'),
+                height: 30, width: 30,
+              ),
+            ),
+          ),
+        ],
+      ),
+    ),
+  );
+}
+
+/*App bar without menu*/
+Widget appBarWithoutMenu (BuildContext context,String title) {
+  return FadeInDown(
+    duration: Duration(milliseconds: 0),
+    delay: Duration(milliseconds: 0),
+    child: Container(
+      height: 70, width: MediaQuery.of(context).size.width,
+      padding: EdgeInsets.only(left: 12, right: 12, top: 20, bottom: 20),
+      decoration: BoxDecoration(
+          borderRadius: BorderRadius.only(bottomLeft: Radius.circular(12), bottomRight: Radius.circular(12)),
+          color: CustomColors.blue
+      ),
+      child: Stack(
+        children: [
+          Center(
+            child: Padding(
+              padding: const EdgeInsets.only(left: 40, right: 40),
+              child: FadeIn(
+                duration: Duration(milliseconds: 400),
+                delay: Duration(milliseconds: 500),
+                child: Text(
+                  title,
+                  textAlign: TextAlign.center,
+                  maxLines: 1,
+                  style: TextStyle(
+                      fontFamily: Strings.font_semiBold,
+                      fontSize: Dimens.fontSize23,
+                      color: CustomColors.white
+                  ),
+                ),
+              ),
+            ),
+          ),
+          InkWell(
+            onTap: (){Navigator.pop(context);},
+            child: Align(
+              alignment: Alignment.centerLeft,
+              child: Image(
+                color: CustomColors.white,
+                fit: BoxFit.cover,
+                image: AssetImage('assets/images/ic_back.png'),
                 height: 30, width: 30,
               ),
             ),
@@ -267,6 +372,77 @@ Widget itemMenuDrawer (BuildContext context, DataItemMenu item, Function functio
                 ),
               )
           )
+        ],
+      ),
+    ),
+  );
+}
+
+/*Skeleton loading list*/
+Widget listLoading(BuildContext context, int length, Widget item) {
+  return AnimationLimiter(
+    child: ListView.builder(
+      padding: EdgeInsets.all(0.0),
+      physics: NeverScrollableScrollPhysics(),
+      shrinkWrap: true,
+      itemCount: length,
+      scrollDirection: Axis.vertical,
+      itemBuilder: (BuildContext context, int index){
+        return AnimationConfiguration.staggeredList(
+            position: index,
+            duration: Duration(milliseconds: 350),
+            child: SlideAnimation(
+              verticalOffset: 0.0,
+              curve: Curves.decelerate,
+              child: FadeInAnimation(
+                  child: item
+              ),
+            )
+        );
+      },
+    ),
+  );
+}
+
+/*Container view empty*/
+Widget containerEmpty(BuildContext context, String image, String title, String message) {
+  return Container(
+    color: CustomColors.transparent,
+    padding: EdgeInsets.only(left: 30, right: 30, top: 10, bottom: 10),
+    child: Center(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.center,
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          SizedBox(height: 20),
+          Container(
+            child: Image(
+              height: 180, width: 200,
+              image: AssetImage(image),
+              fit: BoxFit.fill,
+            ),
+          ),
+          SizedBox(height: 25),
+          Text(
+            title,
+            textAlign: TextAlign.center,
+            style: TextStyle(
+                fontFamily: Strings.font_bold,
+                fontSize: Dimens.fontSize20,
+                color: CustomColors.blue
+            ),
+          ),
+          SizedBox(height: 10),
+          Text(
+            message,
+            textAlign: TextAlign.center,
+            style: TextStyle(
+                fontFamily: Strings.font_light,
+                fontSize: Dimens.fontSize17,
+                color: CustomColors.blackText
+            ),
+          ),
+          SizedBox(height: 20),
         ],
       ),
     ),

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_staggered_animations/flutter_staggered_animations.dart';
 import 'package:provider/provider.dart';
 import 'package:toc_toc/src/Providers/provider_onboarding.dart';
+import 'package:toc_toc/src/Services/services_onboarding.dart';
 import 'package:toc_toc/src/UI/Onboarding/Widgets/widgets_onboarding.dart';
 import 'package:toc_toc/src/UI/Widgets/dialog_default.dart';
 import 'package:toc_toc/src/UI/Widgets/widgets_custom.dart';
@@ -19,6 +20,7 @@ class RecoveryPassword extends State<RecoveryPasswordPage> {
   final prefs = PreferencesUser();
   final GlobalKey<ScaffoldState> _scaffoldKey = new GlobalKey<ScaffoldState>();
   ProviderOnboarding provider;
+  final servicesOnboarding = new ServicesOnboarding();
   var _controllerEmail = TextEditingController();
   var _emailFocus = FocusNode();
 
@@ -143,18 +145,22 @@ class RecoveryPassword extends State<RecoveryPasswordPage> {
     validators.recoveryPwd(context, _controllerEmail.text, _eventRecovery);
   }
 
+  _eventCloseDialog() {provider.loadingBtn = false;}
+
   /*Event for recovery pwd*/
   _eventRecovery() async {
-    functions.openLoading(context);
     provider.loadingBtn = true;
-    await Future.delayed(Duration(milliseconds: 3000));
-    Navigator.pop(context);
-    provider.loadingBtn = false;
-    dialogDefault(context, Strings.password, Strings.send_pwd, Strings.accept, _openVerificationCodeRecovery);
+    var request = await servicesOnboarding.recoveryPwd(context, _controllerEmail.text, _eventCloseDialog, _openVerificationCodeRecovery);
+    if(request){
+      provider.loadingBtn = false;
+    }else{
+      provider.loadingBtn = false;
+    }
   }
 
   /*View Verification Code Recovery Password*/
   _openVerificationCodeRecovery() async{
+    provider.emailRecovery = _controllerEmail.text;
     Navigator.pop(context);
     await Future.delayed(Duration(milliseconds: 500));
     functions.openVerificationCodePwd(context);

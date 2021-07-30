@@ -46,7 +46,7 @@ void showTutorialHome(BuildContext context) {
         fontFamily: Strings.font_semiBold
     ),
     paddingFocus: 10,
-    opacityShadow: 0.7,
+    opacityShadow: 0.8,
     onFinish: () {
       print("finish");
     },

@@ -1,9 +1,136 @@
+import 'dart:convert';
+import 'dart:io';
+
+import 'package:flutter/material.dart';
 import 'package:toc_toc/src/Services/helper_services_onboarding.dart';
+import 'package:toc_toc/src/Utils/api_constants.dart';
+import 'package:toc_toc/src/Utils/colors.dart';
+import 'package:toc_toc/src/Utils/functions.dart';
 import 'package:toc_toc/src/Utils/preferences_user.dart';
+import 'package:http/http.dart' as http;
+import 'package:toc_toc/src/Utils/strings.dart';
+import 'package:toc_toc/src/Utils/utils.dart';
+import 'package:mime_type/mime_type.dart';
+import 'package:http_parser/http_parser.dart';
 
 class ServicesOnboarding {
 
   final prefs = PreferencesUser();
   HelperServicesOnboarding helperProviderOnboarding = HelperServicesOnboarding();
+
+  /*Generate AccessToken*/
+  Future<bool> accessToken() async {
+    try{
+      var response = await http.get(ApiConstants.apiAccessToken);
+      return helperProviderOnboarding.helperAccessToken(response);
+    } on SocketException catch (_) {
+      return false;
+    }
+  }
+
+  /*Login User*/
+  Future<bool> login(BuildContext context, String email, String password, Function function) async {
+    functions.openLoading(context);
+    var mapEncrypt = utils.encryptPwdIv(password);
+    Map jsonData = {
+      "email" : email,
+      "password" : mapEncrypt['encrypted'],
+      "iv" : mapEncrypt['iv'],
+      "platform" : utils.platformDevice(context),
+      "type" : Strings.type_app,
+      "pushToken" : prefs.tokenPush,
+      "version" : singleton.versionApp,
+    };
+    var body = jsonEncode(jsonData);
+    try {
+      var response = await http.post(ApiConstants.apiLogin, headers: apiConstants.getHeaderAccessToken(prefs.accessToken.toString()), body: body)
+          .timeout(const Duration(seconds: ApiConstants.timeOut)).catchError((value){
+        functions.timeOut(context, false, function);
+      });
+      return helperProviderOnboarding.helperLogin(context, response);
+    } on SocketException catch (_) {
+      Navigator.pop(context);
+      functions.openSnackBarInfo(context, Strings.error_generic, CustomColors.red, 'ic_sad.png');
+      return false;
+    }
+  }
+
+  /*Recovery pwd*/
+  Future<bool> recoveryPwd(BuildContext context, String email, Function function, Function functionDialog) async {
+    functions.openLoading(context);
+    Map jsonData = {
+      "user" : email,
+    };
+    var body = jsonEncode(jsonData);
+    try {
+      var response = await http.post(ApiConstants.apiRecoveryPwd, headers: apiConstants.getHeaderAccessToken(prefs.accessToken.toString()), body: body)
+          .timeout(const Duration(seconds: ApiConstants.timeOut)).catchError((value){
+        functions.timeOut(context, false, function);
+      });
+      return helperProviderOnboarding.helperRecoveryPwd(context, response, functionDialog);
+    } on SocketException catch (_) {
+      Navigator.pop(context);
+      functions.openSnackBarInfo(context, Strings.error_generic, CustomColors.red, 'ic_sad.png');
+      return false;
+    }
+  }
+
+  /*Verify code restore password*/
+  Future<bool> verifyCode(BuildContext context, String email, String code, Function function) async {
+    functions.openLoading(context);
+    Map jsonData = {
+      "user" : email,
+      "code" : code
+    };
+    var body = jsonEncode(jsonData);
+    try {
+      var response = await http.post(ApiConstants.apiVerifyCodePwd, headers: apiConstants.getHeaderAccessToken(prefs.accessToken.toString()), body: body)
+          .timeout(const Duration(seconds: ApiConstants.timeOut)).catchError((value){
+        functions.timeOut(context, false, function);
+      });
+      return helperProviderOnboarding.helperVerifyCode(context, response);
+    } on SocketException catch (_) {
+      Navigator.pop(context);
+      functions.openSnackBarInfo(context, Strings.error_generic, CustomColors.red, 'ic_sad.png');
+      return false;
+    }
+  }
+
+  /*Register user*/
+  Future<bool> register(BuildContext context, String fullName, String email, String phone, String password, File image, Function function) async {
+    functions.openLoading(context);
+    var mapEncrypt = utils.encryptPwdIv(password);
+    try {
+      Map<String, String> params = {
+        "fullname": fullName,
+        "email": email,
+        //"phone": phone,
+        "password" : mapEncrypt['encrypted'],
+        "iv" : mapEncrypt['iv'],
+        "platform" : utils.platformDevice(context),
+        "type" : Strings.type_app,
+        "pushToken" : prefs.tokenPush,
+        "version" : singleton.versionApp,
+      };
+      var request = http.MultipartRequest("POST", Uri.parse(ApiConstants.apiRegister));
+      request.headers.addAll(apiConstants.getHeaderAccessToken(prefs.accessToken.toString()));
+      request.fields.addAll(params);
+
+      if(image!=null){
+        final mimeType = mime(image.path).split('/');
+        final multipartFile = await http.MultipartFile.fromPath('file', image.path, contentType: MediaType(mimeType[0], mimeType[1]));
+        request.files.add(multipartFile);
+      }
+      final streamResponse = await request.send();
+      final response = await http.Response.fromStream(streamResponse).timeout(const Duration(seconds: ApiConstants.timeOut)).catchError((value){
+        functions.timeOut(context, false, function);
+      });
+      return helperProviderOnboarding.helperRegister(context, response);
+    } on SocketException catch (_) {
+      Navigator.pop(context);
+      functions.openSnackBarInfo(context, Strings.error_generic, CustomColors.red, 'ic_sad.png');
+      return false;
+    }
+  }
 
 }

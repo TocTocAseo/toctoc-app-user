@@ -7,15 +7,24 @@ final String authToken =            prefs.authToken.toString();
 class ApiConstants {
 
   /*Development environment*/
-  static const String urlBase =                   'http://toctocapi.inkubo.co:50029/v1/';
+  static const String urlBase =                   'http://toctocapi.inkubo.co:50039/v1/';
   /*Production environment*/
   //static const String urlBase =                 'http://maxxibeachapirestaurant.inkubo.co:50023/v1/';
 
   static const String key_encrypt =               'UnMgmGNjuM8LjmMKWznskPBdhMwnablJ';
   static const int timeOut =                      20;
-  static final headerAccessToken =                {"Content-Type": "application/json", 'X-TOC-Access-Token': accessToken};
+  Map getHeaderAccessToken(String accessToken) {
+    var headerAccessToken =                       {"Content-Type": "application/json", 'x-toc-access-token': accessToken};
+    return headerAccessToken;
+  }
   static final headerAuthToken =                  {"Content-Type": "application/json", 'X-TOC-Auth-Token': authToken};
 
-  static const String apiAccessToken =            urlBase + 'toctoc/generate-access-token';
+  static const String apiAccessToken =            urlBase + 'toc/generate-access-token';
+  static const String apiLogin =                  urlBase + 'onboarding/login';
+  static const String apiRecoveryPwd =            urlBase + 'onboarding/password-recovery';
+  static const String apiVerifyCodePwd =          urlBase + 'onboarding/verify-code';
+  static const String apiRegister =               urlBase + 'onboarding/create-account';
 
 }
+
+final apiConstants = ApiConstants();

@@ -4,6 +4,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_staggered_animations/flutter_staggered_animations.dart';
 import 'package:provider/provider.dart';
 import 'package:toc_toc/src/Providers/provider_onboarding.dart';
+import 'package:toc_toc/src/Services/services_onboarding.dart';
 import 'package:toc_toc/src/UI/Onboarding/Widgets/widgets_onboarding.dart';
 import 'package:toc_toc/src/UI/Widgets/widgets_custom.dart';
 import 'package:toc_toc/src/Utils/colors.dart';
@@ -20,6 +21,7 @@ class RegisterCreatePassword extends State<RegisterCreatePasswordPage> {
   final prefs = PreferencesUser();
   final GlobalKey<ScaffoldState> _scaffoldKey = new GlobalKey<ScaffoldState>();
   ProviderOnboarding provider;
+  final servicesOnboarding = new ServicesOnboarding();
   var _controllerPassword = TextEditingController();
   var _controllerPasswordRepeat = TextEditingController();
   var _pwdFocus = FocusNode();
@@ -209,14 +211,19 @@ class RegisterCreatePassword extends State<RegisterCreatePasswordPage> {
     validators.createNewPwdUser(context, _controllerPassword.text, _controllerPasswordRepeat.text, provider.acceptTerms, _eventCreateRegister);
   }
 
+  _eventCloseDialog() {provider.loadingBtn = false;}
+
   /*Event for create register*/
   _eventCreateRegister() async {
-    functions.openLoading(context);
     provider.loadingBtn = true;
-    await Future.delayed(Duration(milliseconds: 3000));
-    Navigator.pop(context);
-    provider.loadingBtn = false;
-    _openWelcomeUser();
+    var request = await servicesOnboarding.register(context, provider.dataUserRegister.fullName, provider.dataUserRegister.email, provider.dataUserRegister.phone,
+        _controllerPassword.text, provider.dataUserRegister.photo, _eventCloseDialog);
+    if(request){
+      provider.loadingBtn = false;
+      _openWelcomeUser();
+    }else{
+      provider.loadingBtn = false;
+    }
   }
 
   /*View Welcome User*/

@@ -8,6 +8,7 @@ class CustomColors {
   static final blue =                     const Color(0xFF1DB7D3);
   static final blueOpaque =               const Color(0xFF19A4BC);
   static final blueBackground =           const Color(0xFF1CB2CE);
+  static final blueLight =                const Color(0xFFDDF4F8);
   static final whiteBorder =              const Color(0xFFFFFCFC);
   static final blueDark =                 const Color(0xFF111B38);
   static final blueText =                 const Color(0xFF113080);
@@ -20,5 +21,12 @@ class CustomColors {
 
   /*Shadow*/
   static final shadowGray =               const Color(0x26000000);
+
+  /*Gradient*/
+  static List<Color> gradientWhite =      [const Color(0x00FFFFFF),
+                                          const Color(0x99FFFFFF),
+                                          const Color(0x99FFFFFF),
+                                          const Color(0xFFFFFFFF),
+                                          const Color(0xFFFFFFFF)];
 
 }

@@ -200,7 +200,7 @@ class RegisterName extends State<RegisterNamePage> with TickerProviderStateMixin
   _eventSaveName() async {
     functions.openLoading(context);
     provider.loadingBtn = true;
-    await Future.delayed(Duration(milliseconds: 3000));
+    await Future.delayed(Duration(milliseconds: 1500));
     Navigator.pop(context);
     provider.loadingBtn = false;
     _openRegisterEmail();

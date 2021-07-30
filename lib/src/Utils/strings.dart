@@ -25,6 +25,7 @@ class Strings {
   static const String no_internet =               'Algo salió mal, revisa tu conexión a internet.';
   static const String error_internet =            'No hay conexión a internet. Por favor conectate a una red wifi o móvil.';
   static const String internet =                  'Conectado nuevamente.';
+  static const String ooh =                       '¡Ooh!';
   static const String no_internet_message =       'Por favor verifica tu conexión a internet.';
   static const String no_select_terms =           'Debes aceptar los términos y condiciones para poder continuar.';
   static const String empty_email =               'Por favor escribe un correo electrónico.';
@@ -38,6 +39,8 @@ class Strings {
   static const String empty_name =                'Por favor escribe tu nombre y apellido.';
   static const String empty_phone =               'Por favor escribe tu número de celular.';
   static const String invalid_phone =             'Por favor escribe un número de celular válido.';
+  static const String forgiveness =               '¡Perdón!';
+  static const String message_time_out =          'Presentamos inconvenientes de nuestro lado. Intentalo más tarde.';
 
   /*Onboarding*/
   static const String title_tour_1 =              '¡Bienvenido!';
@@ -76,7 +79,8 @@ class Strings {
   static const String code_confirm =              'Código de confirmación';
   static const String resend_code =               'Volver a enviar código';
   static const String repeat_pwd =                'Repetir contraseña';
-  static const String terms_polity_privacy =      'Acepta los términos y condiciones y políticas de privacidad';
+  static const String terms_polity_privacy =      'Acepta los ';
+  static const String terms_polity_privacy_2 =    'términos y condiciones y políticas de privacidad';
   static const String message_welcome =           '¡Te damos la bienvenida!';
   static const String msg_verification_user =     'Sé ha enviado un correo electrónico a ';
   static const String msg_verification_user_2 =   ' para la verificación del mismo.';
@@ -117,4 +121,24 @@ class Strings {
   static const String msg_tutorial_menu_help =    'Aquí, podemos ayudarte a resolver las preguntas y problemas en la aplicación o tus servicios.';
   static const String msg_tutorial_menu_know =    '¡Queremos conocerte! Este módulo es para que nos compartas tus gustos y preferencias y poderte conocer mucho mejor.';
   static const String msg_tutorial_menu_logout =  'Al dar clic aquí podrás salir de la aplicación.';
+
+  /*Profile*/
+  static const String update_data =               'Actualiza tus datos';
+  static const String save =                      'Guardar';
+
+  /*Notifications*/
+  static const String notifications_empty =       'Está muy vacío';
+  static const String notifications_empty_msg =   'No has recibido ninguna notificación';
+
+  /*My Address*/
+  static const String my_address_empty =          'Está muy vacío';
+  static const String my_address_empty_msg =      'No has guardado aún ninguna dirección';
+  static const String add_location =              'Agregar ubicación';
+
+  /*Help Center*/
+  static const String theme_tendency =            'Temas de tendencia';
+
+  /*LogOut*/
+  static const String log_out_message =           '¿Está seguro que deseas cerrar sesión?';
+
 }

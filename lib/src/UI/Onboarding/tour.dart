@@ -16,7 +16,7 @@ class Tour extends State<TourPage> {
   final GlobalKey<ScaffoldState> _scaffoldKey = new GlobalKey<ScaffoldState>();
   List<String> titlesTour = [Strings.title_tour_1, Strings.title_tour_2, Strings.title_tour_3];
   List<String> textTour = [Strings.message_tour_1, Strings.message_tour_2, Strings.message_tour_3];
-  List<String> imagesTour = ['assets/images/img_tour_one.png','assets/images/img_tour_two.png','assets/images/img_tour_three.png'];
+  List<String> imagesTour = ['assets/images/img_tour_one.jpg','assets/images/img_tour_two.jpg','assets/images/img_tour_three.jpg'];
   SwiperController controllerSlider;
   int position = 0;
 

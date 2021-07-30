@@ -4,6 +4,7 @@ import 'package:flutter_staggered_animations/flutter_staggered_animations.dart';
 import 'package:pinput/pin_put/pin_put.dart';
 import 'package:provider/provider.dart';
 import 'package:toc_toc/src/Providers/provider_onboarding.dart';
+import 'package:toc_toc/src/Services/services_onboarding.dart';
 import 'package:toc_toc/src/UI/Onboarding/Widgets/widgets_onboarding.dart';
 import 'package:toc_toc/src/UI/Widgets/widgets_custom.dart';
 import 'package:toc_toc/src/Utils/colors.dart';
@@ -20,6 +21,7 @@ class CodeVerificationPwd extends State<CodeVerificationPwdPage> {
   final prefs = PreferencesUser();
   final GlobalKey<ScaffoldState> _scaffoldKey = new GlobalKey<ScaffoldState>();
   ProviderOnboarding provider;
+  final servicesOnboarding = new ServicesOnboarding();
   var _codeController = TextEditingController();
   var _codeFocus = FocusNode();
 
@@ -152,14 +154,18 @@ class CodeVerificationPwd extends State<CodeVerificationPwdPage> {
     validators.verifyCode(context, _codeController.text, _eventVerificationCode);
   }
 
+  _eventCloseDialog() {provider.loadingBtn = false;}
+
   /*Event for verify code*/
   _eventVerificationCode() async {
-    functions.openLoading(context);
     provider.loadingBtn = true;
-    await Future.delayed(Duration(milliseconds: 3000));
-    Navigator.pop(context);
-    provider.loadingBtn = false;
-    _openRestorePassword();
+    var request = await servicesOnboarding.verifyCode(context, provider.emailRecovery, _codeController.text, _eventCloseDialog);
+    if(request){
+      provider.loadingBtn = false;
+      _openRestorePassword();
+    }else{
+      provider.loadingBtn = false;
+    }
   }
 
   /*View Restore password*/

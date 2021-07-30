@@ -37,40 +37,91 @@ class Splash extends State<SplashPage> with SingleTickerProviderStateMixin{
           return _body(context);
         },
       ),
-      backgroundColor: CustomColors.transparent,
+      backgroundColor: CustomColors.white,
     );
   }
 
   Widget _body(BuildContext context) {
-    return Container(
-        height: MediaQuery.of(context).size.height,
-        width: MediaQuery.of(context).size.width,
-        decoration: BoxDecoration(
-            color: CustomColors.white,
-            image: DecorationImage(
-              fit: BoxFit.cover,
-                image: AssetImage('assets/images/img_background_splash.png')
-            )
-        ),
-        child: FadeIn(
-          duration: Duration(milliseconds: 900),
-          delay: Duration(milliseconds: 100),
-          child: Container(
-            child: Lottie.asset(
-              'assets/anim/anim_splash.json',
-              height: MediaQuery.of(context).size.height,
-              width: MediaQuery.of(context).size.width,
-              controller: _controllerAnimation,
-              fit: BoxFit.contain,
-              repeat: true,
-              onLoaded: (composition) {
-                _controllerAnimation
-                  ..duration = composition.duration;
-              },
-            ),
+    return FadeIn(
+      delay: Duration(milliseconds: 100),
+      duration: Duration(milliseconds: 700),
+      child: Container(
+          height: MediaQuery.of(context).size.height,
+          width: MediaQuery.of(context).size.width,
+          decoration: BoxDecoration(
+              color: CustomColors.white,
+              image: DecorationImage(
+                fit: BoxFit.cover,
+                  image: AssetImage('assets/images/img_background_splash.png')
+              )
+          ),
+          child: Stack(
+            children: [
+              FadeIn(
+                delay: Duration(milliseconds: 1800),
+                duration: Duration(milliseconds: 700),
+                child: Container(
+                  child: Lottie.asset(
+                    'assets/anim/anim_bubbles_splash.json',
+                    width: MediaQuery.of(context).size.width,
+                    height: MediaQuery.of(context).size.height*.5,
+                    controller: _controllerAnimation,
+                    fit: BoxFit.contain,
+                    repeat: true,
+                    onLoaded: (composition) {
+                      _controllerAnimation
+                        ..duration = composition.duration;
+                    },
+                  ),
+                ),
+              ),
+              Center(
+                child: Container(
+                    child: Row(
+                      crossAxisAlignment: CrossAxisAlignment.center,
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        FadeIn(
+                          delay: Duration(milliseconds: 900),
+                          duration: Duration(milliseconds: 700),
+                          child: Image(
+                            image: AssetImage('assets/images/ic_logo_splash_1.png'),
+                            fit: BoxFit.fill,
+                            height: 50, width: 100,
+                          ),
+                        ),
+                        SizedBox(width: 5),
+                        ZoomIn(
+                          delay: Duration(milliseconds: 2000),
+                          duration: Duration(milliseconds: 700),
+                          child: Swing(
+                            delay: Duration(milliseconds: 3500),
+                            duration: Duration(milliseconds: 700),
+                            child: Image(
+                              image: AssetImage('assets/images/ic_logo_splash_2.png'),
+                              fit: BoxFit.cover,
+                              height: 15, width: 15,
+                            ),
+                          ),
+                        ),
+                        SizedBox(width: 5),
+                        FadeIn(
+                          delay: Duration(milliseconds: 1700),
+                          duration: Duration(milliseconds: 700),
+                          child: Image(
+                            image: AssetImage('assets/images/ic_logo_splash_3.png'),
+                            fit: BoxFit.fill,
+                            height: 50, width: 90,
+                          ),
+                        ),
+                      ],
+                    )
+                ),
+              ),
+            ],
           ),
         ),
-      );
+    );
   }
 
   /*Validate which view to show, depending on whether you are logged in or not or if not view tour*/
@@ -89,7 +140,7 @@ class Splash extends State<SplashPage> with SingleTickerProviderStateMixin{
   /*Init Animation*/
   _initAnimation() async{
     _controllerAnimation.duration = Duration(milliseconds: 3500);
-    _controllerAnimation.forward();
+    _controllerAnimation.repeat();
   }
 
 }

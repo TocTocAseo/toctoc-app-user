@@ -180,7 +180,7 @@ class RegisterVerificationCode extends State<RegisterVerificationCodePage> {
   _eventSaveVerificationCode() async {
     functions.openLoading(context);
     provider.loadingBtn = true;
-    await Future.delayed(Duration(milliseconds: 3000));
+    await Future.delayed(Duration(milliseconds: 1500));
     Navigator.pop(context);
     provider.loadingBtn = false;
     _openCreatePassword();

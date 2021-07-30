@@ -11,6 +11,7 @@ class ProviderOnboarding with ChangeNotifier{
   bool _loadingBtn = false;
   bool _acceptTerms = false;
   bool _animWelcome = true;
+  String _emailRecovery = '';
   File _imageUser;
   DataRegisterUserVO _dataUserRegister = DataRegisterUserVO();
 
@@ -59,6 +60,14 @@ class ProviderOnboarding with ChangeNotifier{
   }
   set animWelcome(bool animWelcome) {
     this._animWelcome = animWelcome;
+    notifyListeners();
+  }
+
+  get emailRecovery {
+    return _emailRecovery;
+  }
+  set emailRecovery(String emailRecovery) {
+    this._emailRecovery = emailRecovery;
     notifyListeners();
   }
 

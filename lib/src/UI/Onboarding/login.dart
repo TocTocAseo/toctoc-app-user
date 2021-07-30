@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_staggered_animations/flutter_staggered_animations.dart';
 import 'package:provider/provider.dart';
 import 'package:toc_toc/src/Providers/provider_onboarding.dart';
+import 'package:toc_toc/src/Services/services_onboarding.dart';
 import 'package:toc_toc/src/UI/Onboarding/Widgets/widgets_onboarding.dart';
 import 'package:toc_toc/src/UI/Widgets/widgets_custom.dart';
 import 'package:toc_toc/src/Utils/colors.dart';
@@ -24,6 +25,7 @@ class Login extends State<LoginPage> {
   var _emailFocus = FocusNode();
   var _passwordFocus = FocusNode();
   ProviderOnboarding provider;
+  final servicesOnboarding = new ServicesOnboarding();
 
   @override
   void initState() {
@@ -68,7 +70,7 @@ class Login extends State<LoginPage> {
               height: MediaQuery.of(context).size.height,
               width: MediaQuery.of(context).size.width,
               fit: BoxFit.cover,
-              image: AssetImage('assets/images/img_background_login_logo.png')
+              image: AssetImage('assets/images/img_background_login.jpg')
           ),
           /*Container Options*/
           FadeIn(
@@ -83,7 +85,7 @@ class Login extends State<LoginPage> {
                   child: Container(
                     height: MediaQuery.of(context).size.height*.60,
                     decoration: BoxDecoration(
-                        color: CustomColors.white.withOpacity(.3),
+                        color: CustomColors.white.withOpacity(.5),
                         borderRadius: BorderRadius.only(topLeft: Radius.circular(15), topRight: Radius.circular(15))
                     ),
                     child: SingleChildScrollView(physics:BouncingScrollPhysics(),child: _items()),
@@ -91,7 +93,9 @@ class Login extends State<LoginPage> {
                 ),
               ),
             ),
-          )
+          ),
+          /*App bar*/
+          Align(alignment:Alignment.topCenter,child: aapBarOnlyBackWithoutSafeArea(context)),
         ],
       ),
     );
@@ -118,7 +122,7 @@ class Login extends State<LoginPage> {
               Padding(padding: const EdgeInsets.only(left: 20, right: 20),child: textField(context, CustomColors.white.withOpacity(.4), CustomColors.white, 'assets/images/ic_email.png', textFieldEmail(context))),
               SizedBox(height: 10),
               Padding(padding: const EdgeInsets.only(left: 20, right: 20),child: textFieldPwd(context, CustomColors.white.withOpacity(.4), CustomColors.white, CustomColors.blue, 'assets/images/ic_pwd.png', provider.viewPwd, textFieldPassword(context), _showPwd)),
-              SizedBox(height: 3),
+              SizedBox(height: 10),
               Padding(padding: const EdgeInsets.only(left: 20, right: 20),child: labelTextOnTap(context, Strings.remember_pwd, Strings.font_medium, Dimens.fontSize15, TextAlign.end, Alignment.centerRight, CustomColors.blueDark, _openRememberPwd)),
               SizedBox(height: 20),
               Padding(
@@ -134,7 +138,7 @@ class Login extends State<LoginPage> {
                 padding: const EdgeInsets.only(left: 20, right: 20),
                 child: Row(
                   children: [
-                    Expanded(child: btnCustom(context, _openRegister, Strings.register, CustomColors.blue, CustomColors.white, CustomColors.white, Strings.font_medium, Dimens.fontSize16, TextAlign.center, 40, false)),
+                    Expanded(child: btnCustom(context, _openRegister, Strings.register, CustomColors.blue, CustomColors.blue, CustomColors.white, Strings.font_medium, Dimens.fontSize16, TextAlign.center, 40, false)),
                   ],
                 ),
               ),
@@ -213,6 +217,8 @@ class Login extends State<LoginPage> {
     functions.openRecoveryPwd(context);
   }
 
+  _eventCloseDialog() {provider.loadingBtn = false;}
+
   _login() {
     if(!provider.loadingBtn){
       validators.connectionStatus(context, _validatorLogin);
@@ -225,11 +231,14 @@ class Login extends State<LoginPage> {
 
   /*Event for login user*/
   _eventLogin() async {
-    functions.openLoading(context);
     provider.loadingBtn = true;
-    await Future.delayed(Duration(milliseconds: 3000));
-    Navigator.pop(context);
-    provider.loadingBtn = false;
+    var request = await servicesOnboarding.login(context, _controllerEmail.text, _controllerPassword.text, _eventCloseDialog);
+    if(request){
+      provider.loadingBtn = false;
+      functions.openHome(this.context);
+    }else{
+      provider.loadingBtn = false;
+    }
   }
 
   /*View register*/

@@ -4,7 +4,10 @@ import 'package:flutter/services.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:provider/provider.dart';
 import 'package:toc_toc/src/Providers/provider_global.dart';
+import 'package:toc_toc/src/Providers/provider_help_center.dart';
 import 'package:toc_toc/src/Providers/provider_home.dart';
+import 'package:toc_toc/src/Providers/provider_my_address.dart';
+import 'package:toc_toc/src/Providers/provider_notifications.dart';
 import 'package:toc_toc/src/Providers/provider_onboarding.dart';
 import 'package:toc_toc/src/Services/services_onboarding.dart';
 import 'package:toc_toc/src/UI/Onboarding/splash.dart';
@@ -18,7 +21,7 @@ void main() async {
   final prefs = PreferencesUser();
   await prefs.initPrefs();
   final servicesOnboarding = new ServicesOnboarding();
-  //await servicesOnboarding.accessToken();
+  await servicesOnboarding.accessToken();
   runApp(MyApp());
 }
 
@@ -51,6 +54,9 @@ class StateMyApp extends State<MyApp>{
         ChangeNotifierProvider(create: (_) => ProviderGlobal(),),
         ChangeNotifierProvider(create: (_) => ProviderOnboarding(),),
         ChangeNotifierProvider(create: (_) => ProviderHome(),),
+        ChangeNotifierProvider(create: (_) => ProviderHelpCenter(),),
+        ChangeNotifierProvider(create: (_) => ProviderNotifications(),),
+        ChangeNotifierProvider(create: (_) => ProviderMyAddress(),),
       ],
       child: MaterialApp(
         builder: (BuildContext context, Widget child) {

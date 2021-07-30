@@ -1,10 +1,12 @@
 import 'package:animate_do/animate_do.dart';
+import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:toc_toc/src/UI/Onboarding/Widgets/container_loading_anim.dart';
 import 'package:toc_toc/src/UI/Widgets/widgets_custom.dart';
 import 'package:toc_toc/src/Utils/colors.dart';
 import 'package:toc_toc/src/Utils/dimens.dart';
 import 'package:toc_toc/src/Utils/strings.dart';
+import 'package:toc_toc/src/Utils/utils.dart';
 
 /*Label text*/
 Widget labelText (BuildContext context, String text, String fontFamily,
@@ -120,7 +122,14 @@ Widget itemTour (BuildContext context, String image, String title, String messag
                   ),
                 ),
                 SizedBox(height: 60),
-                Align(alignment:Alignment.center,child: FadeIn(delay: Duration(milliseconds: 450),duration: Duration(milliseconds: 350),child: btnCustom(context, functionBtn, position==2?Strings.continue_tour:Strings.skip, CustomColors.white.withOpacity(.2), CustomColors.white, CustomColors.white, Strings.font_semiBold, Dimens.fontSize19, TextAlign.center, 30, false))),
+                Align(alignment:Alignment.center,child: FadeIn(delay: Duration(milliseconds: 450),duration: Duration(milliseconds: 350),child: Row(
+                  children: [
+                    Expanded(child: Padding(
+                      padding: const EdgeInsets.only(left: 25,right: 25),
+                      child: btnCustom(context, functionBtn, position==2?Strings.continue_tour:Strings.skip, CustomColors.white.withOpacity(.2), CustomColors.white, CustomColors.white, Strings.font_semiBold, Dimens.fontSize19, TextAlign.center, 30, false),
+                    )),
+                  ],
+                ))),
                 SizedBox(height: 20),
               ],
             ),
@@ -138,7 +147,7 @@ Widget dividerBlack (BuildContext context) {
       children: [
         Expanded(child: Container(height: 1,width: MediaQuery.of(context).size.width,color: CustomColors.blueDark,)),
         SizedBox(width: 15),
-        labelText(context, Strings.enter_with, Strings.font_book, Dimens.fontSize12, TextAlign.center, Alignment.center, CustomColors.blueDark),
+        labelText(context, Strings.enter_with, Strings.font_book, Dimens.fontSize15, TextAlign.center, Alignment.center, CustomColors.blueDark),
         SizedBox(width: 15),
         Expanded(child: Container(height: 1,width: MediaQuery.of(context).size.width,color: CustomColors.blueDark,)),
       ],
@@ -343,7 +352,31 @@ Widget acceptTerms (BuildContext context, bool acceptTerms, Function function) {
         ),
         SizedBox(width: 5),
         Expanded(
-            child: Text(
+            child: RichText(
+              text: TextSpan(
+                style: TextStyle(
+                    fontFamily: Strings.font_book,
+                    fontSize: Dimens.fontSize16,
+                    color: CustomColors.blackText
+                ),
+                children: <TextSpan>[
+                  TextSpan(text: Strings.terms_polity_privacy),
+                  TextSpan(
+                    text: Strings.terms_polity_privacy_2,
+                    style: TextStyle(
+                        decoration: TextDecoration.underline,
+                        fontFamily: Strings.font_book,
+                        fontSize: Dimens.fontSize16,
+                        color: CustomColors.blackText
+                    ),
+                    recognizer: new TapGestureRecognizer()
+                      ..onTap=()=>utils.openUrlWeb('https://www.google.com'),
+                  )
+                ]
+              ),
+            )
+
+          /*Text(
               Strings.terms_polity_privacy,
               textAlign: TextAlign.start,
               style: TextStyle(
@@ -351,7 +384,7 @@ Widget acceptTerms (BuildContext context, bool acceptTerms, Function function) {
                   fontSize: Dimens.fontSize16,
                   color: CustomColors.blackText
               ),
-            )
+            )*/
         )
       ],
     ),

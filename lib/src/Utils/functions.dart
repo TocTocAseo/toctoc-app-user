@@ -1,10 +1,15 @@
 import 'package:another_flushbar/flushbar.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_page_transition/flutter_page_transition.dart';
+import 'package:toc_toc/src/UI/HelpCenter/help_center.dart';
+import 'package:toc_toc/src/UI/HelpCenter/help_center_detail.dart';
 import 'package:toc_toc/src/UI/Home/home.dart';
 import 'package:toc_toc/src/UI/Home/welcome_home.dart';
+import 'package:toc_toc/src/UI/MyAddress/my_address.dart';
+import 'package:toc_toc/src/UI/Notifications/notifications.dart';
 import 'package:toc_toc/src/UI/Onboarding/code_verification_pwd.dart';
 import 'package:toc_toc/src/UI/Onboarding/login.dart';
+import 'package:toc_toc/src/UI/Onboarding/profile.dart';
 import 'package:toc_toc/src/UI/Onboarding/recovery_password.dart';
 import 'package:toc_toc/src/UI/Onboarding/register_create_password.dart';
 import 'package:toc_toc/src/UI/Onboarding/register_email.dart';
@@ -15,6 +20,8 @@ import 'package:toc_toc/src/UI/Onboarding/restore_password.dart';
 import 'package:toc_toc/src/UI/Onboarding/select_access.dart';
 import 'package:toc_toc/src/UI/Onboarding/tour.dart';
 import 'package:toc_toc/src/UI/Onboarding/welcome.dart';
+import 'package:toc_toc/src/UI/Widgets/dialog_logout.dart';
+import 'package:toc_toc/src/UI/Widgets/dialog_time_out.dart';
 import 'package:toc_toc/src/UI/Widgets/loading.dart';
 import 'package:toc_toc/src/Utils/colors.dart';
 import 'package:toc_toc/src/Utils/dimens.dart';
@@ -24,6 +31,14 @@ import 'package:toc_toc/src/Utils/strings.dart';
 class Functions {
 
   Singleton singleton = Singleton();
+
+  /*View dialog timeout*/
+  timeOut(BuildContext context, bool bandRefresh, Function function){
+    Future.delayed(const Duration(milliseconds: 600), () {
+      if(!bandRefresh){Navigator.pop(context);}
+      dialogTimeOut(context, Strings.forgiveness, Strings.message_time_out, Strings.accept, function);
+    });
+  }
 
   /*View loading*/
   openLoading(BuildContext context) {
@@ -144,7 +159,7 @@ class Functions {
 
   /*View Login Delete views*/
   openLoginReset(BuildContext context) {
-    Navigator.of(context).pushAndRemoveUntil(MaterialPageRoute(builder: (context) => LoginPage()), (Route<dynamic> route) => false);
+    Navigator.of(context).pushAndRemoveUntil(MaterialPageRoute(builder: (context) => SelectAccessPage()), (Route<dynamic> route) => false);
   }
 
   /*View Recovery Pwd*/
@@ -215,45 +230,89 @@ class Functions {
 
   /*View Home*/
   openHome(BuildContext context) {
-    Navigator.of(context).pushReplacement(PageTransition(type: PageTransitionType.slideInLeft,
+    Navigator.of(context).pushReplacement(PageTransition(type: PageTransitionType.slideInUp,
         curve: Curves.decelerate, duration: Duration(milliseconds: 500), child: HomePage()));
   }
 
+  /*View Profile*/
+  openProfile(BuildContext context) {
+    Navigator.of(context).pushReplacement(PageTransition(type: PageTransitionType.slideInUp,
+        curve: Curves.decelerate, duration: Duration(milliseconds: 500), child: ProfilePage()));
+  }
+
+  /*View Notifications*/
+  openNotifications(BuildContext context) {
+    Navigator.of(context).pushReplacement(PageTransition(type: PageTransitionType.slideInUp,
+        curve: Curves.decelerate, duration: Duration(milliseconds: 500), child: NotificationsPage()));
+  }
+
+  /*View My Address*/
+  openMyAddress(BuildContext context) {
+    Navigator.of(context).pushReplacement(PageTransition(type: PageTransitionType.slideInUp,
+        curve: Curves.decelerate, duration: Duration(milliseconds: 500), child: MyAddressPage()));
+  }
+
+  /*View Help Center*/
+  openHelpCenter(BuildContext context) {
+    Navigator.of(context).pushReplacement(PageTransition(type: PageTransitionType.slideInUp,
+        curve: Curves.decelerate, duration: Duration(milliseconds: 500), child: HelpCenterPage()));
+  }
+
+  /*View Help Center Detail*/
+  openHelpCenterDetail(BuildContext context) {
+    Navigator.of(context).push(PageTransition(type: PageTransitionType.fadeIn,
+        curve: Curves.decelerate, duration: Duration(milliseconds: 500), child: HelpCenterDetailPage()));
+  }
+
+  /*View logOut*/
+  logOutUser(BuildContext context) {
+    Navigator.of(context).pushAndRemoveUntil(MaterialPageRoute(builder: (context) => SelectAccessPage()), (Route<dynamic> route) => false);
+  }
+
+  /*View dialog logOut*/
+  openLogOut(BuildContext context) {
+    dialogLogOut(context);
+  }
+
   /*View item menu*/
-  openItemMenu(BuildContext context,int idItem) {
+  openItemMenu(BuildContext context, int idItem) {
     if(idItem!=singleton.idItemMenu) {
       switch(idItem) {
         case 1:
-          openHome(context);
+          Navigator.pop(context);
+          Future.delayed(const Duration(milliseconds: 500),(){openHome(singleton.contextGlobal);});
           singleton.idItemMenu=1;
           break;
         case 2:
-          //openNotifications(context);
-          openHome(context);
+          Navigator.pop(context);
+          Future.delayed(const Duration(milliseconds: 500),(){openNotifications(singleton.contextGlobal);});
           singleton.idItemMenu=2;
           break;
         case 3:
           //openBookings(context);
+          _closeMenu(context);
           openHome(context);
           singleton.idItemMenu=3;
           break;
         case 4:
           //openOrders(context);
+          _closeMenu(context);
           openHome(context);
           singleton.idItemMenu=4;
           break;
         case 5:
-          //openAddress(context);
-          openHome(context);
+          Navigator.pop(context);
+          Future.delayed(const Duration(milliseconds: 500),(){openMyAddress(singleton.contextGlobal);});
           singleton.idItemMenu=5;
           break;
         case 6:
-          //openHelpCenter(context);
-          openHome(context);
+          Navigator.pop(context);
+          Future.delayed(const Duration(milliseconds: 500),(){openHelpCenter(singleton.contextGlobal);});
           singleton.idItemMenu=6;
           break;
         case 7:
           //openKnow(context);
+          _closeMenu(context);
           openHome(context);
           singleton.idItemMenu=7;
           break;
@@ -261,6 +320,12 @@ class Functions {
     }else{
       Navigator.pop(context);
     }
+  }
+
+  /*Event for close menu*/
+  _closeMenu(BuildContext context) async{
+    Navigator.pop(context);
+    Future.delayed(Duration(milliseconds: 2500));
   }
 
 }
