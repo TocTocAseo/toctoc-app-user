@@ -37,14 +37,17 @@ class WelcomeHome extends State<WelcomeHomePage>{
   @override
   Widget build(BuildContext context) {
     provider = Provider.of<ProviderHome>(this.context);
-    return Scaffold(
-      key: _scaffoldKey,
-      body: Builder(
-        builder: (context){
-          return _body(context);
-        },
+    return WillPopScope(
+      onWillPop: (){return;},
+      child: Scaffold(
+        key: _scaffoldKey,
+        body: Builder(
+          builder: (context){
+            return _body(context);
+          },
+        ),
+        backgroundColor: CustomColors.blue,
       ),
-      backgroundColor: CustomColors.blue,
     );
   }
 
@@ -123,6 +126,7 @@ class WelcomeHome extends State<WelcomeHomePage>{
 
   /*Event for continue home*/
   _eventHome() async {
+    prefs.viewWelcomeHome = "1";
     functions.openHomeSinceWelcome(context);
   }
 

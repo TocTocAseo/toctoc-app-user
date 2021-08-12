@@ -151,6 +151,7 @@ class CodeVerificationPwd extends State<CodeVerificationPwdPage> {
   }
 
   _validatorCodeVerification() {
+    FocusScope.of(context).requestFocus(new FocusNode());
     validators.verifyCode(context, _codeController.text, _eventVerificationCode);
   }
 

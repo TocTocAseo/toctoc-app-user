@@ -145,6 +145,34 @@ Widget textFieldPwd (BuildContext context, Color color, Color colorBorder, Color
   );
 }
 
+/*TextField Password withoutIcon*/
+Widget textFieldPwdWithoutIcon (BuildContext context, Color color, Color colorBorder, Color colorEye, bool viewPwd, Widget textField, Function function) {
+  return Container(
+    width: MediaQuery.of(context).size.width,
+    padding: EdgeInsets.only(left: 5, right: 5, top: 0, bottom: 0),
+    decoration: BoxDecoration(
+      color: color,
+      border: Border.all(color: colorBorder, width: 1),
+      borderRadius: BorderRadius.all(Radius.circular(5)),
+    ),
+    child: Row(
+      children: [
+        Expanded(child: textField),
+        SizedBox(width: 5,),
+        InkWell(
+          onTap: (){function();},
+          child: Image(
+            width: 25, height: 25,
+            fit: BoxFit.cover,
+            color: colorEye,
+            image: AssetImage(viewPwd?'assets/images/ic_eye.png':'assets/images/ic_not_eye.png'),
+          ),
+        ),
+      ],
+    ),
+  );
+}
+
 /*App bar only back transparent*/
 Widget aapBarOnlyBack (BuildContext context) {
   return Container(
@@ -181,10 +209,11 @@ Widget aapBarOnlyBack (BuildContext context) {
 /*App bar only back transparent*/
 Widget aapBarOnlyBackWithoutSafeArea (BuildContext context) {
   return Container(
-    width: MediaQuery.of(context).size.width, height: 60,
+    width: MediaQuery.of(context).size.width, height: 65,
     color: CustomColors.transparent,
     alignment: Alignment.topCenter,
     padding: EdgeInsets.only(left: 10,right: 10,top: 25),
+    margin: EdgeInsets.only(left: 10,top: 10),
     child: Stack(
       children: [
         Align(
@@ -199,7 +228,7 @@ Widget aapBarOnlyBackWithoutSafeArea (BuildContext context) {
                 delay: Duration(milliseconds: 150),
                 child: Image(
                   color: CustomColors.blueDark,
-                  height: 40, width: 40,
+                  height: 45, width: 45,
                   fit: BoxFit.cover,
                   image: AssetImage('assets/images/ic_back.png'),
                 ),
@@ -296,6 +325,56 @@ Widget appBarWithoutMenu (BuildContext context,String title) {
       padding: EdgeInsets.only(left: 12, right: 12, top: 20, bottom: 20),
       decoration: BoxDecoration(
           borderRadius: BorderRadius.only(bottomLeft: Radius.circular(12), bottomRight: Radius.circular(12)),
+          color: CustomColors.blue
+      ),
+      child: Stack(
+        children: [
+          Center(
+            child: Padding(
+              padding: const EdgeInsets.only(left: 40, right: 40),
+              child: FadeIn(
+                duration: Duration(milliseconds: 400),
+                delay: Duration(milliseconds: 500),
+                child: Text(
+                  title,
+                  textAlign: TextAlign.center,
+                  maxLines: 1,
+                  style: TextStyle(
+                      fontFamily: Strings.font_semiBold,
+                      fontSize: Dimens.fontSize23,
+                      color: CustomColors.white
+                  ),
+                ),
+              ),
+            ),
+          ),
+          InkWell(
+            onTap: (){Navigator.pop(context);},
+            child: Align(
+              alignment: Alignment.centerLeft,
+              child: Image(
+                color: CustomColors.white,
+                fit: BoxFit.cover,
+                image: AssetImage('assets/images/ic_back.png'),
+                height: 30, width: 30,
+              ),
+            ),
+          ),
+        ],
+      ),
+    ),
+  );
+}
+
+/*App bar without menu and without curve*/
+Widget appBarWithoutMenuWithoutCurve (BuildContext context,String title) {
+  return FadeInDown(
+    duration: Duration(milliseconds: 0),
+    delay: Duration(milliseconds: 0),
+    child: Container(
+      height: 70, width: MediaQuery.of(context).size.width,
+      padding: EdgeInsets.only(left: 12, right: 12, top: 20, bottom: 20),
+      decoration: BoxDecoration(
           color: CustomColors.blue
       ),
       child: Stack(

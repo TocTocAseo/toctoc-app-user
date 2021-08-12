@@ -34,6 +34,7 @@ class RegisterCreatePassword extends State<RegisterCreatePasswordPage> {
       provider.viewPwd = true;
       provider.viewPwdConfirm = true;
       provider.loadingBtn = false;
+      provider.acceptTerms = false;
     });
     super.initState();
   }
@@ -118,7 +119,7 @@ class RegisterCreatePassword extends State<RegisterCreatePasswordPage> {
             SizedBox(height: 40),
             Row(
               children: [
-                Expanded(child: btnCustom(context, _createRegister, Strings.continue_tour, CustomColors.blue, CustomColors.blue, CustomColors.white, Strings.font_semiBold, Dimens.fontSize19, TextAlign.center, 20, provider.loadingBtn)),
+                Expanded(child: btnCustom(context, _createRegister, Strings.register_account, CustomColors.blue, CustomColors.blue, CustomColors.white, Strings.font_semiBold, Dimens.fontSize19, TextAlign.center, 20, provider.loadingBtn)),
               ],
             )
           ],
@@ -139,13 +140,13 @@ class RegisterCreatePassword extends State<RegisterCreatePasswordPage> {
           labelText: Strings.password,
           labelStyle: TextStyle(
               fontFamily: Strings.font_book,
-              fontSize: Dimens.fontSize15,
+              fontSize: Dimens.fontSize17,
               color: CustomColors.blue
           )
       ),
       style: TextStyle(
           fontFamily: Strings.font_book,
-          fontSize: Dimens.fontSize15,
+          fontSize: Dimens.fontSize17,
           color: CustomColors.blackText
       ),
       maxLines: 1,
@@ -173,13 +174,13 @@ class RegisterCreatePassword extends State<RegisterCreatePasswordPage> {
           labelText: Strings.confirm_password,
           labelStyle: TextStyle(
               fontFamily: Strings.font_book,
-              fontSize: Dimens.fontSize15,
+              fontSize: Dimens.fontSize17,
               color: CustomColors.blue
           )
       ),
       style: TextStyle(
           fontFamily: Strings.font_book,
-          fontSize: Dimens.fontSize15,
+          fontSize: Dimens.fontSize17,
           color: CustomColors.blackText
       ),
       maxLines: 1,
@@ -208,6 +209,7 @@ class RegisterCreatePassword extends State<RegisterCreatePasswordPage> {
   }
 
   _validatorCreateRegister() {
+    FocusScope.of(context).requestFocus(new FocusNode());
     validators.createNewPwdUser(context, _controllerPassword.text, _controllerPasswordRepeat.text, provider.acceptTerms, _eventCreateRegister);
   }
 
@@ -220,16 +222,16 @@ class RegisterCreatePassword extends State<RegisterCreatePasswordPage> {
         _controllerPassword.text, provider.dataUserRegister.photo, _eventCloseDialog);
     if(request){
       provider.loadingBtn = false;
-      _openWelcomeUser();
+      _openValidateCodePhone();
     }else{
       provider.loadingBtn = false;
     }
   }
 
-  /*View Welcome User*/
-  _openWelcomeUser() async{
+  /*View Validate Code Phone*/
+  _openValidateCodePhone() async{
+    provider.emailRecovery = provider.dataUserRegister.email;
     await Future.delayed(Duration(milliseconds: 150));
-    functions.openWelcomeUser(context);
+    functions.openVerificationCodePhone(context);
   }
-
 }

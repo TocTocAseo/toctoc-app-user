@@ -180,7 +180,12 @@ class SelectAccess extends State<SelectAccessPage> {
 
   /*View home*/
   _openHome() {
-    functions.openWelcomeHome(context);
+    prefs.uidUser = "1";
+    if(prefs.viewWelcomeHome=="0"){
+      functions.openWelcomeHome(context);
+    }else{
+      functions.openHomeSinceWelcome(context);
+    }
   }
 
   /*View register*/

@@ -5,6 +5,7 @@ import 'package:toc_toc/src/Models/data_register_user_VO.dart';
 
 class ProviderOnboarding with ChangeNotifier{
 
+  bool _viewPwdOld = true;
   bool _viewPwd = true;
   bool _viewPwdConfirm = true;
   bool _viewKeyBoard = false;
@@ -14,6 +15,16 @@ class ProviderOnboarding with ChangeNotifier{
   String _emailRecovery = '';
   File _imageUser;
   DataRegisterUserVO _dataUserRegister = DataRegisterUserVO();
+  String _phoneVerify = '';
+  String _nameUser = '';
+
+  get viewPwdOld {
+    return _viewPwdOld;
+  }
+  set viewPwdOld(bool viewPwdOld) {
+    this._viewPwdOld = viewPwdOld;
+    notifyListeners();
+  }
 
   get viewPwd {
     return _viewPwd;
@@ -86,4 +97,21 @@ class ProviderOnboarding with ChangeNotifier{
     this._dataUserRegister = dataUserRegister;
     notifyListeners();
   }
+
+  get phoneVerify {
+    return _phoneVerify;
+  }
+  set phoneVerify(String phoneVerify) {
+    this._phoneVerify = phoneVerify;
+    notifyListeners();
+  }
+
+  get nameUser {
+    return _nameUser;
+  }
+  set nameUser(String nameUser) {
+    this._nameUser = nameUser;
+    notifyListeners();
+  }
+
 }

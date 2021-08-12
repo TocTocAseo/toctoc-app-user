@@ -132,7 +132,7 @@ class Splash extends State<SplashPage> with SingleTickerProviderStateMixin{
       if(prefs.uidUser=='0'){
         functions.openSelectAccess(this.context);
       } else{
-        //functions.openHome(this.context);
+        functions.openHome(this.context);
       }
     }
   }

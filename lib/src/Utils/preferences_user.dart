@@ -75,4 +75,12 @@ class PreferencesUser {
     _prefs.setString('viewTutorialMenu', value);
   }
 
+  /*Flag view welcome home*/
+  get viewWelcomeHome {
+    return _prefs.getString('viewWelcomeHome') ?? "0";
+  }
+  set viewWelcomeHome(String value) {
+    _prefs.setString('viewWelcomeHome', value);
+  }
+
 }

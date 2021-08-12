@@ -9,6 +9,7 @@ import 'package:toc_toc/src/Utils/utils.dart';
 class Validators {
 
   var expRegEmail = RegExp(r"^[a-zA-Z0-9._-]+@[a-zA-Z0-9]+\.[a-zA-Z]+");
+  Pattern patternPassword = r'^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[\W\_])[A-Za-z\d\W\_]{8,}$';
 
   /*Validator connection status*/
   connectionStatus(BuildContext context, Function function) async{
@@ -59,16 +60,15 @@ class Validators {
 
   /*Create New Pwd*/
   createNewPwd(BuildContext context, String pwd, String pwdConfirm, Function function) {
+    RegExp expRegPwd = RegExp(patternPassword);
     if(pwd.trim().isEmpty) {
       functions.openSnackBarInfo(context, Strings.empty_pwd_new, CustomColors.red, 'ic_sad.png');
     } else if(pwdConfirm.trim().isEmpty) {
       functions.openSnackBarInfo(context, Strings.empty_pwd_repeat, CustomColors.red, 'ic_sad.png');
-    } else if(pwd.trim().length<6) {
-      functions.openSnackBarInfo(context, Strings.min_length_pwd, CustomColors.red, 'ic_sad.png');
-    } else if(pwdConfirm.trim().length<6) {
-      functions.openSnackBarInfo(context, Strings.min_length_pwd, CustomColors.red, 'ic_sad.png');
     } else if(pwd.trim()!=pwdConfirm.trim()) {
       functions.openSnackBarInfo(context, Strings.incorrect_pwd, CustomColors.red, 'ic_sad.png');
+    } else if(!expRegPwd.hasMatch(pwd.trim())){
+      functions.openSnackBarInfo(context, Strings.pwd_invalid, CustomColors.red, 'ic_sad.png');
     } else {
       FocusScope.of(context).requestFocus(new FocusNode());
       function();
@@ -109,9 +109,28 @@ class Validators {
 
   /*Create New Pwd User*/
   createNewPwdUser(BuildContext context, String pwd, String pwdConfirm, bool acceptTerms, Function function) {
+    RegExp expRegPwd = RegExp(patternPassword);
     _closeDialog(){Navigator.pop(context);}
     if(!acceptTerms) {
       dialogDefault(context, '', Strings.no_select_terms, Strings.accept, _closeDialog);
+    } else if(pwd.trim().isEmpty) {
+      functions.openSnackBarInfo(context, Strings.empty_pwd_new, CustomColors.red, 'ic_sad.png');
+    } else if(pwdConfirm.trim().isEmpty) {
+      functions.openSnackBarInfo(context, Strings.empty_pwd_repeat, CustomColors.red, 'ic_sad.png');
+    } else if(pwd.trim()!=pwdConfirm.trim()) {
+      functions.openSnackBarInfo(context, Strings.incorrect_pwd, CustomColors.red, 'ic_sad.png');
+    } else if(!expRegPwd.hasMatch(pwd.trim())){
+      functions.openSnackBarInfo(context, Strings.pwd_invalid, CustomColors.red, 'ic_sad.png');
+    } else {
+      FocusScope.of(context).requestFocus(new FocusNode());
+      function();
+    }
+  }
+
+  /*Change password*/
+  changePassword(BuildContext context, String pwdOld, String pwd, String pwdConfirm, Function function) {
+    if(pwdOld.trim().isEmpty) {
+      functions.openSnackBarInfo(context, Strings.empty_pwd, CustomColors.red, 'ic_sad.png');
     } else if(pwd.trim().isEmpty) {
       functions.openSnackBarInfo(context, Strings.empty_pwd_new, CustomColors.red, 'ic_sad.png');
     } else if(pwdConfirm.trim().isEmpty) {

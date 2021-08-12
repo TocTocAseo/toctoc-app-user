@@ -11,9 +11,11 @@ import 'package:toc_toc/src/UI/Widgets/container_no_internet.dart';
 import 'package:toc_toc/src/UI/Widgets/menu_drawer.dart';
 import 'package:toc_toc/src/UI/Home/Widgets/tutorial_coach_home.dart';
 import 'package:toc_toc/src/UI/Widgets/widgets_custom.dart';
+import 'package:toc_toc/src/Utils/back_handle.dart';
 import 'package:toc_toc/src/Utils/colors.dart';
 import 'package:toc_toc/src/Utils/connection_admin.dart';
 import 'package:toc_toc/src/Utils/dimens.dart';
+import 'package:toc_toc/src/Utils/functions.dart';
 import 'package:toc_toc/src/Utils/preferences_user.dart';
 import 'package:toc_toc/src/Utils/strings.dart';
 
@@ -59,19 +61,22 @@ class Home extends State<HomePage>{
     connectionStatus.connectionListen.listen((value){
       providerGlobal.hasConnection = value;
     });
-    return Scaffold(
-      key: _scaffoldKey,
-      drawer: Theme(
-          data: Theme.of(context).copyWith(
-            canvasColor: Colors.transparent,
-          ),
-          child: MenuDrawer()),
-      body: Builder(
-        builder: (context){
-          return _body(context);
-        },
+    return WillPopScope(
+      onWillPop: backHandle.callToast,
+      child: Scaffold(
+        key: _scaffoldKey,
+        drawer: Theme(
+            data: Theme.of(context).copyWith(
+              canvasColor: Colors.transparent,
+            ),
+            child: MenuDrawer()),
+        body: Builder(
+          builder: (context){
+            return _body(context);
+          },
+        ),
+        backgroundColor: CustomColors.blue,
       ),
-      backgroundColor: CustomColors.blue,
     );
   }
 
@@ -143,6 +148,7 @@ class Home extends State<HomePage>{
 
   /*View service*/
   _openService() {
+    functions.openBookingHome(context);
   }
 
 }

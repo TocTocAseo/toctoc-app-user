@@ -2,8 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_staggered_animations/flutter_staggered_animations.dart';
 import 'package:provider/provider.dart';
 import 'package:toc_toc/src/Providers/provider_onboarding.dart';
+import 'package:toc_toc/src/Services/services_onboarding.dart';
 import 'package:toc_toc/src/UI/Onboarding/Widgets/widgets_onboarding.dart';
-import 'package:toc_toc/src/UI/Widgets/dialog_default.dart';
 import 'package:toc_toc/src/UI/Widgets/widgets_custom.dart';
 import 'package:toc_toc/src/Utils/colors.dart';
 import 'package:toc_toc/src/Utils/dimens.dart';
@@ -19,6 +19,7 @@ class RestorePassword extends State<RestorePasswordPage> {
   final prefs = PreferencesUser();
   final GlobalKey<ScaffoldState> _scaffoldKey = new GlobalKey<ScaffoldState>();
   ProviderOnboarding provider;
+  final servicesOnboarding = new ServicesOnboarding();
   var _controllerPwd = TextEditingController();
   var _controllerPwdConfirm = TextEditingController();
   var _pwdFocus = FocusNode();
@@ -92,10 +93,10 @@ class RestorePassword extends State<RestorePasswordPage> {
             labelText(context, Strings.write_new_pwd, Strings.font_medium, Dimens.fontSize14, TextAlign.center, Alignment.center, CustomColors.white),
             SizedBox(height: 35),
             Padding(padding:EdgeInsets.only(left: 10),child: labelText(context, Strings.password, Strings.font_book, Dimens.fontSize14, TextAlign.start, Alignment.centerLeft, CustomColors.white)),
-            Padding(padding:EdgeInsets.only(left: 10,right: 10),child: textFieldPwd(context, CustomColors.white.withOpacity(.4), CustomColors.white, CustomColors.white, 'assets/images/ic_pwd_white.png', provider.viewPwd, textFieldPassword(context), _showPwd)),
+            Padding(padding:EdgeInsets.only(left: 10,right: 10),child: textFieldPwd(context, CustomColors.white.withOpacity(.5), CustomColors.white, CustomColors.white, 'assets/images/ic_pwd_white.png', provider.viewPwd, textFieldPassword(context), _showPwd)),
             SizedBox(height: 20),
             Padding(padding:EdgeInsets.only(left: 10),child: labelText(context, Strings.confirm_password, Strings.font_book, Dimens.fontSize14, TextAlign.start, Alignment.centerLeft, CustomColors.white)),
-            Padding(padding:EdgeInsets.only(left: 10,right: 10),child: textFieldPwd(context, CustomColors.white.withOpacity(.4), CustomColors.white, CustomColors.white, 'assets/images/ic_pwd_white.png', provider.viewPwdConfirm, textFieldPasswordConfirm(context), _showPwdConfirm)),
+            Padding(padding:EdgeInsets.only(left: 10,right: 10),child: textFieldPwd(context, CustomColors.white.withOpacity(.5), CustomColors.white, CustomColors.white, 'assets/images/ic_pwd_white.png', provider.viewPwdConfirm, textFieldPasswordConfirm(context), _showPwdConfirm)),
             SizedBox(height: 35),
             Padding(
               padding: const EdgeInsets.only(left: 10, right: 10),
@@ -124,7 +125,7 @@ class RestorePassword extends State<RestorePasswordPage> {
           hintStyle: TextStyle(
               fontFamily: Strings.font_book,
               fontSize: Dimens.fontSize15,
-              color: CustomColors.white
+              color: CustomColors.white.withOpacity(.7)
           )
       ),
       style: TextStyle(
@@ -158,7 +159,7 @@ class RestorePassword extends State<RestorePasswordPage> {
           hintStyle: TextStyle(
               fontFamily: Strings.font_book,
               fontSize: Dimens.fontSize15,
-              color: CustomColors.white
+              color: CustomColors.white.withOpacity(.7)
           )
       ),
       style: TextStyle(
@@ -187,22 +188,27 @@ class RestorePassword extends State<RestorePasswordPage> {
   }
 
   _validatorCreateNewPwd() {
+    FocusScope.of(context).requestFocus(new FocusNode());
     validators.createNewPwd(context, _controllerPwd.text, _controllerPwdConfirm.text, _eventCreateNewPwd);
   }
 
+  _eventCloseDialog() {provider.loadingBtn = false;}
+
   /*Event for create new pwd*/
   _eventCreateNewPwd() async {
-    functions.openLoading(context);
     provider.loadingBtn = true;
-    await Future.delayed(Duration(milliseconds: 3000));
-    Navigator.pop(context);
-    provider.loadingBtn = false;
-    _openLogin();
+    var request = await servicesOnboarding.updatePwd(context, provider.emailRecovery, _controllerPwd.text, _eventCloseDialog);
+    if(request){
+      provider.loadingBtn = false;
+      _openLogin();
+    }else{
+      provider.loadingBtn = false;
+    }
   }
 
   /*View Login*/
   _openLogin() async{
-    await Future.delayed(Duration(milliseconds: 200));
+    await Future.delayed(Duration(milliseconds: 3000));
     functions.openLoginReset(context);
   }
 

@@ -119,9 +119,9 @@ class Login extends State<LoginPage> {
               labelText(context, Strings.welcome, Strings.font_bold, Dimens.fontSize23, TextAlign.center, Alignment.center, CustomColors.blueDark),
               labelText(context, Strings.please_email, Strings.font_medium, Dimens.fontSize14, TextAlign.center, Alignment.center, CustomColors.blueDark),
               SizedBox(height: 20),
-              Padding(padding: const EdgeInsets.only(left: 20, right: 20),child: textField(context, CustomColors.white.withOpacity(.4), CustomColors.white, 'assets/images/ic_email.png', textFieldEmail(context))),
+              Padding(padding: const EdgeInsets.only(left: 20, right: 20),child: textField(context, CustomColors.white.withOpacity(.6), CustomColors.white, 'assets/images/ic_email.png', textFieldEmail(context))),
               SizedBox(height: 10),
-              Padding(padding: const EdgeInsets.only(left: 20, right: 20),child: textFieldPwd(context, CustomColors.white.withOpacity(.4), CustomColors.white, CustomColors.blue, 'assets/images/ic_pwd.png', provider.viewPwd, textFieldPassword(context), _showPwd)),
+              Padding(padding: const EdgeInsets.only(left: 20, right: 20),child: textFieldPwd(context, CustomColors.white.withOpacity(.6), CustomColors.white, CustomColors.blue, 'assets/images/ic_pwd.png', provider.viewPwd, textFieldPassword(context), _showPwd)),
               SizedBox(height: 10),
               Padding(padding: const EdgeInsets.only(left: 20, right: 20),child: labelTextOnTap(context, Strings.remember_pwd, Strings.font_medium, Dimens.fontSize15, TextAlign.end, Alignment.centerRight, CustomColors.blueDark, _openRememberPwd)),
               SizedBox(height: 20),
@@ -226,16 +226,21 @@ class Login extends State<LoginPage> {
   }
 
   _validatorLogin() {
+    FocusScope.of(context).requestFocus(new FocusNode());
     validators.login(context, _controllerEmail.text, _controllerPassword.text, _eventLogin);
   }
 
   /*Event for login user*/
   _eventLogin() async {
     provider.loadingBtn = true;
-    var request = await servicesOnboarding.login(context, _controllerEmail.text, _controllerPassword.text, _eventCloseDialog);
+    var request = await servicesOnboarding.login(context, _controllerEmail.text, _controllerPassword.text, _eventCloseDialog,_openValidateCodePhone);
     if(request){
       provider.loadingBtn = false;
-      functions.openHome(this.context);
+      if(prefs.viewWelcomeHome=="0"){
+        functions.openWelcomeHome(context);
+      }else{
+        functions.openHomeSinceWelcome(context);
+      }
     }else{
       provider.loadingBtn = false;
     }
@@ -244,6 +249,15 @@ class Login extends State<LoginPage> {
   /*View register*/
   _openRegister() {
     functions.openRegisterName(context);
+  }
+
+  /*View Validate Code Phone*/
+  _openValidateCodePhone(String phone, String nameUser) async{
+    provider.emailRecovery = _controllerEmail.text;
+    provider.phoneVerify = phone;
+    provider.nameUser = nameUser;
+    await Future.delayed(Duration(milliseconds: 150));
+    functions.openVerificationCodePhone(context);
   }
 
 }

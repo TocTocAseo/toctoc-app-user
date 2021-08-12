@@ -9,6 +9,7 @@ import 'package:toc_toc/src/UI/Onboarding/Widgets/widgets_onboarding.dart';
 import 'package:toc_toc/src/UI/Widgets/container_no_internet.dart';
 import 'package:toc_toc/src/UI/Widgets/menu_drawer.dart';
 import 'package:toc_toc/src/UI/Widgets/widgets_custom.dart';
+import 'package:toc_toc/src/Utils/back_handle.dart';
 import 'package:toc_toc/src/Utils/colors.dart';
 import 'package:toc_toc/src/Utils/dimens.dart';
 import 'package:toc_toc/src/Utils/functions.dart';
@@ -47,19 +48,22 @@ class HelpCenter extends State<HelpCenterPage>{
   Widget build(BuildContext context) {
     singleton.contextGlobal = context;
     provider = Provider.of<ProviderHelpCenter>(this.context);
-    return Scaffold(
-      key: _scaffoldKey,
-      drawer: Theme(
-          data: Theme.of(context).copyWith(
-            canvasColor: Colors.transparent,
-          ),
-          child: MenuDrawer()),
-      body: Builder(
-        builder: (context){
-          return _body(context);
-        },
+    return WillPopScope(
+      onWillPop: backHandle.callToast,
+      child: Scaffold(
+        key: _scaffoldKey,
+        drawer: Theme(
+            data: Theme.of(context).copyWith(
+              canvasColor: Colors.transparent,
+            ),
+            child: MenuDrawer()),
+        body: Builder(
+          builder: (context){
+            return _body(context);
+          },
+        ),
+        backgroundColor: CustomColors.blue,
       ),
-      backgroundColor: CustomColors.blue,
     );
   }
 

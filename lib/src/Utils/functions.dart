@@ -1,12 +1,16 @@
 import 'package:another_flushbar/flushbar.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_page_transition/flutter_page_transition.dart';
+import 'package:flutter_styled_toast/flutter_styled_toast.dart';
+import 'package:toc_toc/src/UI/Bookings/booking_home.dart';
 import 'package:toc_toc/src/UI/HelpCenter/help_center.dart';
 import 'package:toc_toc/src/UI/HelpCenter/help_center_detail.dart';
 import 'package:toc_toc/src/UI/Home/home.dart';
 import 'package:toc_toc/src/UI/Home/welcome_home.dart';
+import 'package:toc_toc/src/UI/Know/know_want.dart';
 import 'package:toc_toc/src/UI/MyAddress/my_address.dart';
 import 'package:toc_toc/src/UI/Notifications/notifications.dart';
+import 'package:toc_toc/src/UI/Onboarding/change_password.dart';
 import 'package:toc_toc/src/UI/Onboarding/code_verification_pwd.dart';
 import 'package:toc_toc/src/UI/Onboarding/login.dart';
 import 'package:toc_toc/src/UI/Onboarding/profile.dart';
@@ -59,7 +63,7 @@ class Functions {
       padding: EdgeInsets.only(left: 15, right: 15, top: 15, bottom: 15),
       onTap: (flush) => flush.dismiss(),
       icon: Image(
-        height: 37, width: 37,
+        height: 35, width: 35,
         image: AssetImage('assets/images/'+icon),
         fit: BoxFit.cover,
       ),
@@ -112,6 +116,24 @@ class Functions {
     }
       ..show(context);
     return flushStatus;
+  }
+
+  /*Toast message default*/
+  openToast(String message) {
+    showToast(message,
+        context: singleton.contextGlobal,
+        animation: StyledToastAnimation.slideFromBottomFade,
+        reverseAnimation: StyledToastAnimation.slideToBottomFade,
+        curve: Curves.linearToEaseOut,
+        reverseCurve: Curves.fastOutSlowIn,
+        textStyle: TextStyle(fontSize: Dimens.fontSize15, color: CustomColors.white, fontFamily: Strings.font_semiBold),
+        backgroundColor: CustomColors.blueDark.withOpacity(.8),
+        textPadding: EdgeInsets.symmetric(vertical: 10.0, horizontal: 15.0),
+        borderRadius: BorderRadius.vertical(
+            top: Radius.elliptical(20.0, 20.0),
+            bottom: Radius.elliptical(20.0, 20.0)),
+        textAlign: TextAlign.center,
+        textDirection: TextDirection.ltr);
   }
 
   /*snackBar(BuildContext context, String message) {
@@ -224,8 +246,7 @@ class Functions {
 
   /*View Home*/
   openHomeSinceWelcome(BuildContext context) {
-    Navigator.of(context).pushReplacement(PageTransition(type: PageTransitionType.rippleMiddle,
-        curve: Curves.decelerate, duration: Duration(milliseconds: 500), child: HomePage()));
+    Navigator.of(context).pushAndRemoveUntil(MaterialPageRoute(builder: (context) => HomePage()), (Route<dynamic> route) => false);
   }
 
   /*View Home*/
@@ -234,10 +255,21 @@ class Functions {
         curve: Curves.decelerate, duration: Duration(milliseconds: 500), child: HomePage()));
   }
 
+  /*View Booking Home*/
+  openBookingHome(BuildContext context) {
+    Navigator.of(context).push(PageTransition(type: PageTransitionType.slideInUp,
+        curve: Curves.decelerate, duration: Duration(milliseconds: 500), child: BookingHomePage()));
+  }
+
   /*View Profile*/
   openProfile(BuildContext context) {
     Navigator.of(context).pushReplacement(PageTransition(type: PageTransitionType.slideInUp,
         curve: Curves.decelerate, duration: Duration(milliseconds: 500), child: ProfilePage()));
+  }
+
+  /*View change password*/
+  openChangePassword(BuildContext context) {
+    Navigator.of(context).push(PageRouteBuilder(opaque: false, pageBuilder: (BuildContext context, _, __) => ChangePasswordPage()));
   }
 
   /*View Notifications*/
@@ -262,6 +294,12 @@ class Functions {
   openHelpCenterDetail(BuildContext context) {
     Navigator.of(context).push(PageTransition(type: PageTransitionType.fadeIn,
         curve: Curves.decelerate, duration: Duration(milliseconds: 500), child: HelpCenterDetailPage()));
+  }
+
+  /*View Know Want*/
+  openKnowWant(BuildContext context) {
+    Navigator.of(context).pushReplacement(PageTransition(type: PageTransitionType.slideInUp,
+        curve: Curves.decelerate, duration: Duration(milliseconds: 500), child: KnowWantPage()));
   }
 
   /*View logOut*/
@@ -311,9 +349,8 @@ class Functions {
           singleton.idItemMenu=6;
           break;
         case 7:
-          //openKnow(context);
-          _closeMenu(context);
-          openHome(context);
+          Navigator.pop(context);
+          Future.delayed(const Duration(milliseconds: 500),(){openKnowWant(singleton.contextGlobal);});
           singleton.idItemMenu=7;
           break;
       }

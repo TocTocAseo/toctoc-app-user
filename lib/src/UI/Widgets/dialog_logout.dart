@@ -16,6 +16,7 @@ dialogLogOut(BuildContext context) {
     Future.delayed(const Duration(milliseconds: 600),(){
       prefs.uidUser="0";
       prefs.dataUser = "0";
+      singleton.idItemMenu=1;
       functions.logOutUser(context);
     });
   }

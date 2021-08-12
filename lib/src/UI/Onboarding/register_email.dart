@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_staggered_animations/flutter_staggered_animations.dart';
 import 'package:provider/provider.dart';
 import 'package:toc_toc/src/Providers/provider_onboarding.dart';
+import 'package:toc_toc/src/Services/services_onboarding.dart';
 import 'package:toc_toc/src/UI/Onboarding/Widgets/widgets_onboarding.dart';
 import 'package:toc_toc/src/UI/Widgets/widgets_custom.dart';
 import 'package:toc_toc/src/Utils/colors.dart';
@@ -19,6 +20,7 @@ class RegisterEmail extends State<RegisterEmailPage> {
   final prefs = PreferencesUser();
   final GlobalKey<ScaffoldState> _scaffoldKey = new GlobalKey<ScaffoldState>();
   ProviderOnboarding provider;
+  final servicesOnboarding = new ServicesOnboarding();
   var _controllerEmail = TextEditingController();
   var _emailFocus = FocusNode();
 
@@ -127,13 +129,13 @@ class RegisterEmail extends State<RegisterEmailPage> {
           labelText: Strings.email,
           labelStyle: TextStyle(
               fontFamily: Strings.font_book,
-              fontSize: Dimens.fontSize15,
+              fontSize: Dimens.fontSize17,
               color: CustomColors.blue
           )
       ),
       style: TextStyle(
           fontFamily: Strings.font_book,
-          fontSize: Dimens.fontSize15,
+          fontSize: Dimens.fontSize17,
           color: CustomColors.blackText
       ),
       maxLines: 1,
@@ -151,17 +153,22 @@ class RegisterEmail extends State<RegisterEmailPage> {
   }
 
   _validatorEmailRegister() {
+    FocusScope.of(context).requestFocus(new FocusNode());
     validators.registerEmailUser(context, _controllerEmail.text, _eventSaveEmail);
   }
 
+  _eventCloseDialog() {provider.loadingBtn = false;}
+
   /*Event for save email user*/
   _eventSaveEmail() async {
-    functions.openLoading(context);
     provider.loadingBtn = true;
-    await Future.delayed(Duration(milliseconds: 1500));
-    Navigator.pop(context);
-    provider.loadingBtn = false;
-    _openRegisterPhone();
+    var request = await servicesOnboarding.validateEmail(context, _controllerEmail.text, _eventCloseDialog);
+    if(request){
+      provider.loadingBtn = false;
+      _openRegisterPhone();
+    }else{
+      provider.loadingBtn = false;
+    }
   }
 
   /*View Register phone*/

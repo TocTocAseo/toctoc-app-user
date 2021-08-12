@@ -168,13 +168,13 @@ class RegisterName extends State<RegisterNamePage> with TickerProviderStateMixin
           labelText: Strings.name_lastname,
           labelStyle: TextStyle(
               fontFamily: Strings.font_book,
-              fontSize: Dimens.fontSize15,
+              fontSize: Dimens.fontSize17,
               color: CustomColors.blue
           )
       ),
       style: TextStyle(
           fontFamily: Strings.font_book,
-          fontSize: Dimens.fontSize15,
+          fontSize: Dimens.fontSize17,
           color: CustomColors.blackText
       ),
       textCapitalization: TextCapitalization.sentences,
@@ -193,6 +193,7 @@ class RegisterName extends State<RegisterNamePage> with TickerProviderStateMixin
   }
 
   _validatorNameRegister() {
+    FocusScope.of(context).requestFocus(new FocusNode());
     validators.registerNameUser(context, _controllerName.text, _eventSaveName);
   }
 
@@ -208,6 +209,7 @@ class RegisterName extends State<RegisterNamePage> with TickerProviderStateMixin
 
   /*View Register email*/
   _openRegisterEmail() async{
+    provider.nameUser = _controllerName.text;
     provider.dataUserRegister.fullName = _controllerName.text;
     await Future.delayed(Duration(milliseconds: 150));
     functions.openRegisterEmail(context);

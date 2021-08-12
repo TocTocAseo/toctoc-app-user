@@ -3,15 +3,13 @@ import 'package:flutter/material.dart';
 import 'package:flutter_staggered_animations/flutter_staggered_animations.dart';
 import 'package:provider/provider.dart';
 import 'package:toc_toc/src/Providers/provider_my_address.dart';
-import 'package:toc_toc/src/Providers/provider_notifications.dart';
 import 'package:toc_toc/src/UI/MyAddress/Widgets/widgets_my_address.dart';
-import 'package:toc_toc/src/UI/Notifications/Widgets/widgets_notifications.dart';
 import 'package:toc_toc/src/UI/Widgets/container_no_internet.dart';
 import 'package:toc_toc/src/UI/Widgets/menu_drawer.dart';
 import 'package:toc_toc/src/UI/Widgets/widgets_custom.dart';
+import 'package:toc_toc/src/Utils/back_handle.dart';
 import 'package:toc_toc/src/Utils/colors.dart';
 import 'package:toc_toc/src/Utils/dimens.dart';
-import 'package:toc_toc/src/Utils/functions.dart';
 import 'package:toc_toc/src/Utils/preferences_user.dart';
 import 'package:toc_toc/src/Utils/strings.dart';
 
@@ -47,19 +45,22 @@ class MyAddress extends State<MyAddressPage>{
   Widget build(BuildContext context) {
     singleton.contextGlobal = context;
     provider = Provider.of<ProviderMyAddress>(this.context);
-    return Scaffold(
-      key: _scaffoldKey,
-      drawer: Theme(
-          data: Theme.of(context).copyWith(
-            canvasColor: Colors.transparent,
-          ),
-          child: MenuDrawer()),
-      body: Builder(
-        builder: (context){
-          return _body(context);
-        },
+    return WillPopScope(
+      onWillPop: backHandle.callToast,
+      child: Scaffold(
+        key: _scaffoldKey,
+        drawer: Theme(
+            data: Theme.of(context).copyWith(
+              canvasColor: Colors.transparent,
+            ),
+            child: MenuDrawer()),
+        body: Builder(
+          builder: (context){
+            return _body(context);
+          },
+        ),
+        backgroundColor: CustomColors.blue,
       ),
-      backgroundColor: CustomColors.blue,
     );
   }
 

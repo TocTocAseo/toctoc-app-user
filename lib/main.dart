@@ -3,9 +3,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:provider/provider.dart';
+import 'package:toc_toc/src/Providers/provider_bookings.dart';
 import 'package:toc_toc/src/Providers/provider_global.dart';
 import 'package:toc_toc/src/Providers/provider_help_center.dart';
 import 'package:toc_toc/src/Providers/provider_home.dart';
+import 'package:toc_toc/src/Providers/provider_know.dart';
 import 'package:toc_toc/src/Providers/provider_my_address.dart';
 import 'package:toc_toc/src/Providers/provider_notifications.dart';
 import 'package:toc_toc/src/Providers/provider_onboarding.dart';
@@ -57,6 +59,8 @@ class StateMyApp extends State<MyApp>{
         ChangeNotifierProvider(create: (_) => ProviderHelpCenter(),),
         ChangeNotifierProvider(create: (_) => ProviderNotifications(),),
         ChangeNotifierProvider(create: (_) => ProviderMyAddress(),),
+        ChangeNotifierProvider(create: (_) => ProviderKnow(),),
+        ChangeNotifierProvider(create: (_) => ProviderBookings(),),
       ],
       child: MaterialApp(
         builder: (BuildContext context, Widget child) {

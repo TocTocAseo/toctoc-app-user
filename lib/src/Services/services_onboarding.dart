@@ -29,7 +29,7 @@ class ServicesOnboarding {
   }
 
   /*Login User*/
-  Future<bool> login(BuildContext context, String email, String password, Function function) async {
+  Future<bool> login(BuildContext context, String email, String password, Function function,Function functionVerifyAccount) async {
     functions.openLoading(context);
     var mapEncrypt = utils.encryptPwdIv(password);
     Map jsonData = {
@@ -47,7 +47,7 @@ class ServicesOnboarding {
           .timeout(const Duration(seconds: ApiConstants.timeOut)).catchError((value){
         functions.timeOut(context, false, function);
       });
-      return helperProviderOnboarding.helperLogin(context, response);
+      return helperProviderOnboarding.helperLogin(context, response, functionVerifyAccount);
     } on SocketException catch (_) {
       Navigator.pop(context);
       functions.openSnackBarInfo(context, Strings.error_generic, CustomColors.red, 'ic_sad.png');
@@ -96,6 +96,69 @@ class ServicesOnboarding {
     }
   }
 
+  /*Update password*/
+  Future<bool> updatePwd(BuildContext context, String email, String password, Function function) async {
+    functions.openLoading(context);
+    var mapEncrypt = utils.encryptPwdIv(password);
+    Map jsonData = {
+      "email" : email,
+      "password" : mapEncrypt['encrypted'],
+      "iv" : mapEncrypt['iv'],
+    };
+    var body = jsonEncode(jsonData);
+    try {
+      var response = await http.post(ApiConstants.apiUpdatePwd, headers: apiConstants.getHeaderAuthToken(prefs.authToken.toString()), body: body)
+          .timeout(const Duration(seconds: ApiConstants.timeOut)).catchError((value){
+        functions.timeOut(context, false, function);
+      });
+      return helperProviderOnboarding.helperUpdatePwd(context, response);
+    } on SocketException catch (_) {
+      Navigator.pop(context);
+      functions.openSnackBarInfo(context, Strings.error_generic, CustomColors.red, 'ic_sad.png');
+      return false;
+    }
+  }
+
+  /*Validate email*/
+  Future<bool> validateEmail(BuildContext context, String email, Function function) async {
+    functions.openLoading(context);
+    Map jsonData = {
+      "email" : email,
+    };
+    var body = jsonEncode(jsonData);
+    try {
+      var response = await http.post(ApiConstants.apiValidateEmail, headers: apiConstants.getHeaderAccessToken(prefs.accessToken.toString()), body: body)
+          .timeout(const Duration(seconds: ApiConstants.timeOut)).catchError((value){
+        functions.timeOut(context, false, function);
+      });
+      return helperProviderOnboarding.helperValidateEmail(context, response);
+    } on SocketException catch (_) {
+      Navigator.pop(context);
+      functions.openSnackBarInfo(context, Strings.error_generic, CustomColors.red, 'ic_sad.png');
+      return false;
+    }
+  }
+
+  /*Validate phone*/
+  Future<bool> validatePhone(BuildContext context, String phone, Function function) async {
+    functions.openLoading(context);
+    Map jsonData = {
+      "phoneNumber" : phone,
+    };
+    var body = jsonEncode(jsonData);
+    try {
+      var response = await http.post(ApiConstants.apiValidatePhone, headers: apiConstants.getHeaderAccessToken(prefs.accessToken.toString()), body: body)
+          .timeout(const Duration(seconds: ApiConstants.timeOut)).catchError((value){
+        functions.timeOut(context, false, function);
+      });
+      return helperProviderOnboarding.helperValidatePhone(context, response);
+    } on SocketException catch (_) {
+      Navigator.pop(context);
+      functions.openSnackBarInfo(context, Strings.error_generic, CustomColors.red, 'ic_sad.png');
+      return false;
+    }
+  }
+
   /*Register user*/
   Future<bool> register(BuildContext context, String fullName, String email, String phone, String password, File image, Function function) async {
     functions.openLoading(context);
@@ -104,7 +167,7 @@ class ServicesOnboarding {
       Map<String, String> params = {
         "fullname": fullName,
         "email": email,
-        //"phone": phone,
+        "phoneNumber": phone,
         "password" : mapEncrypt['encrypted'],
         "iv" : mapEncrypt['iv'],
         "platform" : utils.platformDevice(context),

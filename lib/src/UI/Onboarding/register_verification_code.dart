@@ -5,6 +5,7 @@ import 'package:flutter_staggered_animations/flutter_staggered_animations.dart';
 import 'package:pinput/pin_put/pin_put.dart';
 import 'package:provider/provider.dart';
 import 'package:toc_toc/src/Providers/provider_onboarding.dart';
+import 'package:toc_toc/src/Services/services_onboarding.dart';
 import 'package:toc_toc/src/UI/Onboarding/Widgets/widgets_onboarding.dart';
 import 'package:toc_toc/src/UI/Widgets/widgets_custom.dart';
 import 'package:toc_toc/src/Utils/colors.dart';
@@ -21,6 +22,7 @@ class RegisterVerificationCode extends State<RegisterVerificationCodePage> {
   final prefs = PreferencesUser();
   final GlobalKey<ScaffoldState> _scaffoldKey = new GlobalKey<ScaffoldState>();
   ProviderOnboarding provider;
+  final servicesOnboarding = new ServicesOnboarding();
   var _controllerCode = TextEditingController();
   var _codeFocus = FocusNode();
 
@@ -42,14 +44,17 @@ class RegisterVerificationCode extends State<RegisterVerificationCodePage> {
   @override
   Widget build(BuildContext context) {
     provider = Provider.of<ProviderOnboarding>(this.context);
-    return Scaffold(
-      key: _scaffoldKey,
-      body: Builder(
-        builder: (context){
-          return _body(context);
-        },
+    return WillPopScope(
+      onWillPop: (){return;},
+      child: Scaffold(
+        key: _scaffoldKey,
+        body: Builder(
+          builder: (context){
+            return _body(context);
+          },
+        ),
+        backgroundColor: CustomColors.blue,
       ),
-      backgroundColor: CustomColors.blue,
     );
   }
 
@@ -78,8 +83,6 @@ class RegisterVerificationCode extends State<RegisterVerificationCodePage> {
             ),
             /*Body form*/
             Center(child: SingleChildScrollView(child: _items())),
-            /*App bar*/
-            Align(alignment:Alignment.topCenter,child: aapBarOnlyBack(context)),
           ],
         ),
       ),
@@ -104,7 +107,7 @@ class RegisterVerificationCode extends State<RegisterVerificationCodePage> {
           children: [
             headerRegister(context),
             SizedBox(height: 20),
-            labelText(context, Strings.insert_code_phone+provider.dataUserRegister.phone.toString().substring(0,3)+' xxx xxxx', Strings.font_book, Dimens.fontSize17, TextAlign.center, Alignment.center, CustomColors.blackText),
+            labelText(context, Strings.insert_code_phone+provider.phoneVerify.toString().substring(0,3)+' xxx xxxx', Strings.font_book, Dimens.fontSize17, TextAlign.center, Alignment.center, CustomColors.blackText),
             SizedBox(height: 30),
             Padding(
               padding: const EdgeInsets.only(left: 20, right: 20),
@@ -163,7 +166,14 @@ class RegisterVerificationCode extends State<RegisterVerificationCodePage> {
   }
 
   /*Resend code*/
-  _resendCode() {}
+  _resendCode() async{
+    provider.loadingBtn = true;
+    functions.openLoading(context);
+    await Future.delayed(Duration(milliseconds: 1500));
+    Navigator.pop(context);
+    provider.loadingBtn = false;
+    functions.openSnackBarInfo(context, 'Código enviado correctamente.', CustomColors.green, 'ic_happy.png');
+  }
 
   /*Send verification code phone*/
   _sendVerificationCode() {
@@ -173,23 +183,28 @@ class RegisterVerificationCode extends State<RegisterVerificationCodePage> {
   }
 
   _validatorVerificationCodeRegister() {
+    FocusScope.of(context).requestFocus(new FocusNode());
     validators.verifyCode(context, _controllerCode.text, _eventSaveVerificationCode);
   }
 
+  _eventCloseDialog() {provider.loadingBtn = false;}
+
   /*Event for save verification code*/
   _eventSaveVerificationCode() async {
-    functions.openLoading(context);
     provider.loadingBtn = true;
-    await Future.delayed(Duration(milliseconds: 1500));
-    Navigator.pop(context);
-    provider.loadingBtn = false;
-    _openCreatePassword();
+    var request = await servicesOnboarding.verifyCode(context, provider.emailRecovery, _controllerCode.text, _eventCloseDialog);
+    if(request){
+      provider.loadingBtn = false;
+      _openWelcomeUser();
+    }else{
+      provider.loadingBtn = false;
+    }
   }
 
-  /*View Create Password*/
-  _openCreatePassword() async{
+  /*View Welcome User*/
+  _openWelcomeUser() async{
     await Future.delayed(Duration(milliseconds: 150));
-    functions.openCreatePasswordUser(context);
+    functions.openWelcomeUser(context);
   }
 
 }

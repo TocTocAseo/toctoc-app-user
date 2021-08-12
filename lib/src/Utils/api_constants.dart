@@ -13,16 +13,22 @@ class ApiConstants {
 
   static const String key_encrypt =               'UnMgmGNjuM8LjmMKWznskPBdhMwnablJ';
   static const int timeOut =                      20;
-  Map getHeaderAccessToken(String accessToken) {
+  Map getHeaderAccessToken(String accessToken)    {
     var headerAccessToken =                       {"Content-Type": "application/json", 'x-toc-access-token': accessToken};
     return headerAccessToken;
   }
-  static final headerAuthToken =                  {"Content-Type": "application/json", 'X-TOC-Auth-Token': authToken};
+  Map getHeaderAuthToken(String authToken)      {
+    var headerAuthToken =                       {"Content-Type": "application/json", 'X-toc-Auth-Token': authToken};
+    return headerAuthToken;
+  }
 
   static const String apiAccessToken =            urlBase + 'toc/generate-access-token';
   static const String apiLogin =                  urlBase + 'onboarding/login';
   static const String apiRecoveryPwd =            urlBase + 'onboarding/password-recovery';
   static const String apiVerifyCodePwd =          urlBase + 'onboarding/verify-code';
+  static const String apiUpdatePwd =              urlBase + 'onboarding/update-password';
+  static const String apiValidateEmail =          urlBase + 'onboarding/check-email';
+  static const String apiValidatePhone =          urlBase + 'onboarding/check-phone';
   static const String apiRegister =               urlBase + 'onboarding/create-account';
 
 }

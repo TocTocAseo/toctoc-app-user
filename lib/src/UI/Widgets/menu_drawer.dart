@@ -1,13 +1,17 @@
+import 'dart:convert';
+
 import 'package:animate_do/animate_do.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_staggered_animations/flutter_staggered_animations.dart';
 import 'package:toc_toc/src/Models/data_item_menu.dart';
+import 'package:toc_toc/src/Models/data_user_VO.dart';
 import 'package:toc_toc/src/UI/Home/Widgets/tutorial_coach_menu.dart';
 import 'package:toc_toc/src/UI/Widgets/widgets_custom.dart';
 import 'package:toc_toc/src/Utils/colors.dart';
 import 'package:toc_toc/src/Utils/dimens.dart';
 import 'package:toc_toc/src/Utils/functions.dart';
+import 'package:toc_toc/src/Utils/preferences_user.dart';
 import 'package:toc_toc/src/Utils/singleton.dart';
 import 'package:toc_toc/src/Utils/strings.dart';
 
@@ -18,6 +22,8 @@ class MenuDrawer extends StatefulWidget {
 
 class _MenuDrawerPage extends State<MenuDrawer> {
 
+  var dataUser = DataUserVO();
+  final prefs = PreferencesUser();
   var items = List<DataItemMenu>();
   var itemsHelp = List<DataItemMenu>();
   Singleton singleton = Singleton();
@@ -29,9 +35,20 @@ class _MenuDrawerPage extends State<MenuDrawer> {
   GlobalKey keyHelp = GlobalKey();
   GlobalKey keyKnow = GlobalKey();
   GlobalKey keyLogOut = GlobalKey();
+  String name;
+  String photo;
 
   @override
   void initState() {
+    if(prefs.dataUser!="0"){
+      var decodeJSON = jsonDecode(prefs.dataUser);
+      dataUser = DataUserVO.fromJson(decodeJSON);
+      name = dataUser.user.fullname;
+      photo = dataUser.user.photoUrl;
+    }else{
+      name = 'Invitado';
+      photo = '';
+    }
     addItems();
     super.initState();
   }
@@ -92,12 +109,14 @@ class _MenuDrawerPage extends State<MenuDrawer> {
           /*Data user*/
           InkWell(
             onTap: (){
-              if(singleton.idItemMenu!=0){
-                Navigator.pop(context);
-                Future.delayed(const Duration(milliseconds: 500),(){functions.openProfile(singleton.contextGlobal);});
-                singleton.idItemMenu=0;
-              }else{
-                Navigator.pop(context);
+              if(prefs.dataUser!="0"){
+                if(singleton.idItemMenu!=0){
+                  Navigator.pop(context);
+                  Future.delayed(const Duration(milliseconds: 500),(){functions.openProfile(singleton.contextGlobal);});
+                  singleton.idItemMenu=0;
+                }else{
+                  Navigator.pop(context);
+                }
               }
               },
             child: Container(
@@ -124,14 +143,13 @@ class _MenuDrawerPage extends State<MenuDrawer> {
                               fit: BoxFit.cover,
                               image: AssetImage('assets/images/ic_photo_user.png'),
                             ),
-                            /*FadeInImage(
+                            FadeInImage(
                                   height: 45,
                                   width: 45,
                                   fit: BoxFit.cover,
                                   placeholder: AssetImage(''),
-                                  image: provider.imageUser!=null?
-                                  FileImage(provider.imageUser):AssetImage('')
-                              )*/
+                                  image: NetworkImage(photo)
+                              )
                           ],
                         ),
                       ),
@@ -157,7 +175,7 @@ class _MenuDrawerPage extends State<MenuDrawer> {
                               ),
                             ),
                             Text(
-                              'Julián Vega',
+                              name,
                               textAlign: TextAlign.start,
                               maxLines: 2,
                               style: TextStyle(

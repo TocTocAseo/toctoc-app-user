@@ -4,6 +4,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_staggered_animations/flutter_staggered_animations.dart';
 import 'package:provider/provider.dart';
 import 'package:toc_toc/src/Providers/provider_onboarding.dart';
+import 'package:toc_toc/src/Services/services_onboarding.dart';
 import 'package:toc_toc/src/UI/Onboarding/Widgets/widgets_onboarding.dart';
 import 'package:toc_toc/src/UI/Widgets/widgets_custom.dart';
 import 'package:toc_toc/src/Utils/colors.dart';
@@ -20,6 +21,7 @@ class RegisterPhone extends State<RegisterPhonePage> {
   final prefs = PreferencesUser();
   final GlobalKey<ScaffoldState> _scaffoldKey = new GlobalKey<ScaffoldState>();
   ProviderOnboarding provider;
+  final servicesOnboarding = new ServicesOnboarding();
   var _controllerPhone = TextEditingController();
   var _phoneFocus = FocusNode();
 
@@ -121,7 +123,7 @@ class RegisterPhone extends State<RegisterPhonePage> {
     return TextFormField(
       controller: _controllerPhone,
       inputFormatters: <TextInputFormatter>[
-        LengthLimitingTextInputFormatter(12),
+        LengthLimitingTextInputFormatter(10),
         WhitelistingTextInputFormatter.digitsOnly,
       ],
       decoration: InputDecoration(
@@ -132,13 +134,13 @@ class RegisterPhone extends State<RegisterPhonePage> {
           labelText: Strings.number_phone,
           labelStyle: TextStyle(
               fontFamily: Strings.font_book,
-              fontSize: Dimens.fontSize15,
+              fontSize: Dimens.fontSize17,
               color: CustomColors.blue
           )
       ),
       style: TextStyle(
           fontFamily: Strings.font_book,
-          fontSize: Dimens.fontSize15,
+          fontSize: Dimens.fontSize17,
           color: CustomColors.blackText
       ),
       maxLines: 1,
@@ -156,24 +158,30 @@ class RegisterPhone extends State<RegisterPhonePage> {
   }
 
   _validatorPhoneRegister() {
+    FocusScope.of(context).requestFocus(new FocusNode());
     validators.registerPhoneUser(context, _controllerPhone.text, _eventSavePhone);
   }
 
+  _eventCloseDialog() {provider.loadingBtn = false;}
+
   /*Event for save phone user*/
   _eventSavePhone() async {
-    functions.openLoading(context);
     provider.loadingBtn = true;
-    await Future.delayed(Duration(milliseconds: 1500));
-    Navigator.pop(context);
-    provider.loadingBtn = false;
-    _openValidateCodePhone();
+    var request = await servicesOnboarding.validatePhone(context, _controllerPhone.text, _eventCloseDialog);
+    if(request){
+      provider.loadingBtn = false;
+      _openCreatePassword();
+    }else{
+      provider.loadingBtn = false;
+    }
   }
 
-  /*View Validate Code Phone*/
-  _openValidateCodePhone() async{
+  /*View Create Password*/
+  _openCreatePassword() async{
     provider.dataUserRegister.phone = _controllerPhone.text;
+    provider.phoneVerify = _controllerPhone.text;
     await Future.delayed(Duration(milliseconds: 150));
-    functions.openVerificationCodePhone(context);
+    functions.openCreatePasswordUser(context);
   }
 
 }

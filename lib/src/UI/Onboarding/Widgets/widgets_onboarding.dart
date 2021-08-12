@@ -147,7 +147,7 @@ Widget dividerBlack (BuildContext context) {
       children: [
         Expanded(child: Container(height: 1,width: MediaQuery.of(context).size.width,color: CustomColors.blueDark,)),
         SizedBox(width: 15),
-        labelText(context, Strings.enter_with, Strings.font_book, Dimens.fontSize15, TextAlign.center, Alignment.center, CustomColors.blueDark),
+        labelText(context, Strings.enter_with, Strings.font_semiBold, Dimens.fontSize15, TextAlign.center, Alignment.center, CustomColors.blueDark),
         SizedBox(width: 15),
         Expanded(child: Container(height: 1,width: MediaQuery.of(context).size.width,color: CustomColors.blueDark,)),
       ],
@@ -264,7 +264,7 @@ Widget headerRegister (BuildContext context) {
           delay: Duration(milliseconds: 200),
           child: Image(
             height: 45,
-            width: 155,
+            width: 170,
             fit: BoxFit.fill,
             image: AssetImage('assets/images/img_logo_toctoc.png'),
           ),
@@ -356,7 +356,7 @@ Widget acceptTerms (BuildContext context, bool acceptTerms, Function function) {
               text: TextSpan(
                 style: TextStyle(
                     fontFamily: Strings.font_book,
-                    fontSize: Dimens.fontSize16,
+                    fontSize:  Dimens.fontSize16,
                     color: CustomColors.blackText
                 ),
                 children: <TextSpan>[
@@ -367,7 +367,7 @@ Widget acceptTerms (BuildContext context, bool acceptTerms, Function function) {
                         decoration: TextDecoration.underline,
                         fontFamily: Strings.font_book,
                         fontSize: Dimens.fontSize16,
-                        color: CustomColors.blackText
+                        color: CustomColors.blue
                     ),
                     recognizer: new TapGestureRecognizer()
                       ..onTap=()=>utils.openUrlWeb('https://www.google.com'),

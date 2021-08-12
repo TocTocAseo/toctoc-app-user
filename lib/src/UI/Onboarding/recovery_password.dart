@@ -90,7 +90,7 @@ class RecoveryPassword extends State<RecoveryPasswordPage> {
           SizedBox(height: 15),
           labelText(context, Strings.please_email, Strings.font_medium, Dimens.fontSize14, TextAlign.center, Alignment.center, CustomColors.white),
           SizedBox(height: 35),
-          Padding(padding: const EdgeInsets.only(left: 10, right: 10),child: textField(context, CustomColors.blueOpaque, CustomColors.blueOpaque, 'assets/images/ic_email_white.png', textFieldEmail(context))),
+          Padding(padding: const EdgeInsets.only(left: 10, right: 10),child: textField(context, CustomColors.blueOpaque.withOpacity(.5), CustomColors.blueOpaque, 'assets/images/ic_email_white.png', textFieldEmail(context))),
           SizedBox(height: 35),
           Padding(
             padding: const EdgeInsets.only(left: 10, right: 10),
@@ -119,7 +119,7 @@ class RecoveryPassword extends State<RecoveryPasswordPage> {
           hintStyle: TextStyle(
               fontFamily: Strings.font_book,
               fontSize: Dimens.fontSize15,
-              color: CustomColors.white
+              color: CustomColors.white.withOpacity(.6)
           )
       ),
       style: TextStyle(
@@ -142,6 +142,7 @@ class RecoveryPassword extends State<RecoveryPasswordPage> {
   }
 
   _validatorRecovery() {
+    FocusScope.of(context).requestFocus(new FocusNode());
     validators.recoveryPwd(context, _controllerEmail.text, _eventRecovery);
   }
 

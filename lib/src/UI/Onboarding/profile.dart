@@ -1,15 +1,19 @@
+import 'dart:convert';
+
 import 'package:animate_do/animate_do.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_staggered_animations/flutter_staggered_animations.dart';
 import 'package:provider/provider.dart';
+import 'package:toc_toc/src/Models/data_user_VO.dart';
 import 'package:toc_toc/src/Providers/provider_onboarding.dart';
 import 'package:toc_toc/src/UI/Onboarding/Widgets/widgets_onboarding.dart';
 import 'package:toc_toc/src/UI/Widgets/menu_drawer.dart';
 import 'package:toc_toc/src/UI/Widgets/widgets_custom.dart';
 import 'package:toc_toc/src/Utils/colors.dart';
 import 'package:toc_toc/src/Utils/dimens.dart';
+import 'package:toc_toc/src/Utils/functions.dart';
 import 'package:toc_toc/src/Utils/preferences_user.dart';
 import 'package:toc_toc/src/Utils/strings.dart';
 
@@ -17,6 +21,7 @@ class ProfilePage extends StatefulWidget {
   Profile createState() => Profile();
 }
 class Profile extends State<ProfilePage>{
+  var dataUser = DataUserVO();
   final prefs = PreferencesUser();
   final GlobalKey<ScaffoldState> _scaffoldKey = new GlobalKey<ScaffoldState>();
   ProviderOnboarding provider;
@@ -30,12 +35,14 @@ class Profile extends State<ProfilePage>{
 
   @override
   void initState() {
+    var decodeJSON = jsonDecode(prefs.dataUser);
+    dataUser = DataUserVO.fromJson(decodeJSON);
     provider = Provider.of<ProviderOnboarding>(this.context,listen: false);
     WidgetsBinding.instance.addPostFrameCallback((_) {
     });
-    _controllerName.text = 'Julian Vega';
-    _controllerEmail.text = 'jvega@kubo.co';
-    _controllerPhone.text = '3001241242';
+    _controllerName.text = dataUser.user.fullname;
+    _controllerEmail.text = dataUser.user.email;
+    _controllerPhone.text = dataUser.user.phoneNumber;
     super.initState();
   }
 
@@ -174,7 +181,7 @@ class Profile extends State<ProfilePage>{
         margin: EdgeInsets.only(left: 20 , right: 20),
         padding: EdgeInsets.only(left: 20, right: 20, top: 25, bottom: 25),
         decoration: BoxDecoration(
-          borderRadius: BorderRadius.all(Radius.circular(5)),
+          borderRadius: BorderRadius.all(Radius.circular(10)),
           color: CustomColors.white
         ),
         child: FadeIn(
@@ -205,9 +212,15 @@ class Profile extends State<ProfilePage>{
                   SizedBox(height: 25),
                   Row(
                     children: [
+                      Expanded(child: btnCustom(context, _changePassword, Strings.change_password, CustomColors.blue, CustomColors.blue, CustomColors.white, Strings.font_book, Dimens.fontSize19, TextAlign.center, 20, false)),
+                    ],
+                  ),
+                  SizedBox(height: 10),
+                  Row(
+                    children: [
                       Expanded(child: btnCustom(context, _saveUser, Strings.save, CustomColors.blueDark, CustomColors.blueDark, CustomColors.white, Strings.font_book, Dimens.fontSize19, TextAlign.center, 20, false)),
                     ],
-                  )
+                  ),
                   ],
               ),
             )
@@ -311,6 +324,11 @@ class Profile extends State<ProfilePage>{
 
   /*Save info user*/
   _saveUser() {
+  }
+
+  /*Change password*/
+  _changePassword() {
+    functions.openChangePassword(context);
   }
 
 }

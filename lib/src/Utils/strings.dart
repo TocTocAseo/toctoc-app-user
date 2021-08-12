@@ -14,8 +14,8 @@ class Strings {
   static const String type_app =                  'lc';
 
   /*Platform*/
-  static const String platform_android =          'a';
-  static const String platform_ios =              'i';
+  static const String platform_android =          'user_android';
+  static const String platform_ios =              'user_ios';
 
   /*Alerts*/
   static const String exit_app =                  'Presiona nuevamente para salir.';
@@ -35,6 +35,7 @@ class Strings {
   static const String empty_pwd_new =             'Por favor escribe tu nueva contraseña.';
   static const String empty_pwd_repeat =          'Por favor escribe nuevamente tu contraseña.';
   static const String min_length_pwd =            'Tu contraseña debe tener 6 o más caracteres.';
+  static const String pwd_invalid =               'Tu contraseña debe contener una letra mayúscula, un número, un caracter especial y 8 caracteres como mínimo.';
   static const String incorrect_pwd =             'Por favor verifica que sean iguales las contraseñas.';
   static const String empty_name =                'Por favor escribe tu nombre y apellido.';
   static const String empty_phone =               'Por favor escribe tu número de celular.';
@@ -56,6 +57,7 @@ class Strings {
   static const String email =                     'Correo electrónico';
   static const String explore =                   'Explora';
   static const String register =                  'Registro';
+  static const String register_account =          'Registrar';
   static const String enter_with =                'Ingresar con';
   static const String please_email =              'Por favor ingresa tu correo electrónico';
   static const String password =                  'Contraseña';
@@ -82,8 +84,7 @@ class Strings {
   static const String terms_polity_privacy =      'Acepta los ';
   static const String terms_polity_privacy_2 =    'términos y condiciones y políticas de privacidad';
   static const String message_welcome =           '¡Te damos la bienvenida!';
-  static const String msg_verification_user =     'Sé ha enviado un correo electrónico a ';
-  static const String msg_verification_user_2 =   ' para la verificación del mismo.';
+  static const String msg_verification_user =     'Empieza a disfrutar de todos nuestros servicios y calidad con tan solo un clic.';
   static const String log_in =                    'Iniciar sesión';
   static const String edit_photo =                'Editar foto';
   static const String request_service =           'SOLICITA TU SERVICIO DE LIMPIEZA';
@@ -122,9 +123,18 @@ class Strings {
   static const String msg_tutorial_menu_know =    '¡Queremos conocerte! Este módulo es para que nos compartas tus gustos y preferencias y poderte conocer mucho mejor.';
   static const String msg_tutorial_menu_logout =  'Al dar clic aquí podrás salir de la aplicación.';
 
+  /*Booking Home*/
+  static const String select_days_service =       'Escoge los días en los que deseas tu servicio.';
+  static const String duration_service =          'Duración de tu servicio';
+  static const String hours_service =             '¿De cuántas horas deseas tu servicio?';
+
   /*Profile*/
   static const String update_data =               'Actualiza tus datos';
   static const String save =                      'Guardar';
+  static const String change_password =           'Cambiar contraseña';
+  static const String password_old =              'Contraseña actual';
+  static const String password_new =              'Nueva contraseña';
+  static const String password_new_repeat =       'Repetir contraseña';
 
   /*Notifications*/
   static const String notifications_empty =       'Está muy vacío';
@@ -137,6 +147,12 @@ class Strings {
 
   /*Help Center*/
   static const String theme_tendency =            'Temas de tendencia';
+
+  /*Know Want*/
+  static const String have_a_pet =                '¿Tienes mascota?';
+  static const String happy_birthday =            '¿Cuál es el día de tu cumpleaños?';
+  static const String communication_channel =     '¿Por cuál canal te gustaría que te enviáramos comunicación de toc toc?';
+  static const String how_find =                  '¿Porque medio te enteraste de nosotros?';
 
   /*LogOut*/
   static const String log_out_message =           '¿Está seguro que deseas cerrar sesión?';

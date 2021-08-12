@@ -107,9 +107,9 @@ class Welcome extends State<WelcomePage> with SingleTickerProviderStateMixin{
                       ),
                       children: [
                         labelText(context, Strings.welcome, Strings.font_semiBold, Dimens.fontSize23, TextAlign.center, Alignment.topCenter, CustomColors.blueText),
-                        labelText(context, provider.dataUserRegister.fullName.toString(), Strings.font_semiBold, Dimens.fontSize23, TextAlign.center, Alignment.topCenter, CustomColors.blackText),
+                        labelText(context, provider.nameUser.toString(), Strings.font_semiBold, Dimens.fontSize23, TextAlign.center, Alignment.topCenter, CustomColors.blackText),
                         SizedBox(height: 25),
-                        labelText(context, Strings.msg_verification_user+provider.dataUserRegister.email.toString()+Strings.msg_verification_user_2, Strings.font_medium, Dimens.fontSize17, TextAlign.center, Alignment.topCenter, CustomColors.blackText),
+                        labelText(context, Strings.msg_verification_user, Strings.font_medium, Dimens.fontSize17, TextAlign.center, Alignment.topCenter, CustomColors.blackText),
                         SizedBox(height: 25),
                         Row(
                           children: [
