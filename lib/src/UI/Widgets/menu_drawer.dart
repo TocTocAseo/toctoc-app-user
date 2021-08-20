@@ -1,12 +1,12 @@
 import 'dart:convert';
 
 import 'package:animate_do/animate_do.dart';
+import 'package:feature_discovery/feature_discovery.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_staggered_animations/flutter_staggered_animations.dart';
 import 'package:toc_toc/src/Models/data_item_menu.dart';
 import 'package:toc_toc/src/Models/data_user_VO.dart';
-import 'package:toc_toc/src/UI/Home/Widgets/tutorial_coach_menu.dart';
 import 'package:toc_toc/src/UI/Widgets/widgets_custom.dart';
 import 'package:toc_toc/src/Utils/colors.dart';
 import 'package:toc_toc/src/Utils/dimens.dart';
@@ -27,14 +27,14 @@ class _MenuDrawerPage extends State<MenuDrawer> {
   var items = List<DataItemMenu>();
   var itemsHelp = List<DataItemMenu>();
   Singleton singleton = Singleton();
-  GlobalKey keyHome = GlobalKey();
-  GlobalKey keyNotifications = GlobalKey();
-  GlobalKey keyBookings = GlobalKey();
-  GlobalKey keyOrders = GlobalKey();
-  GlobalKey keyAddress = GlobalKey();
-  GlobalKey keyHelp = GlobalKey();
-  GlobalKey keyKnow = GlobalKey();
-  GlobalKey keyLogOut = GlobalKey();
+  String idShowCoachHome = 'keyHome';
+  String idShowCoachNotifications = 'keyNotifications';
+  String idShowCoachBookings = 'keyBookings';
+  String idShowCoachOrders = 'keyOrders';
+  String idShowCoachAddress = 'keyAddress';
+  String idShowCoachHelp = 'keyHelp';
+  String idShowCoachKnow = 'keyKnow';
+  String idShowCoachLogOut = 'keyLogOut';
   String name;
   String photo;
 
@@ -271,11 +271,31 @@ class _MenuDrawerPage extends State<MenuDrawer> {
         padding: EdgeInsets.only(left: 15,right: 15, top: 20, bottom: 20),
         child: Row(
           children: [
-            Image(
-              key: keyLogOut,
-              fit: BoxFit.cover,
-              image: AssetImage('assets/images/ic_logout.png'),
-              height: 22, width: 22,
+            DescribedFeatureOverlay(
+              featureId: idShowCoachLogOut, // Unique id that identifies this overlay.
+              targetColor: CustomColors.white,
+              textColor: CustomColors.white,
+              backgroundColor: CustomColors.blackText,
+              backgroundOpacity: 0.9,
+              contentLocation: ContentLocation.above,
+              title: Text(
+                Strings.msg_tutorial_menu_logout,
+                style: TextStyle(fontSize: Dimens.fontSize19,fontFamily: Strings.font_book),
+              ),
+              pulseDuration: Duration(seconds: 1),
+              enablePulsingAnimation: true,
+              overflowMode: OverflowMode.extendBackground,
+              openDuration: Duration(seconds: 1),
+              tapTarget: Image(
+                fit: BoxFit.cover,
+                image: AssetImage('assets/images/ic_logout.png'),
+                height: 22, width: 22,
+              ),
+              child: Image(
+                fit: BoxFit.cover,
+                image: AssetImage('assets/images/ic_logout.png'),
+                height: 22, width: 22,
+              ),
             ),
             SizedBox(width: 10),
             Expanded(
@@ -299,16 +319,26 @@ class _MenuDrawerPage extends State<MenuDrawer> {
 
   /*Add items*/
   addItems() {
-    items.add(DataItemMenu(idItem: 1,key:keyHome,nameItem: Strings.home, iconItem: 'assets/images/ic_home.png'));
-    items.add(DataItemMenu(idItem: 2,key:keyNotifications,nameItem: Strings.notifications, iconItem: 'assets/images/ic_notifications.png'));
-    items.add(DataItemMenu(idItem: 3,key:keyBookings,nameItem: Strings.my_reserves, iconItem: 'assets/images/ic_bookings.png'));
-    items.add(DataItemMenu(idItem: 4,key:keyOrders,nameItem: Strings.my_orders, iconItem: 'assets/images/ic_orders.png'));
-    items.add(DataItemMenu(idItem: 5,key:keyAddress,nameItem: Strings.my_address, iconItem: 'assets/images/ic_address.png'));
-    itemsHelp.add(DataItemMenu(idItem: 6,key:keyHelp,nameItem: Strings.center_help, iconItem: 'assets/images/ic_help_center.png'));
-    itemsHelp.add(DataItemMenu(idItem: 7,key:keyKnow,nameItem: Strings.you_know, iconItem: 'assets/images/ic_know.png'));
+    items.add(DataItemMenu(idItem: 1,key:idShowCoachHome,msgTutorial:Strings.msg_tutorial_menu_home,nameItem: Strings.home, iconItem: 'assets/images/ic_home.png'));
+    items.add(DataItemMenu(idItem: 2,key:idShowCoachNotifications,msgTutorial:Strings.msg_tutorial_menu_not,nameItem: Strings.notifications, iconItem: 'assets/images/ic_notifications.png'));
+    items.add(DataItemMenu(idItem: 3,key:idShowCoachBookings,msgTutorial:Strings.msg_tutorial_menu_booking,nameItem: Strings.my_reserves, iconItem: 'assets/images/ic_bookings.png'));
+    items.add(DataItemMenu(idItem: 4,key:idShowCoachOrders,msgTutorial:Strings.msg_tutorial_menu_orders,nameItem: Strings.my_orders, iconItem: 'assets/images/ic_orders.png'));
+    items.add(DataItemMenu(idItem: 5,key:idShowCoachAddress,msgTutorial:Strings.msg_tutorial_menu_address,nameItem: Strings.my_address, iconItem: 'assets/images/ic_address.png'));
+    itemsHelp.add(DataItemMenu(idItem: 6,key:idShowCoachHelp,msgTutorial:Strings.msg_tutorial_menu_help,nameItem: Strings.center_help, iconItem: 'assets/images/ic_help_center.png'));
+    itemsHelp.add(DataItemMenu(idItem: 7,key:idShowCoachKnow,msgTutorial:Strings.msg_tutorial_menu_know,nameItem: Strings.you_know, iconItem: 'assets/images/ic_know.png'));
     if(prefs.viewTutorialMenu=='0'){
-      initTutorialMenu(keyHome, keyNotifications, keyBookings, keyOrders, keyAddress, keyHelp, keyKnow, keyLogOut);
-      showTutorialMenu(context);
+    WidgetsBinding.instance.addPostFrameCallback((_) async{
+      FeatureDiscovery.discoverFeatures(context,<String> [
+        idShowCoachHome,
+        idShowCoachNotifications,
+        idShowCoachBookings,
+        idShowCoachOrders,
+        idShowCoachAddress,
+        idShowCoachHelp,
+        idShowCoachKnow,
+        idShowCoachLogOut]);
+    });
+    prefs.viewTutorialMenu = '1';
     }
   }
 

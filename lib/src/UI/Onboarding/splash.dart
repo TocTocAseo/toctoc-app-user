@@ -75,6 +75,25 @@ class Splash extends State<SplashPage> with SingleTickerProviderStateMixin{
                   ),
                 ),
               ),
+              FadeIn(
+                delay: Duration(milliseconds: 1800),
+                duration: Duration(milliseconds: 700),
+                child: Container(
+                  alignment: Alignment.bottomCenter,
+                  child: Lottie.asset(
+                    'assets/anim/anim_bubbles_splash.json',
+                    width: MediaQuery.of(context).size.width,
+                    height: MediaQuery.of(context).size.height*.5,
+                    controller: _controllerAnimation,
+                    fit: BoxFit.contain,
+                    repeat: true,
+                    onLoaded: (composition) {
+                      _controllerAnimation
+                        ..duration = composition.duration;
+                    },
+                  ),
+                ),
+              ),
               Center(
                 child: Container(
                     child: Row(

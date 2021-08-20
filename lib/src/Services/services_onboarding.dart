@@ -29,15 +29,15 @@ class ServicesOnboarding {
   }
 
   /*Login User*/
-  Future<bool> login(BuildContext context, String email, String password, Function function,Function functionVerifyAccount) async {
+  Future<bool> login(BuildContext context, String email, String password, String typeAccount, Function function,Function functionVerifyAccount) async {
     functions.openLoading(context);
     var mapEncrypt = utils.encryptPwdIv(password);
     Map jsonData = {
       "email" : email,
-      "password" : mapEncrypt['encrypted'],
-      "iv" : mapEncrypt['iv'],
+      "password" : password=='0'?'0':mapEncrypt['encrypted'],
+      "iv" : password=='0'?'0':mapEncrypt['iv'],
       "platform" : utils.platformDevice(context),
-      "type" : Strings.type_app,
+      "type" : typeAccount,
       "pushToken" : prefs.tokenPush,
       "version" : singleton.versionApp,
     };
@@ -120,7 +120,7 @@ class ServicesOnboarding {
   }
 
   /*Validate email*/
-  Future<bool> validateEmail(BuildContext context, String email, Function function) async {
+  Future<bool> validateEmail(BuildContext context, String email, String typeAccount, Function function) async {
     functions.openLoading(context);
     Map jsonData = {
       "email" : email,
@@ -131,7 +131,7 @@ class ServicesOnboarding {
           .timeout(const Duration(seconds: ApiConstants.timeOut)).catchError((value){
         functions.timeOut(context, false, function);
       });
-      return helperProviderOnboarding.helperValidateEmail(context, response);
+      return helperProviderOnboarding.helperValidateEmail(context, response, typeAccount);
     } on SocketException catch (_) {
       Navigator.pop(context);
       functions.openSnackBarInfo(context, Strings.error_generic, CustomColors.red, 'ic_sad.png');
@@ -160,18 +160,18 @@ class ServicesOnboarding {
   }
 
   /*Register user*/
-  Future<bool> register(BuildContext context, String fullName, String email, String phone, String password, File image, Function function) async {
+  Future<bool> register(BuildContext context, String fullName, String email, String phone, String password, File image, String typeAccount, Function function) async {
     functions.openLoading(context);
     var mapEncrypt = utils.encryptPwdIv(password);
     try {
       Map<String, String> params = {
         "fullname": fullName,
         "email": email,
-        "phoneNumber": phone,
-        "password" : mapEncrypt['encrypted'],
-        "iv" : mapEncrypt['iv'],
+        "phoneNumber": phone=='0'?'0':phone,
+        "password" : password=='0'?'0':mapEncrypt['encrypted'],
+        "iv" : password=='0'?'0':mapEncrypt['iv'],
         "platform" : utils.platformDevice(context),
-        "type" : Strings.type_app,
+        "type" : typeAccount,
         "pushToken" : prefs.tokenPush,
         "version" : singleton.versionApp,
       };

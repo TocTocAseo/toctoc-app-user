@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_page_transition/flutter_page_transition.dart';
 import 'package:flutter_styled_toast/flutter_styled_toast.dart';
 import 'package:toc_toc/src/UI/Bookings/booking_home.dart';
+import 'package:toc_toc/src/UI/Bookings/booking_home_same_hour.dart';
 import 'package:toc_toc/src/UI/HelpCenter/help_center.dart';
 import 'package:toc_toc/src/UI/HelpCenter/help_center_detail.dart';
 import 'package:toc_toc/src/UI/Home/home.dart';
@@ -240,7 +241,7 @@ class Functions {
 
   /*View Welcome Home*/
   openWelcomeHome(BuildContext context) {
-    Navigator.of(context).pushReplacement(PageTransition(type: PageTransitionType.slideInLeft,
+    Navigator.of(context).push(PageTransition(type: PageTransitionType.slideInLeft,
         curve: Curves.decelerate, duration: Duration(milliseconds: 500), child: WelcomeHomePage()));
   }
 
@@ -259,6 +260,12 @@ class Functions {
   openBookingHome(BuildContext context) {
     Navigator.of(context).push(PageTransition(type: PageTransitionType.slideInUp,
         curve: Curves.decelerate, duration: Duration(milliseconds: 500), child: BookingHomePage()));
+  }
+
+  /*View Booking Home Same Hour*/
+  openBookingHomeSameHour(BuildContext context) {
+    Navigator.of(context).push(PageTransition(type: PageTransitionType.slideInUp,
+        curve: Curves.decelerate, duration: Duration(milliseconds: 500), child: BookingHomeSameHourPage()));
   }
 
   /*View Profile*/

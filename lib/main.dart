@@ -1,3 +1,4 @@
+import 'package:feature_discovery/feature_discovery.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -65,9 +66,12 @@ class StateMyApp extends State<MyApp>{
       child: MaterialApp(
         builder: (BuildContext context, Widget child) {
           final MediaQueryData data = MediaQuery.of(context);
-          return MediaQuery(
-            data: data.copyWith(textScaleFactor: 1.0),
-            child: child,
+          return FeatureDiscovery(
+            recordStepsInSharedPreferences: false,
+            child: MediaQuery(
+              data: data.copyWith(textScaleFactor: 1.0),
+              child: child,
+            ),
           );
         },
         debugShowCheckedModeBanner: false,

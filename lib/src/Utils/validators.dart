@@ -147,6 +147,26 @@ class Validators {
     }
   }
 
+  /*Create service*/
+  createServiceHouse(BuildContext context, bool daysSelect, bool hourSelect, Function function) {
+    if(!daysSelect){
+      if(functions.flushStatus==FlushbarStatus.DISMISSED){functions.openSnackBarInfo(context, Strings.no_select_days_service, CustomColors.red, 'ic_sad.png');}
+    } else if(!hourSelect){
+      if(functions.flushStatus==FlushbarStatus.DISMISSED){functions.openSnackBarInfo(context, Strings.hours_no_select, CustomColors.red, 'ic_sad.png');}
+    } else {
+      function();
+    }
+  }
+
+  /*Create service same hour*/
+  createServiceHouseSameHour(BuildContext context, bool rangeTimeSelect, Function function) {
+    if(!rangeTimeSelect){
+      if(functions.flushStatus==FlushbarStatus.DISMISSED){functions.openSnackBarInfo(context, Strings.no_select_range_time, CustomColors.red, 'ic_sad.png');}
+    } else {
+      function();
+    }
+  }
+
 }
 
 final validators = Validators();

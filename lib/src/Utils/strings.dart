@@ -12,6 +12,9 @@ class Strings {
 
   /*Type Login*/
   static const String type_app =                  'lc';
+  static const String type_gm =                   'gm';
+  static const String type_fb =                   'fb';
+  static const String type_apple =                'apple';
 
   /*Platform*/
   static const String platform_android =          'user_android';
@@ -42,6 +45,9 @@ class Strings {
   static const String invalid_phone =             'Por favor escribe un número de celular válido.';
   static const String forgiveness =               '¡Perdón!';
   static const String message_time_out =          'Presentamos inconvenientes de nuestro lado. Intentalo más tarde.';
+  static const String hours_no_select =           'Selecciona de cuántas horas deseas tu servicio.';
+  static const String no_select_days_service =    'Selecciona al menos un día para tu servicio.';
+  static const String no_select_range_time =      'Selecciona el rango de tiempo para tu servicio.';
 
   /*Onboarding*/
   static const String title_tour_1 =              '¡Bienvenido!';
@@ -127,6 +133,13 @@ class Strings {
   static const String select_days_service =       'Escoge los días en los que deseas tu servicio.';
   static const String duration_service =          'Duración de tu servicio';
   static const String hours_service =             '¿De cuántas horas deseas tu servicio?';
+  static const String more_days_discount =        '¡Entre más días escojas más descuentos tendrás!';
+  static const String four_hours =                '4 horas';
+  static const String eight_hours =               '8 horas';
+  static const String service_same_hour =         'Deseas que todos tus servicios sean a la misma hora.';
+  static const String hour_want_service =         'Hora en la cual deseas que inicie el servicio';
+  static const String select_range =              'Seleccionar hora';
+  static const String days_services =             'Los días de tus servicios son:';
 
   /*Profile*/
   static const String update_data =               'Actualiza tus datos';

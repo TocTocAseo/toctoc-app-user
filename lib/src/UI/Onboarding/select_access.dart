@@ -1,8 +1,12 @@
 import 'package:animate_do/animate_do.dart';
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_staggered_animations/flutter_staggered_animations.dart';
+import 'package:google_sign_in/google_sign_in.dart';
 import 'package:provider/provider.dart';
+import 'package:toc_toc/src/Models/data_auth_google_VO.dart';
 import 'package:toc_toc/src/Providers/provider_onboarding.dart';
+import 'package:toc_toc/src/Services/services_onboarding.dart';
 import 'package:toc_toc/src/UI/Onboarding/Widgets/widgets_onboarding.dart';
 import 'package:toc_toc/src/UI/Widgets/widgets_custom.dart';
 import 'package:toc_toc/src/Utils/colors.dart';
@@ -11,6 +15,7 @@ import 'package:toc_toc/src/Utils/functions.dart';
 import 'package:toc_toc/src/Utils/preferences_user.dart';
 import 'package:toc_toc/src/Utils/strings.dart';
 import 'package:toc_toc/src/Utils/utils.dart';
+import 'package:toc_toc/src/Utils/validators.dart';
 
 class SelectAccessPage extends StatefulWidget {
   SelectAccess createState() => SelectAccess();
@@ -19,6 +24,10 @@ class SelectAccess extends State<SelectAccessPage> {
   final prefs = PreferencesUser();
   final GlobalKey<ScaffoldState> _scaffoldKey = new GlobalKey<ScaffoldState>();
   ProviderOnboarding provider;
+  final servicesOnboarding = new ServicesOnboarding();
+  final FirebaseAuth _firebaseAuth = FirebaseAuth.instance;
+  final GoogleSignIn _googleSignIn = new GoogleSignIn();
+  DataAuthGoogleVO dataAuthGoogle;
 
   @override
   void initState() {
@@ -171,7 +180,29 @@ class SelectAccess extends State<SelectAccessPage> {
   }
 
   /*View login google*/
-  _openLoginGoogle() {
+  _openLoginGoogle() async{
+    _googleSignIn.signOut();
+    final GoogleSignInAccount googleUser = await _googleSignIn.signIn();
+    final GoogleSignInAuthentication googleAuth =await googleUser.authentication;
+    final AuthCredential credential = GoogleAuthProvider.getCredential(
+      accessToken: googleAuth.accessToken,
+      idToken: googleAuth.idToken,
+    );
+
+    final FirebaseUser user = (await _firebaseAuth.signInWithCredential(credential)).user;
+    DataDetailsAuthGoogleVO providerInfo = new DataDetailsAuthGoogleVO(user.providerId);
+    List<DataDetailsAuthGoogleVO> providerData = new List<DataDetailsAuthGoogleVO>();
+    providerData.add(providerInfo);
+
+    dataAuthGoogle = new DataAuthGoogleVO(
+      user.providerId,
+      user.displayName,
+      user.photoUrl,
+      user.email,
+      providerData,
+    );
+    _validateEmail();
+    return user;
   }
 
   /*View login apple*/
@@ -191,6 +222,63 @@ class SelectAccess extends State<SelectAccessPage> {
   /*View register*/
   _openRegister() {
     functions.openRegisterName(context);
+  }
+
+  /*Validate email*/
+  _validateEmail() {
+      validators.connectionStatus(context, _validatorEmail);
+  }
+
+  _validatorEmail() {
+    FocusScope.of(context).requestFocus(new FocusNode());
+    validators.registerEmailUser(context, dataAuthGoogle.userEmail, _eventValidateEmail);
+  }
+
+  _eventCloseDialog() {}
+
+  /*Event for validate email*/
+  _eventValidateEmail() async {
+    var request = await servicesOnboarding.validateEmail(context, dataAuthGoogle.userEmail, Strings.type_gm, _eventCloseDialog);
+    if(request){
+      _createRegister();
+    }else{
+      _login();
+    }
+  }
+
+  _login() {
+      validators.connectionStatus(context, _validatorLogin);
+  }
+
+  _validatorLogin() {
+    FocusScope.of(context).requestFocus(new FocusNode());
+    validators.login(context, dataAuthGoogle.userEmail, '0', _eventLogin);
+  }
+
+  /*Event for login user*/
+  _eventLogin() async {
+    var request = await servicesOnboarding.login(context, dataAuthGoogle.userEmail, '0', Strings.type_gm, _eventCloseDialog,_eventCloseDialog);
+    if(request){
+      if(prefs.viewWelcomeHome=="0"){
+        functions.openWelcomeHome(context);
+      }else{
+        functions.openHomeSinceWelcome(context);
+      }
+    }
+  }
+
+  /*Create register*/
+  _createRegister() {
+      validators.connectionStatus(context, _eventCreateRegister);
+  }
+
+  /*Event for create register*/
+  _eventCreateRegister() async {
+    var request = await servicesOnboarding.register(context, dataAuthGoogle.userName, dataAuthGoogle.userEmail, '0',
+        '0', null, Strings.type_gm, _eventCloseDialog);
+    if(request){
+      _login();
+    }
   }
 
 }

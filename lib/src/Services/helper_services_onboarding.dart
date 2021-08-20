@@ -101,7 +101,7 @@ class HelperServicesOnboarding {
   }
 
   /*Validate email*/
-  Future<bool> helperValidateEmail(BuildContext context, dynamic response) async{
+  Future<bool> helperValidateEmail(BuildContext context, dynamic response, String typeAccount,) async{
     var decodeJSON = jsonDecode(response.body);
     ResponseDefault data = ResponseDefault.fromJson(decodeJSON);
     if (data.code.toString() == "100") {
@@ -109,7 +109,9 @@ class HelperServicesOnboarding {
       return true;
     } else {
       Navigator.pop(context);
-      functions.openSnackBarInfo(context, data.message, CustomColors.red, 'ic_sad.png');
+      if(typeAccount==Strings.type_app){
+        functions.openSnackBarInfo(context, data.message, CustomColors.red, 'ic_sad.png');
+      }
       return false;
     }
   }

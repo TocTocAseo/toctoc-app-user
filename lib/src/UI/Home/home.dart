@@ -1,4 +1,5 @@
 import 'package:animate_do/animate_do.dart';
+import 'package:feature_discovery/feature_discovery.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_staggered_animations/flutter_staggered_animations.dart';
@@ -9,7 +10,6 @@ import 'package:toc_toc/src/UI/Home/Widgets/widgets_home.dart';
 import 'package:toc_toc/src/UI/Onboarding/Widgets/widgets_onboarding.dart';
 import 'package:toc_toc/src/UI/Widgets/container_no_internet.dart';
 import 'package:toc_toc/src/UI/Widgets/menu_drawer.dart';
-import 'package:toc_toc/src/UI/Home/Widgets/tutorial_coach_home.dart';
 import 'package:toc_toc/src/UI/Widgets/widgets_custom.dart';
 import 'package:toc_toc/src/Utils/back_handle.dart';
 import 'package:toc_toc/src/Utils/colors.dart';
@@ -28,22 +28,19 @@ class Home extends State<HomePage>{
   ProviderHome provider;
   ProviderGlobal providerGlobal;
   ConnectionAdmin connectionStatus = ConnectionAdmin.getInstance();
-  GlobalKey keyHouse = GlobalKey();
-  GlobalKey keyOffice = GlobalKey();
-  GlobalKey keyBrigade = GlobalKey();
-  GlobalKey keyServices = GlobalKey();
-  GlobalKey keyMenu = GlobalKey();
+  String idShowCoachMenu = 'keyMenu';
+  String idShowCoachService = 'keyService';
 
   @override
   void initState() {
     connectionStatus.initialize('www.google.com');
-    if(prefs.viewTutorialHome=='0'){
-      initTutorialHome(keyMenu, keyHouse);
-      showTutorialHome(context);
-    }
     provider = Provider.of<ProviderHome>(this.context,listen: false);
     providerGlobal = Provider.of<ProviderGlobal>(this.context,listen: false);
-    WidgetsBinding.instance.addPostFrameCallback((_) {
+    WidgetsBinding.instance.addPostFrameCallback((_) async{
+      if(prefs.viewTutorialHome=='0'){
+        FeatureDiscovery.discoverFeatures(context,<String> [idShowCoachMenu,idShowCoachService]);
+        prefs.viewTutorialHome = '1';
+      }
     });
     super.initState();
   }
@@ -100,7 +97,44 @@ class Home extends State<HomePage>{
             /*No internet*/
             ContainerNoInternet(),
             /*Container for tutorial menu*/
-            Align(alignment: Alignment.topLeft,child: Container(key:keyMenu,margin:EdgeInsets.only(left: 12,top: 20),height: 40,width: 40,color: CustomColors.transparent,),),
+            Align(
+              alignment: Alignment.topLeft,
+              child: Column(
+                children: [
+                  SizedBox(height: 25),
+                  Row(
+                      children: [
+                        SizedBox(width: 20),
+                        DescribedFeatureOverlay(
+                          featureId: idShowCoachMenu, // Unique id that identifies this overlay.
+                          targetColor: CustomColors.blue,
+                          textColor: CustomColors.white,
+                          backgroundColor: CustomColors.blackText,
+                          backgroundOpacity: 0.9,
+                          contentLocation: ContentLocation.below,
+                          title: Text(
+                            Strings.msg_tutorial_home_menu,
+                            style: TextStyle(fontSize: Dimens.fontSize19,fontFamily: Strings.font_book),
+                          ),
+                          pulseDuration: Duration(seconds: 1),
+                          enablePulsingAnimation: true,
+                          overflowMode: OverflowMode.extendBackground,
+                          openDuration: Duration(seconds: 1),
+                          tapTarget: Image(
+                            fit: BoxFit.cover,
+                            image: AssetImage('assets/images/ic_menu.png'),
+                            height: 30, width: 30,
+                          ),
+                          child: Container(
+                            height: 20,width: 20,
+                            decoration: BoxDecoration(color: CustomColors.transparent),
+                          ),
+                        )
+                      ],
+                  ),
+                ],
+              ),
+            ),
             /*App Bar*/
             appBar(context,Strings.schedule_service,openMenuDrawer),
           ],
@@ -129,13 +163,13 @@ class Home extends State<HomePage>{
             SizedBox(height: 25),
             FadeInDown(delay:Duration(milliseconds: 300),duration: Duration(milliseconds: 450),child: labelText(context, Strings.select_type_service, Strings.font_semiBold, Dimens.fontSize16, TextAlign.center, Alignment.topCenter, CustomColors.blackText)),
             SizedBox(height: 20),
-            itemHome(context, keyHouse, Strings.house, Strings.house_message, 'assets/images/ic_house.png', _openService),
+            itemHome(context, idShowCoachService, Strings.house, Strings.house_message, 'assets/images/ic_house.png', _openService),
             SizedBox(height: 20),
-            itemHome(context, keyOffice, Strings.office, Strings.office_message, 'assets/images/ic_office.png', _openService),
+            itemHome(context, '', Strings.office, Strings.office_message, 'assets/images/ic_office.png', _openService),
             SizedBox(height: 20),
-            itemHome(context, keyBrigade, Strings.brigade, Strings.brigade_message, 'assets/images/ic_brigade.png', _openService),
+            itemHome(context, '', Strings.brigade, Strings.brigade_message, 'assets/images/ic_brigade.png', _openService),
             SizedBox(height: 20),
-            itemHome(context, keyServices, Strings.punctual_services, Strings.punctual_services_message, 'assets/images/ic_services.png', _openService),
+            itemHome(context, '', Strings.punctual_services, Strings.punctual_services_message, 'assets/images/ic_services.png', _openService),
             SizedBox(height: 10),
           ],
         ),

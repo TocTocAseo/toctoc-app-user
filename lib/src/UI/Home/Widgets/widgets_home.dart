@@ -1,3 +1,4 @@
+import 'package:feature_discovery/feature_discovery.dart';
 import 'package:flutter/material.dart';
 import 'package:toc_toc/src/Utils/colors.dart';
 import 'package:toc_toc/src/Utils/dimens.dart';
@@ -5,7 +6,7 @@ import 'package:toc_toc/src/Utils/strings.dart';
 import 'package:tutorial_coach_mark/tutorial_coach_mark.dart';
 
 /*Item home*/
-Widget itemHome (BuildContext context, GlobalKey key, String title, String message, String icon, Function function) {
+Widget itemHome (BuildContext context, String idShowCoachService, String title, String message, String icon, Function function) {
   return InkWell(
     onTap: (){function();},
     child: Container(
@@ -30,11 +31,31 @@ Widget itemHome (BuildContext context, GlobalKey key, String title, String messa
               padding: const EdgeInsets.only(top: 15, bottom: 15),
               child: Row(
                 children: [
-                  Image(
-                    key: key,
-                    fit: BoxFit.cover,
-                    image: AssetImage(icon),
-                    height: 55, width: 55,
+                  DescribedFeatureOverlay(
+                    featureId: idShowCoachService,
+                    targetColor: CustomColors.white,
+                    textColor: CustomColors.white,
+                    backgroundColor: CustomColors.blackText,
+                    backgroundOpacity: 0.9,
+                    contentLocation: ContentLocation.above,
+                    title: Text(
+                      Strings.msg_tutorial_home_service,
+                      style: TextStyle(fontSize: Dimens.fontSize19,fontFamily: Strings.font_book),
+                    ),
+                    pulseDuration: Duration(seconds: 1),
+                    enablePulsingAnimation: true,
+                    overflowMode: OverflowMode.extendBackground,
+                    openDuration: Duration(seconds: 1),
+                    tapTarget: Image(
+                      fit: BoxFit.cover,
+                      image: AssetImage(icon),
+                      height: 55, width: 55,
+                    ),
+                    child: Image(
+                      fit: BoxFit.cover,
+                      image: AssetImage(icon),
+                      height: 55, width: 55,
+                    ),
                   ),
                   SizedBox(width: 12),
                   Container(color: CustomColors.grayBorder,width: 1, height: 80,),

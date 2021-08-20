@@ -233,7 +233,7 @@ class Login extends State<LoginPage> {
   /*Event for login user*/
   _eventLogin() async {
     provider.loadingBtn = true;
-    var request = await servicesOnboarding.login(context, _controllerEmail.text, _controllerPassword.text, _eventCloseDialog,_openValidateCodePhone);
+    var request = await servicesOnboarding.login(context, _controllerEmail.text, _controllerPassword.text, Strings.type_app, _eventCloseDialog,_openValidateCodePhone);
     if(request){
       provider.loadingBtn = false;
       if(prefs.viewWelcomeHome=="0"){

@@ -1,0 +1,47 @@
+{
+  "project_info": {
+    "project_number": "864672404652",
+    "project_id": "toc-toc-7d9d3",
+    "storage_bucket": "toc-toc-7d9d3.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:864672404652:android:d8199a1239edf80474fb09",
+        "android_client_info": {
+          "package_name": "com.kubo.toctoc"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "864672404652-msf6i6g5nch126nd4asrnb93uet035k8.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.kubo.toctoc",
+            "certificate_hash": "52e10f2a90b68191a19b94a244bc276de39c3435"
+          }
+        },
+        {
+          "client_id": "864672404652-g467jhf4mfhsl3d9ps6fplat4ip08chq.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDn5hjtCK8EkLlVB7YPjNnTEug9H5SqFUg"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "864672404652-g467jhf4mfhsl3d9ps6fplat4ip08chq.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

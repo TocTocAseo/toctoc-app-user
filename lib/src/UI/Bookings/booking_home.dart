@@ -4,16 +4,19 @@ import 'package:flutter/material.dart';
 import 'package:flutter_staggered_animations/flutter_staggered_animations.dart';
 import 'package:provider/provider.dart';
 import 'package:table_calendar/table_calendar.dart';
-import 'package:toc_toc/src/Models/data_events_calendar.dart';
 import 'package:toc_toc/src/Providers/provider_bookings.dart';
+import 'package:toc_toc/src/UI/Bookings/Widgets/widgets_bookings.dart';
 import 'package:toc_toc/src/UI/Onboarding/Widgets/widgets_onboarding.dart';
+import 'package:toc_toc/src/UI/Widgets/dialog_default.dart';
 import 'package:toc_toc/src/UI/Widgets/menu_drawer.dart';
 import 'package:toc_toc/src/UI/Widgets/snack_bar_internet.dart';
 import 'package:toc_toc/src/UI/Widgets/widgets_custom.dart';
 import 'package:toc_toc/src/Utils/colors.dart';
 import 'package:toc_toc/src/Utils/dimens.dart';
+import 'package:toc_toc/src/Utils/functions.dart';
 import 'package:toc_toc/src/Utils/preferences_user.dart';
 import 'package:toc_toc/src/Utils/strings.dart';
+import 'package:toc_toc/src/Utils/validators.dart';
 
 class BookingHomePage extends StatefulWidget {
   BookingHome createState() => BookingHome();
@@ -22,17 +25,23 @@ class BookingHome extends State<BookingHomePage>{
   final prefs = PreferencesUser();
   final GlobalKey<ScaffoldState> _scaffoldKey = new GlobalKey<ScaffoldState>();
   ProviderBookings provider;
-  Map<DateTime, List<Event>> selectedEvents;
+  bool viewCalendarComplete = false;
+
+  List<String> rangeTimes4Hours = ['07:00 am - 11:00 am','12:00 am - 03:00 pm','04:00 pm - 08:00 pm'];
+  List<String> rangeTimes8Hours = ['07:00 am - 03:00 pm','09:00 am - 05:00 pm'];
 
   @override
   void initState() {
     provider = Provider.of<ProviderBookings>(this.context,listen: false);
-
-    selectedEvents = {};
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      provider.updateFormatCalendar=CalendarFormat.week;
+      provider.selectedDays = {};
       provider.loadingView = true;
+      provider.selectSameHour = false;
+      provider.hoursService = 0;
+      provider.rangeTimes = rangeTimes4Hours;
+      provider.rangeTimeSelect = null;
     });
+    _initCreateService();
     super.initState();
   }
 
@@ -43,7 +52,6 @@ class BookingHome extends State<BookingHomePage>{
 
   @override
   Widget build(BuildContext context) {
-    singleton.contextGlobal = context;
     provider = Provider.of<ProviderBookings>(this.context);
     return Scaffold(
       key: _scaffoldKey,
@@ -172,7 +180,7 @@ class BookingHome extends State<BookingHomePage>{
                         child: Image(
                           height: 25, width: 50,
                           alignment: Alignment.topCenter,
-                          image: provider.calendarController.calendarFormat==CalendarFormat.month?AssetImage('assets/images/ic_arrow_bubble_down.png'):AssetImage('assets/images/ic_arrow_bubble.png'),
+                          image: viewCalendarComplete?AssetImage('assets/images/ic_arrow_bubble_down.png'):AssetImage('assets/images/ic_arrow_bubble.png'),
                         ),
                       ),
                     ),
@@ -183,7 +191,61 @@ class BookingHome extends State<BookingHomePage>{
               labelText(context, Strings.duration_service, Strings.font_bold, Dimens.fontSize23, TextAlign.center, Alignment.center, CustomColors.blackText),
               SizedBox(height: 10),
               labelText(context, Strings.hours_service, Strings.font_bold, Dimens.fontSize16, TextAlign.center, Alignment.center, CustomColors.blackText),
+              SizedBox(height: 30),
+              Container(
+                margin: EdgeInsets.only(left: 30,right: 30),
+                child: Row(
+                  children: [
+                    Expanded(child: itemSelectorHour(context,Strings.four_hours,4,provider.hoursService==4?true:false,_selectHoursService)),
+                    SizedBox(width: 25),
+                    Expanded(child: itemSelectorHour(context,Strings.eight_hours,8,provider.hoursService==8?true:false,_selectHoursService)),
+                  ],
+                ),
+              ),
               SizedBox(height: 25),
+              Visibility(
+                visible: provider.hoursService==0?false:true,
+                child: FadeIn(
+                  duration: Duration(milliseconds: 350),
+                  delay: Duration(milliseconds: 100),
+                  child: Padding(
+                    padding: EdgeInsets.only(left: 30,right: 30),
+                    child: Column(
+                      children: [
+                        checkServiceSameHour(provider.selectSameHour,_selectSameHourService),
+                        SizedBox(height: 30),
+                      ],
+                    ),
+                  ),
+                ),
+              ),
+              Visibility(
+                  visible: provider.selectSameHour,
+                  child: FadeIn(
+                    duration: Duration(milliseconds: 350),
+                    delay: Duration(milliseconds: 100),
+                    child: Padding(
+                      padding: EdgeInsets.only(left: 30,right: 30),
+                      child: Column(
+                        children: [
+                          labelText(context, Strings.hour_want_service, Strings.font_bold, Dimens.fontSize16, TextAlign.center, Alignment.center, CustomColors.blackText),
+                          SizedBox(height: 15),
+                          fieldSelectDropRangeTime(context, dropDownRangesTime()),
+                          SizedBox(height: 30),
+                        ],
+                      ),
+                    ),
+                  )
+              ),
+              Container(
+                margin: EdgeInsets.only(left: 30,right: 30),
+                child: Row(
+                  children: [
+                    Expanded(child: btnCustom(context, _continueService, Strings.continue_tour, CustomColors.blueDark, CustomColors.blueDark, CustomColors.white, Strings.font_medium, Dimens.fontSize17, TextAlign.center, 10, false)),
+                  ],
+                ),
+              ),
+              SizedBox(height: 30),
             ],
           ),
         ),
@@ -199,8 +261,8 @@ class BookingHome extends State<BookingHomePage>{
         calendarController: provider.calendarController,
         initialCalendarFormat: CalendarFormat.week,
         formatAnimation: FormatAnimation.slide,
-        startDay: DateTime.now().add(Duration(days: 1)),
-        events: selectedEvents,
+        startDay: DateTime.now(),
+        events: provider.selectedDays,
         //startDay: null,
         startingDayOfWeek: StartingDayOfWeek.monday,
         availableGestures: AvailableGestures.horizontalSwipe,
@@ -246,14 +308,87 @@ class BookingHome extends State<BookingHomePage>{
     );
   }
 
+  /*Widget dropDown ranges time*/
+  Widget dropDownRangesTime() {
+    return DropdownButton(
+        value: provider.rangeTimeSelect,
+        items: provider.rangeTimes.map((item){
+          return DropdownMenuItem(
+            child: Text(
+              item,
+              textAlign: TextAlign.center,
+              style: TextStyle(
+                  fontFamily: Strings.font_book,
+                  fontSize: Dimens.fontSize15,
+                  color: CustomColors.blackText
+              ),
+            ),
+            value: item,
+          );
+        }).toList(),
+        isExpanded: true,
+        underline: Container(color: CustomColors.white),
+        hint: Text(
+          Strings.select_range,
+          textAlign: TextAlign.start,
+          style: TextStyle(
+              fontFamily: Strings.font_book,
+              fontSize: Dimens.fontSize15,
+              color: CustomColors.blackText.withOpacity(0.3)
+          ),
+        ),
+        icon: Image(
+          height: 35,
+          width: 35,
+          fit: BoxFit.cover,
+          image: AssetImage('assets/images/ic_arrow_drop.png'),
+        ),
+        onChanged: (value) {
+          provider.rangeTimeSelect = value;
+        });
+  }
+
   /*Expanded calendar*/
   _calendarExpanded(){
     if(provider.calendarController.calendarFormat==CalendarFormat.month){
       provider.updateFormatCalendar=CalendarFormat.week;
+      viewCalendarComplete = false;
     }else{
       provider.updateFormatCalendar=CalendarFormat.month;
+      viewCalendarComplete = true;
     }
   }
+
+  /*Init view*/
+  _initCreateService() async{
+    await Future.delayed(Duration(milliseconds: 1250));
+    dialogDefault(context, Strings.select_days_service, Strings.more_days_discount, Strings.accept, _functionDialogWelcome);
+  }
+
+  /*Select hours service*/
+  _selectHoursService(int hours) {
+    if(provider.selectedDays.isEmpty){
+      functions.openSnackBarInfo(context, Strings.no_select_days_service, CustomColors.red, 'ic_sad.png');
+    }else{
+      provider.hoursService = hours;
+      if(hours==4){
+        provider.rangeTimeSelect = null;
+        provider.rangeTimes = rangeTimes4Hours;
+      }else if(hours==8){
+        provider.rangeTimeSelect = null;
+        provider.rangeTimes = rangeTimes8Hours;
+      }
+    }
+  }
+
+  /*Select same hour service*/
+  _selectSameHourService() {
+    provider.selectSameHour=!provider.selectSameHour;
+    provider.rangeTimeSelect = null;
+  }
+
+  /*Function dialog select days*/
+  _functionDialogWelcome() {Navigator.pop(context);}
 
   /*Select date*/
   void _onDaySelected(DateTime daySelect, List events, List events2) async{
@@ -262,11 +397,44 @@ class BookingHome extends State<BookingHomePage>{
 
   /*Create list events*/
   _events(DateTime daySelect) {
-    List<Event> eventss = [Event(title: 'Evento1')];
-    if(!selectedEvents.containsKey(daySelect)) {
-      selectedEvents.addAll({daySelect:eventss});
+    if(!provider.selectedDays.containsKey(daySelect)) {
+      provider.addSelectedDays = daySelect;
     }else{
-      selectedEvents.remove(daySelect);
+      provider.removeSelectedDays = daySelect;
+      if(provider.selectedDays.isEmpty){
+        provider.selectSameHour = false;
+        provider.hoursService = 0;
+        provider.rangeTimes = rangeTimes4Hours;
+        provider.rangeTimeSelect = null;
+      }
     }
   }
+
+  /*Continue service*/
+  _continueService() {
+    validators.createServiceHouse(context, provider.selectedDays.isEmpty?false:true, provider.hoursService==0?false:true, _eventContinueService);
+  }
+
+  _eventContinueService() async {
+    if(provider.selectSameHour){
+      _openBookingSameHour();
+    }else{
+      _openBookingDifferentHour();
+    }
+  }
+
+  /*Service in same hour*/
+  _openBookingSameHour() {
+    validators.createServiceHouseSameHour(context,  provider.rangeTimeSelect==null?false:true, _openViewBookingSameHour);
+  }
+
+  /*Open View BookingSameHour*/
+  _openViewBookingSameHour() {
+    functions.openBookingHomeSameHour(context);
+  }
+
+  /*Service in different hour*/
+  _openBookingDifferentHour() {
+  }
+
 }

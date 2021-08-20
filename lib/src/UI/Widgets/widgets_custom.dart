@@ -1,17 +1,21 @@
 
 import 'package:animate_do/animate_do.dart';
+import 'package:feature_discovery/feature_discovery.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_spinkit/flutter_spinkit.dart';
 import 'package:flutter_staggered_animations/flutter_staggered_animations.dart';
 import 'package:toc_toc/src/Models/data_item_menu.dart';
+import 'package:toc_toc/src/UI/Onboarding/Widgets/widgets_onboarding.dart';
 import 'package:toc_toc/src/Utils/colors.dart';
 import 'package:flutter_bounce/flutter_bounce.dart' as animBtn;
 import 'package:toc_toc/src/Utils/dimens.dart';
+import 'package:toc_toc/src/Utils/preferences_user.dart';
 import 'package:toc_toc/src/Utils/singleton.dart';
 import 'package:toc_toc/src/Utils/strings.dart';
 
 Singleton singleton = Singleton();
+final prefs = PreferencesUser();
 
 Widget btnCustom(BuildContext context, Function function, String text, Color colorBtn, Color colorBorder,
     Color colorText, String fontFamily, double fontSize, TextAlign textAlign, double marginHorizontal, bool loading) {
@@ -250,16 +254,38 @@ Widget appBarOnlyLogo (BuildContext context) {
       width: MediaQuery.of(context).size.width,
       height: 60,
       color: CustomColors.blue,
-      child: Center(
-        child: FadeIn(
-          duration: Duration(milliseconds: 400),
-          delay: Duration(milliseconds: 500),
-          child: Image(
-            height: 30, width: 130,
-            fit: BoxFit.cover,
-            image: AssetImage('assets/images/img_logo_toctoc_white.png'),
+      child: Stack(
+        children: [
+          Center(
+            child: FadeIn(
+              duration: Duration(milliseconds: 400),
+              delay: Duration(milliseconds: 500),
+              child: Image(
+                height: 30, width: 130,
+                fit: BoxFit.cover,
+                image: AssetImage('assets/images/img_logo_toctoc_white.png'),
+              ),
+            ),
           ),
-        ),
+          InkWell(
+            onTap: (){Navigator.pop(context);},
+            child: Padding(
+              padding: const EdgeInsets.only(left: 15),
+              child: Align(
+                alignment: Alignment.centerLeft,
+                child: FadeIn(
+                  duration: Duration(milliseconds: 400),
+                  delay: Duration(milliseconds: 500),
+                  child: Image(
+                    fit: BoxFit.cover,
+                    image: AssetImage('assets/images/ic_back_blue.png'),
+                    height: 30, width: 30,
+                  ),
+                ),
+              ),
+            ),
+          ),
+        ],
       ),
     ),
   );
@@ -402,16 +428,101 @@ Widget appBarWithoutMenuWithoutCurve (BuildContext context,String title) {
             onTap: (){Navigator.pop(context);},
             child: Align(
               alignment: Alignment.centerLeft,
-              child: Image(
-                color: CustomColors.white,
-                fit: BoxFit.cover,
-                image: AssetImage('assets/images/ic_back.png'),
-                height: 30, width: 30,
+              child: ZoomIn(
+                delay: Duration(milliseconds: 300),
+                duration: Duration(milliseconds: 500),
+                child: Image(
+                  fit: BoxFit.cover,
+                  image: AssetImage('assets/images/ic_back_blue.png'),
+                  height: 30, width: 30,
+                ),
               ),
             ),
           ),
         ],
       ),
+    ),
+  );
+}
+
+/*App bar without menu and subtitle*/
+Widget appBarWithoutMenuSubtitle (BuildContext context,String title,String subtitle) {
+  return FadeInDown(
+    duration: Duration(milliseconds: 0),
+    delay: Duration(milliseconds: 0),
+    child: Stack(
+      children: [
+        FadeInDown(
+          duration: Duration(milliseconds: 500),
+          delay: Duration(milliseconds: 450),
+          child: Container(
+            margin: EdgeInsets.only(top: 70),
+            width: MediaQuery.of(context).size.width, height: 60,
+            color: CustomColors.blue,
+            child: Column(
+              children: [
+                Divider(color: CustomColors.blueLight.withOpacity(0.4),height: 2,thickness: 1,indent: 20,endIndent: 20,),
+                SizedBox(height: 10),
+                FadeIn(duration: Duration(milliseconds: 500),delay: Duration(milliseconds: 900),child: labelText(context, subtitle, Strings.font_semiBold, Dimens.fontSize19, TextAlign.center, Alignment.center, CustomColors.white)),
+                SizedBox(height: 10),
+                AnimatedContainer(
+                  duration: Duration(milliseconds: 500),
+                  height: 14,width: MediaQuery.of(context).size.width,
+                  decoration: BoxDecoration(
+                      color: CustomColors.white,
+                      borderRadius: BorderRadius.only(topRight: Radius.circular(35),topLeft: Radius.circular(35))
+                  ),
+                )
+              ],
+            ),
+          ),
+        ),
+        Container(
+          height: 70, width: MediaQuery.of(context).size.width,
+          padding: EdgeInsets.only(left: 12, right: 12, top: 20, bottom: 20),
+          decoration: BoxDecoration(
+              color: CustomColors.blue
+          ),
+          child: Stack(
+            children: [
+              Center(
+                child: Padding(
+                  padding: const EdgeInsets.only(left: 40, right: 40),
+                  child: FadeIn(
+                    duration: Duration(milliseconds: 400),
+                    delay: Duration(milliseconds: 500),
+                    child: Text(
+                      title,
+                      textAlign: TextAlign.center,
+                      maxLines: 1,
+                      style: TextStyle(
+                          fontFamily: Strings.font_semiBold,
+                          fontSize: Dimens.fontSize23,
+                          color: CustomColors.white
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+              InkWell(
+                onTap: (){Navigator.pop(context);},
+                child: Align(
+                  alignment: Alignment.centerLeft,
+                  child: ZoomIn(
+                    delay: Duration(milliseconds: 300),
+                    duration: Duration(milliseconds: 500),
+                    child: Image(
+                      fit: BoxFit.cover,
+                      image: AssetImage('assets/images/ic_back_blue.png'),
+                      height: 30, width: 30,
+                    ),
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
+      ],
     ),
   );
 }
@@ -429,12 +540,33 @@ Widget itemMenuDrawer (BuildContext context, DataItemMenu item, Function functio
         color: item.idItem==singleton.idItemMenu?CustomColors.blueBackground.withOpacity(.1):CustomColors.white
       ),
       child: Row(
+        mainAxisSize: MainAxisSize.max,
         children: [
-          Image(
-            key: item.key,
-            fit: BoxFit.cover,
-            image: AssetImage(item.iconItem),
-            height: 22, width: 22,
+          DescribedFeatureOverlay(
+            featureId: item.key, // Unique id that identifies this overlay.
+            targetColor: CustomColors.white,
+            textColor: CustomColors.white,
+            backgroundColor: CustomColors.blackText,
+            backgroundOpacity: 0.9,
+            contentLocation: ContentLocation.above,
+            title: Text(
+              item.msgTutorial,
+              style: TextStyle(fontSize: Dimens.fontSize19,fontFamily: Strings.font_book),
+            ),
+            pulseDuration: Duration(seconds: 1),
+            enablePulsingAnimation: true,
+            overflowMode: OverflowMode.extendBackground,
+            openDuration: Duration(seconds: 1),
+            tapTarget: Image(
+              fit: BoxFit.cover,
+              image: AssetImage(item.iconItem),
+              height: 22, width: 22,
+            ),
+            child: Image(
+              fit: BoxFit.cover,
+              image: AssetImage(item.iconItem),
+              height: 22, width: 22,
+            ),
           ),
           SizedBox(width: 10),
           Expanded(
