@@ -1,29 +1,37 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bounce/flutter_bounce.dart';
+import 'package:shimmer/shimmer.dart';
+import 'package:toc_toc/src/Models/data_benefits_VO.dart';
+import 'package:toc_toc/src/Models/data_duration_services_VO.dart';
+import 'package:toc_toc/src/Models/data_range_time_service_VO.dart';
+import 'package:toc_toc/src/Models/data_service_date_different_hour.dart';
+import 'package:toc_toc/src/UI/Widgets/widgets_custom.dart';
 import 'package:toc_toc/src/Utils/colors.dart';
 import 'package:toc_toc/src/Utils/dimens.dart';
+import 'package:toc_toc/src/Utils/functions.dart';
 import 'package:toc_toc/src/Utils/strings.dart';
+import 'package:toc_toc/src/Utils/utils.dart';
 
 /*Item selector type hour service*/
-Widget itemSelectorHour(BuildContext context, String nameItem, int hour, bool select, Function function) {
+Widget itemSelectorHour(BuildContext context, DataDurationServicesInfoVO item, Function function) {
   return Bounce(
     duration: Duration(milliseconds: 160),
-    onPressed: (){function(hour);},
+    onPressed: (){function(item);},
     child: Container(
       height: 50,
       padding: EdgeInsets.only(top: 10,bottom: 10,left: 15,right: 15),
       decoration: BoxDecoration(
           borderRadius: BorderRadius.all(Radius.circular(5)),
-          border: Border.all(color: select?CustomColors.blue:CustomColors.grayBorder,width: 1),
-          color: select?CustomColors.blueLight:CustomColors.grayLightBackground
+          border: Border.all(color: item.select?CustomColors.blue:CustomColors.grayBorder,width: 1),
+          color: item.select?CustomColors.blueLight:CustomColors.grayLightBackground
       ),
       child: Row(
         children: [
-          Image(image: select?AssetImage('assets/images/ic_check_select.png'):AssetImage('assets/images/ic_check_no_select.png'),width: 20,height: 20,fit: BoxFit.cover,),
+          Image(image: item.select?AssetImage('assets/images/ic_check_select.png'):AssetImage('assets/images/ic_check_no_select.png'),width: 20,height: 20,fit: BoxFit.cover,),
           SizedBox(width: 15),
           Expanded(
             child: Text(
-              nameItem,
+              item.name,
               textAlign: TextAlign.start,
               maxLines: 1,
               style: TextStyle(
@@ -79,7 +87,15 @@ Widget fieldSelectDropRangeTime (BuildContext context, Widget field) {
 }
 
 /*Item day with same hour*/
-Widget itemDayServiceSameHour(BuildContext context,String date,String hour) {
+Widget itemDayServiceSameHour(BuildContext context,String date,String hour,DataServiceDateDifferentHour item,DateTime day, Function function) {
+  void _removeDate()async{
+    Navigator.pop(context);
+    await Future.delayed(Duration(milliseconds: 650));
+    function(day,item);
+  }
+  void _cancelRemove(){
+    Navigator.pop(context);
+  }
   return Column(
     children: [
       Row(
@@ -132,10 +148,17 @@ Widget itemDayServiceSameHour(BuildContext context,String date,String hour) {
                 ),
                 Align(
                   alignment: Alignment.topRight,
-                  child: Image(
-                    height: 20,width: 20,
-                    fit: BoxFit.fill,
-                    image: AssetImage('assets/images/ic_close_red.png'),
+                  child: InkWell(
+                    onTap: (){
+                      functions.openDialogDelete(context,_cancelRemove,_removeDate);
+                    },
+                    child: Container(
+                      child: Image(
+                        height: 20,width: 20,
+                        fit: BoxFit.fill,
+                        image: AssetImage('assets/images/ic_close_red.png'),
+                      ),
+                    ),
                   ),
                 )
               ],
@@ -145,5 +168,568 @@ Widget itemDayServiceSameHour(BuildContext context,String date,String hour) {
       ),
       SizedBox(height: 10,),
     ],
+  );
+}
+
+/*Item day with different hour*/
+Widget itemDayServiceDifferentHour(BuildContext context,DataServiceDateDifferentHour item,DateTime day, Function function, Function functionAddHour) {
+  void _removeDate()async{
+    Navigator.pop(context);
+    await Future.delayed(Duration(milliseconds: 650));
+    function(day,item);
+  }
+  void _cancelRemove(){
+    Navigator.pop(context);
+  }
+  return Column(
+    children: [
+      Row(
+        crossAxisAlignment: CrossAxisAlignment.center,
+        mainAxisAlignment: MainAxisAlignment.start,
+        children: [
+          Container(alignment:Alignment.centerLeft,width: 4,height: 30,decoration: BoxDecoration(color: CustomColors.blue,borderRadius: BorderRadius.all(Radius.circular(20))),),
+          Expanded(
+            child: Stack(
+              children: [
+                Container(
+                  margin: EdgeInsets.only(top: 5,right: 5),
+                  padding: EdgeInsets.only(left: 10,right: 10,top: 10,bottom: 10),
+                  decoration: BoxDecoration(
+                      borderRadius: BorderRadius.all(Radius.circular(5)),
+                      border: Border.all(color: CustomColors.blue.withOpacity(.6),width: 1),
+                      color: CustomColors.blueLight.withOpacity(.6)
+                  ),
+                  child: Row(
+                    children: [
+                      Expanded(
+                        child: Text(
+                          utils.formatDate(item.date.toString()),
+                          textAlign: TextAlign.center,
+                          maxLines: 1,
+                          style: TextStyle(
+                              fontFamily: Strings.font_book,
+                              fontSize: Dimens.fontSize15,
+                              color: CustomColors.blackText
+                          ),
+                        ),
+                      ),
+                      SizedBox(width: 10),
+                      Container(width: 1,height: 30,color: CustomColors.grayBorder,),
+                      SizedBox(width: 10),
+                      item.hour.trim()!=''||item.hour.trim().isNotEmpty?Expanded(
+                        child: Text(
+                          item.hour,
+                          textAlign: TextAlign.center,
+                          maxLines: 1,
+                          style: TextStyle(
+                              fontFamily: Strings.font_book,
+                              fontSize: Dimens.fontSize15,
+                              color: CustomColors.blackText
+                          ),
+                        ),
+                      ):
+                      Expanded(
+                        child: InkWell(
+                          onTap: (){functionAddHour(item);},
+                          child: Container(
+                            margin: EdgeInsets.only(right: 10,left: 5),
+                            padding: EdgeInsets.only(left: 10,right: 10,top: 6,bottom: 6),
+                            decoration: BoxDecoration(
+                              color: CustomColors.white.withOpacity(.5),
+                              borderRadius: BorderRadius.all(Radius.circular(6)),
+                              border: Border.all(color: CustomColors.blue,width: 1)
+                            ),
+                            child: Text(
+                              Strings.add_hour,
+                              textAlign: TextAlign.center,
+                              maxLines: 1,
+                              style: TextStyle(
+                                  fontFamily: Strings.font_semiBold,
+                                  fontSize: Dimens.fontSize13,
+                                  color: CustomColors.blue
+                              ),
+                            ),
+                          ),
+                        ),
+                      )
+                      ,
+                    ],
+                  ),
+                ),
+                Align(
+                  alignment: Alignment.topRight,
+                  child: InkWell(
+                    onTap: (){
+                      functions.openDialogDelete(context,_cancelRemove,_removeDate);
+                    },
+                    child: Container(
+                      child: Image(
+                        height: 20,width: 20,
+                        fit: BoxFit.fill,
+                        image: AssetImage('assets/images/ic_close_red.png'),
+                      ),
+                    ),
+                  ),
+                )
+              ],
+            ),
+          ),
+        ],
+      ),
+      SizedBox(height: 10,),
+    ],
+  );
+}
+
+/*Item day summary booking*/
+Widget itemDayServiceSummaryBooking(BuildContext context,String date,String hour,DataServiceDateDifferentHour item,DateTime day, Function function) {
+  void _removeDate()async{
+    Navigator.pop(context);
+    await Future.delayed(Duration(milliseconds: 650));
+    function(day,item);
+  }
+  void _cancelRemove(){
+    Navigator.pop(context);
+  }
+  return Column(
+    children: [
+      Row(
+        crossAxisAlignment: CrossAxisAlignment.center,
+        mainAxisAlignment: MainAxisAlignment.start,
+        children: [
+          Container(alignment:Alignment.centerLeft,width: 4,height: 30,decoration: BoxDecoration(color: CustomColors.blue,borderRadius: BorderRadius.all(Radius.circular(20))),),
+          Expanded(
+            child: Stack(
+              children: [
+                Container(
+                  margin: EdgeInsets.only(top: 5,right: 5),
+                  padding: EdgeInsets.only(left: 10,right: 10,top: 10,bottom: 10),
+                  decoration: BoxDecoration(
+                      borderRadius: BorderRadius.all(Radius.circular(5)),
+                      border: Border.all(color: CustomColors.grayBorder,width: 1),
+                      color: CustomColors.white
+                  ),
+                  child: Row(
+                    children: [
+                      Expanded(
+                        child: Text(
+                          date,
+                          textAlign: TextAlign.center,
+                          maxLines: 1,
+                          style: TextStyle(
+                              fontFamily: Strings.font_book,
+                              fontSize: Dimens.fontSize15,
+                              color: CustomColors.blackText
+                          ),
+                        ),
+                      ),
+                      SizedBox(width: 10),
+                      Container(width: 1,height: 30,color: CustomColors.grayBorder,),
+                      SizedBox(width: 10),
+                      Expanded(
+                        child: Text(
+                          hour,
+                          textAlign: TextAlign.center,
+                          maxLines: 1,
+                          style: TextStyle(
+                              fontFamily: Strings.font_book,
+                              fontSize: Dimens.fontSize15,
+                              color: CustomColors.blackText
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                Align(
+                  alignment: Alignment.topRight,
+                  child: InkWell(
+                    onTap: (){
+                      functions.openDialogDelete(context,_cancelRemove,_removeDate);
+                    },
+                    child: Container(
+                      child: Image(
+                        height: 20,width: 20,
+                        fit: BoxFit.fill,
+                        image: AssetImage('assets/images/ic_close_red.png'),
+                      ),
+                    ),
+                  ),
+                )
+              ],
+            ),
+          ),
+        ],
+      ),
+      SizedBox(height: 10,),
+    ],
+  );
+}
+
+/*Item range hour*/
+Widget itemRangeHour(BuildContext context, DataRangeTimeServiceInfoVO item, Function function) {
+  return Column(
+    children: [
+      InkWell(
+        onTap: (){function(item);},
+        child: Container(
+          margin: EdgeInsets.only(top: 5,right: 5),
+          padding: EdgeInsets.only(left: 20,right: 20,top: 10,bottom: 10),
+          decoration: BoxDecoration(
+              borderRadius: BorderRadius.all(Radius.circular(5)),
+              border: Border.all(color: item.select?CustomColors.blue:CustomColors.grayBorder,width: 1),
+              color: item.select?CustomColors.blueLight:CustomColors.white.withOpacity(.6)
+          ),
+          child: Row(
+            children: [
+              Container(
+                padding: EdgeInsets.all(6),
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.all(Radius.circular(10)),
+                  color: item.select?CustomColors.blue.withOpacity(.3):CustomColors.grayBorder
+                ),
+                height: 30, width: 30,
+                child: Image(
+                  height: 22,width: 22,
+                  fit: BoxFit.contain,
+                  image: item.select?AssetImage('assets/images/ic_time_blue.png'):AssetImage('assets/images/ic_time_gray.png'),
+                ),
+              ),
+              SizedBox(width: 15),
+              Expanded(
+                child: Text(
+                  item.open+' - '+item.close,
+                  textAlign: TextAlign.center,
+                  maxLines: 1,
+                  style: TextStyle(
+                      fontFamily: Strings.font_book,
+                      fontSize: Dimens.fontSize16,
+                      color: CustomColors.blackText
+                  ),
+                ),
+              ),
+              SizedBox(width: 15),
+              Image(
+                height: 18,width: 18,
+                fit: BoxFit.fill,
+                image: item.select?AssetImage('assets/images/ic_check_select.png'):AssetImage('assets/images/ic_check_no_select.png'),
+              ),
+            ],
+          ),
+        ),
+      ),
+      SizedBox(height: 10,),
+    ],
+  );
+}
+
+/*Item placeholder range time*/
+Widget itemLoadingRangeTime (BuildContext context) {
+  return Container(
+    margin: EdgeInsets.only(bottom: 20),
+    padding: EdgeInsets.only(top: 10, bottom: 10, left: 15, right: 15),
+    decoration: BoxDecoration(
+      borderRadius: BorderRadius.all(Radius.circular(5)),
+      color: CustomColors.white,
+    ),
+    child: Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Shimmer.fromColors(
+          baseColor: CustomColors.grayBorder,
+          highlightColor: CustomColors.grayBorder.withOpacity(.4),
+          period: Duration(milliseconds:900),
+          child: Container(
+            height: 40,
+            width: 40,
+            decoration: BoxDecoration(
+              shape: BoxShape.circle,
+              color: CustomColors.grayBorder.withOpacity(0.4),
+            ),
+          ),
+        ),
+        SizedBox(width: 10),
+        Expanded(
+          child: Column(
+            children: [
+              Shimmer.fromColors(
+                baseColor: CustomColors.grayBorder,
+                highlightColor: CustomColors.grayBorder.withOpacity(.4),
+                period: Duration(milliseconds:900),
+                child: Container(
+                  height: 40,
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.all(Radius.circular(10)),
+                    color: CustomColors.grayBorder.withOpacity(0.4),
+                  ),
+                ),
+              ),
+            ],
+          ),
+        )
+      ],
+    ),
+  );
+}
+
+/*Item placeholder type services*/
+Widget itemLoadingTypeServices (BuildContext context) {
+  return Container(
+    padding: EdgeInsets.only(top: 10, bottom: 10, left: 15, right: 15),
+    decoration: BoxDecoration(
+      borderRadius: BorderRadius.all(Radius.circular(5)),
+      color: CustomColors.white,
+    ),
+    child: Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Shimmer.fromColors(
+          baseColor: CustomColors.grayBorder,
+          highlightColor: CustomColors.grayBorder.withOpacity(.4),
+          period: Duration(milliseconds:900),
+          child: Container(
+            height: 30,
+            width: 30,
+            decoration: BoxDecoration(
+              shape: BoxShape.circle,
+              color: CustomColors.grayBorder.withOpacity(0.4),
+            ),
+          ),
+        ),
+        SizedBox(width: 10),
+        Expanded(
+          child: Shimmer.fromColors(
+            baseColor: CustomColors.grayBorder,
+            highlightColor: CustomColors.grayBorder.withOpacity(.4),
+            period: Duration(milliseconds:900),
+            child: Container(
+              height: 30,
+              decoration: BoxDecoration(
+                borderRadius: BorderRadius.all(Radius.circular(10)),
+                color: CustomColors.grayBorder.withOpacity(0.4),
+              ),
+            ),
+          ),
+        )
+      ],
+    ),
+  );
+}
+
+/*Container contact custom service*/
+Widget containerCustomService (BuildContext context,String phone,Function function) {
+  return Container(
+    padding: EdgeInsets.only(left: 20,right: 20,top: 15,bottom: 15),
+    decoration: BoxDecoration(
+      color: CustomColors.grayLightBackground,
+      borderRadius: BorderRadius.all(Radius.circular(5))
+    ),
+    child: Column(
+      children: [
+        Text(
+          Strings.custom_service,
+          textAlign: TextAlign.start,
+          style: TextStyle(
+              fontFamily: Strings.font_book,
+              fontSize: Dimens.fontSize16,
+              color: CustomColors.blackText
+          ),
+        ),
+        Divider(color: CustomColors.grayBorder,height: 20,),
+        Container(
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.center,
+            mainAxisAlignment: MainAxisAlignment.start,
+            children: [
+              Image(
+                height: 38,width: 38,
+                fit: BoxFit.cover,
+                image: AssetImage('assets/images/ic_whatsapp.png'),
+              ),
+              SizedBox(width: 15),
+              Container(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      Strings.more_information,
+                      textAlign: TextAlign.start,
+                      style: TextStyle(
+                          fontFamily: Strings.font_bold,
+                          fontSize: Dimens.fontSize19,
+                          color: CustomColors.black
+                      ),
+                    ),
+                    Text(
+                      phone,
+                      textAlign: TextAlign.start,
+                      style: TextStyle(
+                          fontFamily: Strings.font_medium,
+                          fontSize: Dimens.fontSize14,
+                          color: CustomColors.blackText
+                      ),
+                    ),
+                  ],
+                ),
+              )
+            ],
+          ),
+        ),
+        SizedBox(height: 20),
+        Container(
+          margin: EdgeInsets.only(left: 53,right: 25),
+          child: Row(
+            children: [
+              btnCustom(context, function, Strings.write_us, CustomColors.blueDark, CustomColors.blueDark, CustomColors.white, Strings.font_book, Dimens.fontSize14, TextAlign.center, 30, false)
+            ],
+          ),
+        ),
+      ],
+    ),
+  );
+}
+
+/*Item benefits*/
+Widget itemBenefits (BuildContext context, DataBenefitsInfoVO item, Function function) {
+  return Column(
+    children: [
+      InkWell(
+        onTap: (){function(item);},
+        child: Container(
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.center,
+            mainAxisAlignment: MainAxisAlignment.start,
+            children: [
+              Image(
+                height: 20,width: 20,
+                fit: BoxFit.cover,
+                image: item.select?AssetImage('assets/images/ic_star_select.png'):AssetImage('assets/images/ic_star_no_select.png'),
+              ),
+              SizedBox(width: 10),
+              Text(
+                item.name,
+                textAlign: TextAlign.start,
+                style: TextStyle(
+                    fontFamily: Strings.font_book,
+                    fontSize: Dimens.fontSize16,
+                    color: CustomColors.blackText
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+      SizedBox(height: 10)
+    ],
+  );
+}
+
+/*Container values service*/
+Widget containerValuesService (BuildContext context, String discount, String costBasic, String total, Function function) {
+  return Container(
+    decoration: BoxDecoration(
+      borderRadius: BorderRadius.only(topLeft: Radius.circular(12),topRight: Radius.circular(12)),
+      color: CustomColors.blue
+    ),
+    child: Column(
+      children: [
+        SizedBox(height: 20),
+        /*Discount*/
+        Container(
+          padding: EdgeInsets.only(top: 10,bottom: 10,left: 30,right: 30),
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            crossAxisAlignment: CrossAxisAlignment.center,
+            children: [
+              Text(
+                Strings.discount,
+                textAlign: TextAlign.start,
+                style: TextStyle(
+                    fontFamily: Strings.font_bold,
+                    fontSize: Dimens.fontSize16,
+                    color: CustomColors.white
+                ),
+              ),
+              Text(
+                Strings.signe_price+utils.formatMoney(utils.convertDoubleToInt(discount??'0')).trim(),
+                textAlign: TextAlign.end,
+                style: TextStyle(
+                    fontFamily: Strings.font_book,
+                    fontSize: Dimens.fontSize16,
+                    color: CustomColors.white
+                ),
+              ),
+            ],
+          ),
+        ),
+        /*Cost Basic*/
+        Container(
+          padding: EdgeInsets.only(top: 10,bottom: 10,left: 30,right: 30),
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            crossAxisAlignment: CrossAxisAlignment.center,
+            children: [
+              Text(
+                Strings.cost_basic,
+                textAlign: TextAlign.start,
+                style: TextStyle(
+                    fontFamily: Strings.font_bold,
+                    fontSize: Dimens.fontSize16,
+                    color: CustomColors.white
+                ),
+              ),
+              Text(
+                Strings.signe_price+utils.formatMoney(utils.convertDoubleToInt(costBasic??'0')).trim(),
+                textAlign: TextAlign.end,
+                style: TextStyle(
+                    fontFamily: Strings.font_book,
+                    fontSize: Dimens.fontSize16,
+                    color: CustomColors.white
+                ),
+              ),
+            ],
+          ),
+        ),
+        /*Cost Total*/
+        Container(
+          padding: EdgeInsets.only(top: 10,bottom: 10,left: 30,right: 30),
+          color: CustomColors.blueLightLabel,
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            crossAxisAlignment: CrossAxisAlignment.center,
+            children: [
+              Text(
+                Strings.total,
+                textAlign: TextAlign.start,
+                style: TextStyle(
+                    fontFamily: Strings.font_bold,
+                    fontSize: Dimens.fontSize23,
+                    color: CustomColors.white
+                ),
+              ),
+              Text(
+                Strings.signe_price+utils.formatMoney(utils.convertDoubleToInt(total??'0')).trim(),
+                textAlign: TextAlign.end,
+                style: TextStyle(
+                    fontFamily: Strings.font_bold,
+                    fontSize: Dimens.fontSize23,
+                    color: CustomColors.white
+                ),
+              ),
+            ],
+          ),
+        ),
+        SizedBox(height: 20),
+        Container(
+          margin: EdgeInsets.only(left: 30,right: 30),
+          child: Row(
+            children: [
+              Expanded(child: btnCustom(context, function, Strings.continue_tour, CustomColors.blueLightButton, CustomColors.white, CustomColors.white, Strings.font_semiBold, Dimens.fontSize17, TextAlign.center, 20, false))
+            ],
+          ),
+        ),
+        SizedBox(height: 20),
+      ],
+    ),
   );
 }

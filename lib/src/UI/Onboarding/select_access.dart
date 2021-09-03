@@ -1,4 +1,5 @@
 import 'package:animate_do/animate_do.dart';
+import 'package:blurrycontainer/blurrycontainer.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_staggered_animations/flutter_staggered_animations.dart';
@@ -98,10 +99,9 @@ class SelectAccess extends State<SelectAccessPage> {
                   child: Container(
                     height: MediaQuery.of(context).size.height*.60,
                     decoration: BoxDecoration(
-                        color: CustomColors.white.withOpacity(.5),
                         borderRadius: BorderRadius.only(topLeft: Radius.circular(15), topRight: Radius.circular(15))
                     ),
-                    child: SingleChildScrollView(physics:BouncingScrollPhysics(),child: _items()),
+                    child: BlurryContainer(blur: 5,bgColor: CustomColors.white.withOpacity(.5),borderRadius: BorderRadius.only(topLeft: Radius.circular(15), topRight: Radius.circular(15)),child: SingleChildScrollView(physics:BouncingScrollPhysics(),child: _items())),
                   ),
                 ),
               ),
@@ -128,7 +128,7 @@ class SelectAccess extends State<SelectAccessPage> {
             ),
             children: [
             labelText(context, Strings.welcome, Strings.font_bold, Dimens.fontSize23, TextAlign.center, Alignment.center, CustomColors.blueDark),
-            labelText(context, Strings.want_enter, Strings.font_medium, Dimens.fontSize14, TextAlign.center, Alignment.center, CustomColors.blueDark),
+            labelText(context, Strings.want_enter, Strings.font_medium, Dimens.fontSize16, TextAlign.center, Alignment.center, CustomColors.blueDark),
             SizedBox(height: 20),
             Row(
               children: [
@@ -238,6 +238,7 @@ class SelectAccess extends State<SelectAccessPage> {
 
   /*Event for validate email*/
   _eventValidateEmail() async {
+    functions.openLoadingAnimated(context);
     var request = await servicesOnboarding.validateEmail(context, dataAuthGoogle.userEmail, Strings.type_gm, _eventCloseDialog);
     if(request){
       _createRegister();
@@ -259,11 +260,14 @@ class SelectAccess extends State<SelectAccessPage> {
   _eventLogin() async {
     var request = await servicesOnboarding.login(context, dataAuthGoogle.userEmail, '0', Strings.type_gm, _eventCloseDialog,_eventCloseDialog);
     if(request){
+      Navigator.pop(context);
       if(prefs.viewWelcomeHome=="0"){
         functions.openWelcomeHome(context);
       }else{
         functions.openHomeSinceWelcome(context);
       }
+    }else{
+      Navigator.pop(context);
     }
   }
 

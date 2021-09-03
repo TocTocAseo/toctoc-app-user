@@ -1,0 +1,57 @@
+import 'dart:convert';
+
+import 'package:flutter/material.dart';
+import 'package:toc_toc/src/Models/data_duration_services_VO.dart';
+import 'package:toc_toc/src/Models/data_range_time_service_VO.dart';
+import 'package:toc_toc/src/Models/data_services_VO.dart';
+import 'package:toc_toc/src/Utils/preferences_user.dart';
+
+class HelperServicesBookings {
+  final prefs = PreferencesUser();
+
+  /*Services*/
+  Future<DataServicesVO> helperServices(BuildContext context, dynamic response) async{
+    var decodeJSON = jsonDecode(response.body);
+    ResponseServices data = ResponseServices.fromJson(decodeJSON);
+    if(data.code.toString()=="100"){
+      if(data.data.property.isEmpty){
+        return DataServicesVO();
+      }else{
+        return data.data;
+      }
+    }else {
+      return DataServicesVO();
+    }
+  }
+
+  /*Type Services*/
+  Future<DataDurationServicesVO> helperTypeServices(BuildContext context, dynamic response) async{
+    var decodeJSON = jsonDecode(response.body);
+    ResponseDurationServices data = ResponseDurationServices.fromJson(decodeJSON);
+    if(data.code.toString()=="100"){
+      if(data.data.typeservice.isEmpty){
+        return DataDurationServicesVO();
+      }else{
+        return data.data;
+      }
+    }else {
+      return DataDurationServicesVO();
+    }
+  }
+
+  /*Ranges time*/
+  Future<DataRangeTimeServiceVO> helperRangesTime(BuildContext context, dynamic response) async{
+    var decodeJSON = jsonDecode(response.body);
+    ResponseRangeTimeService data = ResponseRangeTimeService.fromJson(decodeJSON);
+    if(data.code.toString()=="100"){
+      if(data.data.hours.isEmpty){
+        return DataRangeTimeServiceVO();
+      }else{
+        return data.data;
+      }
+    }else {
+      return DataRangeTimeServiceVO();
+    }
+  }
+
+}

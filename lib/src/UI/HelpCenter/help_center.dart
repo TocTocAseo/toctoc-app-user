@@ -77,7 +77,7 @@ class HelpCenter extends State<HelpCenterPage>{
             Container(
               height: MediaQuery.of(context).size.height,
               width: MediaQuery.of(context).size.width,
-              color: CustomColors.grayLightBackground,
+              color: CustomColors.white,
             ),
             /*Body form*/
             Container(

@@ -324,7 +324,7 @@ Widget textFieldPasswordOnboarding (BuildContext context, Widget textField, bool
               child: Image(
                 width: 25, height: 25,
                 fit: BoxFit.cover,
-                image: AssetImage(viewPwd?'assets/images/ic_eye.png':'assets/images/ic_not_eye.png'),
+                image: AssetImage(!viewPwd?'assets/images/ic_eye.png':'assets/images/ic_not_eye.png'),
               ),
             ),
           ],

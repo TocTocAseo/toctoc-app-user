@@ -73,12 +73,12 @@ class _MenuDrawerPage extends State<MenuDrawer> {
               child: Column(
                 children: [
                   bodyOptions(context),
-                  divider(10),
+                  divider(20),
                   bodyHelp(context)
                 ],
               ),
             )),
-            divider(10),
+            divider(20),
             footer(context)
           ],
         ),
@@ -100,7 +100,7 @@ class _MenuDrawerPage extends State<MenuDrawer> {
             child: Image(
               image: AssetImage('assets/images/img_logo_toctoc.png'),
               fit: BoxFit.fill,
-              height: 35, width: 120,
+              height: 38, width: 150,
             ),
           ),
           SizedBox(height: 15),

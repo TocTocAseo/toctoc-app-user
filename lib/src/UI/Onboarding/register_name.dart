@@ -127,30 +127,33 @@ class RegisterName extends State<RegisterNamePage> with TickerProviderStateMixin
           ZoomIn(
             duration: Duration(milliseconds: 400),
             delay: Duration(milliseconds: 350),
-            child: ClipRRect(
-              borderRadius: BorderRadius.all(Radius.circular(50)),
-              child: Stack(
-                children: [
-                  Image(
-                    height: 100,
-                    width: 100,
-                    fit: BoxFit.cover,
-                    image: AssetImage('assets/images/ic_photo_user.png'),
-                  ),
-                  FadeInImage(
+            child: InkWell(
+              onTap: (){_takePhoto();},
+              child: ClipRRect(
+                borderRadius: BorderRadius.all(Radius.circular(50)),
+                child: Stack(
+                  children: [
+                    Image(
                       height: 100,
                       width: 100,
                       fit: BoxFit.cover,
-                      placeholder: AssetImage(''),
-                      image: provider.imageUser!=null?
-                      FileImage(provider.imageUser):AssetImage('')
-                  )
-                ],
+                      image: AssetImage('assets/images/ic_photo_user.png'),
+                    ),
+                    FadeInImage(
+                        height: 100,
+                        width: 100,
+                        fit: BoxFit.cover,
+                        placeholder: AssetImage(''),
+                        image: provider.imageUser!=null?
+                        FileImage(provider.imageUser):AssetImage('')
+                    )
+                  ],
+                ),
               ),
             ),
           ),
           SizedBox(height: 10),
-          labelTextOnTapUnderLine(context, Strings.upload_photo, Strings.font_book, Dimens.fontSize14, TextAlign.center, Alignment.bottomCenter, CustomColors.blue, _takePhoto)
+          labelTextOnTapUnderLine(context, Strings.upload_photo, Strings.font_book, Dimens.fontSize16, TextAlign.center, Alignment.bottomCenter, CustomColors.blue, _takePhoto)
         ],
       ),
     );

@@ -1,16 +1,48 @@
 import 'package:flutter/material.dart';
 import 'package:table_calendar/table_calendar.dart';
+import 'package:toc_toc/src/Models/data_benefits_VO.dart';
+import 'package:toc_toc/src/Models/data_duration_services_VO.dart';
 import 'package:toc_toc/src/Models/data_events_calendar.dart';
+import 'package:toc_toc/src/Models/data_range_time_service_VO.dart';
+import 'package:toc_toc/src/Models/data_service_date_different_hour.dart';
+import 'package:toc_toc/src/Models/data_value_service_VO.dart';
 
 class ProviderBookings with ChangeNotifier{
 
-  bool _loadingView = true;
-  int _hoursService = 0;
+  int _page = 0;
+  int _totalPage = 0;
   bool _selectSameHour = false;
   CalendarController _calendarController = CalendarController();
-  String _rangeTimeSelect;
-  List<String> _rangeTimes = List<String>();
   Map<DateTime, List<Event>> _selectedDays;
+  List<DateTime> _daysService = List<DateTime>();
+  List<DataDurationServicesInfoVO> _typesService = List<DataDurationServicesInfoVO>();
+  DataDurationServicesInfoVO _typesServiceSelect;
+  List<DataServiceDateDifferentHour> _daysServiceDifferentHour = List<DataServiceDateDifferentHour>();
+  DataServiceDateDifferentHour _dayServiceDifferentHourSelect;
+  List<DataRangeTimeServiceInfoVO> _rangesServices = List<DataRangeTimeServiceInfoVO>();
+  DataRangeTimeServiceInfoVO _rangeServiceSelect;
+  List<DataBenefitsInfoVO> _benefits = List<DataBenefitsInfoVO>();
+  DataBenefitsInfoVO _benefitSelect;
+  DataValueServiceVO _valueService;
+  bool _loadingView = true;
+  bool _viewEmpty = false;
+
+  get page {
+    return _page;
+  }
+  set page(int page) {
+    this._page = page;
+    notifyListeners();
+  }
+
+  get totalPage {
+    return _totalPage;
+  }
+  set totalPage(int totalPage) {
+    this._totalPage = totalPage;
+    notifyListeners();
+  }
+
   get loadingView {
     return _loadingView;
   }
@@ -19,11 +51,11 @@ class ProviderBookings with ChangeNotifier{
     notifyListeners();
   }
 
-  get hoursService {
-    return _hoursService;
+  get viewEmpty {
+    return _viewEmpty;
   }
-  set hoursService(int hoursService) {
-    this._hoursService = hoursService;
+  set viewEmpty(bool viewEmpty) {
+    this._viewEmpty = viewEmpty;
     notifyListeners();
   }
 
@@ -48,19 +80,28 @@ class ProviderBookings with ChangeNotifier{
     notifyListeners();
   }
 
-  get rangeTimeSelect {
-    return _rangeTimeSelect;
+  get rangeServiceSelect {
+    return _rangeServiceSelect;
   }
-  set rangeTimeSelect(String rangeTimeSelect) {
-    this._rangeTimeSelect = rangeTimeSelect;
+  set rangeServiceSelect(DataRangeTimeServiceInfoVO rangeServiceSelect) {
+    this._rangeServiceSelect = rangeServiceSelect;
     notifyListeners();
   }
 
-  List<String> get rangeTimes {
-    return _rangeTimes;
+  List<DateTime> get daysService {
+    return _daysService;
   }
-  set rangeTimes(List<String> rangeTimes) {
-    this._rangeTimes = rangeTimes;
+  set daysService(List<DateTime> daysService) {
+    this._daysService = daysService;
+    notifyListeners();
+  }
+
+  set addDayService(DateTime dayService) {
+    this._daysService.add(dayService);
+    notifyListeners();
+  }
+  set removeDayService(DateTime daySelect) {
+    this._daysService.remove(daySelect);
     notifyListeners();
   }
 
@@ -78,6 +119,102 @@ class ProviderBookings with ChangeNotifier{
   }
   set removeSelectedDays(DateTime daySelect) {
     this._selectedDays.remove(daySelect);
+    notifyListeners();
+  }
+
+  List<DataRangeTimeServiceInfoVO> get rangesServices {
+    return _rangesServices;
+  }
+  set rangesServices(List<DataRangeTimeServiceInfoVO> rangesServices) {
+    this._rangesServices=rangesServices;
+    notifyListeners();
+  }
+
+  set addRangeService(DataRangeTimeServiceInfoVO rangeService) {
+    this._rangesServices.add(rangeService);
+    notifyListeners();
+  }
+
+  List<DataServiceDateDifferentHour> get daysServiceDifferentHour {
+    return _daysServiceDifferentHour;
+  }
+  set daysServiceDifferentHour(List<DataServiceDateDifferentHour> daysServiceDifferentHour) {
+    this._daysServiceDifferentHour = daysServiceDifferentHour;
+    notifyListeners();
+  }
+
+  set addDayServiceDifferentHour(DataServiceDateDifferentHour dayService) {
+    this._daysServiceDifferentHour.add(dayService);
+    notifyListeners();
+  }
+
+  set updateHourDayServiceDifferentHour(DataServiceDateDifferentHour dayService) {
+    int pos = _daysServiceDifferentHour.indexOf(dayService);
+    this._daysServiceDifferentHour[pos].hour = dayService.hour;
+    //this._daysServiceDifferentHour.add(dayService);
+    notifyListeners();
+  }
+
+  set removeDayServiceDifferentHour(DataServiceDateDifferentHour dayService) {
+    this._daysServiceDifferentHour.remove(dayService);
+    notifyListeners();
+  }
+
+  get dayServiceDifferentHourSelect {
+    return _dayServiceDifferentHourSelect;
+  }
+  set dayServiceDifferentHourSelect(DataServiceDateDifferentHour dayServiceDifferentHourSelect) {
+    this._dayServiceDifferentHourSelect = dayServiceDifferentHourSelect;
+    notifyListeners();
+  }
+
+  List<DataDurationServicesInfoVO> get typesService {
+    return _typesService;
+  }
+  set typesService(List<DataDurationServicesInfoVO> typesService) {
+    this._typesService=typesService;
+    notifyListeners();
+  }
+
+  set addTypeService(DataDurationServicesInfoVO typeService) {
+    this._typesService.add(typeService);
+    notifyListeners();
+  }
+
+  get typesServiceSelect {
+    return _typesServiceSelect;
+  }
+  set typesServiceSelect(DataDurationServicesInfoVO typesServiceSelect) {
+    this._typesServiceSelect = typesServiceSelect;
+    notifyListeners();
+  }
+
+  List<DataBenefitsInfoVO> get benefits {
+    return _benefits;
+  }
+  set benefits(List<DataBenefitsInfoVO> benefits) {
+    this._benefits=benefits;
+    notifyListeners();
+  }
+
+  set addBenefit(DataBenefitsInfoVO benefit) {
+    this._benefits.add(benefit);
+    notifyListeners();
+  }
+
+  get benefitSelect {
+    return _benefitSelect;
+  }
+  set benefitSelect(DataBenefitsInfoVO benefitSelect) {
+    this._benefitSelect = benefitSelect;
+    notifyListeners();
+  }
+
+  get valueService {
+    return _valueService;
+  }
+  set valueService(DataValueServiceVO valueService) {
+    this._valueService = valueService;
     notifyListeners();
   }
 

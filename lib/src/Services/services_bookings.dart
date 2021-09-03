@@ -1,0 +1,74 @@
+import 'dart:convert';
+import 'dart:io';
+
+import 'package:flutter/material.dart';
+import 'package:toc_toc/src/Models/data_duration_services_VO.dart';
+import 'package:toc_toc/src/Models/data_range_time_service_VO.dart';
+import 'package:toc_toc/src/Models/data_services_VO.dart';
+import 'package:toc_toc/src/Services/helper_services_bookings.dart';
+import 'package:toc_toc/src/Utils/api_constants.dart';
+import 'package:toc_toc/src/Utils/functions.dart';
+import 'package:toc_toc/src/Utils/preferences_user.dart';
+import 'package:http/http.dart' as http;
+
+class ServicesBookings {
+
+  final prefs = PreferencesUser();
+  HelperServicesBookings helperProviderBookings = HelperServicesBookings();
+
+  /*Services*/
+  Future<DataServicesVO> services(BuildContext context, int limit, int offset, Function function) async {
+    Map jsonData = {
+      "limit" : limit,
+      "offset" : offset,
+      "filter" : ""
+    };
+    var body = jsonEncode(jsonData);
+    try {
+      var response = await http.post(ApiConstants.apiServices,
+          headers: apiConstants.getHeaderAccessToken(prefs.accessToken.toString()), body: body).timeout(const Duration(seconds: ApiConstants.timeOut)).catchError((value){
+        functions.timeOut(context, true, function);
+      });
+      return helperProviderBookings.helperServices(context, response);
+    } on SocketException catch (_) {
+      return DataServicesVO();
+    }
+  }
+
+  /*Type Services*/
+  Future<DataDurationServicesVO> typeServices(BuildContext context, int limit, int offset, int idService, Function function) async {
+    Map jsonData = {
+      "limit" : limit,
+      "offset" : offset,
+      "property" : idService
+    };
+    var body = jsonEncode(jsonData);
+    try {
+      var response = await http.post(ApiConstants.apiTypeServices,
+          headers: apiConstants.getHeaderAccessToken(prefs.accessToken.toString()), body: body).timeout(const Duration(seconds: ApiConstants.timeOut)).catchError((value){
+        functions.timeOut(context, true, function);
+      });
+      return helperProviderBookings.helperTypeServices(context, response);
+    } on SocketException catch (_) {
+      return DataDurationServicesVO();
+    }
+  }
+
+  /*Ranges time*/
+  Future<DataRangeTimeServiceVO> rangeTime(BuildContext context, String id, Function function) async {
+    Map jsonData = {
+      "id" : id
+    };
+    var body = jsonEncode(jsonData);
+    try {
+      var response = await http.post(ApiConstants.apiRangesTime,
+          headers: apiConstants.getHeaderAccessToken(prefs.accessToken.toString()), body: body).timeout(const Duration(seconds: ApiConstants.timeOut)).catchError((value){
+        functions.timeOut(context, true, function);
+      });
+      return helperProviderBookings.helperRangesTime(context, response);
+    } on SocketException catch (_) {
+      return DataRangeTimeServiceVO();
+    }
+  }
+
+}

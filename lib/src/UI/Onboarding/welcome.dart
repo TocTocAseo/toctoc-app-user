@@ -85,12 +85,12 @@ class Welcome extends State<WelcomePage> with SingleTickerProviderStateMixin{
                   margin: EdgeInsets.only(left: 25, right: 25, top: 30, bottom: 30),
                   decoration: BoxDecoration(
                     borderRadius: provider.animWelcome?BorderRadius.all(Radius.circular(200)):BorderRadius.all(Radius.circular(12)),
-                    color: CustomColors.transparent,
+                    color: CustomColors.white.withOpacity(.9),
                     //shape: provider.animWelcome?BoxShape.circle:BoxShape.rectangle,
-                    image: DecorationImage(
+                    /*image: DecorationImage(
                       fit: BoxFit.cover,
                       image: AssetImage('assets/images/img_background_flurry.png')
-                    )
+                    )*/
                   ),
                   child: !provider.animWelcome?Column(
                     mainAxisSize: MainAxisSize.min,
@@ -106,7 +106,7 @@ class Welcome extends State<WelcomePage> with SingleTickerProviderStateMixin{
                         ),
                       ),
                       children: [
-                        labelText(context, Strings.welcome, Strings.font_semiBold, Dimens.fontSize23, TextAlign.center, Alignment.topCenter, CustomColors.blueText),
+                        labelText(context, Strings.message_welcome, Strings.font_semiBold, Dimens.fontSize23, TextAlign.center, Alignment.topCenter, CustomColors.blueText),
                         labelText(context, provider.nameUser.toString(), Strings.font_semiBold, Dimens.fontSize23, TextAlign.center, Alignment.topCenter, CustomColors.blackText),
                         SizedBox(height: 25),
                         labelText(context, Strings.msg_verification_user, Strings.font_medium, Dimens.fontSize17, TextAlign.center, Alignment.topCenter, CustomColors.blackText),

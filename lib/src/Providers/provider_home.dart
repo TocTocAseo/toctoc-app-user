@@ -1,9 +1,16 @@
 import 'package:flutter/material.dart';
+import 'package:toc_toc/src/Models/data_services_VO.dart';
 
 class ProviderHome with ChangeNotifier{
 
   bool _loadingBtn = false;
   bool _viewMsgTutorialHome = true;
+  int _page = 0;
+  int _totalPage = 0;
+  List<DataServicesInfoVO> _services = List<DataServicesInfoVO>();
+  DataServicesInfoVO _serviceSelect;
+  bool _loadingView = true;
+  bool _viewEmpty = false;
 
   get loadingBtn {
     return _loadingBtn;
@@ -18,6 +25,59 @@ class ProviderHome with ChangeNotifier{
   }
   set viewMsgTutorialHome(bool viewMsgTutorialHome) {
     this._viewMsgTutorialHome = viewMsgTutorialHome;
+    notifyListeners();
+  }
+
+  get page {
+    return _page;
+  }
+  set page(int page) {
+    this._page = page;
+    notifyListeners();
+  }
+
+  get totalPage {
+    return _totalPage;
+  }
+  set totalPage(int totalPage) {
+    this._totalPage = totalPage;
+    notifyListeners();
+  }
+
+  List<DataServicesInfoVO> get services {
+    return _services;
+  }
+  set services(List<DataServicesInfoVO> services) {
+    this._services=services;
+    notifyListeners();
+  }
+
+  set addService(DataServicesInfoVO service) {
+    this._services.add(service);
+    notifyListeners();
+  }
+
+  get serviceSelect {
+    return _serviceSelect;
+  }
+  set serviceSelect(DataServicesInfoVO serviceSelect) {
+    this._serviceSelect = serviceSelect;
+    notifyListeners();
+  }
+
+  get loadingView {
+    return _loadingView;
+  }
+  set loadingView(bool loadingView) {
+    this._loadingView = loadingView;
+    notifyListeners();
+  }
+
+  get viewEmpty {
+    return _viewEmpty;
+  }
+  set viewEmpty(bool viewEmpty) {
+    this._viewEmpty = viewEmpty;
     notifyListeners();
   }
 

@@ -24,6 +24,8 @@ class Strings {
   static const String exit_app =                  'Presiona nuevamente para salir.';
   static const String accept =                    'Aceptar';
   static const String cancel =                    'Cancelar';
+  static const String no =                        'No';
+  static const String yes =                       'Si';
   static const String error_generic =             'Hubo un error.';
   static const String no_internet =               'Algo salió mal, revisa tu conexión a internet.';
   static const String error_internet =            'No hay conexión a internet. Por favor conectate a una red wifi o móvil.';
@@ -38,7 +40,7 @@ class Strings {
   static const String empty_pwd_new =             'Por favor escribe tu nueva contraseña.';
   static const String empty_pwd_repeat =          'Por favor escribe nuevamente tu contraseña.';
   static const String min_length_pwd =            'Tu contraseña debe tener 6 o más caracteres.';
-  static const String pwd_invalid =               'Tu contraseña debe contener una letra mayúscula, un número, un caracter especial y 8 caracteres como mínimo.';
+  static const String pwd_invalid =               'Tu contraseña debe contener una letra mayúscula, una letra minúscula, un número, un caracter especial y 8 caracteres como mínimo.';
   static const String incorrect_pwd =             'Por favor verifica que sean iguales las contraseñas.';
   static const String empty_name =                'Por favor escribe tu nombre y apellido.';
   static const String empty_phone =               'Por favor escribe tu número de celular.';
@@ -48,6 +50,8 @@ class Strings {
   static const String hours_no_select =           'Selecciona de cuántas horas deseas tu servicio.';
   static const String no_select_days_service =    'Selecciona al menos un día para tu servicio.';
   static const String no_select_range_time =      'Selecciona el rango de tiempo para tu servicio.';
+  static const String no_select_all_range_time =  'Selecciona todos los rangos de tiempo para tu servicio.';
+  static const String signe_price =               '\u{0024}';
 
   /*Onboarding*/
   static const String title_tour_1 =              '¡Bienvenido!';
@@ -140,6 +144,22 @@ class Strings {
   static const String hour_want_service =         'Hora en la cual deseas que inicie el servicio';
   static const String select_range =              'Seleccionar hora';
   static const String days_services =             'Los días de tus servicios son:';
+  static const String delete_date =               '¿Desea eliminar está fecha?';
+  static const String add_hour =                  'Agregar hora';
+  static const String date_service =              'Fecha de tu servicio';
+  static const String duration_your_service =     'Duración de tu servicio';
+  static const String how_hours_service =         '¿De cuántas horas deseas tu servicio?';
+  static const String services_empty_msg =        'No tienes ningun servicio disponible';
+  static const String date_your_service =         'Fecha de tu servicio';
+  static const String custom_service =            '¿Quieres personalizar algo en los horarios de tus servicios?';
+  static const String more_information =          'Más Información';
+  static const String write_us =                  'Escríbenos';
+  static const String extra_benefits =            '¡Beneficios extra!';
+  static const String select_extra_benefits =     'Selecciona un (1) beneficio';
+  static const String discount =                  'Descuento';
+  static const String cost_basic =                'Costo básico';
+  static const String total =                     'Descuento';
+  static const String brilliant =                 '¡Genial!';
 
   /*Profile*/
   static const String update_data =               'Actualiza tus datos';

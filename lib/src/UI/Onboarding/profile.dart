@@ -152,7 +152,7 @@ class Profile extends State<ProfilePage>{
             delay: Duration(milliseconds: 800),
             duration: Duration(milliseconds: 500),
             child: Container(
-              height: 70, width: 70,
+              height: 80, width: 80,
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
                 color: CustomColors.grayBorder
@@ -163,8 +163,8 @@ class Profile extends State<ProfilePage>{
           Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              FadeInRight(delay: Duration(milliseconds: 850), duration: Duration(milliseconds: 450),child: labelText(context, Strings.my_profile, Strings.font_bold, Dimens.fontSize17, TextAlign.start, Alignment.centerLeft, CustomColors.white)),
-              FadeInRight(delay: Duration(milliseconds: 900), duration: Duration(milliseconds: 450),child: labelText(context, Strings.update_data, Strings.font_book, Dimens.fontSize15, TextAlign.start, Alignment.centerLeft, CustomColors.white)),
+              FadeInRight(delay: Duration(milliseconds: 850), duration: Duration(milliseconds: 450),child: labelText(context, Strings.my_profile, Strings.font_bold, Dimens.fontSize19, TextAlign.start, Alignment.centerLeft, CustomColors.white)),
+              FadeInRight(delay: Duration(milliseconds: 900), duration: Duration(milliseconds: 450),child: labelText(context, Strings.update_data, Strings.font_book, Dimens.fontSize17, TextAlign.start, Alignment.centerLeft, CustomColors.white)),
             ],
           )
         ],
@@ -200,16 +200,19 @@ class Profile extends State<ProfilePage>{
                 children: [
                   /*FullName*/
                   labelText(context, Strings.name_lastname, Strings.font_semiBold, Dimens.fontSize16, TextAlign.start, Alignment.centerLeft, CustomColors.black),
+                  SizedBox(height: 5),
                   textFieldWithoutIcon(context, CustomColors.white, CustomColors.grayBorder, textFieldFullName(context)),
                   SizedBox(height: 10),
                   /*Email*/
                   labelText(context, Strings.email, Strings.font_semiBold, Dimens.fontSize16, TextAlign.start, Alignment.centerLeft, CustomColors.black),
+                  SizedBox(height: 5),
                   textFieldWithoutIcon(context, CustomColors.white, CustomColors.grayBorder, textFieldEmail(context)),
                   SizedBox(height: 10),
                   /*Phone*/
                   labelText(context, Strings.number_phone, Strings.font_semiBold, Dimens.fontSize16, TextAlign.start, Alignment.centerLeft, CustomColors.black),
+                  SizedBox(height: 5),
                   textFieldWithoutIcon(context, CustomColors.white, CustomColors.grayBorder, textFieldPhone(context)),
-                  SizedBox(height: 25),
+                  SizedBox(height: 40),
                   Row(
                     children: [
                       Expanded(child: btnCustom(context, _changePassword, Strings.change_password, CustomColors.blue, CustomColors.blue, CustomColors.white, Strings.font_book, Dimens.fontSize19, TextAlign.center, 20, false)),

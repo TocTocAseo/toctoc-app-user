@@ -1,5 +1,6 @@
 import 'package:another_flushbar/flushbar.dart';
 import 'package:flutter/material.dart';
+import 'package:toc_toc/src/Models/data_service_date_different_hour.dart';
 import 'package:toc_toc/src/UI/Widgets/dialog_default.dart';
 import 'package:toc_toc/src/Utils/colors.dart';
 import 'package:toc_toc/src/Utils/functions.dart';
@@ -163,6 +164,21 @@ class Validators {
     if(!rangeTimeSelect){
       if(functions.flushStatus==FlushbarStatus.DISMISSED){functions.openSnackBarInfo(context, Strings.no_select_range_time, CustomColors.red, 'ic_sad.png');}
     } else {
+      function();
+    }
+  }
+
+  /*Create service different hour*/
+  createServiceHouseDifferentHour(BuildContext context, List<DataServiceDateDifferentHour> items, Function function) {
+    bool continueService=true;
+    for(var item in items){
+      if(item.hour==""){
+        continueService = false;
+      }
+    }
+    if(!continueService){
+      if(functions.flushStatus==FlushbarStatus.DISMISSED){functions.openSnackBarInfo(context, Strings.no_select_all_range_time, CustomColors.red, 'ic_sad.png');}
+    }else{
       function();
     }
   }

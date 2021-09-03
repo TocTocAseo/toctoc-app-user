@@ -89,12 +89,15 @@ class CodeVerificationPwd extends State<CodeVerificationPwdPage> {
           children: [
             labelText(context, Strings.recovery_pwd, Strings.font_semiBold, Dimens.fontSize23, TextAlign.center, Alignment.center, CustomColors.white),
             SizedBox(height: 15),
-            labelText(context, Strings.message_code_email, Strings.font_medium, Dimens.fontSize14, TextAlign.center, Alignment.center, CustomColors.white),
+            Padding(
+              padding: const EdgeInsets.only(left: 15, right: 15),
+              child: labelText(context, Strings.message_code_email, Strings.font_medium, Dimens.fontSize16, TextAlign.center, Alignment.center, CustomColors.white),
+            ),
             SizedBox(height: 35),
             Padding(padding: const EdgeInsets.only(left: 10, right: 10),child: textFieldCode(context)),
             SizedBox(height: 35),
             Padding(
-              padding: const EdgeInsets.only(left: 10, right: 10),
+              padding: const EdgeInsets.only(left: 15, right: 15),
               child: Row(
                 children: [
                   Expanded(child: btnCustom(context, _sendCodeVerification, Strings.verify, CustomColors.blueDark, CustomColors.blueDark, CustomColors.white, Strings.font_semiBold, Dimens.fontSize19, TextAlign.center, 20, provider.loadingBtn)),

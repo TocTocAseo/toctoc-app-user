@@ -12,6 +12,7 @@ import 'package:toc_toc/src/Utils/functions.dart';
 import 'package:toc_toc/src/Utils/preferences_user.dart';
 import 'package:toc_toc/src/Utils/strings.dart';
 import 'package:toc_toc/src/Utils/validators.dart';
+import 'package:blurrycontainer/blurrycontainer.dart';
 
 class LoginPage extends StatefulWidget {
   Login createState() => Login();
@@ -85,10 +86,9 @@ class Login extends State<LoginPage> {
                   child: Container(
                     height: MediaQuery.of(context).size.height*.60,
                     decoration: BoxDecoration(
-                        color: CustomColors.white.withOpacity(.5),
                         borderRadius: BorderRadius.only(topLeft: Radius.circular(15), topRight: Radius.circular(15))
                     ),
-                    child: SingleChildScrollView(physics:BouncingScrollPhysics(),child: _items()),
+                    child: BlurryContainer(blur: 5,bgColor: CustomColors.white.withOpacity(.5),borderRadius: BorderRadius.only(topLeft: Radius.circular(15), topRight: Radius.circular(15)),child: SingleChildScrollView(physics:BouncingScrollPhysics(),child: _items())),
                   ),
                 ),
               ),
@@ -119,9 +119,9 @@ class Login extends State<LoginPage> {
               labelText(context, Strings.welcome, Strings.font_bold, Dimens.fontSize23, TextAlign.center, Alignment.center, CustomColors.blueDark),
               labelText(context, Strings.please_email, Strings.font_medium, Dimens.fontSize14, TextAlign.center, Alignment.center, CustomColors.blueDark),
               SizedBox(height: 20),
-              Padding(padding: const EdgeInsets.only(left: 20, right: 20),child: textField(context, CustomColors.white.withOpacity(.6), CustomColors.white, 'assets/images/ic_email.png', textFieldEmail(context))),
+              Padding(padding: const EdgeInsets.only(left: 20, right: 20),child: textField(context, CustomColors.white.withOpacity(.4), CustomColors.white, 'assets/images/ic_email.png', textFieldEmail(context))),
               SizedBox(height: 10),
-              Padding(padding: const EdgeInsets.only(left: 20, right: 20),child: textFieldPwd(context, CustomColors.white.withOpacity(.6), CustomColors.white, CustomColors.blue, 'assets/images/ic_pwd.png', provider.viewPwd, textFieldPassword(context), _showPwd)),
+              Padding(padding: const EdgeInsets.only(left: 20, right: 20),child: textFieldPwd(context, CustomColors.white.withOpacity(.4), CustomColors.white, CustomColors.blue, 'assets/images/ic_pwd.png', provider.viewPwd, textFieldPassword(context), _showPwd)),
               SizedBox(height: 10),
               Padding(padding: const EdgeInsets.only(left: 20, right: 20),child: labelTextOnTap(context, Strings.remember_pwd, Strings.font_medium, Dimens.fontSize15, TextAlign.end, Alignment.centerRight, CustomColors.blueDark, _openRememberPwd)),
               SizedBox(height: 20),

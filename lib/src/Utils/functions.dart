@@ -2,8 +2,12 @@ import 'package:another_flushbar/flushbar.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_page_transition/flutter_page_transition.dart';
 import 'package:flutter_styled_toast/flutter_styled_toast.dart';
+import 'package:toc_toc/src/UI/Bookings/Widgets/dialog_delete.dart';
 import 'package:toc_toc/src/UI/Bookings/booking_home.dart';
+import 'package:toc_toc/src/UI/Bookings/booking_home_different_hour.dart';
 import 'package:toc_toc/src/UI/Bookings/booking_home_same_hour.dart';
+import 'package:toc_toc/src/UI/Bookings/booking_home_select_hour_day.dart';
+import 'package:toc_toc/src/UI/Bookings/booking_home_summary.dart';
 import 'package:toc_toc/src/UI/HelpCenter/help_center.dart';
 import 'package:toc_toc/src/UI/HelpCenter/help_center_detail.dart';
 import 'package:toc_toc/src/UI/Home/home.dart';
@@ -28,6 +32,7 @@ import 'package:toc_toc/src/UI/Onboarding/welcome.dart';
 import 'package:toc_toc/src/UI/Widgets/dialog_logout.dart';
 import 'package:toc_toc/src/UI/Widgets/dialog_time_out.dart';
 import 'package:toc_toc/src/UI/Widgets/loading.dart';
+import 'package:toc_toc/src/UI/Widgets/loading_animated.dart';
 import 'package:toc_toc/src/Utils/colors.dart';
 import 'package:toc_toc/src/Utils/dimens.dart';
 import 'package:toc_toc/src/Utils/singleton.dart';
@@ -51,6 +56,14 @@ class Functions {
         opaque: false,
         pageBuilder: (BuildContext context, _, __) =>
             Loading()));
+  }
+
+  /*View loading Animated*/
+  openLoadingAnimated(BuildContext context) {
+    Navigator.of(context).push(PageRouteBuilder(
+        opaque: false,
+        pageBuilder: (BuildContext context, _, __) =>
+            LoadingAnimated()));
   }
 
   Flushbar flush;
@@ -266,6 +279,29 @@ class Functions {
   openBookingHomeSameHour(BuildContext context) {
     Navigator.of(context).push(PageTransition(type: PageTransitionType.slideInUp,
         curve: Curves.decelerate, duration: Duration(milliseconds: 500), child: BookingHomeSameHourPage()));
+  }
+
+  /*View Booking Home Different Hour*/
+  openBookingHomeDifferentHour(BuildContext context) {
+    Navigator.of(context).push(PageTransition(type: PageTransitionType.slideInUp,
+        curve: Curves.decelerate, duration: Duration(milliseconds: 500), child: BookingHomeDifferentHourPage()));
+  }
+
+  /*View Booking Home Select Hour of Service Day*/
+  openBookingHomeSelectHourServiceDay(BuildContext context) {
+    Navigator.of(context).push(PageTransition(type: PageTransitionType.slideInUp,
+        curve: Curves.decelerate, duration: Duration(milliseconds: 500), child: BookingHomeSelectHourDayPage()));
+  }
+
+  /*View Booking Home Summary*/
+  openBookingHomeSummary(BuildContext context) {
+    Navigator.of(context).pushReplacement(PageTransition(type: PageTransitionType.slideInUp,
+        curve: Curves.decelerate, duration: Duration(milliseconds: 500), child: BookingHomeSummaryPage()));
+  }
+
+  /*View dialog delete date*/
+  openDialogDelete(BuildContext context,Function functionLeft,Function functionRight) {
+    dialogDelete(context, Strings.delete_date, Strings.no, Strings.yes,functionLeft,functionRight);
   }
 
   /*View Profile*/

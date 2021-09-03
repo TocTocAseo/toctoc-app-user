@@ -3,16 +3,18 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_staggered_animations/flutter_staggered_animations.dart';
 import 'package:provider/provider.dart';
+import 'package:toc_toc/src/Models/data_service_date_different_hour.dart';
 import 'package:toc_toc/src/Providers/provider_bookings.dart';
 import 'package:toc_toc/src/UI/Bookings/Widgets/widgets_bookings.dart';
 import 'package:toc_toc/src/UI/Onboarding/Widgets/widgets_onboarding.dart';
-import 'package:toc_toc/src/UI/Widgets/menu_drawer.dart';
 import 'package:toc_toc/src/UI/Widgets/snack_bar_internet.dart';
 import 'package:toc_toc/src/UI/Widgets/widgets_custom.dart';
 import 'package:toc_toc/src/Utils/colors.dart';
 import 'package:toc_toc/src/Utils/dimens.dart';
+import 'package:toc_toc/src/Utils/functions.dart';
 import 'package:toc_toc/src/Utils/preferences_user.dart';
 import 'package:toc_toc/src/Utils/strings.dart';
+import 'package:toc_toc/src/Utils/utils.dart';
 
 class BookingHomeSameHourPage extends StatefulWidget {
   BookingHomeSameHour createState() => BookingHomeSameHour();
@@ -26,6 +28,10 @@ class BookingHomeSameHour extends State<BookingHomeSameHourPage>{
   void initState() {
     provider = Provider.of<ProviderBookings>(this.context,listen: false);
     WidgetsBinding.instance.addPostFrameCallback((_) {
+      provider.daysService = List<DateTime>();
+      provider.selectedDays.entries.map((e) => provider.addDayService=e.key).toList();
+      provider.daysService.sort((dayA, dayB) => dayA.compareTo(dayB));
+      _initDays();
     });
     super.initState();
   }
@@ -40,11 +46,6 @@ class BookingHomeSameHour extends State<BookingHomeSameHourPage>{
     provider = Provider.of<ProviderBookings>(this.context);
     return Scaffold(
       key: _scaffoldKey,
-      drawer: Theme(
-          data: Theme.of(context).copyWith(
-            canvasColor: Colors.transparent,
-          ),
-          child: MenuDrawer()),
       body: Builder(
         builder: (context){
           return _body(context);
@@ -81,7 +82,7 @@ class BookingHomeSameHour extends State<BookingHomeSameHourPage>{
               child: SnackBarInternet(),
             ),
             /*App Bar*/
-            appBarWithoutMenuSubtitle(context,Strings.house,provider.hoursService==4?Strings.four_hours:Strings.eight_hours),
+            appBarWithoutMenuSubtitle(context,Strings.house,provider.typesServiceSelect.name),
           ],
         ),
       ),
@@ -122,7 +123,7 @@ class BookingHomeSameHour extends State<BookingHomeSameHourPage>{
                     margin: EdgeInsets.only(left: 25,right: 25),
                     child: Row(
                       children: [
-                        Expanded(child: btnCustom(context, _continueCreateService, Strings.continue_tour, CustomColors.blueDark, CustomColors.blueDark, CustomColors.white, Strings.font_semiBold, Dimens.fontSize17, TextAlign.center, 10, false)),
+                        Expanded(child: btnCustom(context, _openViewSummaryService, Strings.continue_tour, CustomColors.blueDark, CustomColors.blueDark, CustomColors.white, Strings.font_semiBold, Dimens.fontSize17, TextAlign.center, 10, false)),
                       ],
                     ),
                   ),
@@ -155,7 +156,7 @@ class BookingHomeSameHour extends State<BookingHomeSameHourPage>{
                   verticalOffset: 50.0,
                   curve: Curves.decelerate,
                   child: FadeInAnimation(
-                      child: itemDayServiceSameHour(context,'7 - enero - 2021',provider.rangeTimeSelect)
+                      child: itemDayServiceSameHour(context,utils.formatDate(provider.daysService[index].toString()),provider.rangeServiceSelect.open+' - '+provider.rangeServiceSelect.close,provider.daysServiceDifferentHour[index],provider.daysService[index],_removeDayService)
                   ),
                 )
             );
@@ -165,8 +166,25 @@ class BookingHomeSameHour extends State<BookingHomeSameHourPage>{
     );
   }
 
-  /*Continue creation service*/
-  _continueCreateService() {
+  _initDays() {
+    provider.daysServiceDifferentHour = List<DataServiceDateDifferentHour>();
+    for(var item in provider.daysService){provider.addDayServiceDifferentHour=DataServiceDateDifferentHour(date: item,hour: provider.rangeServiceSelect.open+' - '+provider.rangeServiceSelect.close,select: false);}
+  }
+
+  /*Remove day service*/
+  _removeDayService(DateTime day, DataServiceDateDifferentHour item) async{
+    provider.removeSelectedDays = day;
+    provider.removeDayService = day;
+    provider.removeDayServiceDifferentHour = item;
+    if(provider.daysService.isEmpty){
+      await Future.delayed(Duration(milliseconds: 300));
+      Navigator.pop(context);
+    }
+  }
+
+  /*View summary service*/
+  _openViewSummaryService(){
+    functions.openBookingHomeSummary(context);
   }
 
 }

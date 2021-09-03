@@ -1,5 +1,6 @@
 import 'dart:io';
 import 'package:encrypt/encrypt.dart';
+import 'package:intl/intl.dart';
 import 'package:flutter/material.dart' as material;
 import 'package:package_info/package_info.dart';
 import 'package:toc_toc/src/Utils/singleton.dart';
@@ -69,6 +70,31 @@ class _Utils {
     } else {
       throw 'Could not launch $urlWeb';
     }
+  }
+
+  /*Format date*/
+  String formatDate(String date) {
+    var dateConvert = DateTime.parse(date);
+    String formattedDate = DateFormat('dd-MM-yyyy').format(dateConvert);
+    return formattedDate;
+  }
+
+  /*Convert data money*/
+  String formatMoney(int price) {
+    var formatPesos = new NumberFormat.currency(locale: "es_CO", symbol: "", decimalDigits: 0);
+    return formatPesos.format(price);
+  }
+
+  int convertDoubleToInt(String value) {
+    int valueConvert = 0;
+    if(value.contains('.')){
+      int pos = value.indexOf('.');
+      value = value.substring(0,pos);
+      valueConvert = int.parse(value);
+    }else{
+      valueConvert = int.parse(value);
+    }
+    return valueConvert;
   }
 
 }

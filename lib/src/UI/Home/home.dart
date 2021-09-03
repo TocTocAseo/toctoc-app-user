@@ -4,8 +4,11 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_staggered_animations/flutter_staggered_animations.dart';
 import 'package:provider/provider.dart';
+import 'package:pull_to_refresh/pull_to_refresh.dart';
+import 'package:toc_toc/src/Models/data_services_VO.dart';
 import 'package:toc_toc/src/Providers/provider_global.dart';
 import 'package:toc_toc/src/Providers/provider_home.dart';
+import 'package:toc_toc/src/Services/services_bookings.dart';
 import 'package:toc_toc/src/UI/Home/Widgets/widgets_home.dart';
 import 'package:toc_toc/src/UI/Onboarding/Widgets/widgets_onboarding.dart';
 import 'package:toc_toc/src/UI/Widgets/container_no_internet.dart';
@@ -18,6 +21,7 @@ import 'package:toc_toc/src/Utils/dimens.dart';
 import 'package:toc_toc/src/Utils/functions.dart';
 import 'package:toc_toc/src/Utils/preferences_user.dart';
 import 'package:toc_toc/src/Utils/strings.dart';
+import 'package:toc_toc/src/Utils/validators.dart';
 
 class HomePage extends StatefulWidget {
   Home createState() => Home();
@@ -27,9 +31,12 @@ class Home extends State<HomePage>{
   final GlobalKey<ScaffoldState> _scaffoldKey = new GlobalKey<ScaffoldState>();
   ProviderHome provider;
   ProviderGlobal providerGlobal;
+  final servicesBookings = new ServicesBookings();
   ConnectionAdmin connectionStatus = ConnectionAdmin.getInstance();
   String idShowCoachMenu = 'keyMenu';
   String idShowCoachService = 'keyService';
+  RefreshController refreshController = RefreshController(initialRefresh: false);
+  var limit = 10;
 
   @override
   void initState() {
@@ -37,16 +44,24 @@ class Home extends State<HomePage>{
     provider = Provider.of<ProviderHome>(this.context,listen: false);
     providerGlobal = Provider.of<ProviderGlobal>(this.context,listen: false);
     WidgetsBinding.instance.addPostFrameCallback((_) async{
+      provider.page=0;
+      provider.totalPage=0;
+      provider.loadingView = true;
+      provider.viewEmpty = false;
+      provider.serviceSelect = null;
+      provider.services = List<DataServicesInfoVO>();
       if(prefs.viewTutorialHome=='0'){
         FeatureDiscovery.discoverFeatures(context,<String> [idShowCoachMenu,idShowCoachService]);
         prefs.viewTutorialHome = '1';
       }
     });
+    _services();
     super.initState();
   }
 
   @override
   void dispose() {
+    refreshController.dispose();
     super.dispose();
   }
 
@@ -90,9 +105,31 @@ class Home extends State<HomePage>{
               color: CustomColors.grayLightBackground,
             ),
             /*Body form*/
+            provider.viewEmpty?
+            Center(
+                child: containerEmpty(context, 'assets/images/ic_empty_notifications.png', Strings.notifications_empty, Strings.services_empty_msg)
+            ):
             Container(
               margin: EdgeInsets.only(top: 70),
-              child: SingleChildScrollView(child: _items(),),
+              child: SmartRefresher(
+                enablePullDown: true,
+                enablePullUp: provider.services.length==(provider.page+1)*limit?true:false,
+                footer: ClassicFooter(
+                  loadingText: 'Cargando...',
+                  textStyle: TextStyle(fontFamily: Strings.font_book,fontSize: Dimens.fontSize17,color: CustomColors.blue),
+                ),
+                header: MaterialClassicHeader(
+                  color: CustomColors.white,
+                  backgroundColor: CustomColors.blue,
+                ),
+                physics: BouncingScrollPhysics(),
+                controller: refreshController,
+                onRefresh: _onRefresh,
+                onLoading: _onLoading,
+                child: SingleChildScrollView(
+                  child: _items(),
+                ),
+              ),
             ),
             /*No internet*/
             ContainerNoInternet(),
@@ -143,6 +180,32 @@ class Home extends State<HomePage>{
     );
   }
 
+  _listItems() {
+    return AnimationLimiter(
+      child: ListView.builder(
+        padding: EdgeInsets.all(0.0),
+        physics: NeverScrollableScrollPhysics(),
+        shrinkWrap: true,
+        itemCount: provider.services.length,
+        scrollDirection: Axis.vertical,
+        itemBuilder: (BuildContext context, int index){
+          return AnimationConfiguration.staggeredList(
+              position: index,
+              delay: Duration(milliseconds: 250),
+              duration: Duration(milliseconds: 700),
+              child: SlideAnimation(
+                verticalOffset: 50.0,
+                curve: Curves.decelerate,
+                child: FadeInAnimation(
+                    child: itemHome(context, idShowCoachService, provider.services[index], _openService),
+                ),
+              )
+          );
+        },
+      ),
+    );
+  }
+
   _items(){
     return Padding(
       padding: EdgeInsets.only(left: 20, right: 20, bottom: 20),
@@ -163,14 +226,7 @@ class Home extends State<HomePage>{
             SizedBox(height: 25),
             FadeInDown(delay:Duration(milliseconds: 300),duration: Duration(milliseconds: 450),child: labelText(context, Strings.select_type_service, Strings.font_semiBold, Dimens.fontSize16, TextAlign.center, Alignment.topCenter, CustomColors.blackText)),
             SizedBox(height: 20),
-            itemHome(context, idShowCoachService, Strings.house, Strings.house_message, 'assets/images/ic_house.png', _openService),
-            SizedBox(height: 20),
-            itemHome(context, '', Strings.office, Strings.office_message, 'assets/images/ic_office.png', _openService),
-            SizedBox(height: 20),
-            itemHome(context, '', Strings.brigade, Strings.brigade_message, 'assets/images/ic_brigade.png', _openService),
-            SizedBox(height: 20),
-            itemHome(context, '', Strings.punctual_services, Strings.punctual_services_message, 'assets/images/ic_services.png', _openService),
-            SizedBox(height: 10),
+            provider.loadingView?listLoading(this.context, 10, itemLoadingServiceHome(this.context)):_listItems(),
           ],
         ),
       ),
@@ -181,8 +237,60 @@ class Home extends State<HomePage>{
   openMenuDrawer(){_scaffoldKey.currentState.openDrawer();}
 
   /*View service*/
-  _openService() {
+  _openService(DataServicesInfoVO item) {
+    provider.serviceSelect = item;
     functions.openBookingHome(context);
+  }
+
+  _eventTimeOutServices() {
+    _services();
+  }
+
+  /*List services*/
+  _services() {
+    validators.connectionStatus(context, _eventServices);
+  }
+
+  _eventServices() async {
+    var request = await servicesBookings.services(this.context, limit, provider.page, _eventTimeOutServices);
+    if(request.property!=null){
+      await Future.delayed(Duration(milliseconds: 500));
+      for(var item in request.property){provider.addService = item;}
+      provider.totalPage=request.totalPages;
+      provider.loadingView = false;
+      provider.viewEmpty = false;
+    }else{
+      if(provider.services.length!=0){
+        provider.viewEmpty = false;
+        provider.loadingView = false;
+      }else{
+        provider.viewEmpty = true;
+        provider.loadingView = false;
+        provider.services=List<DataServicesInfoVO>();
+      }
+    }
+  }
+
+  /*Refresh list*/
+  void _onRefresh() async {
+    await Future.delayed(Duration(milliseconds: 1000));
+    provider.viewEmpty = false;
+    provider.loadingView = true;
+    provider.page = 0;
+    provider.services = List<DataServicesInfoVO>();
+    _services();
+    refreshController.refreshCompleted();
+  }
+
+  /*Refresh list loading*/
+  void _onLoading() async{
+    await Future.delayed(Duration(milliseconds: 1000));
+    if(mounted)
+      if(provider.services.length == (provider.page+1)*limit){
+        provider.page = provider.page + 1;
+        _services();
+        refreshController.loadComplete();
+      }
   }
 
 }

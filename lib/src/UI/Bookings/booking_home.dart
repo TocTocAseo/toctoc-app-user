@@ -4,11 +4,14 @@ import 'package:flutter/material.dart';
 import 'package:flutter_staggered_animations/flutter_staggered_animations.dart';
 import 'package:provider/provider.dart';
 import 'package:table_calendar/table_calendar.dart';
+import 'package:toc_toc/src/Models/data_duration_services_VO.dart';
+import 'package:toc_toc/src/Models/data_range_time_service_VO.dart';
 import 'package:toc_toc/src/Providers/provider_bookings.dart';
+import 'package:toc_toc/src/Providers/provider_home.dart';
+import 'package:toc_toc/src/Services/services_bookings.dart';
 import 'package:toc_toc/src/UI/Bookings/Widgets/widgets_bookings.dart';
 import 'package:toc_toc/src/UI/Onboarding/Widgets/widgets_onboarding.dart';
 import 'package:toc_toc/src/UI/Widgets/dialog_default.dart';
-import 'package:toc_toc/src/UI/Widgets/menu_drawer.dart';
 import 'package:toc_toc/src/UI/Widgets/snack_bar_internet.dart';
 import 'package:toc_toc/src/UI/Widgets/widgets_custom.dart';
 import 'package:toc_toc/src/Utils/colors.dart';
@@ -25,23 +28,30 @@ class BookingHome extends State<BookingHomePage>{
   final prefs = PreferencesUser();
   final GlobalKey<ScaffoldState> _scaffoldKey = new GlobalKey<ScaffoldState>();
   ProviderBookings provider;
+  ProviderHome providerHome;
+  final servicesBookings = new ServicesBookings();
   bool viewCalendarComplete = false;
-
+  bool closeView = false;
+  var limit = 10;
   List<String> rangeTimes4Hours = ['07:00 am - 11:00 am','12:00 am - 03:00 pm','04:00 pm - 08:00 pm'];
   List<String> rangeTimes8Hours = ['07:00 am - 03:00 pm','09:00 am - 05:00 pm'];
 
   @override
   void initState() {
     provider = Provider.of<ProviderBookings>(this.context,listen: false);
+    providerHome = Provider.of<ProviderHome>(this.context,listen: false);
     WidgetsBinding.instance.addPostFrameCallback((_) {
       provider.selectedDays = {};
+      provider.daysService = List<DateTime>();
       provider.loadingView = true;
       provider.selectSameHour = false;
-      provider.hoursService = 0;
-      provider.rangeTimes = rangeTimes4Hours;
-      provider.rangeTimeSelect = null;
+      provider.rangesServices = List<DataRangeTimeServiceInfoVO>();
+      provider.rangeServiceSelect = null;
+      provider.typesServiceSelect = null;
+      provider.typesService=List<DataDurationServicesInfoVO>();
     });
     _initCreateService();
+    _typeServices();
     super.initState();
   }
 
@@ -53,13 +63,9 @@ class BookingHome extends State<BookingHomePage>{
   @override
   Widget build(BuildContext context) {
     provider = Provider.of<ProviderBookings>(this.context);
+    providerHome = Provider.of<ProviderHome>(this.context);
     return Scaffold(
       key: _scaffoldKey,
-      drawer: Theme(
-          data: Theme.of(context).copyWith(
-            canvasColor: Colors.transparent,
-          ),
-          child: MenuDrawer()),
       body: Builder(
         builder: (context){
           return _body(context);
@@ -192,19 +198,41 @@ class BookingHome extends State<BookingHomePage>{
               SizedBox(height: 10),
               labelText(context, Strings.hours_service, Strings.font_bold, Dimens.fontSize16, TextAlign.center, Alignment.center, CustomColors.blackText),
               SizedBox(height: 30),
+              /*Types service*/
+              provider.loadingView?gridViewLoading(this.context, 2, itemLoadingTypeServices(this.context)):
               Container(
                 margin: EdgeInsets.only(left: 30,right: 30),
-                child: Row(
-                  children: [
-                    Expanded(child: itemSelectorHour(context,Strings.four_hours,4,provider.hoursService==4?true:false,_selectHoursService)),
-                    SizedBox(width: 25),
-                    Expanded(child: itemSelectorHour(context,Strings.eight_hours,8,provider.hoursService==8?true:false,_selectHoursService)),
-                  ],
+                child: AnimationLimiter(
+                  child: GridView.builder(
+                    gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                        crossAxisCount: 2,
+                        crossAxisSpacing: 10,
+                        mainAxisSpacing: 10,
+                        childAspectRatio: 2.8
+                    ),
+                    padding: EdgeInsets.all(0.0),
+                    physics: NeverScrollableScrollPhysics(),
+                    shrinkWrap: true,
+                    itemCount: provider.typesService.length,
+                    itemBuilder: (BuildContext context, int index){
+                      return AnimationConfiguration.staggeredList(
+                          position: index,
+                          duration: const Duration(milliseconds: 100),
+                          child: SlideAnimation(
+                            verticalOffset: 10.0,
+                            curve: Curves.decelerate,
+                            child: FadeInAnimation(
+                                child: itemSelectorHour(context,provider.typesService[index],_selectTypeService)
+                            ),
+                          )
+                      );
+                    },
+                  ),
                 ),
               ),
               SizedBox(height: 25),
               Visibility(
-                visible: provider.hoursService==0?false:true,
+                visible: provider.typesServiceSelect!=null?true:false,
                 child: FadeIn(
                   duration: Duration(milliseconds: 350),
                   delay: Duration(milliseconds: 100),
@@ -311,11 +339,11 @@ class BookingHome extends State<BookingHomePage>{
   /*Widget dropDown ranges time*/
   Widget dropDownRangesTime() {
     return DropdownButton(
-        value: provider.rangeTimeSelect,
-        items: provider.rangeTimes.map((item){
+        value: provider.rangeServiceSelect,
+        items: provider.rangesServices.map((item){
           return DropdownMenuItem(
             child: Text(
-              item,
+              item.open+' - '+item.close,
               textAlign: TextAlign.center,
               style: TextStyle(
                   fontFamily: Strings.font_book,
@@ -344,7 +372,7 @@ class BookingHome extends State<BookingHomePage>{
           image: AssetImage('assets/images/ic_arrow_drop.png'),
         ),
         onChanged: (value) {
-          provider.rangeTimeSelect = value;
+          provider.rangeServiceSelect = value;
         });
   }
 
@@ -361,22 +389,25 @@ class BookingHome extends State<BookingHomePage>{
 
   /*Init view*/
   _initCreateService() async{
-    await Future.delayed(Duration(milliseconds: 1250));
+    await Future.delayed(Duration(milliseconds: 200));
     dialogDefault(context, Strings.select_days_service, Strings.more_days_discount, Strings.accept, _functionDialogWelcome);
   }
 
   /*Select hours service*/
-  _selectHoursService(int hours) {
+  _selectTypeService(DataDurationServicesInfoVO itemType) {
     if(provider.selectedDays.isEmpty){
       functions.openSnackBarInfo(context, Strings.no_select_days_service, CustomColors.red, 'ic_sad.png');
     }else{
-      provider.hoursService = hours;
-      if(hours==4){
-        provider.rangeTimeSelect = null;
-        provider.rangeTimes = rangeTimes4Hours;
-      }else if(hours==8){
-        provider.rangeTimeSelect = null;
-        provider.rangeTimes = rangeTimes8Hours;
+      for(var item in provider.typesService){
+        if(item.id==itemType.id){
+          item.select = true;
+          provider.rangesServices = List<DataRangeTimeServiceInfoVO>();
+          provider.typesServiceSelect = item;
+          provider.rangeServiceSelect = null;
+          _rangesTime();
+        }else{
+          item.select = false;
+        }
       }
     }
   }
@@ -384,7 +415,7 @@ class BookingHome extends State<BookingHomePage>{
   /*Select same hour service*/
   _selectSameHourService() {
     provider.selectSameHour=!provider.selectSameHour;
-    provider.rangeTimeSelect = null;
+    provider.rangeServiceSelect = null;
   }
 
   /*Function dialog select days*/
@@ -403,16 +434,14 @@ class BookingHome extends State<BookingHomePage>{
       provider.removeSelectedDays = daySelect;
       if(provider.selectedDays.isEmpty){
         provider.selectSameHour = false;
-        provider.hoursService = 0;
-        provider.rangeTimes = rangeTimes4Hours;
-        provider.rangeTimeSelect = null;
+        provider.rangeServiceSelect = null;
       }
     }
   }
 
   /*Continue service*/
   _continueService() {
-    validators.createServiceHouse(context, provider.selectedDays.isEmpty?false:true, provider.hoursService==0?false:true, _eventContinueService);
+    validators.createServiceHouse(context, provider.selectedDays.isEmpty?false:true, provider.typesServiceSelect==null?false:true, _eventContinueService);
   }
 
   _eventContinueService() async {
@@ -425,7 +454,7 @@ class BookingHome extends State<BookingHomePage>{
 
   /*Service in same hour*/
   _openBookingSameHour() {
-    validators.createServiceHouseSameHour(context,  provider.rangeTimeSelect==null?false:true, _openViewBookingSameHour);
+    validators.createServiceHouseSameHour(context,  provider.rangeServiceSelect==null?false:true, _openViewBookingSameHour);
   }
 
   /*Open View BookingSameHour*/
@@ -435,6 +464,55 @@ class BookingHome extends State<BookingHomePage>{
 
   /*Service in different hour*/
   _openBookingDifferentHour() {
+    functions.openBookingHomeDifferentHour(context);
+  }
+
+  _eventTimeOutTypeServices() {
+    _typeServices();
+  }
+
+  /*List type services*/
+  _typeServices() {
+    validators.connectionStatus(context, _eventTypeServices);
+  }
+
+  _eventTypeServices() async {
+    var request = await servicesBookings.typeServices(this.context, limit, provider.page, providerHome.serviceSelect.id,_eventTimeOutTypeServices);
+    if(request.typeservice!=null){
+      await Future.delayed(Duration(milliseconds: 500));
+      for(var item in request.typeservice){provider.addTypeService = item;}
+      provider.totalPage=request.totalPages;
+      provider.loadingView = false;
+      provider.viewEmpty = false;
+    }else{
+      if(provider.typesService.length!=0){
+        provider.viewEmpty = false;
+        provider.loadingView = false;
+      }else{
+        provider.viewEmpty = true;
+        provider.loadingView = false;
+        provider.typesService=List<DataDurationServicesInfoVO>();
+      }
+    }
+  }
+
+  _eventTimeOutRangeTime() {
+    _rangesTime();
+  }
+
+  /*List ranges of time*/
+  _rangesTime() {
+    validators.connectionStatus(context, _eventRangesTime);
+  }
+
+  _eventRangesTime() async {
+    var request = await servicesBookings.rangeTime(this.context, provider.typesServiceSelect.id.toString(), _eventTimeOutRangeTime);
+    if(request.hours!=null){
+      await Future.delayed(Duration(milliseconds: 500));
+      for(var item in request.hours){provider.addRangeService = item;}
+    }else{
+      provider.rangesServices = List<DataRangeTimeServiceInfoVO>();
+    }
   }
 
 }

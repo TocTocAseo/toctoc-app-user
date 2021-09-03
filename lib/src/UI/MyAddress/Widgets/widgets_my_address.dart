@@ -42,7 +42,7 @@ Widget itemAddress (BuildContext context, Function function) {
                           maxLines: 1,
                           style: TextStyle(
                               fontFamily: Strings.font_book,
-                              fontSize: Dimens.fontSize12,
+                              fontSize: Dimens.fontSize14,
                               color: CustomColors.blackText
                           ),
                         ),
@@ -52,7 +52,7 @@ Widget itemAddress (BuildContext context, Function function) {
                           maxLines: 2,
                           style: TextStyle(
                               fontFamily: Strings.font_semiBold,
-                              fontSize: Dimens.fontSize14,
+                              fontSize: Dimens.fontSize16,
                               color: CustomColors.black
                           ),
                         ),
@@ -63,7 +63,7 @@ Widget itemAddress (BuildContext context, Function function) {
                 Image(
                   image: AssetImage('assets/images/ic_remove_gray.png'),
                   fit: BoxFit.fill,
-                  height: 32, width: 32,
+                  height: 37, width: 37,
                 ),
               ],
             ),

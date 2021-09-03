@@ -19,7 +19,7 @@ Widget itemNotifications (BuildContext context) {
             textAlign: TextAlign.end,
             maxLines: 1,
             style: TextStyle(
-                fontFamily: Strings.font_book,
+                fontFamily: Strings.font_medium,
                 fontSize: Dimens.fontSize14,
                 color: CustomColors.blackText.withOpacity(.4)
             ),
@@ -72,7 +72,7 @@ Widget itemNotifications (BuildContext context) {
           child: Image(
             image: AssetImage('assets/images/ic_remove.png'),
             fit: BoxFit.cover,
-            height: 20, width: 20,
+            height: 27, width: 27,
           ),
         ),
         SizedBox(height: 10),

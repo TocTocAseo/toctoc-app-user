@@ -1,0 +1,71 @@
+class ResponseDurationServices{
+  int code;
+  DataDurationServicesVO data;
+  bool status;
+  String message;
+  ResponseDurationServices({ this.code, this.data, this.status, this.message});
+  ResponseDurationServices.fromJson(Map<String, dynamic> json) {
+    code = json['code'];
+    data = json['data'] != null ? new DataDurationServicesVO.fromJson(json['data']) : null;
+    status = json['status'];
+    message = json['message'];
+  }
+  Map<String, dynamic> toJson() {
+    final Map<String, dynamic> data = new Map<String, dynamic>();
+    data['code'] = this.code;
+    if (this.data != null) {
+      data['data'] = this.data.toJson();
+    }
+    data['status'] = this.status;
+    data['message'] = this.message;
+    return data;
+  }
+}
+
+class DataDurationServicesVO {
+  int totalPages;
+  int currentPage;
+  List<DataDurationServicesInfoVO> typeservice;
+  DataDurationServicesVO({this.typeservice, this.totalPages, this.currentPage});
+  DataDurationServicesVO.fromJson(Map<String, dynamic> json) {
+    totalPages = json['totalPages'];
+    currentPage = json['currentPage'];
+    if(json['typeservice'].toString().isEmpty){
+    }else{
+      if (json['typeservice'] != null) {
+        typeservice = new List<DataDurationServicesInfoVO>();
+        json['typeservice'].forEach((v) { typeservice.add(new DataDurationServicesInfoVO.fromJson(v)); });
+      }
+    }
+  }
+  Map<String, dynamic> toJson() {
+    final Map<String, dynamic> data = new Map<String, dynamic>();
+    data['totalPages'] = this.totalPages;
+    data['currentPage'] = this.currentPage;
+    if (this.typeservice != null) {
+      data['typeservice'] = this.typeservice.map((v) => v.toJson()).toList();
+    }
+    return data;
+  }
+}
+
+class DataDurationServicesInfoVO {
+  int id;
+  String name;
+  String price;
+  bool select = false;
+  DataDurationServicesInfoVO({this.id, this.name, this.price, this.select});
+  DataDurationServicesInfoVO.fromJson(Map<String, dynamic> json) {
+    id = json['id'];
+    name = json['name'];
+    price = json['price'].toString();
+  }
+
+  Map<String, dynamic> toJson() {
+    final Map<String, dynamic> data = new Map<String, dynamic>();
+    data['id'] = this.id;
+    data['name'] = this.name;
+    data['price'] = this.price;
+    return data;
+  }
+}

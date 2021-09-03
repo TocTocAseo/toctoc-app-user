@@ -88,7 +88,7 @@ class RecoveryPassword extends State<RecoveryPasswordPage> {
           children: [
           labelText(context, Strings.recovery_pwd, Strings.font_semiBold, Dimens.fontSize23, TextAlign.center, Alignment.center, CustomColors.white),
           SizedBox(height: 15),
-          labelText(context, Strings.please_email, Strings.font_medium, Dimens.fontSize14, TextAlign.center, Alignment.center, CustomColors.white),
+          labelText(context, Strings.please_email, Strings.font_medium, Dimens.fontSize16, TextAlign.center, Alignment.center, CustomColors.white),
           SizedBox(height: 35),
           Padding(padding: const EdgeInsets.only(left: 10, right: 10),child: textField(context, CustomColors.blueOpaque.withOpacity(.5), CustomColors.blueOpaque, 'assets/images/ic_email_white.png', textFieldEmail(context))),
           SizedBox(height: 35),
