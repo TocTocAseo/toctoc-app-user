@@ -23,9 +23,30 @@ class ResponseRangeTimeService{
 }
 
 class DataRangeTimeServiceVO {
-  List<DataRangeTimeServiceInfoVO> hours;
-  DataRangeTimeServiceVO({this.hours});
+  List<DataRangeTimeServiceObjectVO> hoursInitial;
+  DataRangeTimeServiceVO({this.hoursInitial});
   DataRangeTimeServiceVO.fromJson(Map<String, dynamic> json) {
+    if(json['hours'].toString().isEmpty){
+    }else{
+      if (json['hours'] != null) {
+        hoursInitial = new List<DataRangeTimeServiceObjectVO>();
+        json['hours'].forEach((v) { hoursInitial.add(new DataRangeTimeServiceObjectVO.fromJson(v)); });
+      }
+    }
+  }
+  Map<String, dynamic> toJson() {
+    final Map<String, dynamic> data = new Map<String, dynamic>();
+    if (this.hoursInitial != null) {
+      data['hours'] = this.hoursInitial.map((v) => v.toJson()).toList();
+    }
+    return data;
+  }
+}
+
+class DataRangeTimeServiceObjectVO {
+  List<DataRangeTimeServiceInfoVO> hours;
+  DataRangeTimeServiceObjectVO({this.hours});
+  DataRangeTimeServiceObjectVO.fromJson(Map<String, dynamic> json) {
     if(json['hours'].toString().isEmpty){
     }else{
       if (json['hours'] != null) {

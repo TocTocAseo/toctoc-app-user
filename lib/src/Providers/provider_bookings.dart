@@ -22,8 +22,12 @@ class ProviderBookings with ChangeNotifier{
   List<DataRangeTimeServiceInfoVO> _rangesServices = List<DataRangeTimeServiceInfoVO>();
   DataRangeTimeServiceInfoVO _rangeServiceSelect;
   List<DataBenefitsInfoVO> _benefits = List<DataBenefitsInfoVO>();
+  String _whatsAppContact = '';
   DataBenefitsInfoVO _benefitSelect;
   DataValueServiceVO _valueService;
+  bool _checkSameRoutineService = false;
+  bool _checkDifferentRoutineService = false;
+  bool _addOtherActivities = false;
   bool _loadingView = true;
   bool _viewEmpty = false;
 
@@ -189,6 +193,14 @@ class ProviderBookings with ChangeNotifier{
     notifyListeners();
   }
 
+  get whatsAppContact {
+    return _whatsAppContact;
+  }
+  set whatsAppContact(String whatsAppContact) {
+    this._whatsAppContact = whatsAppContact;
+    notifyListeners();
+  }
+
   List<DataBenefitsInfoVO> get benefits {
     return _benefits;
   }
@@ -215,6 +227,30 @@ class ProviderBookings with ChangeNotifier{
   }
   set valueService(DataValueServiceVO valueService) {
     this._valueService = valueService;
+    notifyListeners();
+  }
+
+  get checkSameRoutineService {
+    return _checkSameRoutineService;
+  }
+  set checkSameRoutineService(bool checkSameRoutineService) {
+    this._checkSameRoutineService = checkSameRoutineService;
+    notifyListeners();
+  }
+
+  get checkDifferentRoutineService {
+    return _checkDifferentRoutineService;
+  }
+  set checkDifferentRoutineService(bool checkDifferentRoutineService) {
+    this._checkDifferentRoutineService = checkDifferentRoutineService;
+    notifyListeners();
+  }
+
+  get addOtherActivities {
+    return _addOtherActivities;
+  }
+  set addOtherActivities(bool addOtherActivities) {
+    this._addOtherActivities = addOtherActivities;
     notifyListeners();
   }
 

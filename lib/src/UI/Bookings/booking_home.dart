@@ -103,7 +103,7 @@ class BookingHome extends State<BookingHomePage>{
               child: SnackBarInternet(),
             ),
             /*App Bar*/
-            appBarWithoutMenuWithoutCurve(context,Strings.house),
+            appBarWithoutMenuWithoutCurve(context,providerHome.serviceSelect.name),
           ],
         ),
       ),
@@ -507,9 +507,9 @@ class BookingHome extends State<BookingHomePage>{
 
   _eventRangesTime() async {
     var request = await servicesBookings.rangeTime(this.context, provider.typesServiceSelect.id.toString(), _eventTimeOutRangeTime);
-    if(request.hours!=null){
+    if(request.hoursInitial[0].hours!=null){
       await Future.delayed(Duration(milliseconds: 500));
-      for(var item in request.hours){provider.addRangeService = item;}
+      for(var item in request.hoursInitial[0].hours){provider.addRangeService = item;}
     }else{
       provider.rangesServices = List<DataRangeTimeServiceInfoVO>();
     }

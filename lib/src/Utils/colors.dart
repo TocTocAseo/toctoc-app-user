@@ -21,6 +21,7 @@ class CustomColors {
   static final grayBackground =           const Color(0xFFF8F8F8);
   static final grayLightBackground =      const Color(0xFFF9F9FB);
   static final grayBorder =               const Color(0xFFEAEAEA);
+  static final grayText =                 const Color(0xFF707070);
 
   /*Shadow*/
   static final shadowGray =               const Color(0x26000000);

@@ -3,7 +3,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_page_transition/flutter_page_transition.dart';
 import 'package:flutter_styled_toast/flutter_styled_toast.dart';
 import 'package:toc_toc/src/UI/Bookings/Widgets/dialog_delete.dart';
+import 'package:toc_toc/src/UI/Bookings/booking_detail_area.dart';
 import 'package:toc_toc/src/UI/Bookings/booking_home.dart';
+import 'package:toc_toc/src/UI/Bookings/booking_home_custom_service.dart';
 import 'package:toc_toc/src/UI/Bookings/booking_home_different_hour.dart';
 import 'package:toc_toc/src/UI/Bookings/booking_home_same_hour.dart';
 import 'package:toc_toc/src/UI/Bookings/booking_home_select_hour_day.dart';
@@ -297,6 +299,18 @@ class Functions {
   openBookingHomeSummary(BuildContext context) {
     Navigator.of(context).pushReplacement(PageTransition(type: PageTransitionType.slideInUp,
         curve: Curves.decelerate, duration: Duration(milliseconds: 500), child: BookingHomeSummaryPage()));
+  }
+
+  /*View Booking Home Custom Service*/
+  openBookingHomeCustomService(BuildContext context) {
+    Navigator.of(context).pushReplacement(PageTransition(type: PageTransitionType.slideInUp,
+        curve: Curves.decelerate, duration: Duration(milliseconds: 500), child: BookingHomeCustomServicePage()));
+  }
+
+  /*View Booking Detail Area*/
+  openBookingDetailArea(BuildContext context) {
+    Navigator.of(context).push(PageTransition(type: PageTransitionType.slideInUp,
+        curve: Curves.decelerate, duration: Duration(milliseconds: 500), child: BookingDetailAreaPage()));
   }
 
   /*View dialog delete date*/

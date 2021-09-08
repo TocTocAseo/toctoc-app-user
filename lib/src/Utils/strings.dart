@@ -160,6 +160,17 @@ class Strings {
   static const String cost_basic =                'Costo básico';
   static const String total =                     'Descuento';
   static const String brilliant =                 '¡Genial!';
+  static const String custom_your_service =       'Personaliza tu servicio';
+  static const String protocol_clean =            'Tu protocolo de aseo';
+  static const String view_more =                 'Ver más';
+  static const String add_other_activities =      'Agregar otras actividades';
+  static const String same_routine_clean =        'Quiero esta misma rutina de aseo para mis otros servicios.';
+  static const String different_routine_clean =   'Quiero una rutina diferente para mis otros servicios.';
+  static const String how_meters_your_home =      '¿Cuántos metros tiene tu hogar?';
+  static const String change_protocol_priori =    'Recuerda que al agregar otras actividades cambiará el cumplimiento del protocolo normal de acuerdo a tu priorización.';
+  static const String change_routine_whats =      'Si quieres una rutina diferente para tus otros servicios.';
+  static const String change_routine_whats_2 =    'Escríbenos ';
+  static const String information =               'Información';
 
   /*Profile*/
   static const String update_data =               'Actualiza tus datos';

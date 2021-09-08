@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:toc_toc/src/Models/data_duration_services_VO.dart';
 import 'package:toc_toc/src/Models/data_range_time_service_VO.dart';
 import 'package:toc_toc/src/Models/data_services_VO.dart';
+import 'package:toc_toc/src/Models/data_whatsapp_contact_VO.dart';
 import 'package:toc_toc/src/Utils/preferences_user.dart';
 
 class HelperServicesBookings {
@@ -44,13 +45,28 @@ class HelperServicesBookings {
     var decodeJSON = jsonDecode(response.body);
     ResponseRangeTimeService data = ResponseRangeTimeService.fromJson(decodeJSON);
     if(data.code.toString()=="100"){
-      if(data.data.hours.isEmpty){
+      if(data.data.hoursInitial[0].hours.isEmpty){
         return DataRangeTimeServiceVO();
       }else{
         return data.data;
       }
     }else {
       return DataRangeTimeServiceVO();
+    }
+  }
+
+  /*Contact WhatsApp Service*/
+  Future<DataWhatsAppVO> helperWhatsAppService(BuildContext context, dynamic response) async{
+    var decodeJSON = jsonDecode(response.body);
+    ResponseWhatsApp data = ResponseWhatsApp.fromJson(decodeJSON);
+    if(data.code.toString()=="100"){
+      if(data.data.items.isEmpty){
+        return DataWhatsAppVO();
+      }else{
+        return data.data;
+      }
+    }else {
+      return DataWhatsAppVO();
     }
   }
 

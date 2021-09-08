@@ -7,6 +7,7 @@ import 'package:toc_toc/src/Models/data_benefits_VO.dart';
 import 'package:toc_toc/src/Models/data_service_date_different_hour.dart';
 import 'package:toc_toc/src/Models/data_value_service_VO.dart';
 import 'package:toc_toc/src/Providers/provider_bookings.dart';
+import 'package:toc_toc/src/Services/services_bookings.dart';
 import 'package:toc_toc/src/UI/Bookings/Widgets/dialog_benefit.dart';
 import 'package:toc_toc/src/UI/Bookings/Widgets/widgets_bookings.dart';
 import 'package:toc_toc/src/UI/Onboarding/Widgets/widgets_onboarding.dart';
@@ -14,9 +15,11 @@ import 'package:toc_toc/src/UI/Widgets/snack_bar_internet.dart';
 import 'package:toc_toc/src/UI/Widgets/widgets_custom.dart';
 import 'package:toc_toc/src/Utils/colors.dart';
 import 'package:toc_toc/src/Utils/dimens.dart';
+import 'package:toc_toc/src/Utils/functions.dart';
 import 'package:toc_toc/src/Utils/preferences_user.dart';
 import 'package:toc_toc/src/Utils/strings.dart';
 import 'package:toc_toc/src/Utils/utils.dart';
+import 'package:toc_toc/src/Utils/validators.dart';
 
 class BookingHomeSummaryPage extends StatefulWidget {
   BookingHomeSummary createState() => BookingHomeSummary();
@@ -25,6 +28,7 @@ class BookingHomeSummary extends State<BookingHomeSummaryPage>{
   final prefs = PreferencesUser();
   final GlobalKey<ScaffoldState> _scaffoldKey = new GlobalKey<ScaffoldState>();
   ProviderBookings provider;
+  final servicesBookings = new ServicesBookings();
 
   @override
   void initState() {
@@ -35,12 +39,14 @@ class BookingHomeSummary extends State<BookingHomeSummaryPage>{
       provider.daysService.sort((dayA, dayB) => dayA.compareTo(dayB));
       provider.benefits = List<DataBenefitsInfoVO>();
       provider.benefitSelect = null;
+      provider.whatsAppContact='';
       //TEMP
       provider.addBenefit=DataBenefitsInfoVO(id: 1,name: 'Descuento Extra del 3%',value: '2000',select: false);
       provider.addBenefit=DataBenefitsInfoVO(id: 2,name: 'Bono Extra del 8%',value: '20000',select: false);
       provider.addBenefit=DataBenefitsInfoVO(id: 3,name: 'Máquina de Vapor (Elimina ácaros)',value: '0',select: false);
       _initDays();
       _calculateCostService();
+      _contactWhatsAppService();
     });
     super.initState();
   }
@@ -128,7 +134,7 @@ class BookingHomeSummary extends State<BookingHomeSummaryPage>{
                   SizedBox(height: 15),
                   _listDaysService(),
                   SizedBox(height: 20),
-                  containerCustomService(context,'+57 318 610 38 90',_contactWhatsApp),
+                  containerCustomService(context,provider.whatsAppContact,_contactWhatsApp),
                   SizedBox(height: 20),
                   labelText(context, Strings.extra_benefits, Strings.font_bold, Dimens.fontSize17, TextAlign.center, Alignment.center, CustomColors.black),
                   labelText(context, Strings.select_extra_benefits, Strings.font_book, Dimens.fontSize16, TextAlign.center, Alignment.center, CustomColors.blackText),
@@ -255,6 +261,25 @@ class BookingHomeSummary extends State<BookingHomeSummaryPage>{
 
   /*Continue creation service*/
   _continueCreateService() {
+    functions.openBookingHomeCustomService(context);
+  }
+
+  _eventTimeOutRangeTime() {
+    _contactWhatsAppService();
+  }
+
+  /*Contact WhatsApp Service*/
+  _contactWhatsAppService() {
+    validators.connectionStatus(context, _eventContactWhatsAppService);
+  }
+
+  _eventContactWhatsAppService() async {
+    var request = await servicesBookings.whatsAppService(context, _eventTimeOutRangeTime);
+    if(request.items!=null){
+      provider.whatsAppContact = request.items[0].phoneNumber;
+    }else{
+      provider.whatsAppContact='';
+    }
   }
 
 }

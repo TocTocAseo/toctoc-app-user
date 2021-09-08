@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:toc_toc/src/Models/data_duration_services_VO.dart';
 import 'package:toc_toc/src/Models/data_range_time_service_VO.dart';
 import 'package:toc_toc/src/Models/data_services_VO.dart';
+import 'package:toc_toc/src/Models/data_whatsapp_contact_VO.dart';
 import 'package:toc_toc/src/Services/helper_services_bookings.dart';
 import 'package:toc_toc/src/Utils/api_constants.dart';
 import 'package:toc_toc/src/Utils/functions.dart';
@@ -26,7 +27,7 @@ class ServicesBookings {
     var body = jsonEncode(jsonData);
     try {
       var response = await http.post(ApiConstants.apiServices,
-          headers: apiConstants.getHeaderAccessToken(prefs.accessToken.toString()), body: body).timeout(const Duration(seconds: ApiConstants.timeOut)).catchError((value){
+          headers: apiConstants.getHeaderAuthToken(prefs.authToken.toString()), body: body).timeout(const Duration(seconds: ApiConstants.timeOut)).catchError((value){
         functions.timeOut(context, true, function);
       });
       return helperProviderBookings.helperServices(context, response);
@@ -45,7 +46,7 @@ class ServicesBookings {
     var body = jsonEncode(jsonData);
     try {
       var response = await http.post(ApiConstants.apiTypeServices,
-          headers: apiConstants.getHeaderAccessToken(prefs.accessToken.toString()), body: body).timeout(const Duration(seconds: ApiConstants.timeOut)).catchError((value){
+          headers: apiConstants.getHeaderAuthToken(prefs.authToken.toString()), body: body).timeout(const Duration(seconds: ApiConstants.timeOut)).catchError((value){
         functions.timeOut(context, true, function);
       });
       return helperProviderBookings.helperTypeServices(context, response);
@@ -62,12 +63,25 @@ class ServicesBookings {
     var body = jsonEncode(jsonData);
     try {
       var response = await http.post(ApiConstants.apiRangesTime,
-          headers: apiConstants.getHeaderAccessToken(prefs.accessToken.toString()), body: body).timeout(const Duration(seconds: ApiConstants.timeOut)).catchError((value){
+          headers: apiConstants.getHeaderAuthToken(prefs.authToken.toString()), body: body).timeout(const Duration(seconds: ApiConstants.timeOut)).catchError((value){
         functions.timeOut(context, true, function);
       });
       return helperProviderBookings.helperRangesTime(context, response);
     } on SocketException catch (_) {
       return DataRangeTimeServiceVO();
+    }
+  }
+
+  /*Contact WhatsApp Service*/
+  Future<DataWhatsAppVO> whatsAppService(BuildContext context, Function function) async {
+    try {
+      var response = await http.get(ApiConstants.apiContactWhatsApp+'CO',
+          headers: apiConstants.getHeaderAuthToken(prefs.authToken.toString())).timeout(const Duration(seconds: ApiConstants.timeOut)).catchError((value){
+        functions.timeOut(context, true, function);
+      });
+      return helperProviderBookings.helperWhatsAppService(context, response);
+    } on SocketException catch (_) {
+      return DataWhatsAppVO();
     }
   }
 

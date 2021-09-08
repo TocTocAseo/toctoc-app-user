@@ -1,5 +1,7 @@
+import 'package:animate_do/animate_do.dart';
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_bounce/flutter_bounce.dart';
+import 'package:flutter_bounce/flutter_bounce.dart' as btn;
 import 'package:shimmer/shimmer.dart';
 import 'package:toc_toc/src/Models/data_benefits_VO.dart';
 import 'package:toc_toc/src/Models/data_duration_services_VO.dart';
@@ -14,7 +16,7 @@ import 'package:toc_toc/src/Utils/utils.dart';
 
 /*Item selector type hour service*/
 Widget itemSelectorHour(BuildContext context, DataDurationServicesInfoVO item, Function function) {
-  return Bounce(
+  return btn.Bounce(
     duration: Duration(milliseconds: 160),
     onPressed: (){function(item);},
     child: Container(
@@ -729,6 +731,310 @@ Widget containerValuesService (BuildContext context, String discount, String cos
           ),
         ),
         SizedBox(height: 20),
+      ],
+    ),
+  );
+}
+
+/*Item check same/different routine other services*/
+Widget itemCheckSameDifferentRoutine (BuildContext context, String name, bool state, Function function) {
+  return Column(
+    children: [
+      InkWell(
+        onTap: (){function();},
+        child: Container(
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            mainAxisAlignment: MainAxisAlignment.start,
+            children: [
+              Image(
+                height: 25,width: 25,
+                fit: BoxFit.cover,
+                image: state?AssetImage('assets/images/ic_check.png'):AssetImage('assets/images/ic_unckeck.png'),
+              ),
+              SizedBox(width: 5),
+              Expanded(
+                child: Text(
+                  name,
+                  textAlign: TextAlign.start,
+                  style: TextStyle(
+                      fontFamily: Strings.font_light,
+                      fontSize: Dimens.fontSize16,
+                      color: CustomColors.blackText
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+      SizedBox(height: 10)
+    ],
+  );
+}
+
+/*Item areas*/
+Widget itemArea(BuildContext context,Function function) {
+  return Container(
+    child: Stack(
+      children: [
+        /*Image*/
+        InkWell(
+          onTap: (){function();},
+          child: Container(
+            height: 145, width: 145,
+            decoration: BoxDecoration(
+                color: CustomColors.grayBackground,
+                borderRadius: BorderRadius.all(Radius.circular(5))
+            ),
+            child: Stack(
+              children: [
+                Center(
+                  child: Image(
+                    image: AssetImage('assets/images/img_logo_toctoc.png'),
+                    fit: BoxFit.contain,
+                    height: 80,
+                    width: 80,
+                  ),
+                ),
+                ClipRRect(
+                  borderRadius: BorderRadius.all(Radius.circular(5)),
+                  child: FadeInImage.assetNetwork(
+                    fit: BoxFit.cover,
+                    placeholder: '',
+                    image: 'https://www.nestleprofessional.es/sites/g/files/gfb231/f/styles/cover/public/media/tips-para-cafeteria-sea-mas-ecologica.jpg?itok=P3hBkd0n',
+                    height: 145, width: 145,
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+        Container(
+          margin: EdgeInsets.only(top: 130),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.center,
+            children: [
+              /*Btn view more*/
+              Align(
+                alignment: Alignment.topCenter,
+                child: InkWell(
+                  onTap: (){  function();},
+                  child: Container(
+                    padding: EdgeInsets.only(top: 5,bottom: 5,left: 7,right: 2),
+                    decoration: BoxDecoration(
+                      color: CustomColors.blue,
+                      borderRadius: BorderRadius.all(Radius.circular(5))
+                    ),
+                    child: Row(
+                      crossAxisAlignment: CrossAxisAlignment.center,
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Text(
+                          Strings.view_more,
+                          textAlign: TextAlign.start,
+                          maxLines: 1,
+                          style: TextStyle(
+                              fontFamily: Strings.font_book,
+                              fontSize: Dimens.fontSize14,
+                              color: CustomColors.white
+                          ),
+                        ),
+                        SizedBox(width: 5),
+                        Image(image: AssetImage('assets/images/ic_arrow_next.png'),width: 20,height: 20,fit: BoxFit.cover,),
+                      ],
+                    ),
+                  ),
+                ),
+              ),
+              SizedBox(height: 5),
+              Text(
+                'Sala y Comedor',
+                textAlign: TextAlign.center,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: TextStyle(
+                    fontFamily: Strings.font_medium,
+                    fontSize: Dimens.fontSize16,
+                    color: CustomColors.blackText
+                ),
+              ),
+              Padding(padding: EdgeInsets.only(left: 15,right: 15),child: Divider(color: CustomColors.grayBorder,),),
+              /*Count*/
+              Container(
+                padding: EdgeInsets.only(left: 25,right: 25),
+                child: Row(
+                  children: [
+                    Image(image: AssetImage('assets/images/ic_less.png'),width: 20,height: 20,fit: BoxFit.cover,),
+                    Expanded(
+                      child: Text(
+                        '0',
+                        textAlign: TextAlign.center,
+                        maxLines: 1,
+                        style: TextStyle(
+                            fontFamily: Strings.font_book,
+                            fontSize: Dimens.fontSize15,
+                            color: CustomColors.blackText
+                        ),
+                      ),
+                    ),
+                    Image(image: AssetImage('assets/images/ic_more.png'),width: 20,height: 20,fit: BoxFit.cover,),
+                  ],
+                ),
+              )
+            ],
+          ),
+        )
+      ],
+    ),
+  );
+}
+
+/*Item other areas*/
+Widget itemOtherArea(BuildContext context, Function function) {
+  return Container(
+    child: Stack(
+      children: [
+        /*Image*/
+        InkWell(
+          onTap: (){function();},
+          child: Container(
+            height: 145, width: 145,
+            decoration: BoxDecoration(
+                color: CustomColors.grayBackground,
+                borderRadius: BorderRadius.all(Radius.circular(5))
+            ),
+            child: Stack(
+              children: [
+                Center(
+                  child: Image(
+                    image: AssetImage('assets/images/img_logo_toctoc.png'),
+                    fit: BoxFit.contain,
+                    height: 80,
+                    width: 80,
+                  ),
+                ),
+                FadeIn(
+                  duration: Duration(milliseconds: 550),
+                  delay: Duration(milliseconds: 300),
+                  child: ClipRRect(
+                    borderRadius: BorderRadius.all(Radius.circular(5)),
+                    child: FadeInImage.assetNetwork(
+                      fit: BoxFit.cover,
+                      placeholder: '',
+                      image: 'https://www.nestleprofessional.es/sites/g/files/gfb231/f/styles/cover/public/media/tips-para-cafeteria-sea-mas-ecologica.jpg?itok=P3hBkd0n',
+                      height: 145, width: 145,
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+        Container(
+          margin: EdgeInsets.only(top: 130),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.center,
+            children: [
+              /*Btn view more*/
+              Align(
+                alignment: Alignment.topCenter,
+                child: InkWell(
+                  onTap: (){
+                    function();
+                  },
+                  child: Container(
+                    padding: EdgeInsets.only(top: 5,bottom: 5,left: 5,right: 5),
+                    decoration: BoxDecoration(
+                        color: CustomColors.blue,
+                        borderRadius: BorderRadius.all(Radius.circular(5))
+                    ),
+                    child: Row(
+                      crossAxisAlignment: CrossAxisAlignment.center,
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Text(
+                          Strings.view_more,
+                          textAlign: TextAlign.start,
+                          maxLines: 1,
+                          style: TextStyle(
+                              fontFamily: Strings.font_book,
+                              fontSize: Dimens.fontSize14,
+                              color: CustomColors.white
+                          ),
+                        ),
+                        SizedBox(width: 5),
+                        Image(image: AssetImage('assets/images/ic_arrow_next.png'),width: 20,height: 20,fit: BoxFit.cover,),
+                      ],
+                    ),
+                  ),
+                ),
+              ),
+              SizedBox(height: 5),
+              Text(
+                'Sala y Comedor',
+                textAlign: TextAlign.center,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: TextStyle(
+                    fontFamily: Strings.font_medium,
+                    fontSize: Dimens.fontSize16,
+                    color: CustomColors.blackText
+                ),
+              ),
+            ],
+          ),
+        )
+      ],
+    ),
+  );
+}
+
+/*TextField*/
+Widget textFieldBooking (BuildContext context, Widget textField) {
+  return Container(
+    width: MediaQuery.of(context).size.width,
+    decoration: BoxDecoration(
+      color: CustomColors.grayBackground,
+      borderRadius: BorderRadius.all(Radius.circular(5)),
+    ),
+    child: Column(
+      children: [
+        Row(
+          children: [
+            Expanded(child: textField),
+          ],
+        ),
+      ],
+    ),
+  );
+}
+
+/*Item information detail area*/
+Widget itemInformationDetailArea (BuildContext context) {
+  return Container(
+    margin: EdgeInsets.only(bottom: 5),
+    child: Row(
+      crossAxisAlignment: CrossAxisAlignment.center,
+      mainAxisAlignment: MainAxisAlignment.start,
+      children: [
+        Container(
+          width: 9,height: 9,decoration: BoxDecoration(shape: BoxShape.circle,color: CustomColors.blue),
+        ),
+        SizedBox(width: 5),
+        Expanded(
+          child: Text(
+            'Preparación de bebidas calientes',
+            textAlign: TextAlign.start,
+            style: TextStyle(
+                fontFamily: Strings.font_medium,
+                fontSize: Dimens.fontSize16,
+                color: CustomColors.blackText
+            ),
+          ),
+        ),
       ],
     ),
   );

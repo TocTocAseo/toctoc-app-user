@@ -26,6 +26,33 @@ Widget labelText (BuildContext context, String text, String fontFamily,
   );
 }
 
+/*Label text*/
+Widget labelTextIcon (BuildContext context, String text, String icon, String fontFamily,
+    double fontSize, TextAlign align, AlignmentGeometry alignContainer,
+    Color color) {
+  return Container(
+    alignment: alignContainer,
+    child: Row(
+      children: [
+        Image(
+          width: 20, height: 20,
+          image: AssetImage(icon),
+          fit: BoxFit.contain,
+        ),
+        Text(
+          text,
+          textAlign: align,
+          style: TextStyle(
+              fontFamily: fontFamily,
+              fontSize: fontSize,
+              color: color
+          ),
+        ),
+      ],
+    ),
+  );
+}
+
 /*Label text on tap*/
 Widget labelTextOnTap (BuildContext context, String text, String fontFamily,
     double fontSize, TextAlign align, AlignmentGeometry alignContainer,
