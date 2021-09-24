@@ -2,7 +2,9 @@ import 'package:animate_do/animate_do.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bounce/flutter_bounce.dart' as btn;
+import 'package:flutter_spinkit/flutter_spinkit.dart';
 import 'package:shimmer/shimmer.dart';
+import 'package:toc_toc/src/Models/data_areas_service_VO.dart';
 import 'package:toc_toc/src/Models/data_benefits_VO.dart';
 import 'package:toc_toc/src/Models/data_duration_services_VO.dart';
 import 'package:toc_toc/src/Models/data_range_time_service_VO.dart';
@@ -518,8 +520,99 @@ Widget itemLoadingTypeServices (BuildContext context) {
   );
 }
 
+/*Item placeholder areas*/
+Widget itemLoadingAreas (BuildContext context) {
+  return Container(
+    padding: EdgeInsets.only(top: 5, bottom: 5, left: 5, right: 5),
+    decoration: BoxDecoration(
+      borderRadius: BorderRadius.all(Radius.circular(5)),
+      color: CustomColors.white,
+    ),
+    child: Column(
+      children: [
+        Shimmer.fromColors(
+          baseColor: CustomColors.grayBorder,
+          highlightColor: CustomColors.grayBorder.withOpacity(.4),
+          period: Duration(milliseconds:900),
+          child: Container(
+            height: 100,
+            width: 100,
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.all(Radius.circular(5)),
+              color: CustomColors.grayBorder.withOpacity(0.4),
+            ),
+          ),
+        ),
+        SizedBox(height: 10),
+        Shimmer.fromColors(
+          baseColor: CustomColors.grayBorder,
+          highlightColor: CustomColors.grayBorder.withOpacity(.4),
+          period: Duration(milliseconds:900),
+          child: Container(
+            height: 25,
+            width: 100,
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.all(Radius.circular(5)),
+              color: CustomColors.grayBorder.withOpacity(0.4),
+            ),
+          ),
+        ),
+      ],
+    ),
+  );
+}
+
+/*Item placeholder areas custom*/
+Widget itemLoadingAreasCustom (BuildContext context) {
+  return Container(
+    margin: EdgeInsets.only(bottom: 10),
+    padding: EdgeInsets.only(top: 10, bottom: 10, left: 10, right: 10),
+    decoration: BoxDecoration(
+      borderRadius: BorderRadius.all(Radius.circular(5)),
+      color: CustomColors.white,
+    ),
+    child: Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Shimmer.fromColors(
+          baseColor: CustomColors.grayBorder,
+          highlightColor: CustomColors.grayBorder.withOpacity(.4),
+          period: Duration(milliseconds:900),
+          child: Container(
+            height: 60,
+            width: 60,
+            decoration: BoxDecoration(
+              shape: BoxShape.circle,
+              color: CustomColors.grayBorder.withOpacity(0.4),
+            ),
+          ),
+        ),
+        SizedBox(width: 10),
+        Expanded(
+          child: Column(
+            children: [
+              Shimmer.fromColors(
+                baseColor: CustomColors.grayBorder,
+                highlightColor: CustomColors.grayBorder.withOpacity(.4),
+                period: Duration(milliseconds:900),
+                child: Container(
+                  height: 60,
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.all(Radius.circular(10)),
+                    color: CustomColors.grayBorder.withOpacity(0.4),
+                  ),
+                ),
+              ),
+            ],
+          ),
+        )
+      ],
+    ),
+  );
+}
+
 /*Container contact custom service*/
-Widget containerCustomService (BuildContext context,String phone,Function function) {
+Widget containerCustomService (BuildContext context,bool viewLoading, String phone,Function function) {
   return Container(
     padding: EdgeInsets.only(left: 20,right: 20,top: 15,bottom: 15),
     decoration: BoxDecoration(
@@ -562,13 +655,19 @@ Widget containerCustomService (BuildContext context,String phone,Function functi
                           color: CustomColors.black
                       ),
                     ),
-                    Text(
+                    !viewLoading?Text(
                       phone,
                       textAlign: TextAlign.start,
                       style: TextStyle(
                           fontFamily: Strings.font_medium,
                           fontSize: Dimens.fontSize14,
                           color: CustomColors.blackText
+                      ),
+                    ):
+                    Container(
+                      child: SpinKitThreeBounce(
+                        color: CustomColors.blueDark,
+                        size: 20,
                       ),
                     ),
                   ],
@@ -774,13 +873,13 @@ Widget itemCheckSameDifferentRoutine (BuildContext context, String name, bool st
 }
 
 /*Item areas*/
-Widget itemArea(BuildContext context,Function function) {
+Widget itemArea(BuildContext context,DataAreasServiceInfoAreaDetailVO item,int idArea,Function functionLess,Function functionMore,Function function,Function functionSelect) {
   return Container(
     child: Stack(
       children: [
         /*Image*/
         InkWell(
-          onTap: (){function();},
+          onTap: (){functionSelect(item,idArea);},
           child: Container(
             height: 145, width: 145,
             decoration: BoxDecoration(
@@ -802,8 +901,18 @@ Widget itemArea(BuildContext context,Function function) {
                   child: FadeInImage.assetNetwork(
                     fit: BoxFit.cover,
                     placeholder: '',
-                    image: 'https://www.nestleprofessional.es/sites/g/files/gfb231/f/styles/cover/public/media/tips-para-cafeteria-sea-mas-ecologica.jpg?itok=P3hBkd0n',
+                    image: item.photoUrl,
                     height: 145, width: 145,
+                  ),
+                ),
+                Visibility(
+                  visible: item.select,
+                  child: Container(
+                    height: 145, width: 145,
+                    decoration: BoxDecoration(
+                      color: CustomColors.shadowGray,
+                      borderRadius: BorderRadius.all(Radius.circular(5)),
+                    ),
                   ),
                 ),
               ],
@@ -819,7 +928,7 @@ Widget itemArea(BuildContext context,Function function) {
               Align(
                 alignment: Alignment.topCenter,
                 child: InkWell(
-                  onTap: (){  function();},
+                  onTap: (){  function(item);},
                   child: Container(
                     padding: EdgeInsets.only(top: 5,bottom: 5,left: 7,right: 2),
                     decoration: BoxDecoration(
@@ -850,7 +959,7 @@ Widget itemArea(BuildContext context,Function function) {
               ),
               SizedBox(height: 5),
               Text(
-                'Sala y Comedor',
+                item.name,
                 textAlign: TextAlign.center,
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
@@ -860,27 +969,30 @@ Widget itemArea(BuildContext context,Function function) {
                     color: CustomColors.blackText
                 ),
               ),
-              Padding(padding: EdgeInsets.only(left: 15,right: 15),child: Divider(color: CustomColors.grayBorder,),),
+              Visibility(visible:item.quantity==0?false:true,child: Padding(padding: EdgeInsets.only(left: 15,right: 15),child: Divider(color: CustomColors.grayBorder,),)),
               /*Count*/
-              Container(
-                padding: EdgeInsets.only(left: 25,right: 25),
-                child: Row(
-                  children: [
-                    Image(image: AssetImage('assets/images/ic_less.png'),width: 20,height: 20,fit: BoxFit.cover,),
-                    Expanded(
-                      child: Text(
-                        '0',
-                        textAlign: TextAlign.center,
-                        maxLines: 1,
-                        style: TextStyle(
-                            fontFamily: Strings.font_book,
-                            fontSize: Dimens.fontSize15,
-                            color: CustomColors.blackText
+              Visibility(
+                visible:item.quantity==0?false:true,
+                child: Container(
+                  padding: EdgeInsets.only(left: 25,right: 25),
+                  child: Row(
+                    children: [
+                      InkWell(onTap:(){functionLess(item,idArea);},child: Container(child: Image(image: AssetImage('assets/images/ic_less.png'),width: 20,height: 20,fit: BoxFit.cover,))),
+                      Expanded(
+                        child: Text(
+                          item.quantityUpdate.toString(),
+                          textAlign: TextAlign.center,
+                          maxLines: 1,
+                          style: TextStyle(
+                              fontFamily: Strings.font_book,
+                              fontSize: Dimens.fontSize15,
+                              color: CustomColors.blackText
+                          ),
                         ),
                       ),
-                    ),
-                    Image(image: AssetImage('assets/images/ic_more.png'),width: 20,height: 20,fit: BoxFit.cover,),
-                  ],
+                      InkWell(onTap:(){functionMore(item,idArea);},child: Container(child: Image(image: AssetImage('assets/images/ic_more.png'),width: 20,height: 20,fit: BoxFit.cover,))),
+                    ],
+                  ),
                 ),
               )
             ],
@@ -892,13 +1004,13 @@ Widget itemArea(BuildContext context,Function function) {
 }
 
 /*Item other areas*/
-Widget itemOtherArea(BuildContext context, Function function) {
+Widget itemOtherArea(BuildContext context,DataAreasServiceInfoAreaDetailVO item,int idArea, Function function, Function functionSelect) {
   return Container(
     child: Stack(
       children: [
         /*Image*/
         InkWell(
-          onTap: (){function();},
+          onTap: (){functionSelect(item,idArea);},
           child: Container(
             height: 145, width: 145,
             decoration: BoxDecoration(
@@ -923,8 +1035,18 @@ Widget itemOtherArea(BuildContext context, Function function) {
                     child: FadeInImage.assetNetwork(
                       fit: BoxFit.cover,
                       placeholder: '',
-                      image: 'https://www.nestleprofessional.es/sites/g/files/gfb231/f/styles/cover/public/media/tips-para-cafeteria-sea-mas-ecologica.jpg?itok=P3hBkd0n',
+                      image: item.photoUrl,
                       height: 145, width: 145,
+                    ),
+                  ),
+                ),
+                Visibility(
+                  visible: item.select,
+                  child: Container(
+                    height: 145, width: 145,
+                    decoration: BoxDecoration(
+                      color: CustomColors.shadowGray,
+                      borderRadius: BorderRadius.all(Radius.circular(5)),
                     ),
                   ),
                 ),
@@ -942,7 +1064,7 @@ Widget itemOtherArea(BuildContext context, Function function) {
                 alignment: Alignment.topCenter,
                 child: InkWell(
                   onTap: (){
-                    function();
+                    function(item);
                   },
                   child: Container(
                     padding: EdgeInsets.only(top: 5,bottom: 5,left: 5,right: 5),
@@ -974,7 +1096,7 @@ Widget itemOtherArea(BuildContext context, Function function) {
               ),
               SizedBox(height: 5),
               Text(
-                'Sala y Comedor',
+                item.name,
                 textAlign: TextAlign.center,
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
@@ -1035,6 +1157,91 @@ Widget itemInformationDetailArea (BuildContext context) {
             ),
           ),
         ),
+      ],
+    ),
+  );
+}
+
+/*Item area summary service*/
+Widget itemAreaSummaryService (BuildContext context,DataAreasServiceInfoAreaVO item) {
+  return Container(
+    child: Column(
+      children: [
+        SizedBox(height: 10),
+        Row(
+          crossAxisAlignment: CrossAxisAlignment.center,
+          mainAxisAlignment: MainAxisAlignment.start,
+          children: [
+            Container(
+              height: 60,width: 60,
+              decoration: BoxDecoration(borderRadius: BorderRadius.all(Radius.circular(5)),color: CustomColors.grayBackground),
+              child: Stack(
+                children: [
+                  Center(
+                    child: Image(
+                      image: AssetImage('assets/images/img_logo_toctoc.png'),
+                      fit: BoxFit.contain,
+                      height: 40,
+                      width: 40,
+                    ),
+                  ),
+                  FadeIn(
+                    duration: Duration(milliseconds: 550),
+                    delay: Duration(milliseconds: 300),
+                    child: ClipRRect(
+                      borderRadius: BorderRadius.all(Radius.circular(5)),
+                      child: FadeInImage.assetNetwork(
+                        fit: BoxFit.cover,
+                        placeholder: '',
+                        image: item.area.photoUrl,
+                        height: 60, width: 60,
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            SizedBox(width: 15),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    item.area.name,
+                    textAlign: TextAlign.start,
+                    style: TextStyle(
+                        fontFamily: Strings.font_book,
+                        fontSize: Dimens.fontSize17,
+                        color: CustomColors.blackText
+                    ),
+                  ),
+                  Visibility(
+                    visible: item.area.quantity==0?false:true,
+                    child: Container(
+                      padding: EdgeInsets.only(top: 3,bottom: 3,left: 8,right: 8),
+                      margin: EdgeInsets.only(top: 5),
+                      decoration: BoxDecoration(
+                        color: CustomColors.blueLightLabel.withOpacity(.2),
+                        borderRadius: BorderRadius.all(Radius.circular(5))
+                      ),
+                      child: Text(
+                        item.area.quantityUpdate.toString(),
+                        textAlign: TextAlign.start,
+                        style: TextStyle(
+                            fontFamily: Strings.font_book,
+                            fontSize: Dimens.fontSize15,
+                            color: CustomColors.blackText
+                        ),
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ),
+        SizedBox(height: 10),
+        Divider(color: CustomColors.grayBorder,height: 1,)
       ],
     ),
   );

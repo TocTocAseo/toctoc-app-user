@@ -34,6 +34,7 @@ class ApiConstants {
   static const String apiTypeServices =           urlBase + 'service/service-list';
   static const String apiRangesTime =             urlBase + 'service/service-list-hours';
   static const String apiContactWhatsApp =        urlBase + 'system/contact-number/';
+  static const String apiAreasService =           urlBase + 'service/areas-by-property/';
 
 }
 

@@ -6,6 +6,7 @@ import 'package:toc_toc/src/UI/Bookings/Widgets/dialog_delete.dart';
 import 'package:toc_toc/src/UI/Bookings/booking_detail_area.dart';
 import 'package:toc_toc/src/UI/Bookings/booking_home.dart';
 import 'package:toc_toc/src/UI/Bookings/booking_home_custom_service.dart';
+import 'package:toc_toc/src/UI/Bookings/booking_home_custom_service_detail.dart';
 import 'package:toc_toc/src/UI/Bookings/booking_home_different_hour.dart';
 import 'package:toc_toc/src/UI/Bookings/booking_home_same_hour.dart';
 import 'package:toc_toc/src/UI/Bookings/booking_home_select_hour_day.dart';
@@ -15,7 +16,9 @@ import 'package:toc_toc/src/UI/HelpCenter/help_center_detail.dart';
 import 'package:toc_toc/src/UI/Home/home.dart';
 import 'package:toc_toc/src/UI/Home/welcome_home.dart';
 import 'package:toc_toc/src/UI/Know/know_want.dart';
+import 'package:toc_toc/src/UI/MyAddress/add_address.dart';
 import 'package:toc_toc/src/UI/MyAddress/my_address.dart';
+import 'package:toc_toc/src/UI/MyAddress/set_address.dart';
 import 'package:toc_toc/src/UI/Notifications/notifications.dart';
 import 'package:toc_toc/src/UI/Onboarding/change_password.dart';
 import 'package:toc_toc/src/UI/Onboarding/code_verification_pwd.dart';
@@ -31,6 +34,8 @@ import 'package:toc_toc/src/UI/Onboarding/restore_password.dart';
 import 'package:toc_toc/src/UI/Onboarding/select_access.dart';
 import 'package:toc_toc/src/UI/Onboarding/tour.dart';
 import 'package:toc_toc/src/UI/Onboarding/welcome.dart';
+import 'package:toc_toc/src/UI/Professionals/professional_selected.dart';
+import 'package:toc_toc/src/UI/Professionals/professionals.dart';
 import 'package:toc_toc/src/UI/Widgets/dialog_logout.dart';
 import 'package:toc_toc/src/UI/Widgets/dialog_time_out.dart';
 import 'package:toc_toc/src/UI/Widgets/loading.dart';
@@ -307,10 +312,40 @@ class Functions {
         curve: Curves.decelerate, duration: Duration(milliseconds: 500), child: BookingHomeCustomServicePage()));
   }
 
+  /*View Booking Home Custom Service Detail*/
+  openBookingHomeCustomServiceDetail(BuildContext context, Function function) {
+    Navigator.of(context).push(PageTransition(type: PageTransitionType.fadeIn,
+        curve: Curves.decelerate, duration: Duration(milliseconds: 500), child: BookingHomeCustomServiceDetailPage())).then((value){
+      if (value != null && value.containsKey('update')) {
+        if (value['update']) {
+          function();
+        }
+      }
+    });
+  }
+
   /*View Booking Detail Area*/
   openBookingDetailArea(BuildContext context) {
     Navigator.of(context).push(PageTransition(type: PageTransitionType.slideInUp,
         curve: Curves.decelerate, duration: Duration(milliseconds: 500), child: BookingDetailAreaPage()));
+  }
+
+  /*View professionals*/
+  openProfessionals(BuildContext context) {
+    Navigator.of(context).push(PageTransition(type: PageTransitionType.slideInUp,
+        curve: Curves.decelerate, duration: Duration(milliseconds: 500), child: ProfessionalsPage()));
+  }
+
+  /*View professional selected*/
+  openProfessionalSelected(BuildContext context, Function function) {
+    Navigator.of(context).push(PageTransition(type: PageTransitionType.slideInUp,
+        curve: Curves.decelerate, duration: Duration(milliseconds: 500), child: ProfessionalSelectedPage())).then((value){
+      if (value != null && value.containsKey('update')) {
+        if (value['update']) {
+          function();
+        }
+      }
+    });
   }
 
   /*View dialog delete date*/
@@ -339,6 +374,18 @@ class Functions {
   openMyAddress(BuildContext context) {
     Navigator.of(context).pushReplacement(PageTransition(type: PageTransitionType.slideInUp,
         curve: Curves.decelerate, duration: Duration(milliseconds: 500), child: MyAddressPage()));
+  }
+
+  /*View Add Address*/
+  openAddAddress(BuildContext context) {
+    Navigator.of(context).push(PageTransition(type: PageTransitionType.slideInUp,
+        curve: Curves.decelerate, duration: Duration(milliseconds: 500), child: AddAddressPage()));
+  }
+
+  /*View Set Address*/
+  openSetAddress(BuildContext context) {
+    Navigator.of(context).push(PageTransition(type: PageTransitionType.slideInUp,
+        curve: Curves.decelerate, duration: Duration(milliseconds: 500), child: SetAddressPage()));
   }
 
   /*View Help Center*/

@@ -72,6 +72,16 @@ class _Utils {
     }
   }
 
+  /*Open whatsApp*/
+  openWhatsAppMessage(String phone) async {
+    var url = 'https://api.whatsapp.com/send?phone=${phone.trim().toString().replaceAll('+', '')}';
+    if (await canLaunch(url)) {
+      await launch(url);
+    } else {
+      throw 'Could not launch $url';
+    }
+  }
+
   /*Format date*/
   String formatDate(String date) {
     var dateConvert = DateTime.parse(date);

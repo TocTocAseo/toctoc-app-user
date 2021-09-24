@@ -4,6 +4,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_staggered_animations/flutter_staggered_animations.dart';
 import 'package:provider/provider.dart';
+import 'package:toc_toc/src/Models/data_areas_service_VO.dart';
 import 'package:toc_toc/src/Providers/provider_bookings.dart';
 import 'package:toc_toc/src/Providers/provider_home.dart';
 import 'package:toc_toc/src/UI/Bookings/Widgets/widgets_bookings.dart';
@@ -27,6 +28,11 @@ class BookingDetailArea extends State<BookingDetailAreaPage>{
     provider = Provider.of<ProviderBookings>(this.context,listen: false);
     providerHome = Provider.of<ProviderHome>(this.context,listen: false);
     WidgetsBinding.instance.addPostFrameCallback((_) {
+      if(provider.primaryAreaSelect==null){
+        provider.areaSelect = provider.secondaryAreaSelect;
+      }else{
+        provider.areaSelect = provider.primaryAreaSelect;
+      }
     });
     super.initState();
   }
@@ -81,6 +87,28 @@ class BookingDetailArea extends State<BookingDetailAreaPage>{
             Align(
               alignment: Alignment.bottomCenter,
               child: SnackBarInternet(),
+            ),
+            /*Back*/
+            Align(
+              alignment: Alignment.topLeft,
+              child: InkWell(
+                onTap: (){
+                  Navigator.pop(context);
+                },
+                child: Container(
+                  margin: EdgeInsets.only(left: 5,top: 10),
+                  child: FadeIn(
+                    duration: Duration(milliseconds: 600),
+                    delay: Duration(milliseconds: 150),
+                    child: Image(
+                      height: 40, width: 40,
+                      color: CustomColors.blueDark,
+                      fit: BoxFit.cover,
+                      image: AssetImage('assets/images/ic_back.png'),
+                    ),
+                  ),
+                ),
+              ),
             )
           ],
         ),
@@ -112,33 +140,12 @@ class BookingDetailArea extends State<BookingDetailAreaPage>{
               child: FadeInImage.assetNetwork(
                 fit: BoxFit.cover,
                 placeholder: '',
-                image: 'https://www.nestleprofessional.es/sites/g/files/gfb231/f/styles/cover/public/media/tips-para-cafeteria-sea-mas-ecologica.jpg?itok=P3hBkd0n',
+                image: provider.areaSelect.photoUrl,
                 height: MediaQuery.of(context).size.height*.35,
                 width: MediaQuery.of(context).size.height,
               ),
             ),
           ),
-         /* Align(
-            alignment: Alignment.topLeft,
-            child: InkWell(
-              onTap: (){
-                Navigator.pop(context);
-              },
-              child: Container(
-                margin: EdgeInsets.only(left: 15,top: 15),
-                child: FadeIn(
-                  duration: Duration(milliseconds: 600),
-                  delay: Duration(milliseconds: 150),
-                  child: Image(
-                    height: 40, width: 40,
-                    color: CustomColors.white.withOpacity(.8),
-                    fit: BoxFit.cover,
-                    image: AssetImage('assets/images/ic_back.png'),
-                  ),
-                ),
-              ),
-            ),
-          ),*/
         ],
       ),
     );
@@ -165,7 +172,7 @@ class BookingDetailArea extends State<BookingDetailAreaPage>{
                   child: FadeInImage.assetNetwork(
                     fit: BoxFit.cover,
                     placeholder: 'assets/images/ic_house.png',
-                    image: '',
+                    image: provider.areaSelect.icon,
                     height: 40, width: 40,
                   ),
                 ),
@@ -178,7 +185,7 @@ class BookingDetailArea extends State<BookingDetailAreaPage>{
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                        Text(
-                            'Cafetería',
+                            provider.areaSelect.name,
                             textAlign: TextAlign.start,
                             maxLines: 2,
                             style: TextStyle(
@@ -188,7 +195,7 @@ class BookingDetailArea extends State<BookingDetailAreaPage>{
                             ),
                           ),
                         Text(
-                            'Servicio de 8 horas',
+                            Strings.service+provider.typesServiceSelect.name,
                             textAlign: TextAlign.start,
                             maxLines: 2,
                             style: TextStyle(
@@ -239,7 +246,7 @@ class BookingDetailArea extends State<BookingDetailAreaPage>{
           padding: EdgeInsets.all(0.0),
           physics: NeverScrollableScrollPhysics(),
           shrinkWrap: true,
-          itemCount: 10,
+          itemCount: 20,
           scrollDirection: Axis.vertical,
           itemBuilder: (BuildContext context, int index){
             return AnimationConfiguration.staggeredList(

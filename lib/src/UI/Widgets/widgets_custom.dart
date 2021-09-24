@@ -391,6 +391,199 @@ Widget appBarWithoutMenu (BuildContext context,String title) {
   );
 }
 
+/*App bar without menu and double line*/
+Widget appBarWithoutMenuDoubleLine (BuildContext context,String title) {
+  return FadeInDown(
+    duration: Duration(milliseconds: 0),
+    delay: Duration(milliseconds: 0),
+    child: Container(
+      height: 100, width: MediaQuery.of(context).size.width,
+      padding: EdgeInsets.only(left: 12, right: 12, top: 20, bottom: 20),
+      decoration: BoxDecoration(
+          borderRadius: BorderRadius.only(bottomLeft: Radius.circular(12), bottomRight: Radius.circular(12)),
+          color: CustomColors.blue
+      ),
+      child: Stack(
+        children: [
+          Align(
+            alignment: Alignment.topCenter,
+            child: Padding(
+              padding: const EdgeInsets.only(left: 40, right: 40),
+              child: FadeIn(
+                duration: Duration(milliseconds: 400),
+                delay: Duration(milliseconds: 500),
+                child: Text(
+                  title,
+                  textAlign: TextAlign.center,
+                  maxLines: 2,
+                  style: TextStyle(
+                      fontFamily: Strings.font_semiBold,
+                      fontSize: Dimens.fontSize23,
+                      color: CustomColors.white
+                  ),
+                ),
+              ),
+            ),
+          ),
+          InkWell(
+            onTap: (){Navigator.pop(context);},
+            child: Align(
+              alignment: Alignment.topLeft,
+              child: Image(
+                fit: BoxFit.cover,
+                image: AssetImage('assets/images/ic_back_blue.png'),
+                height: 30, width: 30,
+              ),
+            ),
+          ),
+        ],
+      ),
+    ),
+  );
+}
+
+/*App bar without menu and search box*/
+Widget appBarWithoutMenuAndSearchBox (BuildContext context,String title,Widget search) {
+  return FadeInDown(
+    duration: Duration(milliseconds: 0),
+    delay: Duration(milliseconds: 0),
+    child: Container(
+      height: 140, width: MediaQuery.of(context).size.width,
+      padding: EdgeInsets.only(left: 12, right: 12, top: 15, bottom: 10),
+      decoration: BoxDecoration(
+          borderRadius: BorderRadius.only(bottomLeft: Radius.circular(12), bottomRight: Radius.circular(12)),
+          color: CustomColors.blue
+      ),
+      child: Stack(
+        children: [
+          Align(
+            alignment: Alignment.topCenter,
+            child: Padding(
+              padding: const EdgeInsets.only(left: 40, right: 40),
+              child: FadeIn(
+                duration: Duration(milliseconds: 400),
+                delay: Duration(milliseconds: 500),
+                child: Column(
+                  children: [
+                    Text(
+                      title,
+                      textAlign: TextAlign.center,
+                      maxLines: 2,
+                      style: TextStyle(
+                          fontFamily: Strings.font_semiBold,
+                          fontSize: Dimens.fontSize20,
+                          color: CustomColors.white
+                      ),
+                    ),
+                    SizedBox(height: 10),
+                    Row(
+                      children: [
+                        Expanded(child: search),
+                      ],
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ),
+          Container(
+            height: 30, width: 30,
+            child: InkWell(
+              onTap: (){Navigator.pop(context);},
+              child: Align(
+                alignment: Alignment.topLeft,
+                child: Image(
+                    fit: BoxFit.cover,
+                    image: AssetImage('assets/images/ic_back_blue.png'),
+                    height: 30, width: 30,
+                  ),
+              ),
+            ),
+          ),
+        ],
+      ),
+    ),
+  );
+}
+
+/*App bar set address*/
+Widget appBarSetAddress (BuildContext context,String address,bool loading) {
+  return FadeInDown(
+    duration: Duration(milliseconds: 450),
+    delay: Duration(milliseconds: 50),
+    child: Container(
+      height: 120, width: MediaQuery.of(context).size.width,
+      padding: EdgeInsets.only(left: 12, right: 12, top: 20, bottom: 20),
+      decoration: BoxDecoration(
+          borderRadius: BorderRadius.only(bottomLeft: Radius.circular(12), bottomRight: Radius.circular(12)),
+          color: CustomColors.blue
+      ),
+      child: Stack(
+        children: [
+          Center(
+            child: Padding(
+              padding: const EdgeInsets.only(left: 40, right: 40),
+              child: FadeIn(
+                duration: Duration(milliseconds: 400),
+                delay: Duration(milliseconds: 500),
+                child: Column(
+                  children: [
+                    Text(
+                      Strings.my_address,
+                      textAlign: TextAlign.center,
+                      maxLines: 1,
+                      style: TextStyle(
+                          fontFamily: Strings.font_semiBold,
+                          fontSize: Dimens.fontSize23,
+                          color: CustomColors.white
+                      ),
+                    ),
+                    SizedBox(height: 5),
+                    Text(
+                      Strings.your_location,
+                      textAlign: TextAlign.center,
+                      maxLines: 1,
+                      style: TextStyle(
+                          fontFamily: Strings.font_medium,
+                          fontSize: Dimens.fontSize17,
+                          color: CustomColors.white
+                      ),
+                    ),
+                    loading?SpinKitThreeBounce(
+                        color: CustomColors.white,
+                        size: 20.0,
+                    ):Text(
+                      address,
+                      textAlign: TextAlign.center,
+                      maxLines: 1,
+                      style: TextStyle(
+                          fontFamily: Strings.font_semiBold,
+                          fontSize: Dimens.fontSize19,
+                          color: CustomColors.white
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ),
+          InkWell(
+            onTap: (){Navigator.pop(context);},
+            child: Align(
+              alignment: Alignment.topLeft,
+              child: Image(
+                fit: BoxFit.cover,
+                image: AssetImage('assets/images/ic_back_blue.png'),
+                height: 30, width: 30,
+              ),
+            ),
+          ),
+        ],
+      ),
+    ),
+  );
+}
+
 /*App bar without menu and without curve*/
 Widget appBarWithoutMenuWithoutCurve (BuildContext context,String title) {
   return FadeInDown(
@@ -505,6 +698,88 @@ Widget appBarWithoutMenuSubtitle (BuildContext context,String title,String subti
               ),
               InkWell(
                 onTap: (){Navigator.pop(context);},
+                child: Align(
+                  alignment: Alignment.centerLeft,
+                  child: ZoomIn(
+                    delay: Duration(milliseconds: 300),
+                    duration: Duration(milliseconds: 500),
+                    child: Image(
+                      fit: BoxFit.cover,
+                      image: AssetImage('assets/images/ic_back_blue.png'),
+                      height: 30, width: 30,
+                    ),
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
+      ],
+    ),
+  );
+}
+
+/*App bar without menu and subtitle with custom function*/
+Widget appBarWithoutMenuSubtitleCustomFunction (BuildContext context,String title,String subtitle,Function function) {
+  return FadeInDown(
+    duration: Duration(milliseconds: 0),
+    delay: Duration(milliseconds: 0),
+    child: Stack(
+      children: [
+        FadeInDown(
+          duration: Duration(milliseconds: 500),
+          delay: Duration(milliseconds: 450),
+          child: Container(
+            margin: EdgeInsets.only(top: 70),
+            width: MediaQuery.of(context).size.width, height: 60,
+            color: CustomColors.blue,
+            child: Column(
+              children: [
+                Divider(color: CustomColors.blueLight.withOpacity(0.4),height: 2,thickness: 1,indent: 20,endIndent: 20,),
+                SizedBox(height: 10),
+                FadeIn(duration: Duration(milliseconds: 500),delay: Duration(milliseconds: 900),child: labelText(context, subtitle, Strings.font_semiBold, Dimens.fontSize19, TextAlign.center, Alignment.center, CustomColors.white)),
+                SizedBox(height: 10),
+                AnimatedContainer(
+                  duration: Duration(milliseconds: 500),
+                  height: 14,width: MediaQuery.of(context).size.width,
+                  decoration: BoxDecoration(
+                      color: CustomColors.white,
+                      borderRadius: BorderRadius.only(topRight: Radius.circular(35),topLeft: Radius.circular(35))
+                  ),
+                )
+              ],
+            ),
+          ),
+        ),
+        Container(
+          height: 70, width: MediaQuery.of(context).size.width,
+          padding: EdgeInsets.only(left: 12, right: 12, top: 20, bottom: 20),
+          decoration: BoxDecoration(
+              color: CustomColors.blue
+          ),
+          child: Stack(
+            children: [
+              Center(
+                child: Padding(
+                  padding: const EdgeInsets.only(left: 40, right: 40),
+                  child: FadeIn(
+                    duration: Duration(milliseconds: 400),
+                    delay: Duration(milliseconds: 500),
+                    child: Text(
+                      title,
+                      textAlign: TextAlign.center,
+                      maxLines: 1,
+                      style: TextStyle(
+                          fontFamily: Strings.font_semiBold,
+                          fontSize: Dimens.fontSize23,
+                          color: CustomColors.white
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+              InkWell(
+                onTap: (){function();},
                 child: Align(
                   alignment: Alignment.centerLeft,
                   child: ZoomIn(
@@ -688,14 +963,14 @@ Widget listLoading(BuildContext context, int length, Widget item) {
 }
 
 /*Skeleton loading gridview*/
-Widget gridViewLoading(BuildContext context, int length, Widget item) {
+Widget gridViewLoading(BuildContext context, int length, double aspectRatio, Widget item) {
   return AnimationLimiter(
     child: GridView.builder(
       gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
           crossAxisCount: 2,
           crossAxisSpacing: 5,
           mainAxisSpacing: 5,
-          childAspectRatio: 2.5
+          childAspectRatio: aspectRatio
       ),
       padding: EdgeInsets.only(left: 10,right: 10),
       physics: NeverScrollableScrollPhysics(),
@@ -704,9 +979,9 @@ Widget gridViewLoading(BuildContext context, int length, Widget item) {
       itemBuilder: (BuildContext context, int index){
         return AnimationConfiguration.staggeredList(
             position: index,
-            duration: const Duration(milliseconds: 1000),
+            duration: const Duration(milliseconds: 500),
             child: SlideAnimation(
-              horizontalOffset: 50.0,
+              horizontalOffset: 25.0,
               curve: Curves.decelerate,
               child: FadeInAnimation(
                   child: item
@@ -731,7 +1006,7 @@ Widget containerEmpty(BuildContext context, String image, String title, String m
           SizedBox(height: 20),
           Container(
             child: Image(
-              height: 180, width: 200,
+              height: 160, width: 180,
               image: AssetImage(image),
               fit: BoxFit.fill,
             ),

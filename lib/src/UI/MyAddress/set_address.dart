@@ -1,0 +1,224 @@
+import 'package:animate_do/animate_do.dart';
+import 'package:flutter/cupertino.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_spinkit/flutter_spinkit.dart';
+import 'package:geocoder/geocoder.dart';
+import 'package:google_maps_flutter/google_maps_flutter.dart';
+import 'package:lottie/lottie.dart';
+import 'package:provider/provider.dart';
+import 'package:toc_toc/src/Providers/provider_my_address.dart';
+import 'package:toc_toc/src/UI/Widgets/menu_drawer.dart';
+import 'package:toc_toc/src/UI/Widgets/widgets_custom.dart';
+import 'package:toc_toc/src/Utils/back_handle.dart';
+import 'package:toc_toc/src/Utils/colors.dart';
+import 'package:toc_toc/src/Utils/dimens.dart';
+import 'package:toc_toc/src/Utils/preferences_user.dart';
+import 'package:toc_toc/src/Utils/strings.dart';
+
+class SetAddressPage extends StatefulWidget {
+  SetAddress createState() => SetAddress();
+}
+class SetAddress extends State<SetAddressPage> with SingleTickerProviderStateMixin{
+  final prefs = PreferencesUser();
+  final GlobalKey<ScaffoldState> _scaffoldKey = new GlobalKey<ScaffoldState>();
+  ProviderMyAddress provider;
+  AnimationController _controllerAnimation;
+  GoogleMapController mapController;
+  CameraPosition _initialPosition = CameraPosition(
+    target: LatLng(0.0, -0.0),
+    zoom: 1,
+  );
+
+  @override
+  void initState() {
+    _controllerAnimation = AnimationController(vsync: this,duration: Duration(milliseconds: 1500));
+    _controllerAnimation.value=0;
+    provider = Provider.of<ProviderMyAddress>(this.context,listen: false);
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      provider.loadingView = false;
+      provider.viewEmpty = false;
+      provider.enableGeoCode = false;
+      provider.viewMarker = false;
+    });
+    initView();
+    _initAnimation();
+    super.initState();
+  }
+
+  initView()async{
+    Future.delayed(const Duration(milliseconds: 1500),(){
+      _geocodeFromAddressToCor();
+    });
+  }
+
+  @override
+  void dispose() {
+    _controllerAnimation.dispose();
+    mapController.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    singleton.contextGlobal = context;
+    provider = Provider.of<ProviderMyAddress>(this.context);
+    return WillPopScope(
+      onWillPop: backHandle.callToast,
+      child: Scaffold(
+        key: _scaffoldKey,
+        drawer: Theme(
+            data: Theme.of(context).copyWith(
+              canvasColor: Colors.transparent,
+            ),
+            child: MenuDrawer()),
+        body: Builder(
+          builder: (context){
+            return _body(context);
+          },
+        ),
+        backgroundColor: CustomColors.blue,
+      ),
+    );
+  }
+
+  Widget _body(BuildContext context) {
+    return SafeArea(
+      child: Container(
+        width: MediaQuery.of(context).size.width,
+        child: Stack(
+          children: [
+            /*Background*/
+            Container(
+              height: MediaQuery.of(context).size.height,
+              width: MediaQuery.of(context).size.width,
+              color: CustomColors.white,
+            ),
+            /*Body form*/
+            Stack(
+              children: [
+                Align(
+                  alignment: Alignment.bottomCenter,
+                  child: Container(
+                    width: MediaQuery.of(context).size.width,
+                    height: MediaQuery.of(context).size.height,
+                    child: _map(context),
+                  ),
+                ),
+                Visibility(
+                  visible:  provider.viewMarker,
+                  child: Center(
+                    child: Container(
+                      child: Lottie.asset(
+                        'assets/anim/anim_marker.json',
+                        width: 65,
+                        height: 65,
+                        controller: _controllerAnimation,
+                        fit: BoxFit.contain,
+                        repeat: true,
+                        onLoaded: (composition) {
+                          _controllerAnimation
+                            ..duration = composition.duration;
+                        },
+                      ),
+                    ),
+                  ),
+                ),
+              ],
+            ),
+            /*Footer option*/
+            Align(alignment:Alignment.bottomCenter,child: _footer(),),
+            /*App Bar*/
+            appBarSetAddress(context,provider.address,provider.loadingView)
+          ],
+        ),
+      ),
+    );
+  }
+
+  _footer() {
+    return FadeInUp(
+      duration: Duration(milliseconds: 450),
+      delay: Duration(milliseconds: 500),
+      child: Container(
+        height: 70,
+        padding: EdgeInsets.only(left: 50, right: 50, bottom: 10),
+        width: MediaQuery.of(context).size.width,
+        decoration: BoxDecoration(
+          color: CustomColors.transparent
+        ),
+        child: Row(
+          children: [
+            Expanded(child: btnCustom(context, _continueAddAddress, Strings.continue_tour, CustomColors.blue, CustomColors.blue, CustomColors.white, Strings.font_semiBold, Dimens.fontSize19, TextAlign.center, 20, false)),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _map(BuildContext context) {
+    return GoogleMap(
+      mapType: MapType.normal,
+      onCameraMove: (CameraPosition cameraPos) {
+        provider.latAddress = cameraPos.target.latitude;
+        provider.lonAddress = cameraPos.target.longitude;
+      },
+      onCameraIdle: () {
+        _geocodeFromCorToAddress();
+        provider.enableGeoCode = true;
+      },
+      initialCameraPosition: _initialPosition,
+      onMapCreated: (controller) {
+          mapController = controller;
+      },
+    );
+  }
+
+  /*Geocode the address to coordinates*/
+  void _geocodeFromAddressToCor() async {
+    provider.loadingView = false;
+    final query = provider.address;
+    var addresses = await Geocoder.local.findAddressesFromQuery(query);
+    var result = addresses.first;
+    //city = result.locality;
+    provider.latAddress = result.coordinates.latitude;
+    provider.lonAddress = result.coordinates.longitude;
+    mapController.animateCamera(CameraUpdate.newLatLngZoom(LatLng(provider.latAddress, provider.lonAddress), 16.0));
+    Future.delayed(const Duration(milliseconds: 1500), () {
+      provider.viewMarker = true;
+    });
+  }
+
+  /*Geocode the coordinates to address*/
+  void _geocodeFromCorToAddress() async {
+    if(provider.enableGeoCode){
+      provider.loadingView = true;
+      String locationAddress = '';
+      final coordinates = new Coordinates(provider.latAddress, provider.lonAddress);
+      var addresses = await Geocoder.local.findAddressesFromCoordinates(coordinates);
+      var result = addresses.first;
+      locationAddress = result.addressLine;
+      var pos = locationAddress.indexOf(',');
+      locationAddress = locationAddress.substring(0, pos)+','+result.locality;
+      Future.delayed(const Duration(milliseconds: 1000), () {
+        provider.address = locationAddress;
+        provider.loadingView = false;
+      });
+    }
+  }
+
+  /*Init Animation*/
+  _initAnimation(){
+    _controllerAnimation.duration = Duration(milliseconds: 1500);
+    _controllerAnimation.repeat();
+  }
+
+  /*View continue add address*/
+  _continueAddAddress() {
+  }
+
+  /*Event create new address*/
+  _eventCreateAddress() {
+
+  }
+
+}

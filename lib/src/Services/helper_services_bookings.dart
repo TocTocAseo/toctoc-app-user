@@ -1,6 +1,7 @@
 import 'dart:convert';
 
 import 'package:flutter/material.dart';
+import 'package:toc_toc/src/Models/data_areas_service_VO.dart';
 import 'package:toc_toc/src/Models/data_duration_services_VO.dart';
 import 'package:toc_toc/src/Models/data_range_time_service_VO.dart';
 import 'package:toc_toc/src/Models/data_services_VO.dart';
@@ -67,6 +68,21 @@ class HelperServicesBookings {
       }
     }else {
       return DataWhatsAppVO();
+    }
+  }
+
+  /*Areas service*/
+  Future<DataAreasServiceVO> helperAreasService(BuildContext context, dynamic response) async{
+    var decodeJSON = jsonDecode(response.body);
+    ResponseAreasService data = ResponseAreasService.fromJson(decodeJSON);
+    if(data.code.toString()=="100"){
+      if(data.data.items.isEmpty){
+        return DataAreasServiceVO();
+      }else{
+        return data.data;
+      }
+    }else {
+      return DataAreasServiceVO();
     }
   }
 

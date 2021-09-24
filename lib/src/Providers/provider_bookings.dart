@@ -1,10 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:table_calendar/table_calendar.dart';
+import 'package:toc_toc/src/Models/data_areas_service_VO.dart';
 import 'package:toc_toc/src/Models/data_benefits_VO.dart';
 import 'package:toc_toc/src/Models/data_duration_services_VO.dart';
 import 'package:toc_toc/src/Models/data_events_calendar.dart';
 import 'package:toc_toc/src/Models/data_range_time_service_VO.dart';
 import 'package:toc_toc/src/Models/data_service_date_different_hour.dart';
+import 'package:toc_toc/src/Models/data_summary_service_VO.dart';
 import 'package:toc_toc/src/Models/data_value_service_VO.dart';
 
 class ProviderBookings with ChangeNotifier{
@@ -22,6 +24,13 @@ class ProviderBookings with ChangeNotifier{
   List<DataRangeTimeServiceInfoVO> _rangesServices = List<DataRangeTimeServiceInfoVO>();
   DataRangeTimeServiceInfoVO _rangeServiceSelect;
   List<DataBenefitsInfoVO> _benefits = List<DataBenefitsInfoVO>();
+  List<DataAreasServiceInfoAreaVO> _primaryAreas = List<DataAreasServiceInfoAreaVO>();
+  List<DataAreasServiceInfoAreaVO> _secondaryAreas = List<DataAreasServiceInfoAreaVO>();
+  DataAreasServiceInfoAreaDetailVO _areaSelect;
+  DataAreasServiceInfoAreaDetailVO _primaryAreaSelect;
+  DataAreasServiceInfoAreaDetailVO _secondaryAreaSelect;
+  List<DataSummaryServiceVO> _summaryServices = List<DataSummaryServiceVO>();
+  DataSummaryServiceVO _summaryService;
   String _whatsAppContact = '';
   DataBenefitsInfoVO _benefitSelect;
   DataValueServiceVO _valueService;
@@ -30,6 +39,12 @@ class ProviderBookings with ChangeNotifier{
   bool _addOtherActivities = false;
   bool _loadingView = true;
   bool _viewEmpty = false;
+  bool _viewEmptyPrimaryArea = false;
+  bool _viewEmptySecondaryArea = false;
+  bool _loadingViewPrimaryArea = false;
+  bool _loadingViewSecondaryArea = false;
+  bool _addComment = false;
+  bool _loadingBtn = false;
 
   get page {
     return _page;
@@ -55,11 +70,51 @@ class ProviderBookings with ChangeNotifier{
     notifyListeners();
   }
 
+  get loadingViewPrimaryArea {
+    return _loadingViewPrimaryArea;
+  }
+  set loadingViewPrimaryArea(bool loadingViewPrimaryArea) {
+    this._loadingViewPrimaryArea = loadingViewPrimaryArea;
+    notifyListeners();
+  }
+
+  get loadingViewSecondaryArea {
+    return _loadingViewSecondaryArea;
+  }
+  set loadingViewSecondaryArea(bool loadingViewSecondaryArea) {
+    this._loadingViewSecondaryArea = loadingViewSecondaryArea;
+    notifyListeners();
+  }
+
   get viewEmpty {
     return _viewEmpty;
   }
   set viewEmpty(bool viewEmpty) {
     this._viewEmpty = viewEmpty;
+    notifyListeners();
+  }
+
+  get viewEmptyPrimaryArea {
+    return _viewEmptyPrimaryArea;
+  }
+  set viewEmptyPrimaryArea(bool viewEmptyPrimaryArea) {
+    this._viewEmptyPrimaryArea = viewEmptyPrimaryArea;
+    notifyListeners();
+  }
+
+  get viewEmptySecondaryArea {
+    return _viewEmptySecondaryArea;
+  }
+  set viewEmptySecondaryArea(bool viewEmptySecondaryArea) {
+    this._viewEmptySecondaryArea = viewEmptySecondaryArea;
+    notifyListeners();
+  }
+
+  get loadingBtn {
+    return _loadingBtn;
+  }
+  set loadingBtn(bool loadingBtn) {
+    this._loadingBtn = loadingBtn;
     notifyListeners();
   }
 
@@ -222,6 +277,74 @@ class ProviderBookings with ChangeNotifier{
     notifyListeners();
   }
 
+  List<DataAreasServiceInfoAreaVO> get primaryAreas {
+    return _primaryAreas;
+  }
+  set primaryAreas(List<DataAreasServiceInfoAreaVO> primaryAreas) {
+    this._primaryAreas=primaryAreas;
+    notifyListeners();
+  }
+  set addPrimaryArea(DataAreasServiceInfoAreaVO primaryArea) {
+    this._primaryAreas.add(primaryArea);
+    notifyListeners();
+  }
+
+  List<DataAreasServiceInfoAreaVO> get secondaryAreas {
+    return _secondaryAreas;
+  }
+  set secondaryAreas(List<DataAreasServiceInfoAreaVO> secondaryAreas) {
+    this._secondaryAreas=secondaryAreas;
+    notifyListeners();
+  }
+  set addSecondaryAreas(DataAreasServiceInfoAreaVO secondaryArea) {
+    this._secondaryAreas.add(secondaryArea);
+    notifyListeners();
+  }
+
+  get areaSelect {
+    return _areaSelect;
+  }
+  set areaSelect(DataAreasServiceInfoAreaDetailVO areaSelect) {
+    this._areaSelect = areaSelect;
+    notifyListeners();
+  }
+
+  get primaryAreaSelect {
+    return _primaryAreaSelect;
+  }
+  set primaryAreaSelect(DataAreasServiceInfoAreaDetailVO primaryAreaSelect) {
+    this._primaryAreaSelect = primaryAreaSelect;
+    notifyListeners();
+  }
+
+  get secondaryAreaSelect {
+    return _secondaryAreaSelect;
+  }
+  set secondaryAreaSelect(DataAreasServiceInfoAreaDetailVO secondaryAreaSelect) {
+    this._secondaryAreaSelect = secondaryAreaSelect;
+    notifyListeners();
+  }
+
+  List<DataSummaryServiceVO> get summaryServices {
+    return _summaryServices;
+  }
+  set summaryServices(List<DataSummaryServiceVO> summaryServices) {
+    this._summaryServices=summaryServices;
+    notifyListeners();
+  }
+  set addSummaryServices(DataSummaryServiceVO summaryService) {
+    this._summaryServices.add(summaryService);
+    notifyListeners();
+  }
+
+  get summaryService {
+    return _summaryService;
+  }
+  set summaryService(DataSummaryServiceVO summaryService) {
+    this._summaryService = summaryService;
+    notifyListeners();
+  }
+
   get valueService {
     return _valueService;
   }
@@ -253,5 +376,14 @@ class ProviderBookings with ChangeNotifier{
     this._addOtherActivities = addOtherActivities;
     notifyListeners();
   }
+
+  get addComment {
+    return _addComment;
+  }
+  set addComment(bool addComment) {
+    this._addComment = addComment;
+    notifyListeners();
+  }
+
 
 }

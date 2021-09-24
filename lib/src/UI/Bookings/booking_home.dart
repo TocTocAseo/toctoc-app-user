@@ -199,7 +199,7 @@ class BookingHome extends State<BookingHomePage>{
               labelText(context, Strings.hours_service, Strings.font_bold, Dimens.fontSize16, TextAlign.center, Alignment.center, CustomColors.blackText),
               SizedBox(height: 30),
               /*Types service*/
-              provider.loadingView?gridViewLoading(this.context, 2, itemLoadingTypeServices(this.context)):
+              provider.loadingView?gridViewLoading(this.context, 2, 2.5, itemLoadingTypeServices(this.context)):
               Container(
                 margin: EdgeInsets.only(left: 30,right: 30),
                 child: AnimationLimiter(

@@ -52,6 +52,17 @@ class Strings {
   static const String no_select_range_time =      'Selecciona el rango de tiempo para tu servicio.';
   static const String no_select_all_range_time =  'Selecciona todos los rangos de tiempo para tu servicio.';
   static const String signe_price =               '\u{0024}';
+  static const String invalid_city =              'Por favor selecciona una ciudad.';
+  static const String invalid_type_via =          'Por favor selecciona un tipo de vía.';
+  static const String invalid_address =           'Por favor completa los datos de tu dirección.';
+  static const String invalid_property =          'Por favor selecciona un tipo de inmueble.';
+  static const String invalid_name_address =      'Por favor escribe el nombre de la dirección.';
+  static const String invalid_located =           'Por favor escribe el nombre de la localidad.';
+  static const String invalid_neighborhood =      'Por favor escribe el nombre del barrio.';
+  static const String invalid_type_property =     'Por favor selecciona si es bloque o interior.';
+  static const String invalid_indicators =        'Por favor escribe las indicaciones para tu dirección.';
+  static const String no_select_area =            'Selecciona al menos un área.';
+  static const String no_select_professional =    'Selecciona un profesional para tu servicio.';
 
   /*Onboarding*/
   static const String title_tour_1 =              '¡Bienvenido!';
@@ -171,6 +182,27 @@ class Strings {
   static const String change_routine_whats =      'Si quieres una rutina diferente para tus otros servicios.';
   static const String change_routine_whats_2 =    'Escríbenos ';
   static const String information =               'Información';
+  static const String service =                   'Servicio de ';
+  static const String your_area =                 'Tus áreas a priorizar';
+  static const String duration_you_service =      'Duración de tu servicio';
+  static const String description_service =       'Descripción del servicio';
+  static const String comments_additional =       'Comentarios adicionales';
+  static const String next_service =              'Siguiente servicio';
+  static const String config_routine_all_days =   'Configurar esta rutina para el resto de días';
+
+  /*Professionals*/
+  static const String select_professionals =      'Selecciona a tu profesional \ntoc toc';
+  static const String search =                    'Buscar';
+  static const String next =                      'Siguiente';
+  static const String select_automatic =          'Seleccionar automaticamente';
+  static const String reference =                 'Referencia: ';
+  static const String experience_professional =   '¡Tu experiencia toc toc está más cerca!';
+  static const String professional_select =       'La profesional que elegiste es:';
+  static const String professional_toc_toc =      'Profesional toc toc';
+  static const String my_abilities =              'Mis Habilidades';
+  static const String professionals_empty =       'Lo sentimos';
+  static const String change_professional =       'Cambiar profesional';
+  static const String professionals_empty_msg =   'No hay ninguna profesional disponible en el horario seleccionado.';
 
   /*Profile*/
   static const String update_data =               'Actualiza tus datos';
@@ -188,6 +220,16 @@ class Strings {
   static const String my_address_empty =          'Está muy vacío';
   static const String my_address_empty_msg =      'No has guardado aún ninguna dirección';
   static const String add_location =              'Agregar ubicación';
+  static const String city =                      'Ciudad';
+  static const String address =                   'Dirección';
+  static const String property =                  'Inmueble';
+  static const String name_address =              'Nombre de la dirección';
+  static const String location =                  'Localidad';
+  static const String neighborhood =              'Barrio';
+  static const String block =                     'Bloque o interior';
+  static const String indications =               'Indicaciones';
+  static const String select =                    'Seleccionar';
+  static const String your_location =             'Tu ubicación';
 
   /*Help Center*/
   static const String theme_tendency =            'Temas de tendencia';

@@ -240,6 +240,7 @@ class Home extends State<HomePage>{
   _openService(DataServicesInfoVO item) {
     provider.serviceSelect = item;
     functions.openBookingHome(context);
+    //functions.openProfessionals(context);
   }
 
   _eventTimeOutServices() {

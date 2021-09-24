@@ -40,6 +40,7 @@ class BookingHomeSummary extends State<BookingHomeSummaryPage>{
       provider.benefits = List<DataBenefitsInfoVO>();
       provider.benefitSelect = null;
       provider.whatsAppContact='';
+      provider.loadingView = true;
       //TEMP
       provider.addBenefit=DataBenefitsInfoVO(id: 1,name: 'Descuento Extra del 3%',value: '2000',select: false);
       provider.addBenefit=DataBenefitsInfoVO(id: 2,name: 'Bono Extra del 8%',value: '20000',select: false);
@@ -134,7 +135,7 @@ class BookingHomeSummary extends State<BookingHomeSummaryPage>{
                   SizedBox(height: 15),
                   _listDaysService(),
                   SizedBox(height: 20),
-                  containerCustomService(context,provider.whatsAppContact,_contactWhatsApp),
+                  containerCustomService(context,provider.loadingView,provider.whatsAppContact,_contactWhatsApp),
                   SizedBox(height: 20),
                   labelText(context, Strings.extra_benefits, Strings.font_bold, Dimens.fontSize17, TextAlign.center, Alignment.center, CustomColors.black),
                   labelText(context, Strings.select_extra_benefits, Strings.font_book, Dimens.fontSize16, TextAlign.center, Alignment.center, CustomColors.blackText),
@@ -239,6 +240,7 @@ class BookingHomeSummary extends State<BookingHomeSummaryPage>{
 
   /*Write contact whatsapp*/
   _contactWhatsApp() {
+    utils.openWhatsAppMessage(provider.whatsAppContact);
   }
 
   /*Select benefit*/
@@ -276,8 +278,12 @@ class BookingHomeSummary extends State<BookingHomeSummaryPage>{
   _eventContactWhatsAppService() async {
     var request = await servicesBookings.whatsAppService(context, _eventTimeOutRangeTime);
     if(request.items!=null){
+      await Future.delayed(Duration(milliseconds: 500));
+      provider.loadingView = false;
       provider.whatsAppContact = request.items[0].phoneNumber;
     }else{
+      await Future.delayed(Duration(milliseconds: 500));
+      provider.loadingView = false;
       provider.whatsAppContact='';
     }
   }

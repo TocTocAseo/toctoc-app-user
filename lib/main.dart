@@ -12,6 +12,7 @@ import 'package:toc_toc/src/Providers/provider_know.dart';
 import 'package:toc_toc/src/Providers/provider_my_address.dart';
 import 'package:toc_toc/src/Providers/provider_notifications.dart';
 import 'package:toc_toc/src/Providers/provider_onboarding.dart';
+import 'package:toc_toc/src/Providers/provider_professionals.dart';
 import 'package:toc_toc/src/Services/services_onboarding.dart';
 import 'package:toc_toc/src/UI/Onboarding/splash.dart';
 import 'package:toc_toc/src/Utils/colors.dart';
@@ -62,6 +63,7 @@ class StateMyApp extends State<MyApp>{
         ChangeNotifierProvider(create: (_) => ProviderMyAddress(),),
         ChangeNotifierProvider(create: (_) => ProviderKnow(),),
         ChangeNotifierProvider(create: (_) => ProviderBookings(),),
+        ChangeNotifierProvider(create: (_) => ProviderProfessionals(),),
       ],
       child: MaterialApp(
         builder: (BuildContext context, Widget child) {

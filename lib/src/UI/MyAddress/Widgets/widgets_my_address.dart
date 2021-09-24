@@ -5,6 +5,50 @@ import 'package:toc_toc/src/Utils/colors.dart';
 import 'package:toc_toc/src/Utils/dimens.dart';
 import 'package:toc_toc/src/Utils/strings.dart';
 
+/*Label text*/
+Widget labelText (BuildContext context, String text, String fontFamily,
+    double fontSize, TextAlign align, AlignmentGeometry alignContainer,
+    Color color) {
+  return Container(
+    alignment: alignContainer,
+    child: Text(
+      text,
+      textAlign: align,
+      style: TextStyle(
+          fontFamily: fontFamily,
+          fontSize: fontSize,
+          color: color
+      ),
+    ),
+  );
+}
+
+Widget fieldSelectDropAddress (BuildContext context, Widget field) {
+  return Container(
+    width: MediaQuery.of(context).size.width,
+    padding: EdgeInsets.only(left: 15, right: 5),
+    decoration: BoxDecoration(
+      color: CustomColors.white,
+      border: Border.all(color: CustomColors.grayBorder,width: 1),
+      borderRadius: BorderRadius.all(Radius.circular(5)),
+    ),
+    child: field,
+  );
+}
+
+Widget fieldTextAddress (BuildContext context, Widget field) {
+  return Container(
+    width: MediaQuery.of(context).size.width,
+    padding: EdgeInsets.only(left: 5, right: 5,top: 0,bottom: 0),
+    decoration: BoxDecoration(
+      color: CustomColors.white,
+      border: Border.all(color: CustomColors.grayBorder,width: 1),
+      borderRadius: BorderRadius.all(Radius.circular(5)),
+    ),
+    child: field,
+  );
+}
+
 /*Item address*/
 Widget itemAddress (BuildContext context, Function function) {
   return Column(

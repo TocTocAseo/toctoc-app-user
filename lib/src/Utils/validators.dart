@@ -1,6 +1,13 @@
 import 'package:another_flushbar/flushbar.dart';
 import 'package:flutter/material.dart';
+import 'package:toc_toc/src/Models/data_areas_service_VO.dart';
+import 'package:toc_toc/src/Models/data_cities_VO.dart';
+import 'package:toc_toc/src/Models/data_professionals_VO.dart';
+import 'package:toc_toc/src/Models/data_property_VO.dart';
 import 'package:toc_toc/src/Models/data_service_date_different_hour.dart';
+import 'package:toc_toc/src/Models/data_summary_service_VO.dart';
+import 'package:toc_toc/src/Models/data_types_property_VO.dart';
+import 'package:toc_toc/src/Models/data_types_via_VO.dart';
 import 'package:toc_toc/src/UI/Widgets/dialog_default.dart';
 import 'package:toc_toc/src/Utils/colors.dart';
 import 'package:toc_toc/src/Utils/functions.dart';
@@ -179,6 +186,58 @@ class Validators {
     if(!continueService){
       if(functions.flushStatus==FlushbarStatus.DISMISSED){functions.openSnackBarInfo(context, Strings.no_select_all_range_time, CustomColors.red, 'ic_sad.png');}
     }else{
+      function();
+    }
+  }
+
+  /*Validator register address*/
+  registerAddress(BuildContext context, DataCitiesVO city, DataTypesViaVO typeVia, String addressNumberOne, String addressNumberTwo, String addressNumberThree, DataPropertyVO property,
+      String nameAddress, String locatedAddress, String neighborhoodAddress, DataTypesPropertyVO typeProperty, Function function) {
+    if(city==null||city.cityName==''){
+      if(functions.flushStatus==FlushbarStatus.DISMISSED){functions.openSnackBarInfo(context, Strings.invalid_city, CustomColors.red, 'ic_sad.png');}
+    } else if(typeVia==null||typeVia.typeViaName==''){
+      if(functions.flushStatus==FlushbarStatus.DISMISSED){functions.openSnackBarInfo(context, Strings.invalid_type_via, CustomColors.red, 'ic_sad.png');}
+    } else if(addressNumberOne==null||addressNumberOne==''||addressNumberTwo==null||addressNumberTwo==''||addressNumberThree==null||addressNumberThree==''){
+      if(functions.flushStatus==FlushbarStatus.DISMISSED){functions.openSnackBarInfo(context, Strings.invalid_address, CustomColors.red, 'ic_sad.png');}
+    } else if(property==null||property.propertyName==''){
+      if(functions.flushStatus==FlushbarStatus.DISMISSED){functions.openSnackBarInfo(context, Strings.invalid_property, CustomColors.red, 'ic_sad.png');}
+    } else if(nameAddress==null||nameAddress==''){
+      if(functions.flushStatus==FlushbarStatus.DISMISSED){functions.openSnackBarInfo(context, Strings.invalid_name_address, CustomColors.red, 'ic_sad.png');}
+    } else if(locatedAddress==null||locatedAddress==''){
+      if(functions.flushStatus==FlushbarStatus.DISMISSED){functions.openSnackBarInfo(context, Strings.invalid_located, CustomColors.red, 'ic_sad.png');}
+    } else if(neighborhoodAddress==null||neighborhoodAddress==''){
+      if(functions.flushStatus==FlushbarStatus.DISMISSED){functions.openSnackBarInfo(context, Strings.invalid_neighborhood, CustomColors.red, 'ic_sad.png');}
+    } else if(typeProperty==null||typeProperty.typePropertyName==''){
+      if(functions.flushStatus==FlushbarStatus.DISMISSED){functions.openSnackBarInfo(context, Strings.invalid_type_property, CustomColors.red, 'ic_sad.png');}
+    } else {
+      FocusScope.of(context).requestFocus(new FocusNode());
+      function();
+    }
+  }
+
+  /*Continue custom service*/
+  continueCustomService(BuildContext context, DataSummaryServiceVO services, Function function) {
+    if(services==null||services.services.length==0){
+      if(functions.flushStatus==FlushbarStatus.DISMISSED){functions.openSnackBarInfo(context, Strings.no_select_area, CustomColors.red, 'ic_sad.png');}
+    } else {
+      function();
+    }
+  }
+
+  /*Validator filter name professional*/
+  bool filterNameProfessional(String nameProfessional, String search) {
+    if(nameProfessional.toLowerCase().contains(search.toLowerCase())){
+      return true;
+    }else{
+      return false;
+    }
+  }
+
+  /*Select professional*/
+  selectProfessional(BuildContext context, DataProfessionalsVO professional, Function function) {
+    if(professional==null){
+      if(functions.flushStatus==FlushbarStatus.DISMISSED){functions.openSnackBarInfo(context, Strings.no_select_professional, CustomColors.red, 'ic_sad.png');}
+    } else {
       function();
     }
   }

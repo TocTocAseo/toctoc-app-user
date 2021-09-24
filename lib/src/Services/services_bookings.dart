@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter/material.dart';
+import 'package:toc_toc/src/Models/data_areas_service_VO.dart';
 import 'package:toc_toc/src/Models/data_duration_services_VO.dart';
 import 'package:toc_toc/src/Models/data_range_time_service_VO.dart';
 import 'package:toc_toc/src/Models/data_services_VO.dart';
@@ -82,6 +83,19 @@ class ServicesBookings {
       return helperProviderBookings.helperWhatsAppService(context, response);
     } on SocketException catch (_) {
       return DataWhatsAppVO();
+    }
+  }
+
+  /*Areas service*/
+  Future<DataAreasServiceVO> areasService(BuildContext context, String serviceTypeId, String propertyId, Function function) async {
+    try {
+      var response = await http.get(ApiConstants.apiAreasService+serviceTypeId+'/'+propertyId,
+          headers: apiConstants.getHeaderAuthToken(prefs.authToken.toString())).timeout(const Duration(seconds: ApiConstants.timeOut)).catchError((value){
+        functions.timeOut(context, true, function);
+      });
+      return helperProviderBookings.helperAreasService(context, response);
+    } on SocketException catch (_) {
+      return DataAreasServiceVO();
     }
   }
 
