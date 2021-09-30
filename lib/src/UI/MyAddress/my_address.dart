@@ -2,7 +2,10 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_staggered_animations/flutter_staggered_animations.dart';
 import 'package:provider/provider.dart';
+import 'package:pull_to_refresh/pull_to_refresh.dart';
+import 'package:toc_toc/src/Models/data_address_VO.dart';
 import 'package:toc_toc/src/Providers/provider_my_address.dart';
+import 'package:toc_toc/src/Services/services_address.dart';
 import 'package:toc_toc/src/UI/MyAddress/Widgets/widgets_my_address.dart';
 import 'package:toc_toc/src/UI/Widgets/container_no_internet.dart';
 import 'package:toc_toc/src/UI/Widgets/menu_drawer.dart';
@@ -13,6 +16,7 @@ import 'package:toc_toc/src/Utils/dimens.dart';
 import 'package:toc_toc/src/Utils/functions.dart';
 import 'package:toc_toc/src/Utils/preferences_user.dart';
 import 'package:toc_toc/src/Utils/strings.dart';
+import 'package:toc_toc/src/Utils/validators.dart';
 
 class MyAddressPage extends StatefulWidget {
   MyAddress createState() => MyAddress();
@@ -21,6 +25,9 @@ class MyAddress extends State<MyAddressPage>{
   final prefs = PreferencesUser();
   final GlobalKey<ScaffoldState> _scaffoldKey = new GlobalKey<ScaffoldState>();
   ProviderMyAddress provider;
+  final servicesAddress = new ServicesAddress();
+  var limit = 10;
+  RefreshController refreshController = RefreshController(initialRefresh: false);
 
   @override
   void initState() {
@@ -28,17 +35,16 @@ class MyAddress extends State<MyAddressPage>{
     WidgetsBinding.instance.addPostFrameCallback((_) {
       provider.loadingView = true;
       provider.viewEmpty = false;
+      provider.addressList = List<DataAddressInfoVO>();
+      provider.addressSelect = null;
     });
-    init();
+    _address();
     super.initState();
-  }
-
-  init()async{
-    Future.delayed(const Duration(milliseconds: 2500),(){provider.loadingView = false;});
   }
 
   @override
   void dispose() {
+    refreshController.dispose();
     super.dispose();
   }
 
@@ -84,9 +90,25 @@ class MyAddress extends State<MyAddressPage>{
             ):
             Container(
               margin: EdgeInsets.only(top: 70),
-              child: SingleChildScrollView(child: provider.loadingView?
-              Padding(padding: const EdgeInsets.only(top: 10), child: listLoading(this.context, 10, itemLoadingAddress(this.context)),)
-                  :_listAddress(),),
+              child: SmartRefresher(
+                enablePullDown: true,
+                enablePullUp: provider.addressList.length==(provider.page+1)*limit?true:false,
+                footer: ClassicFooter(
+                  loadingText: 'Cargando...',
+                  textStyle: TextStyle(fontFamily: Strings.font_book,fontSize: Dimens.fontSize17,color: CustomColors.blue),
+                ),
+                header: MaterialClassicHeader(
+                  color: CustomColors.white,
+                  backgroundColor: CustomColors.blue,
+                ),
+                physics: BouncingScrollPhysics(),
+                controller: refreshController,
+                onRefresh: _onRefresh,
+                onLoading: _onLoading,
+                child: SingleChildScrollView(child: provider.loadingView?
+                Padding(padding: const EdgeInsets.only(top: 10), child: listLoading(this.context, 10, itemLoadingAddress(this.context)),)
+                    :_listAddress(),),
+              ),
             ),
             /*No internet*/
             ContainerNoInternet(),
@@ -108,7 +130,7 @@ class MyAddress extends State<MyAddressPage>{
           padding: EdgeInsets.all(0.0),
           physics: NeverScrollableScrollPhysics(),
           shrinkWrap: true,
-          itemCount: 8,
+          itemCount: provider.addressList.length,
           scrollDirection: Axis.vertical,
           itemBuilder: (BuildContext context, int index){
             return AnimationConfiguration.staggeredList(
@@ -119,7 +141,7 @@ class MyAddress extends State<MyAddressPage>{
                   verticalOffset: 50.0,
                   curve: Curves.decelerate,
                   child: FadeInAnimation(
-                      child: itemAddress(context,_openDetailAddress)
+                      child: itemAddress(context,provider.addressList[index],_openDetailAddress)
                   ),
                 )
             );
@@ -159,6 +181,57 @@ class MyAddress extends State<MyAddressPage>{
   /*View add address*/
   _addAddress() {
     functions.openAddAddress(context);
+  }
+
+  _eventTimeOutAddress() {
+    _address();
+  }
+
+  /*List address*/
+  _address() {
+    validators.connectionStatus(context, _eventAddress);
+  }
+
+  _eventAddress() async {
+    var request = await servicesAddress.address(this.context, limit, provider.page, _eventTimeOutAddress);
+    if(request.items!=null){
+      await Future.delayed(Duration(milliseconds: 500));
+      for(var item in request.items){provider.addAddress = item;}
+      //provider.totalPage=request.totalPages;
+      provider.loadingView = false;
+      provider.viewEmpty = false;
+    }else{
+      if(provider.addressList.length!=0){
+        provider.viewEmpty = false;
+        provider.loadingView = false;
+      }else{
+        provider.viewEmpty = true;
+        provider.loadingView = false;
+        provider.addressList=List<DataAddressInfoVO>();
+      }
+    }
+  }
+
+  /*Refresh list*/
+  void _onRefresh() async {
+    await Future.delayed(Duration(milliseconds: 1000));
+    provider.viewEmpty = false;
+    provider.loadingView = true;
+    provider.page = 0;
+    provider.addressList = List<DataAddressInfoVO>();
+    _address();
+    refreshController.refreshCompleted();
+  }
+
+  /*Refresh list loading*/
+  void _onLoading() async{
+    await Future.delayed(Duration(milliseconds: 1000));
+    if(mounted)
+      if(provider.addressList.length == (provider.page+1)*limit){
+        provider.page = provider.page + 1;
+        _address();
+        refreshController.loadComplete();
+      }
   }
 
 }

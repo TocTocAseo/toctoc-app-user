@@ -7,13 +7,16 @@ import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:lottie/lottie.dart';
 import 'package:provider/provider.dart';
 import 'package:toc_toc/src/Providers/provider_my_address.dart';
+import 'package:toc_toc/src/Services/services_address.dart';
 import 'package:toc_toc/src/UI/Widgets/menu_drawer.dart';
 import 'package:toc_toc/src/UI/Widgets/widgets_custom.dart';
 import 'package:toc_toc/src/Utils/back_handle.dart';
 import 'package:toc_toc/src/Utils/colors.dart';
 import 'package:toc_toc/src/Utils/dimens.dart';
+import 'package:toc_toc/src/Utils/functions.dart';
 import 'package:toc_toc/src/Utils/preferences_user.dart';
 import 'package:toc_toc/src/Utils/strings.dart';
+import 'package:toc_toc/src/Utils/validators.dart';
 
 class SetAddressPage extends StatefulWidget {
   SetAddress createState() => SetAddress();
@@ -22,6 +25,7 @@ class SetAddress extends State<SetAddressPage> with SingleTickerProviderStateMix
   final prefs = PreferencesUser();
   final GlobalKey<ScaffoldState> _scaffoldKey = new GlobalKey<ScaffoldState>();
   ProviderMyAddress provider;
+  final servicesAddress = new ServicesAddress();
   AnimationController _controllerAnimation;
   GoogleMapController mapController;
   CameraPosition _initialPosition = CameraPosition(
@@ -35,7 +39,7 @@ class SetAddress extends State<SetAddressPage> with SingleTickerProviderStateMix
     _controllerAnimation.value=0;
     provider = Provider.of<ProviderMyAddress>(this.context,listen: false);
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      provider.loadingView = false;
+      provider.loadingMarker = false;
       provider.viewEmpty = false;
       provider.enableGeoCode = false;
       provider.viewMarker = false;
@@ -128,7 +132,7 @@ class SetAddress extends State<SetAddressPage> with SingleTickerProviderStateMix
             /*Footer option*/
             Align(alignment:Alignment.bottomCenter,child: _footer(),),
             /*App Bar*/
-            appBarSetAddress(context,provider.address,provider.loadingView)
+            appBarSetAddress(context,provider.address,provider.loadingMarker)
           ],
         ),
       ),
@@ -148,7 +152,7 @@ class SetAddress extends State<SetAddressPage> with SingleTickerProviderStateMix
         ),
         child: Row(
           children: [
-            Expanded(child: btnCustom(context, _continueAddAddress, Strings.continue_tour, CustomColors.blue, CustomColors.blue, CustomColors.white, Strings.font_semiBold, Dimens.fontSize19, TextAlign.center, 20, false)),
+            Expanded(child: btnCustom(context, _addAddress, Strings.continue_tour, CustomColors.blue, CustomColors.blue, CustomColors.white, Strings.font_semiBold, Dimens.fontSize19, TextAlign.center, 20, provider.loadingBtn)),
           ],
         ),
       ),
@@ -175,7 +179,7 @@ class SetAddress extends State<SetAddressPage> with SingleTickerProviderStateMix
 
   /*Geocode the address to coordinates*/
   void _geocodeFromAddressToCor() async {
-    provider.loadingView = false;
+    provider.loadingMarker = false;
     final query = provider.address;
     var addresses = await Geocoder.local.findAddressesFromQuery(query);
     var result = addresses.first;
@@ -191,7 +195,7 @@ class SetAddress extends State<SetAddressPage> with SingleTickerProviderStateMix
   /*Geocode the coordinates to address*/
   void _geocodeFromCorToAddress() async {
     if(provider.enableGeoCode){
-      provider.loadingView = true;
+      provider.loadingMarker = true;
       String locationAddress = '';
       final coordinates = new Coordinates(provider.latAddress, provider.lonAddress);
       var addresses = await Geocoder.local.findAddressesFromCoordinates(coordinates);
@@ -201,7 +205,7 @@ class SetAddress extends State<SetAddressPage> with SingleTickerProviderStateMix
       locationAddress = locationAddress.substring(0, pos)+','+result.locality;
       Future.delayed(const Duration(milliseconds: 1000), () {
         provider.address = locationAddress;
-        provider.loadingView = false;
+        provider.loadingMarker = false;
       });
     }
   }
@@ -212,13 +216,25 @@ class SetAddress extends State<SetAddressPage> with SingleTickerProviderStateMix
     _controllerAnimation.repeat();
   }
 
-  /*View continue add address*/
-  _continueAddAddress() {
+  _eventCloseDialog() {provider.loadingBtn = false;}
+
+  /*Add Address*/
+  _addAddress() {
+    if(!provider.loadingBtn){
+      validators.connectionStatus(context, _eventAddAddress);
+    }
   }
 
-  /*Event create new address*/
-  _eventCreateAddress() {
-
+  /*Event for add address*/
+  _eventAddAddress() async {
+    provider.loadingBtn = true;
+    var request = await servicesAddress.addAddress(context, provider.newAddress, provider.latAddress.toString(), provider.lonAddress.toString(), _eventCloseDialog);
+    if(request){
+      provider.loadingBtn = false;
+      Future.delayed(const Duration(milliseconds: 500),(){functions.openMyAddress(singleton.contextGlobal);});
+    }else{
+      provider.loadingBtn = false;
+    }
   }
 
 }

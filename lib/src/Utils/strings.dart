@@ -52,12 +52,13 @@ class Strings {
   static const String no_select_range_time =      'Selecciona el rango de tiempo para tu servicio.';
   static const String no_select_all_range_time =  'Selecciona todos los rangos de tiempo para tu servicio.';
   static const String signe_price =               '\u{0024}';
+  static const String invalid_state =             'Por favor selecciona un departamento.';
   static const String invalid_city =              'Por favor selecciona una ciudad.';
   static const String invalid_type_via =          'Por favor selecciona un tipo de vía.';
   static const String invalid_address =           'Por favor completa los datos de tu dirección.';
   static const String invalid_property =          'Por favor selecciona un tipo de inmueble.';
   static const String invalid_name_address =      'Por favor escribe el nombre de la dirección.';
-  static const String invalid_located =           'Por favor escribe el nombre de la localidad.';
+  static const String invalid_located =           'Por favor selecciona una localidad.';
   static const String invalid_neighborhood =      'Por favor escribe el nombre del barrio.';
   static const String invalid_type_property =     'Por favor selecciona si es bloque o interior.';
   static const String invalid_indicators =        'Por favor escribe las indicaciones para tu dirección.';
@@ -220,6 +221,7 @@ class Strings {
   static const String my_address_empty =          'Está muy vacío';
   static const String my_address_empty_msg =      'No has guardado aún ninguna dirección';
   static const String add_location =              'Agregar ubicación';
+  static const String state =                     'Departamento';
   static const String city =                      'Ciudad';
   static const String address =                   'Dirección';
   static const String property =                  'Inmueble';

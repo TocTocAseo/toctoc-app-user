@@ -1,6 +1,7 @@
 
 import 'package:flutter/material.dart';
 import 'package:shimmer/shimmer.dart';
+import 'package:toc_toc/src/Models/data_address_VO.dart';
 import 'package:toc_toc/src/Utils/colors.dart';
 import 'package:toc_toc/src/Utils/dimens.dart';
 import 'package:toc_toc/src/Utils/strings.dart';
@@ -50,7 +51,7 @@ Widget fieldTextAddress (BuildContext context, Widget field) {
 }
 
 /*Item address*/
-Widget itemAddress (BuildContext context, Function function) {
+Widget itemAddress (BuildContext context, DataAddressInfoVO item, Function function) {
   return Column(
     children: [
       Material(
@@ -81,7 +82,7 @@ Widget itemAddress (BuildContext context, Function function) {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          'Casa',
+                          item.typeHouse,
                           textAlign: TextAlign.start,
                           maxLines: 1,
                           style: TextStyle(
@@ -91,7 +92,7 @@ Widget itemAddress (BuildContext context, Function function) {
                           ),
                         ),
                         Text(
-                          'Av. Boyacá N° 83 34',
+                          item.typeStreet+' '+item.street+' # '+item.streetNumber+'-'+item.interior,
                           textAlign: TextAlign.start,
                           maxLines: 2,
                           style: TextStyle(

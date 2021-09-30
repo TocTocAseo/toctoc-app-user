@@ -2,9 +2,11 @@ import 'package:another_flushbar/flushbar.dart';
 import 'package:flutter/material.dart';
 import 'package:toc_toc/src/Models/data_areas_service_VO.dart';
 import 'package:toc_toc/src/Models/data_cities_VO.dart';
+import 'package:toc_toc/src/Models/data_district_VO.dart';
 import 'package:toc_toc/src/Models/data_professionals_VO.dart';
 import 'package:toc_toc/src/Models/data_property_VO.dart';
 import 'package:toc_toc/src/Models/data_service_date_different_hour.dart';
+import 'package:toc_toc/src/Models/data_states_VO.dart';
 import 'package:toc_toc/src/Models/data_summary_service_VO.dart';
 import 'package:toc_toc/src/Models/data_types_property_VO.dart';
 import 'package:toc_toc/src/Models/data_types_via_VO.dart';
@@ -191,9 +193,11 @@ class Validators {
   }
 
   /*Validator register address*/
-  registerAddress(BuildContext context, DataCitiesVO city, DataTypesViaVO typeVia, String addressNumberOne, String addressNumberTwo, String addressNumberThree, DataPropertyVO property,
-      String nameAddress, String locatedAddress, String neighborhoodAddress, DataTypesPropertyVO typeProperty, Function function) {
-    if(city==null||city.cityName==''){
+  registerAddress(BuildContext context, DataStatesInfoVO state, DataCitiesInfoVO city, DataTypesViaVO typeVia, String addressNumberOne, String addressNumberTwo, String addressNumberThree, DataPropertyVO property,
+      String nameAddress, DataDistrictInfoVO district, String neighborhoodAddress, DataTypesPropertyVO typeProperty, Function function) {
+    if(state==null||state.name==''){
+      if(functions.flushStatus==FlushbarStatus.DISMISSED){functions.openSnackBarInfo(context, Strings.invalid_state, CustomColors.red, 'ic_sad.png');}
+    } else if(city==null||city.name==''){
       if(functions.flushStatus==FlushbarStatus.DISMISSED){functions.openSnackBarInfo(context, Strings.invalid_city, CustomColors.red, 'ic_sad.png');}
     } else if(typeVia==null||typeVia.typeViaName==''){
       if(functions.flushStatus==FlushbarStatus.DISMISSED){functions.openSnackBarInfo(context, Strings.invalid_type_via, CustomColors.red, 'ic_sad.png');}
@@ -203,7 +207,7 @@ class Validators {
       if(functions.flushStatus==FlushbarStatus.DISMISSED){functions.openSnackBarInfo(context, Strings.invalid_property, CustomColors.red, 'ic_sad.png');}
     } else if(nameAddress==null||nameAddress==''){
       if(functions.flushStatus==FlushbarStatus.DISMISSED){functions.openSnackBarInfo(context, Strings.invalid_name_address, CustomColors.red, 'ic_sad.png');}
-    } else if(locatedAddress==null||locatedAddress==''){
+    } else if(district==null||district.name==''){
       if(functions.flushStatus==FlushbarStatus.DISMISSED){functions.openSnackBarInfo(context, Strings.invalid_located, CustomColors.red, 'ic_sad.png');}
     } else if(neighborhoodAddress==null||neighborhoodAddress==''){
       if(functions.flushStatus==FlushbarStatus.DISMISSED){functions.openSnackBarInfo(context, Strings.invalid_neighborhood, CustomColors.red, 'ic_sad.png');}

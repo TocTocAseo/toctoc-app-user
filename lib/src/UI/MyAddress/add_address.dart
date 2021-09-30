@@ -5,14 +5,18 @@ import 'package:flutter_spinkit/flutter_spinkit.dart';
 import 'package:flutter_staggered_animations/flutter_staggered_animations.dart';
 import 'package:provider/provider.dart';
 import 'package:toc_toc/src/Models/data_cities_VO.dart';
+import 'package:toc_toc/src/Models/data_countries_VO.dart';
+import 'package:toc_toc/src/Models/data_district_VO.dart';
+import 'package:toc_toc/src/Models/data_new_address.dart';
 import 'package:toc_toc/src/Models/data_property_VO.dart';
+import 'package:toc_toc/src/Models/data_states_VO.dart';
 import 'package:toc_toc/src/Models/data_types_property_VO.dart';
 import 'package:toc_toc/src/Models/data_types_via_VO.dart';
 import 'package:toc_toc/src/Providers/provider_my_address.dart';
+import 'package:toc_toc/src/Services/services_address.dart';
 import 'package:toc_toc/src/UI/MyAddress/Widgets/widgets_my_address.dart';
 import 'package:toc_toc/src/UI/Widgets/menu_drawer.dart';
 import 'package:toc_toc/src/UI/Widgets/widgets_custom.dart';
-import 'package:toc_toc/src/Utils/back_handle.dart';
 import 'package:toc_toc/src/Utils/colors.dart';
 import 'package:toc_toc/src/Utils/dimens.dart';
 import 'package:toc_toc/src/Utils/functions.dart';
@@ -27,18 +31,17 @@ class AddAddress extends State<AddAddressPage>{
   final prefs = PreferencesUser();
   final GlobalKey<ScaffoldState> _scaffoldKey = new GlobalKey<ScaffoldState>();
   ProviderMyAddress provider;
+  final servicesAddress = new ServicesAddress();
   var _controllerAddressNumberOne = TextEditingController();
   var _controllerAddressNumberTwo = TextEditingController();
   var _controllerAddressNumberThree = TextEditingController();
   var _controllerAddressName = TextEditingController();
-  var _controllerAddressLocated = TextEditingController();
   var _controllerAddressNeighborhood = TextEditingController();
   var _controllerAddressIndicators = TextEditingController();
   var _addressNumberOneFocus = FocusNode();
   var _addressNumberTwoFocus = FocusNode();
   var _addressNumberThreeFocus = FocusNode();
   var _addressNameFocus = FocusNode();
-  var _addressLocatedFocus = FocusNode();
   var _addressNeighborhoodFocus = FocusNode();
   var _addressIndicatorsFocus = FocusNode();
 
@@ -51,7 +54,11 @@ class AddAddress extends State<AddAddressPage>{
       provider.loadingBtn = false;
       provider.address = '';
       provider.citySelect = null;
-      provider.cities = List<DataCitiesVO>();
+      provider.countries = List<DataCountriesInfoVO>();
+      provider.countrySelect = null;
+      provider.states = List<DataStatesInfoVO>();
+      provider.stateSelect = null;
+      provider.cities = List<DataCitiesInfoVO>();
       provider.typeViaSelect = null;
       provider.typesVia = List<DataTypesViaVO>();
       provider.propertySelect = null;
@@ -59,7 +66,7 @@ class AddAddress extends State<AddAddressPage>{
       provider.typePropertySelect = null;
       provider.typesProperty = List<DataTypesPropertyVO>();
     });
-    //Temp
+    _countries();
     init();
     super.initState();
   }
@@ -67,8 +74,6 @@ class AddAddress extends State<AddAddressPage>{
   init()async{
     Future.delayed(const Duration(milliseconds: 2500),(){
       provider.loadingView = false;
-      provider.cities.add(DataCitiesVO(cityId: 1,cityName: 'Bogotá'));
-      provider.cities.add(DataCitiesVO(cityId: 2,cityName: 'Bucaramanga'));
 
       provider.addTypeVia = DataTypesViaVO(typeViaId: 1, typeViaName: 'Carrera');
       provider.addTypeVia = DataTypesViaVO(typeViaId: 2, typeViaName: 'Calle');
@@ -89,7 +94,6 @@ class AddAddress extends State<AddAddressPage>{
     _controllerAddressNumberTwo.dispose();
     _controllerAddressNumberThree.dispose();
     _controllerAddressName.dispose();
-    _controllerAddressLocated.dispose();
     _controllerAddressNeighborhood.dispose();
     _controllerAddressIndicators.dispose();
     super.dispose();
@@ -99,22 +103,19 @@ class AddAddress extends State<AddAddressPage>{
   Widget build(BuildContext context) {
     singleton.contextGlobal = context;
     provider = Provider.of<ProviderMyAddress>(this.context);
-    return WillPopScope(
-      onWillPop: backHandle.callToast,
-      child: Scaffold(
-        key: _scaffoldKey,
-        drawer: Theme(
-            data: Theme.of(context).copyWith(
-              canvasColor: Colors.transparent,
-            ),
-            child: MenuDrawer()),
-        body: Builder(
-          builder: (context){
-            return _body(context);
-          },
-        ),
-        backgroundColor: CustomColors.blue,
+    return Scaffold(
+      key: _scaffoldKey,
+      drawer: Theme(
+          data: Theme.of(context).copyWith(
+            canvasColor: Colors.transparent,
+          ),
+          child: MenuDrawer()),
+      body: Builder(
+        builder: (context){
+          return _body(context);
+        },
       ),
+      backgroundColor: CustomColors.blue,
     );
   }
 
@@ -165,6 +166,10 @@ class AddAddress extends State<AddAddressPage>{
               ),
             ),
             children: [
+              labelText(context, Strings.state, Strings.font_semiBold, Dimens.fontSize19, TextAlign.start, Alignment.centerLeft, CustomColors.blueDark),
+              SizedBox(height: 5),
+              fieldSelectDropAddress(context, dropDownSates()),
+              SizedBox(height: 25),
               labelText(context, Strings.city, Strings.font_semiBold, Dimens.fontSize19, TextAlign.start, Alignment.centerLeft, CustomColors.blueDark),
               SizedBox(height: 5),
               fieldSelectDropAddress(context, dropDownCities()),
@@ -197,7 +202,7 @@ class AddAddress extends State<AddAddressPage>{
               SizedBox(height: 25),
               labelText(context, Strings.location, Strings.font_semiBold, Dimens.fontSize19, TextAlign.start, Alignment.centerLeft, CustomColors.blueDark),
               SizedBox(height: 5),
-              fieldTextAddress(context, textFieldAddressLocated()),
+              fieldSelectDropAddress(context, dropDownDistrict()),
               SizedBox(height: 25),
               labelText(context, Strings.neighborhood, Strings.font_semiBold, Dimens.fontSize19, TextAlign.start, Alignment.centerLeft, CustomColors.blueDark),
               SizedBox(height: 5),
@@ -238,6 +243,54 @@ class AddAddress extends State<AddAddressPage>{
     );
   }
 
+  /*Widget dropDown states*/
+  Widget dropDownSates() {
+    return DropdownButton(
+        value: provider.stateSelect,
+        items: provider.states.map((item){
+          return DropdownMenuItem(
+            child: Text(
+              item.name,
+              textAlign: TextAlign.center,
+              style: TextStyle(
+                  fontFamily: Strings.font_book,
+                  fontSize: Dimens.fontSize15,
+                  color: CustomColors.blackText
+              ),
+            ),
+            value: item,
+          );
+        }).toList(),
+        isExpanded: true,
+        underline: Container(color: CustomColors.white),
+        hint: Text(
+          Strings.select,
+          textAlign: TextAlign.start,
+          style: TextStyle(
+              fontFamily: Strings.font_book,
+              fontSize: Dimens.fontSize15,
+              color: CustomColors.blackText.withOpacity(0.3)
+          ),
+        ),
+        icon: provider.loadingView?Container(
+          child: SpinKitThreeBounce(
+            color: CustomColors.blue,
+            size: 16,
+          ),
+        ):Image(
+          height: 35,
+          width: 35,
+          fit: BoxFit.cover,
+          image: AssetImage('assets/images/ic_arrow_drop.png'),
+        ),
+        onChanged: (value) {
+          provider.stateSelect = value;
+          provider.citySelect = null;
+          provider.cities = List<DataCitiesInfoVO>();
+          _cities();
+        });
+  }
+
   /*Widget dropDown cities*/
   Widget dropDownCities() {
     return DropdownButton(
@@ -245,7 +298,7 @@ class AddAddress extends State<AddAddressPage>{
         items: provider.cities.map((item){
           return DropdownMenuItem(
             child: Text(
-              item.cityName,
+              item.name,
               textAlign: TextAlign.center,
               style: TextStyle(
                   fontFamily: Strings.font_book,
@@ -280,6 +333,9 @@ class AddAddress extends State<AddAddressPage>{
         ),
         onChanged: (value) {
           provider.citySelect = value;
+          provider.districtSelect = null;
+          provider.district = List<DataDistrictInfoVO>();
+          _district();
         });
   }
 
@@ -541,33 +597,49 @@ class AddAddress extends State<AddAddressPage>{
     );
   }
 
-  /*Widget text field address located*/
-  Widget textFieldAddressLocated () {
-    return TextFormField(
-      controller: _controllerAddressLocated,
-      decoration: InputDecoration(
-          contentPadding: EdgeInsets.all(0),
-          fillColor: CustomColors.transparent,
-          border: InputBorder.none,
-          filled: true,
-          hintText: '',
-          hintStyle: TextStyle(
-              fontFamily: Strings.font_light,
-              fontSize: Dimens.fontSize17,
-              color: CustomColors.grayText
-          )
-      ),
-      style: TextStyle(
-          fontFamily: Strings.font_book,
-          fontSize: Dimens.fontSize17,
-          color: CustomColors.blackText
-      ),
-      maxLines: 1,
-      textAlign: TextAlign.start,
-      keyboardType: TextInputType.text,
-      textCapitalization: TextCapitalization.sentences,
-      focusNode: _addressLocatedFocus,
-    );
+  /*Widget dropDown district*/
+  Widget dropDownDistrict() {
+    return DropdownButton(
+        value: provider.districtSelect,
+        items: provider.district.map((item){
+          return DropdownMenuItem(
+            child: Text(
+              item.name,
+              textAlign: TextAlign.center,
+              style: TextStyle(
+                  fontFamily: Strings.font_book,
+                  fontSize: Dimens.fontSize15,
+                  color: CustomColors.blackText
+              ),
+            ),
+            value: item,
+          );
+        }).toList(),
+        isExpanded: true,
+        underline: Container(color: CustomColors.white),
+        hint: Text(
+          Strings.select,
+          textAlign: TextAlign.start,
+          style: TextStyle(
+              fontFamily: Strings.font_book,
+              fontSize: Dimens.fontSize15,
+              color: CustomColors.blackText.withOpacity(0.3)
+          ),
+        ),
+        icon: provider.loadingView?Container(
+          child: SpinKitThreeBounce(
+            color: CustomColors.blue,
+            size: 16,
+          ),
+        ):Image(
+          height: 35,
+          width: 35,
+          fit: BoxFit.cover,
+          image: AssetImage('assets/images/ic_arrow_drop.png'),
+        ),
+        onChanged: (value) {
+          provider.districtSelect = value;
+        });
   }
 
   /*Widget text field address Neighborhood*/
@@ -638,17 +710,92 @@ class AddAddress extends State<AddAddressPage>{
     );
   }
 
+  _eventTimeOut() {
+    _countries();
+  }
+
+  /*Countries*/
+  _countries() {
+    validators.connectionStatus(context, _eventCountries);
+  }
+  _eventCountries() async {
+    var request = await servicesAddress.countries(this.context, _eventTimeOut);
+    if(request.items[0]!=null){
+      await Future.delayed(Duration(milliseconds: 500));
+      for(var item in request.items){provider.addCountry = item;}
+      provider.countrySelect = provider.countries[0];
+      _states();
+    }else{
+      provider.countries = List<DataCountriesInfoVO>();
+    }
+  }
+
+  /*States*/
+  _states() {
+    validators.connectionStatus(context, _eventStates);
+  }
+  _eventStates() async {
+    var request = await servicesAddress.states(this.context, provider.countrySelect.id.toString(), _eventTimeOut);
+    if(request.items[0]!=null){
+      await Future.delayed(Duration(milliseconds: 500));
+      for(var item in request.items){provider.addState = item;}
+    }else{
+      provider.states = List<DataStatesInfoVO>();
+    }
+  }
+
+  /*Cities*/
+  _cities() {
+    validators.connectionStatus(context, _eventCities);
+  }
+  _eventCities() async {
+    var request = await servicesAddress.cities(this.context, provider.stateSelect==null?'0':provider.stateSelect.id.toString(), _eventTimeOut);
+    if(request.items[0]!=null){
+      await Future.delayed(Duration(milliseconds: 500));
+      for(var item in request.items){provider.addCity = item;}
+    }else{
+      provider.cities = List<DataCitiesInfoVO>();
+    }
+  }
+
+  /*District*/
+  _district() {
+    validators.connectionStatus(context, _eventDistrict);
+  }
+  _eventDistrict() async {
+    var request = await servicesAddress.district(this.context, provider.citySelect==null?'0':provider.citySelect.id.toString(), _eventTimeOut);
+    if(request.items[0]!=null){
+      await Future.delayed(Duration(milliseconds: 500));
+      for(var item in request.items){provider.addDistrict = item;}
+    }else{
+      provider.district = List<DataDistrictInfoVO>();
+    }
+  }
+
   /*View continue add address*/
   _continueAddAddress() {
-    validators.registerAddress(context, provider.citySelect, provider.typeViaSelect, _controllerAddressNumberOne.text, _controllerAddressNumberTwo.text, _controllerAddressNumberThree.text,
-        provider.propertySelect, _controllerAddressName.text, _controllerAddressLocated.text, _controllerAddressNeighborhood.text, provider.typePropertySelect, _eventCreateAddress);
+    validators.registerAddress(context, provider.stateSelect, provider.citySelect, provider.typeViaSelect, _controllerAddressNumberOne.text, _controllerAddressNumberTwo.text, _controllerAddressNumberThree.text,
+        provider.propertySelect, _controllerAddressName.text, provider.districtSelect, _controllerAddressNeighborhood.text, provider.typePropertySelect, _eventCreateAddress);
   }
 
   /*Event create new address*/
   _eventCreateAddress() async{
     functions.openLoading(context);
     provider.loadingBtn = true;
-    provider.address = provider.typeViaSelect.typeViaName+' '+_controllerAddressNumberOne.text+' # '+_controllerAddressNumberTwo.text+' - '+_controllerAddressNumberThree.text+','+provider.citySelect.cityName;
+    provider.address = provider.typeViaSelect.typeViaName+' '+_controllerAddressNumberOne.text+' # '+_controllerAddressNumberTwo.text+' - '+_controllerAddressNumberThree.text+','+provider.citySelect.name;
+    provider.newAddress = DataNewAddress(
+      idDistrict: provider.districtSelect.id.toString(),
+      idCity: provider.citySelect.id.toString(),
+      typeStreet: provider.typeViaSelect.typeViaName,
+      street: _controllerAddressNumberOne.text,
+      streetNumber: _controllerAddressNumberTwo.text,
+      interior: _controllerAddressNumberThree.text,
+      typeHouse: provider.propertySelect.propertyName,
+      name: _controllerAddressName.text,
+      neighborhood: _controllerAddressNeighborhood.text,
+      numberInterior: provider.typePropertySelect.typePropertyName,
+      indication: _controllerAddressIndicators.text
+    );
     await Future.delayed(Duration(milliseconds: 1500));
     Navigator.pop(context);
     provider.loadingBtn = false;
