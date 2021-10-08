@@ -306,7 +306,7 @@ class BookingHomeCustomService extends State<BookingHomeCustomServicePage>{
   /*Init view*/
   _initCustomService() async{
     await Future.delayed(Duration(milliseconds: 200));
-    dialogDefault(context,'', Strings.change_protocol_priori, Strings.accept, _closeDialogInit);
+    dialogDefault(context,'', Strings.change_protocol_priori, Strings.accept, _closeDialog);
     _areasService();
   }
 
@@ -373,8 +373,8 @@ class BookingHomeCustomService extends State<BookingHomeCustomServicePage>{
     functions.openBookingHomeCustomServiceDetail(context,_updateView);
   }
 
-  /*Close dialog init*/
-  _closeDialogInit() {Navigator.pop(context);}
+  /*Close dialog*/
+  _closeDialog() {Navigator.pop(context);}
 
   /*Dialog Service WhatsApp*/
   _serviceWhatsApp() {

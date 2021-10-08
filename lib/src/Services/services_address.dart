@@ -102,6 +102,7 @@ class ServicesAddress {
       return false;
     }
   }
+
   /*Address*/
   Future<DataAddressVO> address(BuildContext context, int limit, int offset, Function function) async {
     /*Map jsonData = {
@@ -118,6 +119,26 @@ class ServicesAddress {
       return helperServicesAddress.helperAddress(context, response);
     } on SocketException catch (_) {
       return DataAddressVO();
+    }
+  }
+
+  /*Delete address*/
+  Future<bool> deleteAddress(BuildContext context, int addressId, Function function) async {
+    functions.openLoading(context);
+    Map jsonData = {
+      "addressId" : addressId,
+    };
+    var body = jsonEncode(jsonData);
+    try {
+      var response = await http.post(ApiConstants.apiDeleteAddress, headers: apiConstants.getHeaderAuthToken(prefs.authToken.toString()), body: body)
+          .timeout(const Duration(seconds: ApiConstants.timeOut)).catchError((value){
+        functions.timeOut(context, false, function);
+      });
+      return helperServicesAddress.helperDeleteAddress(context, response);
+    } on SocketException catch (_) {
+      Navigator.pop(context);
+      functions.openSnackBarInfo(context, Strings.error_generic, CustomColors.red, 'ic_sad.png');
+      return false;
     }
   }
 }

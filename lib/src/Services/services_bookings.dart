@@ -89,7 +89,7 @@ class ServicesBookings {
   /*Areas service*/
   Future<DataAreasServiceVO> areasService(BuildContext context, String serviceTypeId, String propertyId, Function function) async {
     try {
-      var response = await http.get(ApiConstants.apiAreasService+serviceTypeId+'/'+propertyId,
+      var response = await http.get(ApiConstants.apiAreasService+'37'+'/'+propertyId,
           headers: apiConstants.getHeaderAuthToken(prefs.authToken.toString())).timeout(const Duration(seconds: ApiConstants.timeOut)).catchError((value){
         functions.timeOut(context, true, function);
       });

@@ -41,6 +41,7 @@ class ApiConstants {
   static const String apiDistrict =               urlBase + 'address/district/';
   static const String apiAddAddress =             urlBase + 'address/add-address';
   static const String apiAddress =                urlBase + 'address/addresses';
+  static const String apiDeleteAddress =          urlBase + 'address/delete';
 
 }
 

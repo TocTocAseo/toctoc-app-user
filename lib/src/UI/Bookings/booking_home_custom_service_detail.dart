@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_staggered_animations/flutter_staggered_animations.dart';
 import 'package:provider/provider.dart';
+import 'package:toc_toc/src/Models/data_summary_service_VO.dart';
 import 'package:toc_toc/src/Providers/provider_bookings.dart';
 import 'package:toc_toc/src/Providers/provider_home.dart';
 import 'package:toc_toc/src/Services/services_bookings.dart';
@@ -303,6 +304,7 @@ class BookingHomeCustomServiceDetail extends State<BookingHomeCustomServiceDetai
 
   /*Continue next service*/
   _continueNextService() async{
+    provider.summaryService = DataSummaryServiceVO(id: provider.summaryService.id, services: provider.summaryService.services, comment: _controllerComment.text);
     provider.addSummaryServices = provider.summaryService;
     await Future.delayed(Duration(milliseconds: 600));
     Navigator.of(context).pop({'update' : true});

@@ -884,6 +884,7 @@ Widget itemArea(BuildContext context,DataAreasServiceInfoAreaDetailVO item,int i
             height: 145, width: 145,
             decoration: BoxDecoration(
                 color: CustomColors.grayBackground,
+                border: Border.all(color: item.select?CustomColors.blueLightLabel:CustomColors.grayBackground,width: 1),
                 borderRadius: BorderRadius.all(Radius.circular(5))
             ),
             child: Stack(

@@ -34,6 +34,7 @@ import 'package:toc_toc/src/UI/Onboarding/restore_password.dart';
 import 'package:toc_toc/src/UI/Onboarding/select_access.dart';
 import 'package:toc_toc/src/UI/Onboarding/tour.dart';
 import 'package:toc_toc/src/UI/Onboarding/welcome.dart';
+import 'package:toc_toc/src/UI/Professionals/professional_detail.dart';
 import 'package:toc_toc/src/UI/Professionals/professional_selected.dart';
 import 'package:toc_toc/src/UI/Professionals/professionals.dart';
 import 'package:toc_toc/src/UI/Widgets/dialog_logout.dart';
@@ -348,6 +349,12 @@ class Functions {
     });
   }
 
+  /*View detail professional*/
+  openDetailProfessional(BuildContext context) {
+    Navigator.of(context).push(PageTransition(type: PageTransitionType.slideInUp,
+        curve: Curves.decelerate, duration: Duration(milliseconds: 500), child: ProfessionalDetailPage()));
+  }
+
   /*View dialog delete date*/
   openDialogDelete(BuildContext context,Function functionLeft,Function functionRight) {
     dialogDelete(context, Strings.delete_date, Strings.no, Strings.yes,functionLeft,functionRight);
@@ -386,6 +393,11 @@ class Functions {
   openSetAddress(BuildContext context) {
     Navigator.of(context).push(PageTransition(type: PageTransitionType.slideInUp,
         curve: Curves.decelerate, duration: Duration(milliseconds: 500), child: SetAddressPage()));
+  }
+
+  /*View dialog delete address*/
+  openDialogDeleteAddress(BuildContext context,Function functionLeft,Function functionRight) {
+    dialogDelete(context, Strings.delete_address, Strings.no, Strings.yes,functionLeft,functionRight);
   }
 
   /*View Help Center*/

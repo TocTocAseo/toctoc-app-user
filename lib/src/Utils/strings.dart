@@ -232,6 +232,7 @@ class Strings {
   static const String indications =               'Indicaciones';
   static const String select =                    'Seleccionar';
   static const String your_location =             'Tu ubicación';
+  static const String delete_address =               '¿Desea eliminar está dirección?';
 
   /*Help Center*/
   static const String theme_tendency =            'Temas de tendencia';

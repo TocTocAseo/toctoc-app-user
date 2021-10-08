@@ -51,14 +51,14 @@ Widget fieldTextAddress (BuildContext context, Widget field) {
 }
 
 /*Item address*/
-Widget itemAddress (BuildContext context, DataAddressInfoVO item, Function function) {
+Widget itemAddress (BuildContext context, DataAddressInfoVO item, Function functionDelete) {
   return Column(
     children: [
       Material(
         borderRadius: BorderRadius.all(Radius.circular(5)),
         color: CustomColors.white,
         child: InkWell(
-          onTap: (){function();},
+          onTap: (){},
           splashColor: CustomColors.blueLight,
           highlightColor: CustomColors.blueLight,
           borderRadius: BorderRadius.all(Radius.circular(5)),
@@ -105,10 +105,15 @@ Widget itemAddress (BuildContext context, DataAddressInfoVO item, Function funct
                     )
                 ),
                 SizedBox(width: 10),
-                Image(
-                  image: AssetImage('assets/images/ic_remove_gray.png'),
-                  fit: BoxFit.fill,
-                  height: 37, width: 37,
+                InkWell(
+                  onTap: (){functionDelete(item);},
+                  child: Container(
+                    child: Image(
+                      image: AssetImage('assets/images/ic_remove_gray.png'),
+                      fit: BoxFit.fill,
+                      height: 37, width: 37,
+                    ),
+                  ),
                 ),
               ],
             ),

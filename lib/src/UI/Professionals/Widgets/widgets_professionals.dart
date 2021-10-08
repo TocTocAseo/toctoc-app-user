@@ -90,7 +90,7 @@ Widget itemProfessional (BuildContext context, DataProfessionalsVO item, Functio
                         ),
                         SizedBox(height: 10),
                         InkWell(
-                          onTap: (){function();},
+                          onTap: (){function(item);},
                           child: Container(
                             padding: EdgeInsets.only(left: 8,right: 8,top: 3,bottom: 3),
                             decoration: BoxDecoration(
@@ -171,6 +171,108 @@ Widget itemLoadingProfessionals (BuildContext context) {
           ),
         )
       ],
+    ),
+  );
+}
+
+/*Header Professional Detail*/
+Widget headerProfessionalDetail (BuildContext context,String title, String photoProfessional) {
+  return FadeInDown(
+    duration: Duration(milliseconds: 0),
+    delay: Duration(milliseconds: 0),
+    child: Container(
+      height: 200, width: MediaQuery.of(context).size.width,
+      color: CustomColors.transparent,
+      child: Stack(
+        children: [
+          FadeInDownBig(
+            delay: Duration(milliseconds: 800),
+            duration: Duration(milliseconds: 550),
+            child: Align(
+              alignment: Alignment.topCenter,
+              child: Container(
+                  height: 140,width: MediaQuery.of(context).size.width,
+                  decoration: BoxDecoration(color: CustomColors.blue),
+                ),
+            ),
+          ),
+          Align(
+            alignment: Alignment.bottomCenter,
+            child: Container(
+              margin: EdgeInsets.only(bottom: 60),
+              height: 60,width: 120,
+              decoration: BoxDecoration(color: CustomColors.blueLight.withOpacity(.5), borderRadius: BorderRadius.only(topLeft: Radius.circular(60),topRight: Radius.circular(60))),
+            ),
+          ),
+          Align(
+            alignment: Alignment.bottomCenter,
+            child: Container(
+              margin: EdgeInsets.only(bottom: 10),
+              height: 100,width: 100,
+              decoration: BoxDecoration(shape: BoxShape.circle,color: CustomColors.grayBackground),
+              child: Stack(
+                children: [
+                  Center(
+                    child: Image(
+                      image: AssetImage('assets/images/img_logo_toctoc.png'),
+                      fit: BoxFit.contain,
+                      height: 50,
+                      width: 50,
+                    ),
+                  ),
+                  FadeIn(
+                    duration: Duration(milliseconds: 550),
+                    delay: Duration(milliseconds: 300),
+                    child: ClipRRect(
+                      borderRadius: BorderRadius.all(Radius.circular(100)),
+                      child: FadeInImage.assetNetwork(
+                        fit: BoxFit.cover,
+                        placeholder: '',
+                        image: photoProfessional,
+                        height: 100, width: 100,
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+          Align(
+            alignment: Alignment.topCenter,
+            child: Padding(
+              padding: const EdgeInsets.only(left: 40, right: 40, top: 15),
+              child: FadeIn(
+                duration: Duration(milliseconds: 400),
+                delay: Duration(milliseconds: 500),
+                child: Text(
+                  title,
+                  textAlign: TextAlign.center,
+                  maxLines: 2,
+                  style: TextStyle(
+                      fontFamily: Strings.font_semiBold,
+                      fontSize: Dimens.fontSize23,
+                      color: CustomColors.white
+                  ),
+                ),
+              ),
+            ),
+          ),
+          InkWell(
+            onTap: (){ Navigator.pop(context);},
+            child: Align(
+              alignment: Alignment.topLeft,
+              child: Padding(
+                padding: const EdgeInsets.only(top: 15,left: 15),
+                child: Image(
+                  fit: BoxFit.cover,
+                  image: AssetImage('assets/images/ic_back_blue.png'),
+                  height: 30, width: 30,
+                ),
+              ),
+            ),
+          ),
+        ],
+      ),
     ),
   );
 }

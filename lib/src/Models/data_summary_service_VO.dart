@@ -3,7 +3,8 @@ import 'package:toc_toc/src/Models/data_areas_service_VO.dart';
 class DataSummaryServiceVO {
   int id;
   List<DataSummaryServiceInfoVO> services;
-  DataSummaryServiceVO({this.id,this.services});
+  String comment;
+  DataSummaryServiceVO({this.id,this.services,this.comment});
 }
 
 class DataSummaryServiceInfoVO {

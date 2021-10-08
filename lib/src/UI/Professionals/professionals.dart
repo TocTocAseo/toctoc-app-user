@@ -1,3 +1,5 @@
+import 'dart:math';
+
 import 'package:animate_do/animate_do.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
@@ -69,23 +71,20 @@ class Professionals extends State<ProfessionalsPage>{
   Widget build(BuildContext context) {
     singleton.contextGlobal = context;
     provider = Provider.of<ProviderProfessionals>(this.context);
-    return WillPopScope(
-      onWillPop: backHandle.callToast,
-      child: Scaffold(
-        key: _scaffoldKey,
-        drawer: Theme(
-            data: Theme.of(context).copyWith(
-              canvasColor: Colors.transparent,
-            ),
-            child: MenuDrawer()),
-        body: Builder(
-          builder: (context){
-            return _body(context);
-          },
-        ),
-        resizeToAvoidBottomInset: false,
-        backgroundColor: CustomColors.blue,
+    return Scaffold(
+      key: _scaffoldKey,
+      drawer: Theme(
+          data: Theme.of(context).copyWith(
+            canvasColor: Colors.transparent,
+          ),
+          child: MenuDrawer()),
+      body: Builder(
+        builder: (context){
+          return _body(context);
+        },
       ),
+      resizeToAvoidBottomInset: false,
+      backgroundColor: CustomColors.blue,
     );
   }
 
@@ -219,7 +218,7 @@ class Professionals extends State<ProfessionalsPage>{
         children: [
           Expanded(child: textFieldSearch()),
           SizedBox(width: 5),
-          InkWell(onTap:(){if(_controllerSearch.text.length>0){_updateView();}},child: Image(image: _controllerSearch.text.length>0?AssetImage('assets/images/ic_close_red.png'):AssetImage('assets/images/ic_address.png'),width: 25,height: 25,fit: BoxFit.cover,))
+          InkWell(onTap:(){if(_controllerSearch.text.length>0){_updateView();}},child: Image(image: _controllerSearch.text.length>0?AssetImage('assets/images/ic_close_red.png'):AssetImage('assets/images/ic_search.png'),width: 25,height: 25,fit: BoxFit.cover,))
         ],
       ),
     );
@@ -234,7 +233,7 @@ class Professionals extends State<ProfessionalsPage>{
           fillColor: CustomColors.transparent,
           border: InputBorder.none,
           filled: true,
-          hintText: '',
+          hintText: Strings.search,
           hintStyle: TextStyle(
               fontFamily: Strings.font_light,
               fontSize: Dimens.fontSize17,
@@ -271,8 +270,10 @@ class Professionals extends State<ProfessionalsPage>{
   }
 
   /*View detail professional*/
-  _openDetailProfessional() {
+  _openDetailProfessional(DataProfessionalsVO itemProfessional) {
     //functions.openBookingHome(context);
+    provider.professionalSelect = itemProfessional;
+    functions.openDetailProfessional(context);
   }
 
   /*Refresh list*/
@@ -327,6 +328,10 @@ class Professionals extends State<ProfessionalsPage>{
 
   /*Select automatic professional*/
   _selectAutomaticProfessional() {
+    Random random = new Random();
+    int randomNumber = random.nextInt(provider.professionals.length);
+    provider.professionalSelect = provider.professionals[randomNumber];
+    validators.selectProfessional(context, provider.professionalSelect, _eventContinueService);
   }
 
   /*Search professional*/

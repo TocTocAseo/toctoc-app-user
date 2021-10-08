@@ -141,7 +141,7 @@ class MyAddress extends State<MyAddressPage>{
                   verticalOffset: 50.0,
                   curve: Curves.decelerate,
                   child: FadeInAnimation(
-                      child: itemAddress(context,provider.addressList[index],_openDetailAddress)
+                      child: itemAddress(context,provider.addressList[index],_deleteAddress)
                   ),
                 )
             );
@@ -174,8 +174,22 @@ class MyAddress extends State<MyAddressPage>{
   /*View menu drawer*/
   openMenuDrawer(){_scaffoldKey.currentState.openDrawer();}
 
-  /*View detail address*/
-  _openDetailAddress() {
+  /*Delete address*/
+  _deleteAddress(DataAddressInfoVO item) {
+    provider.addressSelect = item;
+    functions.openDialogDeleteAddress(context,_cancelRemove,_confirmRemove);
+  }
+
+  /*Cancel delete item*/
+  _cancelRemove() {
+    Navigator.pop(context);
+  }
+
+  /*Confirm delete item*/
+  _confirmRemove() async{
+    Navigator.pop(context);
+    await Future.delayed(Duration(milliseconds: 650));
+    _deleteItemAddress();
   }
 
   /*View add address*/
@@ -210,6 +224,30 @@ class MyAddress extends State<MyAddressPage>{
         provider.addressList=List<DataAddressInfoVO>();
       }
     }
+  }
+
+  _eventCloseDialog() {}
+
+  /*Delete Address*/
+  _deleteItemAddress() {
+    validators.connectionStatus(context, _eventDeleteAddress);
+  }
+
+  /*Event for delete address*/
+  _eventDeleteAddress() async {
+    var request = await servicesAddress.deleteAddress(context, provider.addressSelect.id, _eventCloseDialog);
+    if(request){
+      Future.delayed(const Duration(milliseconds: 500),(){_updateView();});
+    }
+  }
+
+  /*Load view*/
+  _updateView() {
+    provider.loadingView = true;
+    provider.viewEmpty = false;
+    provider.addressList = List<DataAddressInfoVO>();
+    provider.addressSelect = null;
+    _address();
   }
 
   /*Refresh list*/

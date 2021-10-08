@@ -102,4 +102,18 @@ class HelperServicesAddress {
     }
   }
 
+  /*Delete Address*/
+  Future<bool> helperDeleteAddress(BuildContext context, dynamic response) async{
+    var decodeJSON = jsonDecode(response.body);
+    ResponseDefault data = ResponseDefault.fromJson(decodeJSON);
+    if (data.code.toString() == "100") {
+      Navigator.pop(context);
+      return true;
+    } else {
+      Navigator.pop(context);
+      functions.openSnackBarInfo(context, data.message, CustomColors.red, 'ic_sad.png');
+      return false;
+    }
+  }
+
 }
