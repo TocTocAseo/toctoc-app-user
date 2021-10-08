@@ -166,7 +166,7 @@ class ProfessionalSelected extends State<ProfessionalSelectedPage>{
                               child: FadeInImage.assetNetwork(
                                 fit: BoxFit.cover,
                                 placeholder: '',
-                                image: provider.professionalSelect.photoUrl,
+                                image: provider.professionalSelect!.photoUrl!,
                                 height: 60, width: 60,
                               ),
                             ),
@@ -178,7 +178,7 @@ class ProfessionalSelected extends State<ProfessionalSelectedPage>{
                   SizedBox(width: 15),
                   Expanded(
                       child:  Text(
-                        provider.professionalSelect.name,
+                        provider.professionalSelect!.name!,
                         textAlign: TextAlign.start,
                         maxLines: 2,
                         style: TextStyle(

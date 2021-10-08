@@ -34,10 +34,10 @@ class BookingHomeSummary extends State<BookingHomeSummaryPage>{
   void initState() {
     provider = Provider.of<ProviderBookings>(this.context,listen: false);
     WidgetsBinding.instance!.addPostFrameCallback((_) {
-      provider.daysService = List<DateTime?>();
-      provider.selectedDays.entries.map((e) => provider.addDayService=e.key).toList();
+      provider.daysService = [];
+      provider.selectedDays!.entries.map((e) => provider.addDayService=e.key).toList();
       provider.daysService.sort((dayA, dayB) => dayA!.compareTo(dayB!));
-      provider.benefits = List<DataBenefitsInfoVO>();
+      provider.benefits = [];
       provider.benefitSelect = null;
       provider.whatsAppContact='';
       provider.loadingView = true;
@@ -98,7 +98,7 @@ class BookingHomeSummary extends State<BookingHomeSummaryPage>{
               child: SnackBarInternet(),
             ),
             /*App Bar*/
-            appBarWithoutMenuSubtitle(context,Strings.house,provider.typesServiceSelect.name),
+            appBarWithoutMenuSubtitle(context,Strings.house,provider.typesServiceSelect?.name??""),
           ],
         ),
       ),
@@ -143,7 +143,7 @@ class BookingHomeSummary extends State<BookingHomeSummaryPage>{
                   SizedBox(height: 10),
                   _listBenefits(),
                   SizedBox(height: 20),
-                  FadeInUp(delay:Duration(milliseconds: 450),duration:Duration(milliseconds: 550),child: containerValuesService(context, provider.valueService.discount, provider.valueService.costBasic, provider.valueService.costTotal, _continueCreateService))
+                  FadeInUp(delay:Duration(milliseconds: 450),duration:Duration(milliseconds: 550),child: containerValuesService(context, provider.valueService?.discount, provider.valueService?.costBasic, provider.valueService?.costTotal, _continueCreateService))
                 ],
               ),
             ),
@@ -161,7 +161,7 @@ class BookingHomeSummary extends State<BookingHomeSummaryPage>{
           padding: EdgeInsets.all(0.0),
           physics: NeverScrollableScrollPhysics(),
           shrinkWrap: true,
-          itemCount: provider.selectedDays.length,
+          itemCount: provider.selectedDays?.length??0,
           scrollDirection: Axis.vertical,
           itemBuilder: (BuildContext context, int index){
             return AnimationConfiguration.staggeredList(
@@ -172,7 +172,7 @@ class BookingHomeSummary extends State<BookingHomeSummaryPage>{
                   verticalOffset: 50.0,
                   curve: Curves.decelerate,
                   child: FadeInAnimation(
-                      child: itemDayServiceSummaryBooking(context,utils.formatDate(provider.daysService[index].toString()),provider.rangeServiceSelect.open+' - '+provider.rangeServiceSelect.close,provider.daysServiceDifferentHour[index],provider.daysService[index],_removeDayService)
+                      child: itemDayServiceSummaryBooking(context,utils.formatDate(provider.daysService[index].toString()),(provider.rangeServiceSelect!.open!)+' - '+(provider.rangeServiceSelect!.close!),provider.daysServiceDifferentHour[index],provider.daysService[index],_removeDayService)
                   ),
                 )
             );
@@ -212,14 +212,14 @@ class BookingHomeSummary extends State<BookingHomeSummaryPage>{
   }
 
   _initDays() {
-    provider.daysServiceDifferentHour = List<DataServiceDateDifferentHour>();
-    for(var item in provider.daysService){provider.addDayServiceDifferentHour=DataServiceDateDifferentHour(date: item,hour: provider.rangeServiceSelect.open+' - '+provider.rangeServiceSelect.close,select: false);}
+    provider.daysServiceDifferentHour = [];
+    for(var item in provider.daysService){provider.addDayServiceDifferentHour=DataServiceDateDifferentHour(date: item,hour: (provider.rangeServiceSelect!.open!)+' - '+(provider.rangeServiceSelect!.close!),select: false);}
   }
 
   /*Calculate value of service*/
   _calculateCostService() {
     String discount = '10000';
-    double costBasic = double.parse(provider.typesServiceSelect.price)*provider.daysService.length;
+    double costBasic = double.parse(provider.typesServiceSelect!.price!)*provider.daysService.length;
     double costTotal = costBasic - double.parse(discount);
     provider.valueService = DataValueServiceVO(
       discount: discount, costBasic: costBasic.toString(), costTotal: costTotal.toString()
@@ -240,7 +240,7 @@ class BookingHomeSummary extends State<BookingHomeSummaryPage>{
 
   /*Write contact whatsapp*/
   _contactWhatsApp() {
-    utils.openWhatsAppMessage(provider.whatsAppContact);
+    utils.openWhatsAppMessage(provider.whatsAppContact!);
   }
 
   /*Select benefit*/
@@ -276,8 +276,8 @@ class BookingHomeSummary extends State<BookingHomeSummaryPage>{
   }
 
   _eventContactWhatsAppService() async {
-    var request = await (servicesBookings.whatsAppService(context, _eventTimeOutRangeTime) as FutureOr<DataWhatsAppVO>);
-    if(request.items!=null){
+    var request = await (servicesBookings.whatsAppService(context, _eventTimeOutRangeTime));
+    if(request!.items!=null){
       await Future.delayed(Duration(milliseconds: 500));
       provider.loadingView = false;
       provider.whatsAppContact = request.items![0].phoneNumber;

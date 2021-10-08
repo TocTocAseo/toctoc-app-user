@@ -12,7 +12,7 @@ class PreferencesUser {
   }
 
   /*Access Token*/
-  get accessToken {
+  String get accessToken {
     return _prefs.getString('accessToken') ?? "0";
   }
   set accessToken(String value) {
@@ -20,7 +20,7 @@ class PreferencesUser {
   }
 
   /*Auth Token*/
-  get authToken {
+  String get authToken {
     return _prefs.getString('authToken') ?? "0";
   }
   set authToken(String value) {
@@ -28,7 +28,7 @@ class PreferencesUser {
   }
 
   /*Token Push Firebase*/
-  get tokenPush {
+  String get tokenPush {
     return _prefs.getString('tokenPush') ?? "0";
   }
   set tokenPush(String value) {
@@ -36,7 +36,7 @@ class PreferencesUser {
   }
 
   /*Uid of user*/
-  get uidUser {
+  String get uidUser {
     return _prefs.getString('uidUser') ?? "0";
   }
   set uidUser(String value) {
@@ -44,7 +44,7 @@ class PreferencesUser {
   }
 
   /*Data user*/
-  get dataUser {
+  String get dataUser {
     return _prefs.getString('dataUser') ?? "0";
   }
   set dataUser(String value) {
@@ -52,7 +52,7 @@ class PreferencesUser {
   }
 
   /*Flag view tour*/
-  get viewTour {
+  String get viewTour {
     return _prefs.getString('viewTour') ?? "0";
   }
   set viewTour(String value) {
@@ -60,7 +60,7 @@ class PreferencesUser {
   }
 
   /*Flag view tutorial home*/
-  get viewTutorialHome {
+  String get viewTutorialHome {
     return _prefs.getString('viewTutorialHome') ?? "0";
   }
   set viewTutorialHome(String value) {
@@ -68,7 +68,7 @@ class PreferencesUser {
   }
 
   /*Flag view tutorial menu*/
-  get viewTutorialMenu {
+  String get viewTutorialMenu {
     return _prefs.getString('viewTutorialMenu') ?? "0";
   }
   set viewTutorialMenu(String value) {
@@ -76,7 +76,7 @@ class PreferencesUser {
   }
 
   /*Flag view welcome home*/
-  get viewWelcomeHome {
+  String get viewWelcomeHome {
     return _prefs.getString('viewWelcomeHome') ?? "0";
   }
   set viewWelcomeHome(String value) {

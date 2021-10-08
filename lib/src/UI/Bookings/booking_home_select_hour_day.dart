@@ -34,7 +34,7 @@ class BookingHomeSelectHourDay extends State<BookingHomeSelectHourDayPage>{
     WidgetsBinding.instance!.addPostFrameCallback((_) {
       provider.loadingView = true;
       provider.viewEmpty = false;
-      provider.rangesServices = List<DataRangeTimeServiceInfoVO>();
+      provider.rangesServices =  [];
       provider.rangeServiceSelect = null;
     });
     _rangesTime();
@@ -87,7 +87,7 @@ class BookingHomeSelectHourDay extends State<BookingHomeSelectHourDayPage>{
               child: SnackBarInternet(),
             ),
             /*App Bar*/
-            appBarWithoutMenuSubtitleWithoutCurve(context,Strings.house,provider.typesServiceSelect.name),
+            appBarWithoutMenuSubtitleWithoutCurve(context,Strings.house,(provider.typesServiceSelect?.name??"")),
           ],
         ),
       ),
@@ -175,7 +175,7 @@ class BookingHomeSelectHourDay extends State<BookingHomeSelectHourDayPage>{
                   children: [
                     labelText(context, Strings.date_your_service, Strings.font_bold, Dimens.fontSize19, TextAlign.center, Alignment.center, CustomColors.white),
                     SizedBox(height: 15),
-                    labelText(context, utils.formatDate(provider.dayServiceDifferentHourSelect.date.toString()), Strings.font_bold, Dimens.fontSize23, TextAlign.center, Alignment.center, CustomColors.white),
+                    labelText(context, utils.formatDate(provider.dayServiceDifferentHourSelect!.date!.toString()), Strings.font_bold, Dimens.fontSize23, TextAlign.center, Alignment.center, CustomColors.white),
                   ],
                 ),
               ),
@@ -237,8 +237,8 @@ class BookingHomeSelectHourDay extends State<BookingHomeSelectHourDayPage>{
   _addHour() async{
     if(provider.rangeServiceSelect!=null){
       for(var item in provider.daysServiceDifferentHour){
-        if(item.date.toString()==provider.dayServiceDifferentHourSelect.date.toString()){
-          item.hour = provider.rangeServiceSelect.open+' - '+provider.rangeServiceSelect.close;
+        if(item.date.toString()==provider.dayServiceDifferentHourSelect!.date!.toString()){
+          item.hour = (provider.rangeServiceSelect!.open!)+' - '+(provider.rangeServiceSelect!.close!);
           provider.updateHourDayServiceDifferentHour = item;
         }
       }
@@ -260,8 +260,8 @@ class BookingHomeSelectHourDay extends State<BookingHomeSelectHourDayPage>{
   }
 
   _eventRangesTime() async {
-    var request = await (servicesBookings.rangeTime(this.context, provider.typesServiceSelect.id.toString(), _eventTimeOutRangeTime) as FutureOr<DataRangeTimeServiceVO>);
-    if(request.hoursInitial![0].hours!=null){
+    var request = await (servicesBookings.rangeTime(this.context, provider.typesServiceSelect!.id!.toString(), _eventTimeOutRangeTime));
+    if(request!.hoursInitial![0].hours!=null){
       await Future.delayed(Duration(milliseconds: 500));
       for(var item in request.hoursInitial![0].hours!){provider.addRangeService = item;}
       provider.loadingView = false;
@@ -273,7 +273,7 @@ class BookingHomeSelectHourDay extends State<BookingHomeSelectHourDayPage>{
       }else{
         provider.viewEmpty = true;
         provider.loadingView = false;
-        provider.rangesServices=List<DataRangeTimeServiceInfoVO>();
+        provider.rangesServices=[];
       }
     }
   }

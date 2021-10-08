@@ -181,7 +181,7 @@ class SetAddress extends State<SetAddressPage> with SingleTickerProviderStateMix
   void _geocodeFromAddressToCor() async {
     provider.loadingMarker = false;
     final query = provider.address;
-    var addresses = await GeocodingPlatform.instance.locationFromAddress(query);
+    var addresses = await GeocodingPlatform.instance.locationFromAddress(query!);
     var result = addresses.first;
     //city = result.locality;
     provider.latAddress = result.latitude;
@@ -227,7 +227,7 @@ class SetAddress extends State<SetAddressPage> with SingleTickerProviderStateMix
   /*Event for add address*/
   _eventAddAddress() async {
     provider.loadingBtn = true;
-    var request = await servicesAddress.addAddress(context, provider.newAddress, provider.latAddress.toString(), provider.lonAddress.toString(), _eventCloseDialog);
+    var request = await servicesAddress.addAddress(context, provider.newAddress!, provider.latAddress.toString(), provider.lonAddress.toString(), _eventCloseDialog);
     if(request){
       provider.loadingBtn = false;
       Future.delayed(const Duration(milliseconds: 500),(){functions.openMyAddress(singleton.contextGlobal!);});

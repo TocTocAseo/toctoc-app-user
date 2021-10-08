@@ -49,7 +49,7 @@ class Home extends State<HomePage>{
       provider.loadingView = true;
       provider.viewEmpty = false;
       provider.serviceSelect = null;
-      provider.services = List<DataServicesInfoVO>();
+      provider.services = [];
       if(prefs.viewTutorialHome=='0'){
         FeatureDiscovery.discoverFeatures(context,<String> [idShowCoachMenu,idShowCoachService]);
         prefs.viewTutorialHome = '1';
@@ -113,7 +113,7 @@ class Home extends State<HomePage>{
               margin: EdgeInsets.only(top: 70),
               child: SmartRefresher(
                 enablePullDown: true,
-                enablePullUp: provider.services.length==(provider.page+1)*limit?true:false,
+                enablePullUp: provider.services.length==((provider.page!)+1)*limit?true:false,
                 footer: ClassicFooter(
                   loadingText: 'Cargando...',
                   textStyle: TextStyle(fontFamily: Strings.font_book,fontSize: Dimens.fontSize17,color: CustomColors.blue),
@@ -253,8 +253,8 @@ class Home extends State<HomePage>{
   }
 
   _eventServices() async {
-    var request = await (servicesBookings.services(this.context, limit, provider.page, _eventTimeOutServices) as FutureOr<DataServicesVO>);
-    if(request.property!=null){
+    var request = await (servicesBookings.services(this.context, limit, provider.page, _eventTimeOutServices));
+    if(request!.property!=null){
       await Future.delayed(Duration(milliseconds: 500));
       for(var item in request.property!){provider.addService = item;}
       provider.totalPage=request.totalPages;
@@ -267,7 +267,7 @@ class Home extends State<HomePage>{
       }else{
         provider.viewEmpty = true;
         provider.loadingView = false;
-        provider.services=List<DataServicesInfoVO>();
+        provider.services=[];
       }
     }
   }
@@ -278,7 +278,7 @@ class Home extends State<HomePage>{
     provider.viewEmpty = false;
     provider.loadingView = true;
     provider.page = 0;
-    provider.services = List<DataServicesInfoVO>();
+    provider.services = [];
     _services();
     refreshController.refreshCompleted();
   }
@@ -287,8 +287,8 @@ class Home extends State<HomePage>{
   void _onLoading() async{
     await Future.delayed(Duration(milliseconds: 1000));
     if(mounted)
-      if(provider.services.length == (provider.page+1)*limit){
-        provider.page = provider.page + 1;
+      if(provider.services.length == ((provider.page!)+1)*limit){
+        provider.page = (provider.page! )+ 1;
         _services();
         refreshController.loadComplete();
       }

@@ -92,7 +92,7 @@ class MyAddress extends State<MyAddressPage>{
               margin: EdgeInsets.only(top: 70),
               child: SmartRefresher(
                 enablePullDown: true,
-                enablePullUp: provider.addressList.length==(provider.page+1)*limit?true:false,
+                enablePullUp: provider.addressList.length==(provider.page!+1)*limit?true:false,
                 footer: ClassicFooter(
                   loadingText: 'Cargando...',
                   textStyle: TextStyle(fontFamily: Strings.font_book,fontSize: Dimens.fontSize17,color: CustomColors.blue),
@@ -235,7 +235,7 @@ class MyAddress extends State<MyAddressPage>{
 
   /*Event for delete address*/
   _eventDeleteAddress() async {
-    var request = await servicesAddress.deleteAddress(context, provider.addressSelect.id, _eventCloseDialog);
+    var request = await servicesAddress.deleteAddress(context, provider.addressSelect!.id, _eventCloseDialog);
     if(request){
       Future.delayed(const Duration(milliseconds: 500),(){_updateView();});
     }
@@ -265,8 +265,8 @@ class MyAddress extends State<MyAddressPage>{
   void _onLoading() async{
     await Future.delayed(Duration(milliseconds: 1000));
     if(mounted)
-      if(provider.addressList.length == (provider.page+1)*limit){
-        provider.page = provider.page + 1;
+      if(provider.addressList.length == (provider.page!+1)*limit){
+        provider.page = provider.page! + 1;
         _address();
         refreshController.loadComplete();
       }

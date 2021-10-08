@@ -76,7 +76,7 @@ class Functions {
 
   Flushbar? flush;
   FlushbarStatus flushStatus= FlushbarStatus.DISMISSED;
-  FlushbarStatus openSnackBarInfo(BuildContext context, String message, Color color, String icon){
+  FlushbarStatus? openSnackBarInfo(BuildContext context, String message, Color color, String icon){
     flush = Flushbar(
       margin: EdgeInsets.only(left: 20, right: 20, bottom: 0),
       backgroundColor: color,

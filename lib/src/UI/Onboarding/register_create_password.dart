@@ -218,7 +218,7 @@ class RegisterCreatePassword extends State<RegisterCreatePasswordPage> {
   /*Event for create register*/
   _eventCreateRegister() async {
     provider.loadingBtn = true;
-    var request = await servicesOnboarding.register(context, provider.dataUserRegister.fullName, provider.dataUserRegister.email, provider.dataUserRegister.phone,
+    var request = await servicesOnboarding.register(context, provider.dataUserRegister.fullName!, provider.dataUserRegister.email!, provider.dataUserRegister.phone,
         _controllerPassword.text, provider.dataUserRegister.photo, Strings.type_app, _eventCloseDialog);
     if(request){
       provider.loadingBtn = false;

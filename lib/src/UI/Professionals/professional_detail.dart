@@ -86,7 +86,7 @@ class ProfessionalDetail extends State<ProfessionalDetailPage>{
               ),
             ),
             /*Header*/
-            headerProfessionalDetail(context,Strings.professional_toc_toc,provider.professionalSelect.photoUrl),
+            headerProfessionalDetail(context,Strings.professional_toc_toc,provider.professionalSelect!.photoUrl!),
           ],
         ),
       ),
@@ -131,9 +131,9 @@ class ProfessionalDetail extends State<ProfessionalDetailPage>{
               ),
               children: [
                 SizedBox(height: 70),
-                labelText(context, provider.professionalSelect.name, Strings.font_bold, Dimens.fontSize19, TextAlign.center, Alignment.topCenter, CustomColors.blackText),
+                labelText(context, provider.professionalSelect!.name!, Strings.font_bold, Dimens.fontSize19, TextAlign.center, Alignment.topCenter, CustomColors.blackText),
                 SizedBox(height: 5),
-                labelText(context, provider.professionalSelect.position, Strings.font_book, Dimens.fontSize17, TextAlign.center, Alignment.topCenter, CustomColors.blackText),
+                labelText(context, provider.professionalSelect!.position!, Strings.font_book, Dimens.fontSize17, TextAlign.center, Alignment.topCenter, CustomColors.blackText),
                 SizedBox(height: 5),
                 Container(height: 1,width: 150,color: CustomColors.grayBorder,),
                 SizedBox(height: 5),

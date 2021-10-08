@@ -30,7 +30,7 @@ class KnowWant extends State<KnowWantPage>{
     WidgetsBinding.instance!.addPostFrameCallback((_) {
       provider.loadingView = true;
       provider.loadingDetailView = false;
-      provider.pets = List<DataPetsVO>();
+      provider.pets = [];
     });
     init();
     super.initState();

@@ -735,7 +735,7 @@ class AddAddress extends State<AddAddressPage>{
     validators.connectionStatus(context, _eventStates);
   }
   _eventStates() async {
-    var request = await (servicesAddress.states(this.context, provider.countrySelect.id.toString(), _eventTimeOut));
+    var request = await (servicesAddress.states(this.context, provider.countrySelect!.id.toString(), _eventTimeOut));
     if(request!.items![0]!=null){
       await Future.delayed(Duration(milliseconds: 500));
       for(var item in request.items!){provider.addState = item;}
@@ -749,7 +749,7 @@ class AddAddress extends State<AddAddressPage>{
     validators.connectionStatus(context, _eventCities);
   }
   _eventCities() async {
-    var request = await (servicesAddress.cities(this.context, provider.stateSelect==null?'0':provider.stateSelect.id.toString(), _eventTimeOut));
+    var request = await (servicesAddress.cities(this.context, provider.stateSelect==null?'0':provider.stateSelect!.id.toString(), _eventTimeOut));
     if(request!.items![0]!=null){
       await Future.delayed(Duration(milliseconds: 500));
       for(var item in request.items!){provider.addCity = item;}
@@ -763,7 +763,7 @@ class AddAddress extends State<AddAddressPage>{
     validators.connectionStatus(context, _eventDistrict);
   }
   _eventDistrict() async {
-    var request = await (servicesAddress.district(this.context, provider.citySelect==null?'0':provider.citySelect.id.toString(), _eventTimeOut));
+    var request = await (servicesAddress.district(this.context, provider.citySelect==null?'0':provider.citySelect!.id.toString(), _eventTimeOut));
     if(request!.items![0]!=null){
       await Future.delayed(Duration(milliseconds: 500));
       for(var item in request!.items!){provider.addDistrict = item;}
@@ -782,18 +782,18 @@ class AddAddress extends State<AddAddressPage>{
   _eventCreateAddress() async{
     functions.openLoading(context);
     provider.loadingBtn = true;
-    provider.address = provider.typeViaSelect.typeViaName+' '+_controllerAddressNumberOne.text+' # '+_controllerAddressNumberTwo.text+' - '+_controllerAddressNumberThree.text+','+provider.citySelect.name;
+    provider.address = provider.typeViaSelect!.typeViaName!+' '+_controllerAddressNumberOne.text+' # '+_controllerAddressNumberTwo.text+' - '+_controllerAddressNumberThree.text+','+provider.citySelect!.name!;
     provider.newAddress = DataNewAddress(
-      idDistrict: provider.districtSelect.id.toString(),
-      idCity: provider.citySelect.id.toString(),
-      typeStreet: provider.typeViaSelect.typeViaName,
+      idDistrict: provider.districtSelect!.id.toString(),
+      idCity: provider.citySelect!.id.toString(),
+      typeStreet: provider.typeViaSelect!.typeViaName,
       street: _controllerAddressNumberOne.text,
       streetNumber: _controllerAddressNumberTwo.text,
       interior: _controllerAddressNumberThree.text,
-      typeHouse: provider.propertySelect.propertyName,
+      typeHouse: provider.propertySelect!.propertyName,
       name: _controllerAddressName.text,
       neighborhood: _controllerAddressNeighborhood.text,
-      numberInterior: provider.typePropertySelect.typePropertyName,
+      numberInterior: provider.typePropertySelect!.typePropertyName,
       indication: _controllerAddressIndicators.text
     );
     await Future.delayed(Duration(milliseconds: 1500));

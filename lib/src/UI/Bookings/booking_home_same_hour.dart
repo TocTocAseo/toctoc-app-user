@@ -145,7 +145,7 @@ class BookingHomeSameHour extends State<BookingHomeSameHourPage>{
           padding: EdgeInsets.all(0.0),
           physics: NeverScrollableScrollPhysics(),
           shrinkWrap: true,
-          itemCount: provider.selectedDays.length,
+          itemCount: provider.selectedDays?.length??0,
           scrollDirection: Axis.vertical,
           itemBuilder: (BuildContext context, int index){
             return AnimationConfiguration.staggeredList(
@@ -156,7 +156,7 @@ class BookingHomeSameHour extends State<BookingHomeSameHourPage>{
                   verticalOffset: 50.0,
                   curve: Curves.decelerate,
                   child: FadeInAnimation(
-                      child: itemDayServiceSameHour(context,utils.formatDate(provider.daysService[index].toString()),(provider.rangeServiceSelect!.open)+' - '+(provider.rangeServiceSelect.close),provider.daysServiceDifferentHour[index],provider.daysService[index],_removeDayService)
+                      child: itemDayServiceSameHour(context,utils.formatDate(provider.daysService[index].toString()),(provider.rangeServiceSelect!.open!)+' - '+(provider.rangeServiceSelect!.close!),provider.daysServiceDifferentHour[index],provider.daysService[index],_removeDayService)
                   ),
                 )
             );
@@ -167,8 +167,8 @@ class BookingHomeSameHour extends State<BookingHomeSameHourPage>{
   }
 
   _initDays() {
-    provider.daysServiceDifferentHour = List<DataServiceDateDifferentHour>();
-    for(var item in provider.daysService){provider.addDayServiceDifferentHour=DataServiceDateDifferentHour(date: item,hour: provider.rangeServiceSelect.open+' - '+provider.rangeServiceSelect.close,select: false);}
+    provider.daysServiceDifferentHour = [];
+    for(var item in provider.daysService){provider.addDayServiceDifferentHour=DataServiceDateDifferentHour(date: item,hour: (provider.rangeServiceSelect!.open!)+' - '+(provider.rangeServiceSelect!.close!),select: false);}
   }
 
   /*Remove day service*/

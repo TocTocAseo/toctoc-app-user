@@ -22,6 +22,7 @@ class _BackHandle {
       _counter++;
       return false;
     }
+    return false;
   }
 
   startTimeout([int? milliseconds]) {

@@ -145,7 +145,7 @@ class RegisterName extends State<RegisterNamePage> with TickerProviderStateMixin
                         fit: BoxFit.cover,
                         placeholder: AssetImage(''),
                         image: (provider.imageUser!=null?
-                        FileImage(provider.imageUser):AssetImage('')) as ImageProvider<Object>
+                        FileImage(provider.imageUser!):AssetImage('')) as ImageProvider<Object>
                     )
                   ],
                 ),
