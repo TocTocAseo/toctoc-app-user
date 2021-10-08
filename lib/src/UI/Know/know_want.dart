@@ -22,12 +22,12 @@ class KnowWantPage extends StatefulWidget {
 class KnowWant extends State<KnowWantPage>{
   final prefs = PreferencesUser();
   final GlobalKey<ScaffoldState> _scaffoldKey = new GlobalKey<ScaffoldState>();
-  ProviderKnow provider;
+  late ProviderKnow provider;
 
   @override
   void initState() {
     provider = Provider.of<ProviderKnow>(this.context,listen: false);
-    WidgetsBinding.instance.addPostFrameCallback((_) {
+    WidgetsBinding.instance!.addPostFrameCallback((_) {
       provider.loadingView = true;
       provider.loadingDetailView = false;
       provider.pets = List<DataPetsVO>();
@@ -168,8 +168,8 @@ class KnowWant extends State<KnowWantPage>{
                   horizontalOffset: 40.0,
                   curve: Curves.decelerate,
                   child: FadeInAnimation(
-                      child: itemKnowWant(context, provider.pets[index].nameItem,
-                          provider.pets[index].iconItem, provider.pets[index].select, _selectItemPet)
+                      child: itemKnowWant(context, provider.pets[index].nameItem!,
+                          provider.pets[index].iconItem!, provider.pets[index].select, _selectItemPet)
                   ),
                 )
             );
@@ -180,7 +180,7 @@ class KnowWant extends State<KnowWantPage>{
   }
 
   /*View menu drawer*/
-  openMenuDrawer(){_scaffoldKey.currentState.openDrawer();}
+  openMenuDrawer(){_scaffoldKey.currentState!.openDrawer();}
 
   /*Select item*/
   _selectItemPet() {

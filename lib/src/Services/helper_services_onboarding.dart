@@ -21,7 +21,7 @@ class HelperServicesOnboarding {
     var decodeJSON = jsonDecode(response.body);
     ResponseAccessToken data = ResponseAccessToken.fromJson(decodeJSON);
     if (data.code.toString() == "100") {
-      prefs.accessToken = data.data.accessToken.toString();
+      prefs.accessToken = data.data!.accessToken.toString();
       return true;
     } else {
       return false;
@@ -35,22 +35,22 @@ class HelperServicesOnboarding {
     if (data.code.toString() == "100") {
       Navigator.pop(context);
       DataUserVO dataUser = DataUserVO(
-          user: data.data.user,
-          authToken: data.data.authToken
+          user: data.data!.user,
+          authToken: data.data!.authToken
       );
       prefs.dataUser = jsonEncode(dataUser);
-      prefs.uidUser = data.data.user.id;
-      prefs.authToken = data.data.authToken;
+      prefs.uidUser = data.data!.user!.id!;
+      prefs.authToken = data.data!.authToken!;
       return true;
     } else if(data.code.toString() == "102"){
       Navigator.pop(context);
-      functions.openSnackBarInfo(context, data.message, CustomColors.red, 'ic_sad.png');
+      functions.openSnackBarInfo(context, data.message!, CustomColors.red, 'ic_sad.png');
       await Future.delayed(Duration(milliseconds: 2700));
-      functionVerifyAccount(data.data.user.phoneNumber,data.data.user.fullname);
+      functionVerifyAccount(data.data!.user!.phoneNumber,data.data!.user!.fullname);
       return false;
     }else {
       Navigator.pop(context);
-      functions.openSnackBarInfo(context, data.message, CustomColors.red, 'ic_sad.png');
+      functions.openSnackBarInfo(context, data.message!, CustomColors.red, 'ic_sad.png');
       return false;
     }
   }
@@ -65,7 +65,7 @@ class HelperServicesOnboarding {
       return true;
     } else {
       Navigator.pop(context);
-      functions.openSnackBarInfo(context, data.message, CustomColors.red, 'ic_sad.png');
+      functions.openSnackBarInfo(context, data.message!, CustomColors.red, 'ic_sad.png');
       return false;
     }
   }
@@ -75,12 +75,12 @@ class HelperServicesOnboarding {
     var decodeJSON = jsonDecode(response.body);
     ResponseVerifyCode data = ResponseVerifyCode.fromJson(decodeJSON);
     if (data.code.toString() == "100") {
-      prefs.authToken = data.data.authToken;
+      prefs.authToken = data.data!.authToken!;
       Navigator.pop(context);
       return true;
     } else {
       Navigator.pop(context);
-      functions.openSnackBarInfo(context, data.message, CustomColors.red, 'ic_sad.png');
+      functions.openSnackBarInfo(context, data.message!, CustomColors.red, 'ic_sad.png');
       return false;
     }
   }
@@ -91,11 +91,11 @@ class HelperServicesOnboarding {
     ResponseDefault data = ResponseDefault.fromJson(decodeJSON);
     if (data.code.toString() == "100") {
       Navigator.pop(context);
-      functions.openSnackBarInfo(context, data.message, CustomColors.green, 'ic_happy.png');
+      functions.openSnackBarInfo(context, data.message!, CustomColors.green, 'ic_happy.png');
       return true;
     } else {
       Navigator.pop(context);
-      functions.openSnackBarInfo(context, data.message, CustomColors.red, 'ic_sad.png');
+      functions.openSnackBarInfo(context, data.message!, CustomColors.red, 'ic_sad.png');
       return false;
     }
   }
@@ -110,7 +110,7 @@ class HelperServicesOnboarding {
     } else {
       Navigator.pop(context);
       if(typeAccount==Strings.type_app){
-        functions.openSnackBarInfo(context, data.message, CustomColors.red, 'ic_sad.png');
+        functions.openSnackBarInfo(context, data.message!, CustomColors.red, 'ic_sad.png');
       }
       return false;
     }
@@ -125,7 +125,7 @@ class HelperServicesOnboarding {
       return true;
     } else {
       Navigator.pop(context);
-      functions.openSnackBarInfo(context, data.message, CustomColors.red, 'ic_sad.png');
+      functions.openSnackBarInfo(context, data.message!, CustomColors.red, 'ic_sad.png');
       return false;
     }
   }
@@ -139,7 +139,7 @@ class HelperServicesOnboarding {
       return true;
     } else {
       Navigator.pop(context);
-      functions.openSnackBarInfo(context, data.message, CustomColors.red, 'ic_sad.png');
+      functions.openSnackBarInfo(context, data.message!, CustomColors.red, 'ic_sad.png');
       return false;
     }
   }

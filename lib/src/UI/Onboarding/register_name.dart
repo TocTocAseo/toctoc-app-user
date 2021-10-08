@@ -22,12 +22,12 @@ class RegisterNamePage extends StatefulWidget {
 class RegisterName extends State<RegisterNamePage> with TickerProviderStateMixin, ImagePickerListener{
   final prefs = PreferencesUser();
   final GlobalKey<ScaffoldState> _scaffoldKey = new GlobalKey<ScaffoldState>();
-  ProviderOnboarding provider;
+  late ProviderOnboarding provider;
   var _controllerName = TextEditingController();
   var _nameFocus = FocusNode();
 
-  AnimationController _controllerImage;
-  ImagePickerHandler imagePicker;
+  AnimationController? _controllerImage;
+  late ImagePickerHandler imagePicker;
 
   @override
   void initState() {
@@ -35,7 +35,7 @@ class RegisterName extends State<RegisterNamePage> with TickerProviderStateMixin
     imagePicker = new ImagePickerHandler(this, _controllerImage);
     imagePicker.initialize();
     provider = Provider.of<ProviderOnboarding>(this.context,listen: false);
-    WidgetsBinding.instance.addPostFrameCallback((_) {
+    WidgetsBinding.instance!.addPostFrameCallback((_) {
       provider.dataUserRegister = DataRegisterUserVO();
       provider.loadingBtn = false;
       provider.imageUser = null;
@@ -45,7 +45,7 @@ class RegisterName extends State<RegisterNamePage> with TickerProviderStateMixin
 
   @override
   void dispose() {
-    _controllerImage.dispose();
+    _controllerImage!.dispose();
     _controllerName.dispose();
     super.dispose();
   }
@@ -144,8 +144,8 @@ class RegisterName extends State<RegisterNamePage> with TickerProviderStateMixin
                         width: 100,
                         fit: BoxFit.cover,
                         placeholder: AssetImage(''),
-                        image: provider.imageUser!=null?
-                        FileImage(provider.imageUser):AssetImage('')
+                        image: (provider.imageUser!=null?
+                        FileImage(provider.imageUser):AssetImage('')) as ImageProvider<Object>
                     )
                   ],
                 ),
@@ -224,7 +224,7 @@ class RegisterName extends State<RegisterNamePage> with TickerProviderStateMixin
   }
 
   /*Get image*/
-  getImage(File _image) {
+  getImage(File? _image) {
     if(_image!=null){
       provider.imageUser=_image;
       provider.dataUserRegister.photo=_image;

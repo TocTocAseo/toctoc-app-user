@@ -21,7 +21,7 @@ class ServicesOnboarding {
   /*Generate AccessToken*/
   Future<bool> accessToken() async {
     try{
-      var response = await http.get(ApiConstants.apiAccessToken);
+      var response = await http.get(Uri.parse(ApiConstants.apiAccessToken));
       return helperProviderOnboarding.helperAccessToken(response);
     } on SocketException catch (_) {
       return false;
@@ -43,7 +43,7 @@ class ServicesOnboarding {
     };
     var body = jsonEncode(jsonData);
     try {
-      var response = await http.post(ApiConstants.apiLogin, headers: apiConstants.getHeaderAccessToken(prefs.accessToken.toString()), body: body)
+      var response = await http.post(Uri.parse(ApiConstants.apiLogin), headers: apiConstants.getHeaderAccessToken(prefs.accessToken.toString()) as Map<String, String>?, body: body)
           .timeout(const Duration(seconds: ApiConstants.timeOut)).catchError((value){
         functions.timeOut(context, false, function);
       });
@@ -63,7 +63,7 @@ class ServicesOnboarding {
     };
     var body = jsonEncode(jsonData);
     try {
-      var response = await http.post(ApiConstants.apiRecoveryPwd, headers: apiConstants.getHeaderAccessToken(prefs.accessToken.toString()), body: body)
+      var response = await http.post(Uri.parse(ApiConstants.apiRecoveryPwd), headers: apiConstants.getHeaderAccessToken(prefs.accessToken.toString()) as Map<String, String>?, body: body)
           .timeout(const Duration(seconds: ApiConstants.timeOut)).catchError((value){
         functions.timeOut(context, false, function);
       });
@@ -76,7 +76,7 @@ class ServicesOnboarding {
   }
 
   /*Verify code restore password*/
-  Future<bool> verifyCode(BuildContext context, String email, String code, Function function) async {
+  Future<bool> verifyCode(BuildContext context, String? email, String code, Function function) async {
     functions.openLoading(context);
     Map jsonData = {
       "user" : email,
@@ -84,7 +84,7 @@ class ServicesOnboarding {
     };
     var body = jsonEncode(jsonData);
     try {
-      var response = await http.post(ApiConstants.apiVerifyCodePwd, headers: apiConstants.getHeaderAccessToken(prefs.accessToken.toString()), body: body)
+      var response = await http.post(Uri.parse(ApiConstants.apiVerifyCodePwd), headers: apiConstants.getHeaderAccessToken(prefs.accessToken.toString()) as Map<String, String>?, body: body)
           .timeout(const Duration(seconds: ApiConstants.timeOut)).catchError((value){
         functions.timeOut(context, false, function);
       });
@@ -97,7 +97,7 @@ class ServicesOnboarding {
   }
 
   /*Update password*/
-  Future<bool> updatePwd(BuildContext context, String email, String password, Function function) async {
+  Future<bool> updatePwd(BuildContext context, String? email, String password, Function function) async {
     functions.openLoading(context);
     var mapEncrypt = utils.encryptPwdIv(password);
     Map jsonData = {
@@ -107,7 +107,7 @@ class ServicesOnboarding {
     };
     var body = jsonEncode(jsonData);
     try {
-      var response = await http.post(ApiConstants.apiUpdatePwd, headers: apiConstants.getHeaderAuthToken(prefs.authToken.toString()), body: body)
+      var response = await http.post(Uri.parse(ApiConstants.apiUpdatePwd), headers: apiConstants.getHeaderAuthToken(prefs.authToken.toString()) as Map<String, String>?, body: body)
           .timeout(const Duration(seconds: ApiConstants.timeOut)).catchError((value){
         functions.timeOut(context, false, function);
       });
@@ -127,7 +127,7 @@ class ServicesOnboarding {
     };
     var body = jsonEncode(jsonData);
     try {
-      var response = await http.post(ApiConstants.apiValidateEmail, headers: apiConstants.getHeaderAccessToken(prefs.accessToken.toString()), body: body)
+      var response = await http.post(Uri.parse(ApiConstants.apiValidateEmail), headers: apiConstants.getHeaderAccessToken(prefs.accessToken.toString()) as Map<String, String>?, body: body)
           .timeout(const Duration(seconds: ApiConstants.timeOut)).catchError((value){
         functions.timeOut(context, false, function);
       });
@@ -147,7 +147,7 @@ class ServicesOnboarding {
     };
     var body = jsonEncode(jsonData);
     try {
-      var response = await http.post(ApiConstants.apiValidatePhone, headers: apiConstants.getHeaderAccessToken(prefs.accessToken.toString()), body: body)
+      var response = await http.post(Uri.parse(ApiConstants.apiValidatePhone), headers: apiConstants.getHeaderAccessToken(prefs.accessToken.toString()) as Map<String, String>?, body: body)
           .timeout(const Duration(seconds: ApiConstants.timeOut)).catchError((value){
         functions.timeOut(context, false, function);
       });
@@ -160,27 +160,27 @@ class ServicesOnboarding {
   }
 
   /*Register user*/
-  Future<bool> register(BuildContext context, String fullName, String email, String phone, String password, File image, String typeAccount, Function function) async {
+  Future<bool> register(BuildContext context, String fullName, String email, String? phone, String password, File? image, String typeAccount, Function function) async {
     functions.openLoading(context);
     var mapEncrypt = utils.encryptPwdIv(password);
     try {
       Map<String, String> params = {
         "fullname": fullName,
         "email": email,
-        "phoneNumber": phone=='0'?'0':'+57'+phone,
+        "phoneNumber": phone=='0'?'0':'+57'+phone!,
         "password" : password=='0'?'0':mapEncrypt['encrypted'],
         "iv" : password=='0'?'0':mapEncrypt['iv'],
         "platform" : utils.platformDevice(context),
         "type" : typeAccount,
         "pushToken" : prefs.tokenPush,
-        "version" : singleton.versionApp,
+        "version" : singleton.versionApp!,
       };
       var request = http.MultipartRequest("POST", Uri.parse(ApiConstants.apiRegister));
-      request.headers.addAll(apiConstants.getHeaderAccessToken(prefs.accessToken.toString()));
+      request.headers.addAll(apiConstants.getHeaderAccessToken(prefs.accessToken.toString()) as Map<String, String>);
       request.fields.addAll(params);
 
       if(image!=null){
-        final mimeType = mime(image.path).split('/');
+        final mimeType = mime(image.path)!.split('/');
         final multipartFile = await http.MultipartFile.fromPath('file', image.path, contentType: MediaType(mimeType[0], mimeType[1]));
         request.files.add(multipartFile);
       }

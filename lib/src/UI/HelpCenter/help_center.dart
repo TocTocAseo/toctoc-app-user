@@ -22,12 +22,12 @@ class HelpCenterPage extends StatefulWidget {
 class HelpCenter extends State<HelpCenterPage>{
   final prefs = PreferencesUser();
   final GlobalKey<ScaffoldState> _scaffoldKey = new GlobalKey<ScaffoldState>();
-  ProviderHelpCenter provider;
+  late ProviderHelpCenter provider;
 
   @override
   void initState() {
     provider = Provider.of<ProviderHelpCenter>(this.context,listen: false);
-    WidgetsBinding.instance.addPostFrameCallback((_) {
+    WidgetsBinding.instance!.addPostFrameCallback((_) {
       provider.loadingView = true;
       provider.viewEmpty = false;
     });
@@ -148,7 +148,7 @@ class HelpCenter extends State<HelpCenterPage>{
   }
 
   /*View menu drawer*/
-  openMenuDrawer(){_scaffoldKey.currentState.openDrawer();}
+  openMenuDrawer(){_scaffoldKey.currentState!.openDrawer();}
 
   /*View detail question*/
   _openQuestion() {

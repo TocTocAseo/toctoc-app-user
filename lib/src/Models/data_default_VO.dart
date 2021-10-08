@@ -1,7 +1,7 @@
 class ResponseDefault{
-  int code;
-  bool status;
-  String message;
+  int? code;
+  bool? status;
+  String? message;
   ResponseDefault({ this.code, this.status, this.message});
   ResponseDefault.fromJson(Map<String, dynamic> json) {
     code = json['code'];

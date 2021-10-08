@@ -20,12 +20,12 @@ class HelpCenterDetailPage extends StatefulWidget {
 class HelpCenterDetail extends State<HelpCenterDetailPage>{
   final prefs = PreferencesUser();
   final GlobalKey<ScaffoldState> _scaffoldKey = new GlobalKey<ScaffoldState>();
-  ProviderHelpCenter provider;
+  late ProviderHelpCenter provider;
 
   @override
   void initState() {
     provider = Provider.of<ProviderHelpCenter>(this.context,listen: false);
-    WidgetsBinding.instance.addPostFrameCallback((_) {
+    WidgetsBinding.instance!.addPostFrameCallback((_) {
       provider.loadingDetailView = true;
     });
     init();

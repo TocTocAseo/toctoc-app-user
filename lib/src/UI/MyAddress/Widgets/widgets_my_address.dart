@@ -82,7 +82,7 @@ Widget itemAddress (BuildContext context, DataAddressInfoVO item, Function funct
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          item.typeHouse,
+                          item.typeHouse!,
                           textAlign: TextAlign.start,
                           maxLines: 1,
                           style: TextStyle(
@@ -92,7 +92,7 @@ Widget itemAddress (BuildContext context, DataAddressInfoVO item, Function funct
                           ),
                         ),
                         Text(
-                          item.typeStreet+' '+item.street+' # '+item.streetNumber+'-'+item.interior,
+                          item.typeStreet!+' '+item.street!+' # '+item.streetNumber!+'-'+item.interior!,
                           textAlign: TextAlign.start,
                           maxLines: 2,
                           style: TextStyle(

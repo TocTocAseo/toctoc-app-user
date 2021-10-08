@@ -24,7 +24,7 @@ class MyAddressPage extends StatefulWidget {
 class MyAddress extends State<MyAddressPage>{
   final prefs = PreferencesUser();
   final GlobalKey<ScaffoldState> _scaffoldKey = new GlobalKey<ScaffoldState>();
-  ProviderMyAddress provider;
+  late ProviderMyAddress provider;
   final servicesAddress = new ServicesAddress();
   var limit = 10;
   RefreshController refreshController = RefreshController(initialRefresh: false);
@@ -32,10 +32,10 @@ class MyAddress extends State<MyAddressPage>{
   @override
   void initState() {
     provider = Provider.of<ProviderMyAddress>(this.context,listen: false);
-    WidgetsBinding.instance.addPostFrameCallback((_) {
+    WidgetsBinding.instance!.addPostFrameCallback((_) {
       provider.loadingView = true;
       provider.viewEmpty = false;
-      provider.addressList = List<DataAddressInfoVO>();
+      provider.addressList = [];
       provider.addressSelect = null;
     });
     _address();
@@ -172,7 +172,7 @@ class MyAddress extends State<MyAddressPage>{
   }
 
   /*View menu drawer*/
-  openMenuDrawer(){_scaffoldKey.currentState.openDrawer();}
+  openMenuDrawer(){_scaffoldKey.currentState!.openDrawer();}
 
   /*Delete address*/
   _deleteAddress(DataAddressInfoVO item) {
@@ -207,10 +207,10 @@ class MyAddress extends State<MyAddressPage>{
   }
 
   _eventAddress() async {
-    var request = await servicesAddress.address(this.context, limit, provider.page, _eventTimeOutAddress);
-    if(request.items!=null){
+    var request = await (servicesAddress.address(this.context, limit, provider.page, _eventTimeOutAddress) );
+    if(request!.items!=null){
       await Future.delayed(Duration(milliseconds: 500));
-      for(var item in request.items){provider.addAddress = item;}
+      for(var item in request.items!){provider.addAddress = item;}
       //provider.totalPage=request.totalPages;
       provider.loadingView = false;
       provider.viewEmpty = false;
@@ -221,7 +221,7 @@ class MyAddress extends State<MyAddressPage>{
       }else{
         provider.viewEmpty = true;
         provider.loadingView = false;
-        provider.addressList=List<DataAddressInfoVO>();
+        provider.addressList=[];
       }
     }
   }
@@ -245,7 +245,7 @@ class MyAddress extends State<MyAddressPage>{
   _updateView() {
     provider.loadingView = true;
     provider.viewEmpty = false;
-    provider.addressList = List<DataAddressInfoVO>();
+    provider.addressList = [];
     provider.addressSelect = null;
     _address();
   }
@@ -256,7 +256,7 @@ class MyAddress extends State<MyAddressPage>{
     provider.viewEmpty = false;
     provider.loadingView = true;
     provider.page = 0;
-    provider.addressList = List<DataAddressInfoVO>();
+    provider.addressList = [];
     _address();
     refreshController.refreshCompleted();
   }

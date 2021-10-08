@@ -52,7 +52,7 @@ Widget itemHome (BuildContext context, String idShowCoachService, DataServicesIn
                     tapTarget: FadeInImage.assetNetwork(
                       fit: BoxFit.cover,
                       placeholder: '',
-                      image: item.photoUrl,
+                      image: item.photoUrl!,
                       height: 55, width: 55,
                     ),
                     child: FadeInImage.assetNetwork(
@@ -60,7 +60,7 @@ Widget itemHome (BuildContext context, String idShowCoachService, DataServicesIn
                       width: 55,
                       fit: BoxFit.cover,
                       placeholder: '',
-                      image: item.photoUrl,
+                      image: item.photoUrl!,
                     ),
                   ),
                   SizedBox(width: 12),
@@ -71,7 +71,7 @@ Widget itemHome (BuildContext context, String idShowCoachService, DataServicesIn
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          item.name,
+                          item.name!,
                           textAlign: TextAlign.start,
                           maxLines: 1,
                           style: TextStyle(
@@ -81,7 +81,7 @@ Widget itemHome (BuildContext context, String idShowCoachService, DataServicesIn
                           ),
                         ),
                         Text(
-                          item.description,
+                          item.description!,
                           textAlign: TextAlign.start,
                           maxLines: 3,
                           style: TextStyle(

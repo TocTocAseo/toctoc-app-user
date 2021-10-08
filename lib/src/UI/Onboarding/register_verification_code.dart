@@ -21,7 +21,7 @@ class RegisterVerificationCodePage extends StatefulWidget {
 class RegisterVerificationCode extends State<RegisterVerificationCodePage> {
   final prefs = PreferencesUser();
   final GlobalKey<ScaffoldState> _scaffoldKey = new GlobalKey<ScaffoldState>();
-  ProviderOnboarding provider;
+  late ProviderOnboarding provider;
   final servicesOnboarding = new ServicesOnboarding();
   var _controllerCode = TextEditingController();
   var _codeFocus = FocusNode();
@@ -29,7 +29,7 @@ class RegisterVerificationCode extends State<RegisterVerificationCodePage> {
   @override
   void initState() {
     provider = Provider.of<ProviderOnboarding>(this.context,listen: false);
-    WidgetsBinding.instance.addPostFrameCallback((_) {
+    WidgetsBinding.instance!.addPostFrameCallback((_) {
       provider.loadingBtn = false;
     });
     super.initState();
@@ -45,7 +45,7 @@ class RegisterVerificationCode extends State<RegisterVerificationCodePage> {
   Widget build(BuildContext context) {
     provider = Provider.of<ProviderOnboarding>(this.context);
     return WillPopScope(
-      onWillPop: (){return;},
+      onWillPop: (){return;} as Future<bool> Function()?,
       child: Scaffold(
         key: _scaffoldKey,
         body: Builder(

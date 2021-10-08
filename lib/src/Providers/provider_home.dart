@@ -5,14 +5,14 @@ class ProviderHome with ChangeNotifier{
 
   bool _loadingBtn = false;
   bool _viewMsgTutorialHome = true;
-  int _page = 0;
-  int _totalPage = 0;
-  List<DataServicesInfoVO> _services = List<DataServicesInfoVO>();
-  DataServicesInfoVO _serviceSelect;
+  int? _page = 0;
+  int? _totalPage = 0;
+  List<DataServicesInfoVO> _services = [];
+  DataServicesInfoVO? _serviceSelect;
   bool _loadingView = true;
   bool _viewEmpty = false;
 
-  get loadingBtn {
+  bool get loadingBtn {
     return _loadingBtn;
   }
   set loadingBtn(bool loadingBtn) {
@@ -20,7 +20,7 @@ class ProviderHome with ChangeNotifier{
     notifyListeners();
   }
 
-  get viewMsgTutorialHome {
+  bool get viewMsgTutorialHome {
     return _viewMsgTutorialHome;
   }
   set viewMsgTutorialHome(bool viewMsgTutorialHome) {
@@ -28,18 +28,18 @@ class ProviderHome with ChangeNotifier{
     notifyListeners();
   }
 
-  get page {
+  int? get page {
     return _page;
   }
-  set page(int page) {
+  set page(int? page) {
     this._page = page;
     notifyListeners();
   }
 
-  get totalPage {
+  int? get totalPage {
     return _totalPage;
   }
-  set totalPage(int totalPage) {
+  set totalPage(int? totalPage) {
     this._totalPage = totalPage;
     notifyListeners();
   }
@@ -57,15 +57,15 @@ class ProviderHome with ChangeNotifier{
     notifyListeners();
   }
 
-  get serviceSelect {
+  DataServicesInfoVO? get serviceSelect {
     return _serviceSelect;
   }
-  set serviceSelect(DataServicesInfoVO serviceSelect) {
+  set serviceSelect(DataServicesInfoVO? serviceSelect) {
     this._serviceSelect = serviceSelect;
     notifyListeners();
   }
 
-  get loadingView {
+  bool get loadingView {
     return _loadingView;
   }
   set loadingView(bool loadingView) {
@@ -73,7 +73,7 @@ class ProviderHome with ChangeNotifier{
     notifyListeners();
   }
 
-  get viewEmpty {
+  bool get viewEmpty {
     return _viewEmpty;
   }
   set viewEmpty(bool viewEmpty) {

@@ -29,8 +29,8 @@ class HomePage extends StatefulWidget {
 class Home extends State<HomePage>{
   final prefs = PreferencesUser();
   final GlobalKey<ScaffoldState> _scaffoldKey = new GlobalKey<ScaffoldState>();
-  ProviderHome provider;
-  ProviderGlobal providerGlobal;
+  late ProviderHome provider;
+  late ProviderGlobal providerGlobal;
   final servicesBookings = new ServicesBookings();
   ConnectionAdmin connectionStatus = ConnectionAdmin.getInstance();
   String idShowCoachMenu = 'keyMenu';
@@ -43,7 +43,7 @@ class Home extends State<HomePage>{
     connectionStatus.initialize('www.google.com');
     provider = Provider.of<ProviderHome>(this.context,listen: false);
     providerGlobal = Provider.of<ProviderGlobal>(this.context,listen: false);
-    WidgetsBinding.instance.addPostFrameCallback((_) async{
+    WidgetsBinding.instance!.addPostFrameCallback((_) async{
       provider.page=0;
       provider.totalPage=0;
       provider.loadingView = true;
@@ -234,7 +234,7 @@ class Home extends State<HomePage>{
   }
 
   /*View menu drawer*/
-  openMenuDrawer(){_scaffoldKey.currentState.openDrawer();}
+  openMenuDrawer(){_scaffoldKey.currentState!.openDrawer();}
 
   /*View service*/
   _openService(DataServicesInfoVO item) {
@@ -253,10 +253,10 @@ class Home extends State<HomePage>{
   }
 
   _eventServices() async {
-    var request = await servicesBookings.services(this.context, limit, provider.page, _eventTimeOutServices);
+    var request = await (servicesBookings.services(this.context, limit, provider.page, _eventTimeOutServices) as FutureOr<DataServicesVO>);
     if(request.property!=null){
       await Future.delayed(Duration(milliseconds: 500));
-      for(var item in request.property){provider.addService = item;}
+      for(var item in request.property!){provider.addService = item;}
       provider.totalPage=request.totalPages;
       provider.loadingView = false;
       provider.viewEmpty = false;

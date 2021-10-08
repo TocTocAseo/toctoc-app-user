@@ -25,13 +25,13 @@ class BookingHomeSelectHourDayPage extends StatefulWidget {
 class BookingHomeSelectHourDay extends State<BookingHomeSelectHourDayPage>{
   final prefs = PreferencesUser();
   final GlobalKey<ScaffoldState> _scaffoldKey = new GlobalKey<ScaffoldState>();
-  ProviderBookings provider;
+  late ProviderBookings provider;
   final servicesBookings = new ServicesBookings();
 
   @override
   void initState() {
     provider = Provider.of<ProviderBookings>(this.context,listen: false);
-    WidgetsBinding.instance.addPostFrameCallback((_) {
+    WidgetsBinding.instance!.addPostFrameCallback((_) {
       provider.loadingView = true;
       provider.viewEmpty = false;
       provider.rangesServices = List<DataRangeTimeServiceInfoVO>();
@@ -260,10 +260,10 @@ class BookingHomeSelectHourDay extends State<BookingHomeSelectHourDayPage>{
   }
 
   _eventRangesTime() async {
-    var request = await servicesBookings.rangeTime(this.context, provider.typesServiceSelect.id.toString(), _eventTimeOutRangeTime);
-    if(request.hoursInitial[0].hours!=null){
+    var request = await (servicesBookings.rangeTime(this.context, provider.typesServiceSelect.id.toString(), _eventTimeOutRangeTime) as FutureOr<DataRangeTimeServiceVO>);
+    if(request.hoursInitial![0].hours!=null){
       await Future.delayed(Duration(milliseconds: 500));
-      for(var item in request.hoursInitial[0].hours){provider.addRangeService = item;}
+      for(var item in request.hoursInitial![0].hours!){provider.addRangeService = item;}
       provider.loadingView = false;
       provider.viewEmpty = false;
     }else{

@@ -507,7 +507,7 @@ Widget appBarWithoutMenuAndSearchBox (BuildContext context,String title,Widget s
 }
 
 /*App bar set address*/
-Widget appBarSetAddress (BuildContext context,String address,bool loading) {
+Widget appBarSetAddress (BuildContext context,String? address,bool loading) {
   return FadeInDown(
     duration: Duration(milliseconds: 450),
     delay: Duration(milliseconds: 50),
@@ -553,7 +553,7 @@ Widget appBarSetAddress (BuildContext context,String address,bool loading) {
                         color: CustomColors.white,
                         size: 20.0,
                     ):Text(
-                      address,
+                      address!,
                       textAlign: TextAlign.center,
                       maxLines: 1,
                       style: TextStyle(
@@ -890,14 +890,14 @@ Widget itemMenuDrawer (BuildContext context, DataItemMenu item, Function functio
         mainAxisSize: MainAxisSize.max,
         children: [
           DescribedFeatureOverlay(
-            featureId: item.key, // Unique id that identifies this overlay.
+            featureId: item.key!, // Unique id that identifies this overlay.
             targetColor: CustomColors.white,
             textColor: CustomColors.white,
             backgroundColor: CustomColors.blackText,
             backgroundOpacity: 0.9,
             contentLocation: ContentLocation.above,
             title: Text(
-              item.msgTutorial,
+              item.msgTutorial!,
               style: TextStyle(fontSize: Dimens.fontSize19,fontFamily: Strings.font_book),
             ),
             pulseDuration: Duration(seconds: 1),
@@ -906,12 +906,12 @@ Widget itemMenuDrawer (BuildContext context, DataItemMenu item, Function functio
             openDuration: Duration(seconds: 1),
             tapTarget: Image(
               fit: BoxFit.cover,
-              image: AssetImage(item.iconItem),
+              image: AssetImage(item.iconItem!),
               height: 22, width: 22,
             ),
             child: Image(
               fit: BoxFit.cover,
-              image: AssetImage(item.iconItem),
+              image: AssetImage(item.iconItem!),
               height: 22, width: 22,
             ),
           ),
@@ -919,7 +919,7 @@ Widget itemMenuDrawer (BuildContext context, DataItemMenu item, Function functio
           Expanded(
               child: Container(
                 child: Text(
-                  item.nameItem,
+                  item.nameItem!,
                   textAlign: TextAlign.start,
                   maxLines: 1,
                   style: TextStyle(

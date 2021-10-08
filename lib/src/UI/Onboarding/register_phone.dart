@@ -20,7 +20,7 @@ class RegisterPhonePage extends StatefulWidget {
 class RegisterPhone extends State<RegisterPhonePage> {
   final prefs = PreferencesUser();
   final GlobalKey<ScaffoldState> _scaffoldKey = new GlobalKey<ScaffoldState>();
-  ProviderOnboarding provider;
+  late ProviderOnboarding provider;
   final servicesOnboarding = new ServicesOnboarding();
   var _controllerPhone = TextEditingController();
   var _phoneFocus = FocusNode();
@@ -28,7 +28,7 @@ class RegisterPhone extends State<RegisterPhonePage> {
   @override
   void initState() {
     provider = Provider.of<ProviderOnboarding>(this.context,listen: false);
-    WidgetsBinding.instance.addPostFrameCallback((_) {
+    WidgetsBinding.instance!.addPostFrameCallback((_) {
       provider.loadingBtn = false;
     });
     super.initState();

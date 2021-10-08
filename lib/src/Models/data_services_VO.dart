@@ -1,8 +1,8 @@
 class ResponseServices{
-  int code;
-  DataServicesVO data;
-  bool status;
-  String message;
+  int? code;
+  DataServicesVO? data;
+  bool? status;
+  String? message;
   ResponseServices({ this.code, this.data, this.status, this.message});
   ResponseServices.fromJson(Map<String, dynamic> json) {
     code = json['code'];
@@ -14,7 +14,7 @@ class ResponseServices{
     final Map<String, dynamic> data = new Map<String, dynamic>();
     data['code'] = this.code;
     if (this.data != null) {
-      data['data'] = this.data.toJson();
+      data['data'] = this.data!.toJson();
     }
     data['status'] = this.status;
     data['message'] = this.message;
@@ -23,9 +23,9 @@ class ResponseServices{
 }
 
 class DataServicesVO {
-  int totalPages;
-  int currentPage;
-  List<DataServicesInfoVO> property;
+  int? totalPages;
+  int? currentPage;
+  List<DataServicesInfoVO>? property;
   DataServicesVO({this.property, this.totalPages, this.currentPage});
   DataServicesVO.fromJson(Map<String, dynamic> json) {
     totalPages = json['totalPages'];
@@ -33,8 +33,8 @@ class DataServicesVO {
     if(json['property'].toString().isEmpty){
     }else{
       if (json['property'] != null) {
-        property = new List<DataServicesInfoVO>();
-        json['property'].forEach((v) { property.add(new DataServicesInfoVO.fromJson(v)); });
+        property = [];
+        json['property'].forEach((v) { property!.add(new DataServicesInfoVO.fromJson(v)); });
       }
     }
   }
@@ -43,18 +43,18 @@ class DataServicesVO {
     data['totalPages'] = this.totalPages;
     data['currentPage'] = this.currentPage;
     if (this.property != null) {
-      data['property'] = this.property.map((v) => v.toJson()).toList();
+      data['property'] = this.property!.map((v) => v.toJson()).toList();
     }
     return data;
   }
 }
 
 class DataServicesInfoVO {
-  int id;
-  String name;
-  String description;
-  String photoUrl;
-  bool hasMachine;
+  int? id;
+  String? name;
+  String? description;
+  String? photoUrl;
+  bool? hasMachine;
   DataServicesInfoVO({this.id, this.name, this.description, this.photoUrl, this.hasMachine});
   DataServicesInfoVO.fromJson(Map<String, dynamic> json) {
     id = json['id'];

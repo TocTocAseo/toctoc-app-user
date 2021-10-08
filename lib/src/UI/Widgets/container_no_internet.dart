@@ -14,13 +14,13 @@ class ContainerNoInternet extends StatefulWidget{
 
 class ContainerNoInternetState extends State<ContainerNoInternet> with SingleTickerProviderStateMixin{
 
-  AnimationController _controllerAnimation;
-  ProviderGlobal providerGlobal;
+  AnimationController? _controllerAnimation;
+  late ProviderGlobal providerGlobal;
 
   @override
   void initState() {
     _controllerAnimation = AnimationController(vsync: this,duration: Duration(seconds: 3));
-    _controllerAnimation.value=0;
+    _controllerAnimation!.value=0;
     providerGlobal = Provider.of<ProviderGlobal>(this.context,listen: false);
     _initAnimation();
     super.initState();
@@ -28,7 +28,7 @@ class ContainerNoInternetState extends State<ContainerNoInternet> with SingleTic
 
   @override
   void dispose() {
-    _controllerAnimation.dispose();
+    _controllerAnimation!.dispose();
     super.dispose();
   }
 
@@ -55,7 +55,7 @@ class ContainerNoInternetState extends State<ContainerNoInternet> with SingleTic
                   fit: BoxFit.contain,
                   repeat: true,
                   onLoaded: (composition) {
-                    _controllerAnimation
+                    _controllerAnimation!
                       ..duration = composition.duration;
                   },
                 ),
@@ -89,8 +89,8 @@ class ContainerNoInternetState extends State<ContainerNoInternet> with SingleTic
 
   /*Init Animation*/
   _initAnimation(){
-    _controllerAnimation.duration = Duration(milliseconds: 2500);
-    _controllerAnimation.repeat();
+    _controllerAnimation!.duration = Duration(milliseconds: 2500);
+    _controllerAnimation!.repeat();
   }
 
 }

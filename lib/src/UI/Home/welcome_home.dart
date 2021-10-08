@@ -18,13 +18,13 @@ class WelcomeHomePage extends StatefulWidget {
 class WelcomeHome extends State<WelcomeHomePage>{
   final prefs = PreferencesUser();
   final GlobalKey<ScaffoldState> _scaffoldKey = new GlobalKey<ScaffoldState>();
-  ProviderHome provider;
+  ProviderHome? provider;
   GlobalKey keyBtn = GlobalKey();
 
   @override
   void initState() {
     provider = Provider.of<ProviderHome>(this.context,listen: false);
-    WidgetsBinding.instance.addPostFrameCallback((_) {
+    WidgetsBinding.instance!.addPostFrameCallback((_) {
     });
     super.initState();
   }

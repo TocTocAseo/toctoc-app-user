@@ -28,8 +28,8 @@ class BookingHomeCustomServicePage extends StatefulWidget {
 class BookingHomeCustomService extends State<BookingHomeCustomServicePage>{
   final prefs = PreferencesUser();
   final GlobalKey<ScaffoldState> _scaffoldKey = new GlobalKey<ScaffoldState>();
-  ProviderBookings provider;
-  ProviderHome providerHome;
+  late ProviderBookings provider;
+  late ProviderHome providerHome;
   var _controllerCount = TextEditingController();
   var _countFocus = FocusNode();
   final servicesBookings = new ServicesBookings();
@@ -38,7 +38,7 @@ class BookingHomeCustomService extends State<BookingHomeCustomServicePage>{
   void initState() {
     provider = Provider.of<ProviderBookings>(this.context,listen: false);
     providerHome = Provider.of<ProviderHome>(this.context,listen: false);
-    WidgetsBinding.instance.addPostFrameCallback((_) {
+    WidgetsBinding.instance!.addPostFrameCallback((_) {
       provider.addOtherActivities = false;
       provider.loadingViewPrimaryArea = true;
       provider.loadingViewSecondaryArea = true;
@@ -47,9 +47,9 @@ class BookingHomeCustomService extends State<BookingHomeCustomServicePage>{
       provider.primaryAreaSelect = null;
       provider.secondaryAreaSelect = null;
       provider.summaryService = null;
-      provider.summaryServices = List<DataSummaryServiceVO>();
-      provider.primaryAreas = List<DataAreasServiceInfoAreaVO>();
-      provider.secondaryAreas = List<DataAreasServiceInfoAreaVO>();
+      provider.summaryServices = [];
+      provider.primaryAreas = [];
+      provider.secondaryAreas = [];
       _initCustomService();
     });
     super.initState();
@@ -135,10 +135,10 @@ class BookingHomeCustomService extends State<BookingHomeCustomServicePage>{
                     child: Column(
                       children: [
                         SizedBox(height: 10),
-                        labelText(context,  providerHome.serviceSelect.name, Strings.font_semiBold, Dimens.fontSize23, TextAlign.center, Alignment.center, CustomColors.blackText),
+                        labelText(context,  providerHome.serviceSelect?.name??'', Strings.font_semiBold, Dimens.fontSize23, TextAlign.center, Alignment.center, CustomColors.blackText),
                         SizedBox(height: 5),
                         labelText(context,  Strings.protocol_clean, Strings.font_semiBold, Dimens.fontSize23, TextAlign.center, Alignment.center, CustomColors.blackText),
-                        labelText(context,  provider.typesServiceSelect.name, Strings.font_semiBold, Dimens.fontSize23, TextAlign.center, Alignment.center, CustomColors.blackText),
+                        labelText(context,  provider.typesServiceSelect?.name??'', Strings.font_semiBold, Dimens.fontSize23, TextAlign.center, Alignment.center, CustomColors.blackText),
                         SizedBox(height: 10),
                         labelText(context,  '¡Podrás disfrutar un servicio premium e impecable! Durante este tiempo una de nuestras profesionales se encargará de la limpieza y desinfección de tu hogar de acuerdo a tus prioridades.', Strings.font_medium, Dimens.fontSize15, TextAlign.center, Alignment.center, CustomColors.blackText),
                         SizedBox(height: 25),
@@ -260,7 +260,7 @@ class BookingHomeCustomService extends State<BookingHomeCustomServicePage>{
                   verticalOffset: 10.0,
                   curve: Curves.decelerate,
                   child: FadeInAnimation(
-                      child: itemArea(context,provider.primaryAreas[index].area,provider.primaryAreas[index].id,_lessQuantity,_moreQuantity,_openDetailAreaPrimary,_selectAreaPrimary)
+                      child: itemArea(context,provider.primaryAreas[index].area!,provider.primaryAreas[index].id,_lessQuantity,_moreQuantity,_openDetailAreaPrimary,_selectAreaPrimary)
                   ),
                 )
             );
@@ -293,7 +293,7 @@ class BookingHomeCustomService extends State<BookingHomeCustomServicePage>{
                   verticalOffset: 10.0,
                   curve: Curves.decelerate,
                   child: FadeInAnimation(
-                      child: itemOtherArea(context,provider.secondaryAreas[index].area,provider.secondaryAreas[index].id,_openDetailAreaSecondary,_selectAreaSecondary)
+                      child: itemOtherArea(context,provider.secondaryAreas[index].area!,provider.secondaryAreas[index].id,_openDetailAreaSecondary,_selectAreaSecondary)
                   ),
                 )
             );
@@ -357,7 +357,7 @@ class BookingHomeCustomService extends State<BookingHomeCustomServicePage>{
     }
     provider.checkDifferentRoutineService=!provider.checkDifferentRoutineService;
     if(provider.checkDifferentRoutineService){
-      dialogServiceWhatsapp(context, Strings.change_routine_whats, Strings.change_routine_whats_2+provider.whatsAppContact, Strings.continue_tour, _serviceWhatsApp);
+      dialogServiceWhatsapp(context, Strings.change_routine_whats, Strings.change_routine_whats_2+(provider.whatsAppContact??''), Strings.continue_tour, _serviceWhatsApp);
     }
   }
 
@@ -400,7 +400,7 @@ class BookingHomeCustomService extends State<BookingHomeCustomServicePage>{
   _selectAreaPrimary(DataAreasServiceInfoAreaDetailVO item, int idItemArea) {
     for(var item in provider.primaryAreas){
       if(item.id==idItemArea){
-        item.area.select=!item.area.select;
+        item.area!.select=!item.area!.select!;
         provider.primaryAreaSelect = item.area;
       }
     }
@@ -410,7 +410,7 @@ class BookingHomeCustomService extends State<BookingHomeCustomServicePage>{
   _selectAreaSecondary(DataAreasServiceInfoAreaDetailVO item, int idItemArea) {
     for(var item in provider.secondaryAreas){
       if(item.id==idItemArea){
-        item.area.select=!item.area.select;
+        item.area!.select=!item.area!.select!;
         provider.secondaryAreaSelect = item.area;
       }
     }
@@ -421,8 +421,8 @@ class BookingHomeCustomService extends State<BookingHomeCustomServicePage>{
     provider.primaryAreaSelect = itemArea;
     for(var item in provider.primaryAreas){
       if(item.id==idItemArea){
-        if(item.area.quantityUpdate>1){
-          item.area.quantityUpdate=item.area.quantityUpdate-1;
+        if(item.area!.quantityUpdate>1){
+          item.area!.quantityUpdate=item.area!.quantityUpdate-1;
           provider.primaryAreaSelect = item.area;
         }
       }
@@ -434,8 +434,8 @@ class BookingHomeCustomService extends State<BookingHomeCustomServicePage>{
     provider.primaryAreaSelect = itemArea;
     for(var item in provider.primaryAreas){
       if(item.id==idItemArea){
-        if(item.area.quantityUpdate<item.area.quantity){
-          item.area.quantityUpdate=item.area.quantityUpdate+1;
+        if(item.area!.quantityUpdate<item.area!.quantity!){
+          item.area!.quantityUpdate=item.area!.quantityUpdate+1;
           provider.primaryAreaSelect = item.area;
         }
       }
@@ -445,23 +445,23 @@ class BookingHomeCustomService extends State<BookingHomeCustomServicePage>{
   /*Summary service*/
   _summaryService() {
     //provider.summaryServices = List<DataSummaryServiceVO>();
-    List<DataAreasServiceInfoAreaVO> areasSelected = List<DataAreasServiceInfoAreaVO>();
+    List<DataAreasServiceInfoAreaVO> areasSelected = [];
     for(var item in provider.primaryAreas){
-      if(item.area.select){
+      if(item.area!.select!){
         areasSelected.add(item);
       }
     }
     for(var item in provider.secondaryAreas){
-      if(item.area.select){
+      if(item.area!.select!){
         areasSelected.add(item);
       }
     }
     if(areasSelected.length!=0){
       provider.summaryService = null;
-      List<DataSummaryServiceInfoVO> itemsService = List<DataSummaryServiceInfoVO>();
+      List<DataSummaryServiceInfoVO> itemsService = [];
       itemsService.add(DataSummaryServiceInfoVO(
-          idTypeService: provider.typesServiceSelect.id,
-          nameTypeService: provider.typesServiceSelect.name,
+          idTypeService: provider.typesServiceSelect!.id,
+          nameTypeService: provider.typesServiceSelect!.name,
           metersProperty: _controllerCount.text,
           date: utils.formatDate(provider.daysServiceDifferentHour[provider.summaryServices.length].date.toString()),
           areas: areasSelected
@@ -484,8 +484,8 @@ class BookingHomeCustomService extends State<BookingHomeCustomServicePage>{
     provider.viewEmptySecondaryArea = false;
     provider.primaryAreaSelect = null;
     provider.secondaryAreaSelect = null;
-    provider.primaryAreas = List<DataAreasServiceInfoAreaVO>();
-    provider.secondaryAreas = List<DataAreasServiceInfoAreaVO>();
+    provider.primaryAreas = [];
+    provider.secondaryAreas = [];
     await Future.delayed(Duration(milliseconds: 100));
     _areasService();
   }
@@ -496,29 +496,29 @@ class BookingHomeCustomService extends State<BookingHomeCustomServicePage>{
   }
 
   _eventAreasService() async {
-    var request = await servicesBookings.areasService(context, provider.typesServiceSelect.id.toString(), providerHome.serviceSelect.id.toString(), _eventTimeOutAreasService);
-    if(request.items!=null){
+    var request = await (servicesBookings.areasService(context, provider.typesServiceSelect!.id.toString(), providerHome.serviceSelect!.id.toString(), _eventTimeOutAreasService));
+    if(request!.items!=null){
       /*Primary Areas*/
-      if(request.items[0].primaryArea!=null){
+      if(request.items![0].primaryArea!=null){
         await Future.delayed(Duration(milliseconds: 500));
-        for(var item in request.items[0].primaryArea){provider.addPrimaryArea = item;}
+        for(var item in request.items![0].primaryArea!){provider.addPrimaryArea = item;}
         provider.loadingViewPrimaryArea = false;
         provider.viewEmptyPrimaryArea = false;
       }else{
         provider.loadingViewPrimaryArea = false;
         provider.viewEmptyPrimaryArea = true;
-        provider.primaryAreas = List<DataAreasServiceInfoAreaVO>();
+        provider.primaryAreas = [];
       }
       /*Secondary Areas*/
-      if(request.items[0].secondaryArea!=null){
+      if(request.items![0].secondaryArea!=null){
         await Future.delayed(Duration(milliseconds: 500));
-        for(var item in request.items[0].secondaryArea){provider.addSecondaryAreas = item;}
+        for(var item in request.items![0].secondaryArea!){provider.addSecondaryAreas = item;}
         provider.loadingViewSecondaryArea = false;
         provider.viewEmptySecondaryArea = false;
       }else{
         provider.loadingViewSecondaryArea = false;
         provider.viewEmptySecondaryArea = true;
-        provider.secondaryAreas = List<DataAreasServiceInfoAreaVO>();
+        provider.secondaryAreas = [];
       }
     }else{
       await Future.delayed(Duration(milliseconds: 500));
@@ -526,8 +526,8 @@ class BookingHomeCustomService extends State<BookingHomeCustomServicePage>{
       provider.loadingViewSecondaryArea = false;
       provider.viewEmptyPrimaryArea = true;
       provider.viewEmptySecondaryArea = true;
-      provider.primaryAreas = List<DataAreasServiceInfoAreaVO>();
-      provider.secondaryAreas = List<DataAreasServiceInfoAreaVO>();
+      provider.primaryAreas = [];
+      provider.secondaryAreas = [];
     }
   }
 

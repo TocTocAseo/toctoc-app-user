@@ -24,7 +24,7 @@ class Profile extends State<ProfilePage>{
   var dataUser = DataUserVO();
   final prefs = PreferencesUser();
   final GlobalKey<ScaffoldState> _scaffoldKey = new GlobalKey<ScaffoldState>();
-  ProviderOnboarding provider;
+  ProviderOnboarding? provider;
   var _controllerName = TextEditingController();
   var _controllerEmail = TextEditingController();
   var _controllerPhone = TextEditingController();
@@ -38,11 +38,11 @@ class Profile extends State<ProfilePage>{
     var decodeJSON = jsonDecode(prefs.dataUser);
     dataUser = DataUserVO.fromJson(decodeJSON);
     provider = Provider.of<ProviderOnboarding>(this.context,listen: false);
-    WidgetsBinding.instance.addPostFrameCallback((_) {
+    WidgetsBinding.instance!.addPostFrameCallback((_) {
     });
-    _controllerName.text = dataUser.user.fullname;
-    _controllerEmail.text = dataUser.user.email;
-    _controllerPhone.text = dataUser.user.phoneNumber;
+    _controllerName.text = dataUser.user!.fullname!;
+    _controllerEmail.text = dataUser.user!.email!;
+    _controllerPhone.text = dataUser.user!.phoneNumber!;
     super.initState();
   }
 
@@ -323,7 +323,7 @@ class Profile extends State<ProfilePage>{
   }
 
   /*View menu drawer*/
-  openMenuDrawer(){_scaffoldKey.currentState.openDrawer();}
+  openMenuDrawer(){_scaffoldKey.currentState!.openDrawer();}
 
   /*Save info user*/
   _saveUser() {

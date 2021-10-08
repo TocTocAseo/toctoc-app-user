@@ -12,28 +12,28 @@ import 'package:toc_toc/src/Models/data_value_service_VO.dart';
 class ProviderBookings with ChangeNotifier{
 
   int _page = 0;
-  int _totalPage = 0;
+  int? _totalPage = 0;
   bool _selectSameHour = false;
-  CalendarController _calendarController = CalendarController();
-  Map<DateTime, List<Event>> _selectedDays;
-  List<DateTime> _daysService = List<DateTime>();
-  List<DataDurationServicesInfoVO> _typesService = List<DataDurationServicesInfoVO>();
-  DataDurationServicesInfoVO _typesServiceSelect;
-  List<DataServiceDateDifferentHour> _daysServiceDifferentHour = List<DataServiceDateDifferentHour>();
-  DataServiceDateDifferentHour _dayServiceDifferentHourSelect;
-  List<DataRangeTimeServiceInfoVO> _rangesServices = List<DataRangeTimeServiceInfoVO>();
-  DataRangeTimeServiceInfoVO _rangeServiceSelect;
-  List<DataBenefitsInfoVO> _benefits = List<DataBenefitsInfoVO>();
-  List<DataAreasServiceInfoAreaVO> _primaryAreas = List<DataAreasServiceInfoAreaVO>();
-  List<DataAreasServiceInfoAreaVO> _secondaryAreas = List<DataAreasServiceInfoAreaVO>();
-  DataAreasServiceInfoAreaDetailVO _areaSelect;
-  DataAreasServiceInfoAreaDetailVO _primaryAreaSelect;
-  DataAreasServiceInfoAreaDetailVO _secondaryAreaSelect;
-  List<DataSummaryServiceVO> _summaryServices = List<DataSummaryServiceVO>();
-  DataSummaryServiceVO _summaryService;
-  String _whatsAppContact = '';
-  DataBenefitsInfoVO _benefitSelect;
-  DataValueServiceVO _valueService;
+/*  CalendarController _calendarController = CalendarController();*/
+  Map<DateTime, List<Event>>? _selectedDays;
+  List<DateTime?> _daysService = [];
+  List<DataDurationServicesInfoVO> _typesService =[];
+  DataDurationServicesInfoVO? _typesServiceSelect;
+  List<DataServiceDateDifferentHour> _daysServiceDifferentHour = [];
+  DataServiceDateDifferentHour? _dayServiceDifferentHourSelect;
+  List<DataRangeTimeServiceInfoVO> _rangesServices = [];
+  DataRangeTimeServiceInfoVO? _rangeServiceSelect;
+  List<DataBenefitsInfoVO> _benefits = [];
+  List<DataAreasServiceInfoAreaVO> _primaryAreas = [];
+  List<DataAreasServiceInfoAreaVO> _secondaryAreas = [];
+  DataAreasServiceInfoAreaDetailVO? _areaSelect;
+  DataAreasServiceInfoAreaDetailVO? _primaryAreaSelect;
+  DataAreasServiceInfoAreaDetailVO? _secondaryAreaSelect;
+  List<DataSummaryServiceVO?> _summaryServices = [];
+  DataSummaryServiceVO? _summaryService;
+  String? _whatsAppContact = '';
+  DataBenefitsInfoVO? _benefitSelect;
+  DataValueServiceVO? _valueService;
   bool _checkSameRoutineService = false;
   bool _checkDifferentRoutineService = false;
   bool _addOtherActivities = false;
@@ -46,7 +46,7 @@ class ProviderBookings with ChangeNotifier{
   bool _addComment = false;
   bool _loadingBtn = false;
 
-  get page {
+  int get page {
     return _page;
   }
   set page(int page) {
@@ -54,15 +54,15 @@ class ProviderBookings with ChangeNotifier{
     notifyListeners();
   }
 
-  get totalPage {
+  int? get totalPage {
     return _totalPage;
   }
-  set totalPage(int totalPage) {
+  set totalPage(int? totalPage) {
     this._totalPage = totalPage;
     notifyListeners();
   }
 
-  get loadingView {
+  bool get loadingView {
     return _loadingView;
   }
   set loadingView(bool loadingView) {
@@ -70,7 +70,7 @@ class ProviderBookings with ChangeNotifier{
     notifyListeners();
   }
 
-  get loadingViewPrimaryArea {
+ bool get loadingViewPrimaryArea {
     return _loadingViewPrimaryArea;
   }
   set loadingViewPrimaryArea(bool loadingViewPrimaryArea) {
@@ -78,7 +78,7 @@ class ProviderBookings with ChangeNotifier{
     notifyListeners();
   }
 
-  get loadingViewSecondaryArea {
+  bool get loadingViewSecondaryArea {
     return _loadingViewSecondaryArea;
   }
   set loadingViewSecondaryArea(bool loadingViewSecondaryArea) {
@@ -86,7 +86,7 @@ class ProviderBookings with ChangeNotifier{
     notifyListeners();
   }
 
-  get viewEmpty {
+  bool get viewEmpty {
     return _viewEmpty;
   }
   set viewEmpty(bool viewEmpty) {
@@ -94,7 +94,7 @@ class ProviderBookings with ChangeNotifier{
     notifyListeners();
   }
 
-  get viewEmptyPrimaryArea {
+  bool get viewEmptyPrimaryArea {
     return _viewEmptyPrimaryArea;
   }
   set viewEmptyPrimaryArea(bool viewEmptyPrimaryArea) {
@@ -102,7 +102,7 @@ class ProviderBookings with ChangeNotifier{
     notifyListeners();
   }
 
-  get viewEmptySecondaryArea {
+  bool get viewEmptySecondaryArea {
     return _viewEmptySecondaryArea;
   }
   set viewEmptySecondaryArea(bool viewEmptySecondaryArea) {
@@ -110,7 +110,7 @@ class ProviderBookings with ChangeNotifier{
     notifyListeners();
   }
 
-  get loadingBtn {
+  bool get loadingBtn {
     return _loadingBtn;
   }
   set loadingBtn(bool loadingBtn) {
@@ -118,7 +118,7 @@ class ProviderBookings with ChangeNotifier{
     notifyListeners();
   }
 
-  get selectSameHour {
+  bool get selectSameHour {
     return _selectSameHour;
   }
   set selectSameHour(bool selectSameHour) {
@@ -126,36 +126,36 @@ class ProviderBookings with ChangeNotifier{
     notifyListeners();
   }
 
-  get calendarController {
+  /*get calendarController {
     return _calendarController;
   }
-  set calendarController(CalendarController calendarController) {
+*//*  set calendarController(CalendarController calendarController) {
     this._calendarController = calendarController;
     notifyListeners();
-  }
+  }*//*
 
   set updateFormatCalendar(CalendarFormat formatCalendar) {
     this._calendarController.setCalendarFormat(formatCalendar);
     notifyListeners();
-  }
+  }*/
 
-  get rangeServiceSelect {
+   DataRangeTimeServiceInfoVO? get  rangeServiceSelect {
     return _rangeServiceSelect;
   }
-  set rangeServiceSelect(DataRangeTimeServiceInfoVO rangeServiceSelect) {
+  set rangeServiceSelect(DataRangeTimeServiceInfoVO? rangeServiceSelect) {
     this._rangeServiceSelect = rangeServiceSelect;
     notifyListeners();
   }
 
-  List<DateTime> get daysService {
+  List<DateTime?> get daysService {
     return _daysService;
   }
-  set daysService(List<DateTime> daysService) {
+  set daysService(List<DateTime?> daysService) {
     this._daysService = daysService;
     notifyListeners();
   }
 
-  set addDayService(DateTime dayService) {
+  set addDayService(DateTime? dayService) {
     this._daysService.add(dayService);
     notifyListeners();
   }
@@ -164,20 +164,20 @@ class ProviderBookings with ChangeNotifier{
     notifyListeners();
   }
 
-  get selectedDays {
+  Map<DateTime, List<Event>>? get selectedDays {
     return _selectedDays;
   }
-  set selectedDays(Map<DateTime, List<Event>> selectedDays) {
+  set selectedDays(Map<DateTime, List<Event>>? selectedDays) {
     this._selectedDays = selectedDays;
     notifyListeners();
   }
   set addSelectedDays(DateTime daySelect) {
     List<Event> events = [Event(title: 'Servicio')];
-    this._selectedDays.addAll({daySelect:events});
+    this._selectedDays!.addAll({daySelect:events});
     notifyListeners();
   }
   set removeSelectedDays(DateTime daySelect) {
-    this._selectedDays.remove(daySelect);
+    this._selectedDays!.remove(daySelect);
     notifyListeners();
   }
 
@@ -219,10 +219,10 @@ class ProviderBookings with ChangeNotifier{
     notifyListeners();
   }
 
-  get dayServiceDifferentHourSelect {
+  DataServiceDateDifferentHour? get dayServiceDifferentHourSelect {
     return _dayServiceDifferentHourSelect;
   }
-  set dayServiceDifferentHourSelect(DataServiceDateDifferentHour dayServiceDifferentHourSelect) {
+  set dayServiceDifferentHourSelect(DataServiceDateDifferentHour? dayServiceDifferentHourSelect) {
     this._dayServiceDifferentHourSelect = dayServiceDifferentHourSelect;
     notifyListeners();
   }
@@ -240,18 +240,18 @@ class ProviderBookings with ChangeNotifier{
     notifyListeners();
   }
 
-  get typesServiceSelect {
+   DataDurationServicesInfoVO? get typesServiceSelect {
     return _typesServiceSelect;
   }
-  set typesServiceSelect(DataDurationServicesInfoVO typesServiceSelect) {
+  set typesServiceSelect(DataDurationServicesInfoVO? typesServiceSelect) {
     this._typesServiceSelect = typesServiceSelect;
     notifyListeners();
   }
 
-  get whatsAppContact {
+ String? get whatsAppContact {
     return _whatsAppContact;
   }
-  set whatsAppContact(String whatsAppContact) {
+  set whatsAppContact(String? whatsAppContact) {
     this._whatsAppContact = whatsAppContact;
     notifyListeners();
   }
@@ -269,10 +269,10 @@ class ProviderBookings with ChangeNotifier{
     notifyListeners();
   }
 
-  get benefitSelect {
+ DataBenefitsInfoVO? get benefitSelect {
     return _benefitSelect;
   }
-  set benefitSelect(DataBenefitsInfoVO benefitSelect) {
+  set benefitSelect(DataBenefitsInfoVO? benefitSelect) {
     this._benefitSelect = benefitSelect;
     notifyListeners();
   }
@@ -301,59 +301,59 @@ class ProviderBookings with ChangeNotifier{
     notifyListeners();
   }
 
-  get areaSelect {
+  DataAreasServiceInfoAreaDetailVO? get areaSelect {
     return _areaSelect;
   }
-  set areaSelect(DataAreasServiceInfoAreaDetailVO areaSelect) {
+  set areaSelect(DataAreasServiceInfoAreaDetailVO? areaSelect) {
     this._areaSelect = areaSelect;
     notifyListeners();
   }
 
-  get primaryAreaSelect {
+ DataAreasServiceInfoAreaDetailVO? get primaryAreaSelect {
     return _primaryAreaSelect;
   }
-  set primaryAreaSelect(DataAreasServiceInfoAreaDetailVO primaryAreaSelect) {
+  set primaryAreaSelect(DataAreasServiceInfoAreaDetailVO? primaryAreaSelect) {
     this._primaryAreaSelect = primaryAreaSelect;
     notifyListeners();
   }
 
-  get secondaryAreaSelect {
+  DataAreasServiceInfoAreaDetailVO? get secondaryAreaSelect {
     return _secondaryAreaSelect;
   }
-  set secondaryAreaSelect(DataAreasServiceInfoAreaDetailVO secondaryAreaSelect) {
+  set secondaryAreaSelect(DataAreasServiceInfoAreaDetailVO? secondaryAreaSelect) {
     this._secondaryAreaSelect = secondaryAreaSelect;
     notifyListeners();
   }
 
-  List<DataSummaryServiceVO> get summaryServices {
+  List<DataSummaryServiceVO?> get summaryServices {
     return _summaryServices;
   }
-  set summaryServices(List<DataSummaryServiceVO> summaryServices) {
+  set summaryServices(List<DataSummaryServiceVO?> summaryServices) {
     this._summaryServices=summaryServices;
     notifyListeners();
   }
-  set addSummaryServices(DataSummaryServiceVO summaryService) {
+  set addSummaryServices(DataSummaryServiceVO? summaryService) {
     this._summaryServices.add(summaryService);
     notifyListeners();
   }
 
-  get summaryService {
+  DataSummaryServiceVO? get summaryService {
     return _summaryService;
   }
-  set summaryService(DataSummaryServiceVO summaryService) {
+  set summaryService(DataSummaryServiceVO? summaryService) {
     this._summaryService = summaryService;
     notifyListeners();
   }
 
-  get valueService {
+  DataValueServiceVO? get valueService {
     return _valueService;
   }
-  set valueService(DataValueServiceVO valueService) {
+  set valueService(DataValueServiceVO? valueService) {
     this._valueService = valueService;
     notifyListeners();
   }
 
-  get checkSameRoutineService {
+  bool get checkSameRoutineService {
     return _checkSameRoutineService;
   }
   set checkSameRoutineService(bool checkSameRoutineService) {
@@ -361,7 +361,7 @@ class ProviderBookings with ChangeNotifier{
     notifyListeners();
   }
 
-  get checkDifferentRoutineService {
+  bool get checkDifferentRoutineService {
     return _checkDifferentRoutineService;
   }
   set checkDifferentRoutineService(bool checkDifferentRoutineService) {
@@ -369,7 +369,7 @@ class ProviderBookings with ChangeNotifier{
     notifyListeners();
   }
 
-  get addOtherActivities {
+  bool get addOtherActivities {
     return _addOtherActivities;
   }
   set addOtherActivities(bool addOtherActivities) {
@@ -377,7 +377,7 @@ class ProviderBookings with ChangeNotifier{
     notifyListeners();
   }
 
-  get addComment {
+  bool get addComment {
     return _addComment;
   }
   set addComment(bool addComment) {

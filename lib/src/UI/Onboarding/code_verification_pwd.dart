@@ -20,7 +20,7 @@ class CodeVerificationPwdPage extends StatefulWidget {
 class CodeVerificationPwd extends State<CodeVerificationPwdPage> {
   final prefs = PreferencesUser();
   final GlobalKey<ScaffoldState> _scaffoldKey = new GlobalKey<ScaffoldState>();
-  ProviderOnboarding provider;
+  late ProviderOnboarding provider;
   final servicesOnboarding = new ServicesOnboarding();
   var _codeController = TextEditingController();
   var _codeFocus = FocusNode();
@@ -28,7 +28,7 @@ class CodeVerificationPwd extends State<CodeVerificationPwdPage> {
   @override
   void initState() {
     provider = Provider.of<ProviderOnboarding>(this.context,listen: false);
-    WidgetsBinding.instance.addPostFrameCallback((_) {
+    WidgetsBinding.instance!.addPostFrameCallback((_) {
       provider.loadingBtn = false;
     });
     super.initState();

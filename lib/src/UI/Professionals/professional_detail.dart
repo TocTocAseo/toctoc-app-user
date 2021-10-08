@@ -19,12 +19,12 @@ class ProfessionalDetailPage extends StatefulWidget {
 class ProfessionalDetail extends State<ProfessionalDetailPage>{
   final prefs = PreferencesUser();
   final GlobalKey<ScaffoldState> _scaffoldKey = new GlobalKey<ScaffoldState>();
-  ProviderProfessionals provider;
+  late ProviderProfessionals provider;
 
   @override
   void initState() {
     provider = Provider.of<ProviderProfessionals>(this.context,listen: false);
-    WidgetsBinding.instance.addPostFrameCallback((_) {
+    WidgetsBinding.instance!.addPostFrameCallback((_) {
       provider.loadingBtn = false;
     });
     super.initState();

@@ -8,8 +8,8 @@ import 'package:toc_toc/src/Utils/colors.dart';
 import 'package:toc_toc/src/Utils/strings.dart';
 
 class ImagePickerHandler {
-  DialogUploadPhoto imagePicker;
-  AnimationController _controller;
+  late DialogUploadPhoto imagePicker;
+  AnimationController? _controller;
   ImagePickerListener _listener;
 
   ImagePickerHandler(this._listener, this._controller);
@@ -17,14 +17,14 @@ class ImagePickerHandler {
   /*Event for open camera*/
   openCamera() async {
     imagePicker.dismissDialog();
-    var image = await ImagePicker.pickImage(source: ImageSource.camera);
+    var image = await (ImagePicker().pickImage(source: ImageSource.camera) as FutureOr<XFile>);
     cropImage(image);
   }
 
   /*Event for open gallery*/
   openGallery() async {
     imagePicker.dismissDialog();
-    var image = await ImagePicker.pickImage(source: ImageSource.gallery);
+    var image = await (ImagePicker().pickImage(source: ImageSource.gallery) as FutureOr<XFile>);
     cropImage(image);
   }
 
@@ -35,8 +35,8 @@ class ImagePickerHandler {
   }
 
   /*Fix image*/
-  Future cropImage(File image) async {
-    File croppedFile = await ImageCropper.cropImage(
+  Future cropImage(XFile image) async {
+    File? croppedFile = await ImageCropper.cropImage(
       sourcePath: image.path,
       aspectRatioPresets: [
         CropAspectRatioPreset.square,
@@ -71,5 +71,5 @@ class ImagePickerHandler {
 
 /*Get photo*/
 abstract class ImagePickerListener {
-  getImage(File _image);
+  getImage(File? _image);
 }

@@ -1,9 +1,9 @@
 
 class ResponseLogin{
-  int code;
-  DataUserVO data;
-  bool status;
-  String message;
+  int? code;
+  DataUserVO? data;
+  bool? status;
+  String? message;
   ResponseLogin({ this.code, this.data, this.status, this.message});
   ResponseLogin.fromJson(Map<String, dynamic> json) {
     code = json['code'];
@@ -16,7 +16,7 @@ class ResponseLogin{
     final Map<String, dynamic> data = new Map<String, dynamic>();
     data['code'] = this.code;
     if (this.data != null) {
-      data['data'] = this.data.toJson();
+      data['data'] = this.data!.toJson();
     }
     data['status'] = this.status;
     data['message'] = this.message;
@@ -25,8 +25,8 @@ class ResponseLogin{
 }
 
 class DataUserVO {
-  DataUserInfoVO user;
-  String authToken;
+  DataUserInfoVO? user;
+  String? authToken;
   DataUserVO({this.user, this.authToken});
   DataUserVO.fromJson(Map<String, dynamic> json) {
     user = json['user'] != null ? new DataUserInfoVO.fromJson(json['user']) : null;
@@ -35,7 +35,7 @@ class DataUserVO {
   Map<String, dynamic> toJson() {
     final Map<String, dynamic> data = new Map<String, dynamic>();
     if (this.user != null) {
-      data['user'] = this.user.toJson();
+      data['user'] = this.user!.toJson();
     }
     data['authToken'] = this.authToken;
     return data;
@@ -43,12 +43,12 @@ class DataUserVO {
 }
 
 class DataUserInfoVO {
-  String id;
-  String fullname;
-  String email;
-  String photoUrl = '';
-  String phoneNumber;
-  String type;
+  String? id;
+  String? fullname;
+  String? email;
+  String? photoUrl = '';
+  String? phoneNumber;
+  String? type;
   DataUserInfoVO({this.id, this.fullname, this.email, this.photoUrl, this.phoneNumber, this.type});
   DataUserInfoVO.fromJson(Map<String, dynamic> json) {
     id = json['id'];

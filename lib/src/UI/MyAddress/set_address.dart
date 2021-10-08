@@ -2,7 +2,7 @@ import 'package:animate_do/animate_do.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_spinkit/flutter_spinkit.dart';
-import 'package:geocoder/geocoder.dart';
+import 'package:geocoding/geocoding.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:lottie/lottie.dart';
 import 'package:provider/provider.dart';
@@ -24,10 +24,10 @@ class SetAddressPage extends StatefulWidget {
 class SetAddress extends State<SetAddressPage> with SingleTickerProviderStateMixin{
   final prefs = PreferencesUser();
   final GlobalKey<ScaffoldState> _scaffoldKey = new GlobalKey<ScaffoldState>();
-  ProviderMyAddress provider;
+  late ProviderMyAddress provider;
   final servicesAddress = new ServicesAddress();
-  AnimationController _controllerAnimation;
-  GoogleMapController mapController;
+  AnimationController? _controllerAnimation;
+  late GoogleMapController mapController;
   CameraPosition _initialPosition = CameraPosition(
     target: LatLng(0.0, -0.0),
     zoom: 1,
@@ -36,9 +36,9 @@ class SetAddress extends State<SetAddressPage> with SingleTickerProviderStateMix
   @override
   void initState() {
     _controllerAnimation = AnimationController(vsync: this,duration: Duration(milliseconds: 1500));
-    _controllerAnimation.value=0;
+    _controllerAnimation!.value=0;
     provider = Provider.of<ProviderMyAddress>(this.context,listen: false);
-    WidgetsBinding.instance.addPostFrameCallback((_) {
+    WidgetsBinding.instance!.addPostFrameCallback((_) {
       provider.loadingMarker = false;
       provider.viewEmpty = false;
       provider.enableGeoCode = false;
@@ -57,7 +57,7 @@ class SetAddress extends State<SetAddressPage> with SingleTickerProviderStateMix
 
   @override
   void dispose() {
-    _controllerAnimation.dispose();
+    _controllerAnimation!.dispose();
     mapController.dispose();
     super.dispose();
   }
@@ -120,7 +120,7 @@ class SetAddress extends State<SetAddressPage> with SingleTickerProviderStateMix
                         fit: BoxFit.contain,
                         repeat: true,
                         onLoaded: (composition) {
-                          _controllerAnimation
+                          _controllerAnimation!
                             ..duration = composition.duration;
                         },
                       ),
@@ -181,11 +181,11 @@ class SetAddress extends State<SetAddressPage> with SingleTickerProviderStateMix
   void _geocodeFromAddressToCor() async {
     provider.loadingMarker = false;
     final query = provider.address;
-    var addresses = await Geocoder.local.findAddressesFromQuery(query);
+    var addresses = await GeocodingPlatform.instance.locationFromAddress(query);
     var result = addresses.first;
     //city = result.locality;
-    provider.latAddress = result.coordinates.latitude;
-    provider.lonAddress = result.coordinates.longitude;
+    provider.latAddress = result.latitude;
+    provider.lonAddress = result.longitude;
     mapController.animateCamera(CameraUpdate.newLatLngZoom(LatLng(provider.latAddress, provider.lonAddress), 16.0));
     Future.delayed(const Duration(milliseconds: 1500), () {
       provider.viewMarker = true;
@@ -196,13 +196,12 @@ class SetAddress extends State<SetAddressPage> with SingleTickerProviderStateMix
   void _geocodeFromCorToAddress() async {
     if(provider.enableGeoCode){
       provider.loadingMarker = true;
-      String locationAddress = '';
-      final coordinates = new Coordinates(provider.latAddress, provider.lonAddress);
-      var addresses = await Geocoder.local.findAddressesFromCoordinates(coordinates);
+      String? locationAddress = '';
+      var addresses = await GeocodingPlatform.instance.placemarkFromCoordinates(provider.latAddress,provider.lonAddress);
       var result = addresses.first;
-      locationAddress = result.addressLine;
-      var pos = locationAddress.indexOf(',');
-      locationAddress = locationAddress.substring(0, pos)+','+result.locality;
+      locationAddress = result.street;
+      var pos = locationAddress!.indexOf(',');
+      locationAddress = locationAddress.substring(0, pos)+','+result.locality!;
       Future.delayed(const Duration(milliseconds: 1000), () {
         provider.address = locationAddress;
         provider.loadingMarker = false;
@@ -212,8 +211,8 @@ class SetAddress extends State<SetAddressPage> with SingleTickerProviderStateMix
 
   /*Init Animation*/
   _initAnimation(){
-    _controllerAnimation.duration = Duration(milliseconds: 1500);
-    _controllerAnimation.repeat();
+    _controllerAnimation!.duration = Duration(milliseconds: 1500);
+    _controllerAnimation!.repeat();
   }
 
   _eventCloseDialog() {provider.loadingBtn = false;}
@@ -231,7 +230,7 @@ class SetAddress extends State<SetAddressPage> with SingleTickerProviderStateMix
     var request = await servicesAddress.addAddress(context, provider.newAddress, provider.latAddress.toString(), provider.lonAddress.toString(), _eventCloseDialog);
     if(request){
       provider.loadingBtn = false;
-      Future.delayed(const Duration(milliseconds: 500),(){functions.openMyAddress(singleton.contextGlobal);});
+      Future.delayed(const Duration(milliseconds: 500),(){functions.openMyAddress(singleton.contextGlobal!);});
     }else{
       provider.loadingBtn = false;
     }

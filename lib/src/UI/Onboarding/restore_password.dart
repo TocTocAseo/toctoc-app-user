@@ -18,7 +18,7 @@ class RestorePasswordPage extends StatefulWidget {
 class RestorePassword extends State<RestorePasswordPage> {
   final prefs = PreferencesUser();
   final GlobalKey<ScaffoldState> _scaffoldKey = new GlobalKey<ScaffoldState>();
-  ProviderOnboarding provider;
+  late ProviderOnboarding provider;
   final servicesOnboarding = new ServicesOnboarding();
   var _controllerPwd = TextEditingController();
   var _controllerPwdConfirm = TextEditingController();
@@ -28,7 +28,7 @@ class RestorePassword extends State<RestorePasswordPage> {
   @override
   void initState() {
     provider = Provider.of<ProviderOnboarding>(this.context,listen: false);
-    WidgetsBinding.instance.addPostFrameCallback((_) {
+    WidgetsBinding.instance!.addPostFrameCallback((_) {
       provider.loadingBtn = false;
     });
     super.initState();

@@ -6,7 +6,7 @@ import 'package:toc_toc/src/Utils/colors.dart';
 import 'package:toc_toc/src/Utils/dimens.dart';
 import 'package:toc_toc/src/Utils/strings.dart';
 
-dialogDefault(BuildContext context, String title, String message, String txtBtn, Function functionBtn) {
+dialogDefault(BuildContext context, String title, String? message, String txtBtn, Function functionBtn) {
   return showAnimatedDialog(
       barrierDismissible: false,
       context: context,
@@ -18,7 +18,7 @@ dialogDefault(BuildContext context, String title, String message, String txtBtn,
             builder: (context) => WillPopScope(
               onWillPop: () {
                 return;
-              },
+              } as Future<bool> Function()?,
               child: Scaffold(
                 backgroundColor: CustomColors.transparent,
                 body: Container(
@@ -55,7 +55,7 @@ dialogDefault(BuildContext context, String title, String message, String txtBtn,
                                   ),
                                   Visibility(visible: title.trim()==''?false:true,child: SizedBox(height: 10)),
                                   Text(
-                                    message,
+                                    message!,
                                     textAlign: TextAlign.center,
                                     style: TextStyle(
                                         fontFamily: Strings.font_book,

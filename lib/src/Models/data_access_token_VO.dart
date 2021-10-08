@@ -1,8 +1,8 @@
 class ResponseAccessToken{
-  int code;
-  DataAccessTokenVO data;
-  bool status;
-  String message;
+  int? code;
+  DataAccessTokenVO? data;
+  bool? status;
+  String? message;
   ResponseAccessToken({ this.code, this.data, this.status, this.message});
   ResponseAccessToken.fromJson(Map<String, dynamic> json) {
     code = json['code'];
@@ -14,7 +14,7 @@ class ResponseAccessToken{
     final Map<String, dynamic> data = new Map<String, dynamic>();
     data['code'] = this.code;
     if (this.data != null) {
-      data['data'] = this.data.toJson();
+      data['data'] = this.data!.toJson();
     }
     data['status'] = this.status;
     data['message'] = this.message;
@@ -23,7 +23,7 @@ class ResponseAccessToken{
 }
 
 class DataAccessTokenVO {
-  String accessToken;
+  String? accessToken;
   DataAccessTokenVO({this.accessToken});
   DataAccessTokenVO.fromJson(Map<String, dynamic> json) {
     accessToken = json['accessToken'];

@@ -5,7 +5,7 @@ class PreferencesUser {
 
   factory PreferencesUser() {return _instance;}
   PreferencesUser._internal();
-  SharedPreferences _prefs;
+  late SharedPreferences _prefs;
 
   initPrefs() async {
     this._prefs = await SharedPreferences.getInstance();

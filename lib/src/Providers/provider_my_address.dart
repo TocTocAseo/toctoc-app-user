@@ -11,44 +11,44 @@ import 'package:toc_toc/src/Models/data_types_via_VO.dart';
 
 class ProviderMyAddress with ChangeNotifier{
 
-  int _page = 0;
+  int? _page = 0;
   int _totalPage = 0;
   bool _loadingView = true;
   bool _loadingMarker = true;
   bool _viewEmpty = false;
   bool _loadingBtn = false;
-  List<DataCountriesInfoVO> _countries = List<DataCountriesInfoVO>();
-  DataCountriesInfoVO _countrySelect;
-  List<DataStatesInfoVO> _states = List<DataStatesInfoVO>();
-  DataStatesInfoVO _stateSelect;
-  List<DataCitiesInfoVO> _cities = List<DataCitiesInfoVO>();
-  DataCitiesInfoVO _citySelect;
-  List<DataDistrictInfoVO> _district = List<DataDistrictInfoVO>();
-  DataDistrictInfoVO _districtSelect;
-  List<DataTypesViaVO> _typesVia = List<DataTypesViaVO>();
-  DataTypesViaVO _typeViaSelect;
-  List<DataPropertyVO> _property = List<DataPropertyVO>();
-  DataPropertyVO _propertySelect;
-  List<DataTypesPropertyVO> _typesProperty = List<DataTypesPropertyVO>();
-  DataTypesPropertyVO _typePropertySelect;
-  String _address = '';
+  List<DataCountriesInfoVO> _countries = [];
+  DataCountriesInfoVO? _countrySelect;
+  List<DataStatesInfoVO> _states = [];
+  DataStatesInfoVO? _stateSelect;
+  List<DataCitiesInfoVO> _cities = [];
+  DataCitiesInfoVO? _citySelect;
+  List<DataDistrictInfoVO> _district = [];
+  DataDistrictInfoVO? _districtSelect;
+  List<DataTypesViaVO> _typesVia = [];
+  DataTypesViaVO? _typeViaSelect;
+  List<DataPropertyVO> _property = [];
+  DataPropertyVO? _propertySelect;
+  List<DataTypesPropertyVO> _typesProperty = [];
+  DataTypesPropertyVO? _typePropertySelect;
+  String? _address = '';
   double _latAddress = 0.0;
   double _lonAddress = -0.0;
   bool _enableGeoCode = false;
   bool _viewMarker = false;
-  DataNewAddress _newAddress;
-  List<DataAddressInfoVO> _addressList = List<DataAddressInfoVO>();
-  DataAddressInfoVO _addressSelect;
+  DataNewAddress? _newAddress;
+  List<DataAddressInfoVO> _addressList = [];
+  DataAddressInfoVO? _addressSelect;
 
-  get page {
+ int? get page {
     return _page;
   }
-  set page(int page) {
+  set page(int? page) {
     this._page = page;
     notifyListeners();
   }
 
-  get totalPage {
+  int get totalPage {
     return _totalPage;
   }
   set totalPage(int totalPage) {
@@ -56,7 +56,7 @@ class ProviderMyAddress with ChangeNotifier{
     notifyListeners();
   }
 
-  get loadingView {
+  bool get loadingView {
     return _loadingView;
   }
   set loadingView(bool loadingView) {
@@ -64,7 +64,7 @@ class ProviderMyAddress with ChangeNotifier{
     notifyListeners();
   }
 
-  get loadingMarker {
+  bool get loadingMarker {
     return _loadingMarker;
   }
   set loadingMarker(bool loadingMarker) {
@@ -72,7 +72,7 @@ class ProviderMyAddress with ChangeNotifier{
     notifyListeners();
   }
 
-  get viewEmpty {
+  bool get viewEmpty {
     return _viewEmpty;
   }
   set viewEmpty(bool viewEmpty) {
@@ -80,7 +80,7 @@ class ProviderMyAddress with ChangeNotifier{
     notifyListeners();
   }
 
-  get loadingBtn {
+  bool get loadingBtn {
     return _loadingBtn;
   }
   set loadingBtn(bool loadingBtn) {
@@ -97,8 +97,8 @@ class ProviderMyAddress with ChangeNotifier{
     this._countries.add(country);
     notifyListeners();
   }
-  get countrySelect {return _countrySelect;}
-  set countrySelect(DataCountriesInfoVO countrySelect) {
+  DataCountriesInfoVO? get countrySelect {return _countrySelect;}
+  set countrySelect(DataCountriesInfoVO? countrySelect) {
     this._countrySelect = countrySelect;
     notifyListeners();
   }
@@ -112,8 +112,8 @@ class ProviderMyAddress with ChangeNotifier{
     this._states.add(state);
     notifyListeners();
   }
-  get stateSelect {return _stateSelect;}
-  set stateSelect(DataStatesInfoVO stateSelect) {
+  DataStatesInfoVO? get stateSelect {return _stateSelect;}
+  set stateSelect(DataStatesInfoVO? stateSelect) {
     this._stateSelect = stateSelect;
     notifyListeners();
   }
@@ -127,8 +127,8 @@ class ProviderMyAddress with ChangeNotifier{
     this._cities.add(city);
     notifyListeners();
   }
-  get citySelect {return _citySelect;}
-  set citySelect(DataCitiesInfoVO citySelect) {
+  DataCitiesInfoVO? get citySelect {return _citySelect;}
+  set citySelect(DataCitiesInfoVO? citySelect) {
     this._citySelect = citySelect;
     notifyListeners();
   }
@@ -142,8 +142,8 @@ class ProviderMyAddress with ChangeNotifier{
     this._district.add(district);
     notifyListeners();
   }
-  get districtSelect {return _districtSelect;}
-  set districtSelect(DataDistrictInfoVO districtSelect) {
+  DataDistrictInfoVO? get districtSelect {return _districtSelect;}
+  set districtSelect(DataDistrictInfoVO? districtSelect) {
     this._districtSelect = districtSelect;
     notifyListeners();
   }
@@ -161,10 +161,10 @@ class ProviderMyAddress with ChangeNotifier{
     notifyListeners();
   }
 
-  get typeViaSelect {
+  DataTypesViaVO? get typeViaSelect {
     return _typeViaSelect;
   }
-  set typeViaSelect(DataTypesViaVO typeViaSelect) {
+  set typeViaSelect(DataTypesViaVO? typeViaSelect) {
     this._typeViaSelect = typeViaSelect;
     notifyListeners();
   }
@@ -182,10 +182,10 @@ class ProviderMyAddress with ChangeNotifier{
     notifyListeners();
   }
 
-  get propertySelect {
+  DataPropertyVO? get propertySelect {
     return _propertySelect;
   }
-  set propertySelect(DataPropertyVO propertySelect) {
+  set propertySelect(DataPropertyVO? propertySelect) {
     this._propertySelect = propertySelect;
     notifyListeners();
   }
@@ -203,23 +203,23 @@ class ProviderMyAddress with ChangeNotifier{
     notifyListeners();
   }
 
-  get typePropertySelect {
+  DataTypesPropertyVO? get typePropertySelect {
     return _typePropertySelect;
   }
-  set typePropertySelect(DataTypesPropertyVO typePropertySelect) {
+  set typePropertySelect(DataTypesPropertyVO? typePropertySelect) {
     this._typePropertySelect = typePropertySelect;
     notifyListeners();
   }
 
-  get address {
+ String? get address {
     return _address;
   }
-  set address(String address) {
+  set address(String? address) {
     this._address = address;
     notifyListeners();
   }
 
-  get latAddress {
+  double get latAddress {
     return _latAddress;
   }
   set latAddress(double latAddress) {
@@ -227,7 +227,7 @@ class ProviderMyAddress with ChangeNotifier{
     notifyListeners();
   }
 
-  get lonAddress {
+  double get lonAddress {
     return _lonAddress;
   }
   set lonAddress(double lonAddress) {
@@ -235,7 +235,7 @@ class ProviderMyAddress with ChangeNotifier{
     notifyListeners();
   }
 
-  get enableGeoCode {
+  bool get enableGeoCode {
     return _enableGeoCode;
   }
   set enableGeoCode(bool enableGeoCode) {
@@ -243,7 +243,7 @@ class ProviderMyAddress with ChangeNotifier{
     notifyListeners();
   }
 
-  get viewMarker {
+  bool get viewMarker {
     return _viewMarker;
   }
   set viewMarker(bool viewMarker) {
@@ -251,8 +251,8 @@ class ProviderMyAddress with ChangeNotifier{
     notifyListeners();
   }
 
-  get newAddress {return _newAddress;}
-  set newAddress(DataNewAddress newAddress) {
+  DataNewAddress? get newAddress {return _newAddress;}
+  set newAddress(DataNewAddress? newAddress) {
     this._newAddress = newAddress;
     notifyListeners();
   }
@@ -266,10 +266,10 @@ class ProviderMyAddress with ChangeNotifier{
     this._addressList.add(address);
     notifyListeners();
   }
-  get addressSelect {
+  DataAddressInfoVO? get addressSelect {
     return _addressSelect;
   }
-  set addressSelect(DataAddressInfoVO addressSelect) {
+  set addressSelect(DataAddressInfoVO? addressSelect) {
     this._addressSelect = addressSelect;
     notifyListeners();
   }

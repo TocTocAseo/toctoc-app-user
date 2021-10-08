@@ -18,8 +18,8 @@ Widget itemProfessional (BuildContext context, DataProfessionalsVO item, Functio
           padding: EdgeInsets.only(left: 12,right: 12,top: 15,bottom: 10),
           decoration: BoxDecoration(
               borderRadius: BorderRadius.all(Radius.circular(5)),
-              color: item.select?CustomColors.blueBackgroundLight.withOpacity(.1):CustomColors.white,
-              border: Border.all(color: item.select?CustomColors.blue:CustomColors.grayBorder)
+              color: item.select!?CustomColors.blueBackgroundLight.withOpacity(.1):CustomColors.white,
+              border: Border.all(color: item.select!?CustomColors.blue:CustomColors.grayBorder)
           ),
           child: Row(
             crossAxisAlignment: CrossAxisAlignment.center,
@@ -49,7 +49,7 @@ Widget itemProfessional (BuildContext context, DataProfessionalsVO item, Functio
                           child: FadeInImage.assetNetwork(
                             fit: BoxFit.cover,
                             placeholder: '',
-                            image: item.photoUrl,
+                            image: item.photoUrl!,
                             height: 60, width: 60,
                           ),
                         ),
@@ -69,7 +69,7 @@ Widget itemProfessional (BuildContext context, DataProfessionalsVO item, Functio
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          item.name,
+                          item.name!,
                           textAlign: TextAlign.start,
                           maxLines: 2,
                           style: TextStyle(
@@ -79,7 +79,7 @@ Widget itemProfessional (BuildContext context, DataProfessionalsVO item, Functio
                           ),
                         ),
                         Text(
-                          item.position,
+                          item.position!,
                           textAlign: TextAlign.start,
                           maxLines: 2,
                           style: TextStyle(
@@ -116,7 +116,7 @@ Widget itemProfessional (BuildContext context, DataProfessionalsVO item, Functio
                 ),
               ),
               SizedBox(width: 15),
-              Image(image: item.select?AssetImage('assets/images/ic_check_select.png'):AssetImage('assets/images/ic_check_no_select.png'),width: 18,height: 18,fit: BoxFit.cover,),
+              Image(image: item.select!?AssetImage('assets/images/ic_check_select.png'):AssetImage('assets/images/ic_check_no_select.png'),width: 18,height: 18,fit: BoxFit.cover,),
             ],
           ),
         ),

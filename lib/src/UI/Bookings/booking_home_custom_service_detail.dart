@@ -23,8 +23,8 @@ class BookingHomeCustomServiceDetailPage extends StatefulWidget {
 class BookingHomeCustomServiceDetail extends State<BookingHomeCustomServiceDetailPage>{
   final prefs = PreferencesUser();
   final GlobalKey<ScaffoldState> _scaffoldKey = new GlobalKey<ScaffoldState>();
-  ProviderBookings provider;
-  ProviderHome providerHome;
+  late ProviderBookings provider;
+  ProviderHome? providerHome;
   var _controllerComment = TextEditingController();
   var _commentFocus = FocusNode();
   final servicesBookings = new ServicesBookings();
@@ -33,7 +33,7 @@ class BookingHomeCustomServiceDetail extends State<BookingHomeCustomServiceDetai
   void initState() {
     provider = Provider.of<ProviderBookings>(this.context,listen: false);
     providerHome = Provider.of<ProviderHome>(this.context,listen: false);
-    WidgetsBinding.instance.addPostFrameCallback((_) {
+    WidgetsBinding.instance!.addPostFrameCallback((_) {
       provider.loadingView = true;
       _initView();
     });
@@ -140,7 +140,7 @@ class BookingHomeCustomServiceDetail extends State<BookingHomeCustomServiceDetai
                             children: [
                               Image(image: AssetImage('assets/images/ic_check_select.png'),fit: BoxFit.cover,height: 20,width: 20,),
                               SizedBox(width: 15),
-                              labelText(context,  provider.typesServiceSelect.name, Strings.font_book, Dimens.fontSize19, TextAlign.center, Alignment.center, CustomColors.blackText),
+                              labelText(context,  provider.typesServiceSelect?.name??'', Strings.font_book, Dimens.fontSize19, TextAlign.center, Alignment.center, CustomColors.blackText),
                             ],
                           ),
                         ),
@@ -171,7 +171,7 @@ class BookingHomeCustomServiceDetail extends State<BookingHomeCustomServiceDetai
         padding: EdgeInsets.all(0.0),
         physics: NeverScrollableScrollPhysics(),
         shrinkWrap: true,
-        itemCount: provider.summaryService.services.last.areas.length,
+        itemCount: provider.summaryService!.services!.last.areas!.length,
         scrollDirection: Axis.vertical,
         itemBuilder: (BuildContext context, int index){
           return AnimationConfiguration.staggeredList(
@@ -182,7 +182,7 @@ class BookingHomeCustomServiceDetail extends State<BookingHomeCustomServiceDetai
                 verticalOffset: 50.0,
                 curve: Curves.decelerate,
                 child: FadeInAnimation(
-                  child: itemAreaSummaryService(context, provider.summaryService.services.last.areas[index]),
+                  child: itemAreaSummaryService(context, provider.summaryService!.services!.last.areas![index]),
                 ),
               )
           );
@@ -304,7 +304,7 @@ class BookingHomeCustomServiceDetail extends State<BookingHomeCustomServiceDetai
 
   /*Continue next service*/
   _continueNextService() async{
-    provider.summaryService = DataSummaryServiceVO(id: provider.summaryService.id, services: provider.summaryService.services, comment: _controllerComment.text);
+    provider.summaryService = DataSummaryServiceVO(id: provider.summaryService!.id, services: provider.summaryService!.services, comment: _controllerComment.text);
     provider.addSummaryServices = provider.summaryService;
     await Future.delayed(Duration(milliseconds: 600));
     Navigator.of(context).pop({'update' : true});

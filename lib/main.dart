@@ -66,13 +66,13 @@ class StateMyApp extends State<MyApp>{
         ChangeNotifierProvider(create: (_) => ProviderProfessionals(),),
       ],
       child: MaterialApp(
-        builder: (BuildContext context, Widget child) {
+        builder: (BuildContext context, Widget? child) {
           final MediaQueryData data = MediaQuery.of(context);
           return FeatureDiscovery(
             recordStepsInSharedPreferences: false,
             child: MediaQuery(
               data: data.copyWith(textScaleFactor: 1.0),
-              child: child,
+              child: child!,
             ),
           );
         },
@@ -91,7 +91,7 @@ class StateMyApp extends State<MyApp>{
           const Locale('es', 'ES'),
         ],
         localeResolutionCallback:
-            (Locale locale, Iterable<Locale> supportedLocales) {
+            (Locale? locale, Iterable<Locale> supportedLocales) {
           return locale;
         },
         //theme: ThemeData(primarySwatch: Colors.white),

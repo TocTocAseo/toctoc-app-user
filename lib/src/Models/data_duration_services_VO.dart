@@ -1,8 +1,8 @@
 class ResponseDurationServices{
-  int code;
-  DataDurationServicesVO data;
-  bool status;
-  String message;
+  int? code;
+  DataDurationServicesVO? data;
+  bool? status;
+  String? message;
   ResponseDurationServices({ this.code, this.data, this.status, this.message});
   ResponseDurationServices.fromJson(Map<String, dynamic> json) {
     code = json['code'];
@@ -14,7 +14,7 @@ class ResponseDurationServices{
     final Map<String, dynamic> data = new Map<String, dynamic>();
     data['code'] = this.code;
     if (this.data != null) {
-      data['data'] = this.data.toJson();
+      data['data'] = this.data!.toJson();
     }
     data['status'] = this.status;
     data['message'] = this.message;
@@ -23,9 +23,9 @@ class ResponseDurationServices{
 }
 
 class DataDurationServicesVO {
-  int totalPages;
-  int currentPage;
-  List<DataDurationServicesInfoVO> typeservice;
+  int? totalPages;
+  int? currentPage;
+  List<DataDurationServicesInfoVO>? typeservice;
   DataDurationServicesVO({this.typeservice, this.totalPages, this.currentPage});
   DataDurationServicesVO.fromJson(Map<String, dynamic> json) {
     totalPages = json['totalPages'];
@@ -33,8 +33,8 @@ class DataDurationServicesVO {
     if(json['typeservice'].toString().isEmpty){
     }else{
       if (json['typeservice'] != null) {
-        typeservice = new List<DataDurationServicesInfoVO>();
-        json['typeservice'].forEach((v) { typeservice.add(new DataDurationServicesInfoVO.fromJson(v)); });
+        typeservice = [];
+        json['typeservice'].forEach((v) { typeservice!.add(new DataDurationServicesInfoVO.fromJson(v)); });
       }
     }
   }
@@ -43,17 +43,17 @@ class DataDurationServicesVO {
     data['totalPages'] = this.totalPages;
     data['currentPage'] = this.currentPage;
     if (this.typeservice != null) {
-      data['typeservice'] = this.typeservice.map((v) => v.toJson()).toList();
+      data['typeservice'] = this.typeservice!.map((v) => v.toJson()).toList();
     }
     return data;
   }
 }
 
 class DataDurationServicesInfoVO {
-  int id;
-  String name;
-  String price;
-  bool select = false;
+  int? id;
+  String? name;
+  String? price;
+  bool? select = false;
   DataDurationServicesInfoVO({this.id, this.name, this.price, this.select});
   DataDurationServicesInfoVO.fromJson(Map<String, dynamic> json) {
     id = json['id'];

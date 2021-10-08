@@ -26,16 +26,16 @@ Widget itemSelectorHour(BuildContext context, DataDurationServicesInfoVO item, F
       padding: EdgeInsets.only(top: 10,bottom: 10,left: 15,right: 15),
       decoration: BoxDecoration(
           borderRadius: BorderRadius.all(Radius.circular(5)),
-          border: Border.all(color: item.select?CustomColors.blue:CustomColors.grayBorder,width: 1),
-          color: item.select?CustomColors.blueLight:CustomColors.grayLightBackground
+          border: Border.all(color: item.select!?CustomColors.blue:CustomColors.grayBorder,width: 1),
+          color: item.select!?CustomColors.blueLight:CustomColors.grayLightBackground
       ),
       child: Row(
         children: [
-          Image(image: item.select?AssetImage('assets/images/ic_check_select.png'):AssetImage('assets/images/ic_check_no_select.png'),width: 20,height: 20,fit: BoxFit.cover,),
+          Image(image: item.select!?AssetImage('assets/images/ic_check_select.png'):AssetImage('assets/images/ic_check_no_select.png'),width: 20,height: 20,fit: BoxFit.cover,),
           SizedBox(width: 15),
           Expanded(
             child: Text(
-              item.name,
+              item.name!,
               textAlign: TextAlign.start,
               maxLines: 1,
               style: TextStyle(
@@ -91,7 +91,7 @@ Widget fieldSelectDropRangeTime (BuildContext context, Widget field) {
 }
 
 /*Item day with same hour*/
-Widget itemDayServiceSameHour(BuildContext context,String date,String hour,DataServiceDateDifferentHour item,DateTime day, Function function) {
+Widget itemDayServiceSameHour(BuildContext context,String date,String hour,DataServiceDateDifferentHour item,DateTime? day, Function function) {
   void _removeDate()async{
     Navigator.pop(context);
     await Future.delayed(Duration(milliseconds: 650));
@@ -176,7 +176,7 @@ Widget itemDayServiceSameHour(BuildContext context,String date,String hour,DataS
 }
 
 /*Item day with different hour*/
-Widget itemDayServiceDifferentHour(BuildContext context,DataServiceDateDifferentHour item,DateTime day, Function function, Function functionAddHour) {
+Widget itemDayServiceDifferentHour(BuildContext context,DataServiceDateDifferentHour item,DateTime? day, Function function, Function functionAddHour) {
   void _removeDate()async{
     Navigator.pop(context);
     await Future.delayed(Duration(milliseconds: 650));
@@ -220,9 +220,9 @@ Widget itemDayServiceDifferentHour(BuildContext context,DataServiceDateDifferent
                       SizedBox(width: 10),
                       Container(width: 1,height: 30,color: CustomColors.grayBorder,),
                       SizedBox(width: 10),
-                      item.hour.trim()!=''||item.hour.trim().isNotEmpty?Expanded(
+                      item.hour!.trim()!=''||item.hour!.trim().isNotEmpty?Expanded(
                         child: Text(
-                          item.hour,
+                          item.hour!,
                           textAlign: TextAlign.center,
                           maxLines: 1,
                           style: TextStyle(
@@ -286,7 +286,7 @@ Widget itemDayServiceDifferentHour(BuildContext context,DataServiceDateDifferent
 }
 
 /*Item day summary booking*/
-Widget itemDayServiceSummaryBooking(BuildContext context,String date,String hour,DataServiceDateDifferentHour item,DateTime day, Function function) {
+Widget itemDayServiceSummaryBooking(BuildContext context,String date,String hour,DataServiceDateDifferentHour item,DateTime? day, Function function) {
   void _removeDate()async{
     Navigator.pop(context);
     await Future.delayed(Duration(milliseconds: 650));
@@ -402,7 +402,7 @@ Widget itemRangeHour(BuildContext context, DataRangeTimeServiceInfoVO item, Func
               SizedBox(width: 15),
               Expanded(
                 child: Text(
-                  item.open+' - '+item.close,
+                  item.open!+' - '+item.close!,
                   textAlign: TextAlign.center,
                   maxLines: 1,
                   style: TextStyle(
@@ -612,7 +612,7 @@ Widget itemLoadingAreasCustom (BuildContext context) {
 }
 
 /*Container contact custom service*/
-Widget containerCustomService (BuildContext context,bool viewLoading, String phone,Function function) {
+Widget containerCustomService (BuildContext context,bool viewLoading, String? phone,Function function) {
   return Container(
     padding: EdgeInsets.only(left: 20,right: 20,top: 15,bottom: 15),
     decoration: BoxDecoration(
@@ -656,7 +656,7 @@ Widget containerCustomService (BuildContext context,bool viewLoading, String pho
                       ),
                     ),
                     !viewLoading?Text(
-                      phone,
+                      phone!,
                       textAlign: TextAlign.start,
                       style: TextStyle(
                           fontFamily: Strings.font_medium,
@@ -704,11 +704,11 @@ Widget itemBenefits (BuildContext context, DataBenefitsInfoVO item, Function fun
               Image(
                 height: 20,width: 20,
                 fit: BoxFit.cover,
-                image: item.select?AssetImage('assets/images/ic_star_select.png'):AssetImage('assets/images/ic_star_no_select.png'),
+                image: item.select!?AssetImage('assets/images/ic_star_select.png'):AssetImage('assets/images/ic_star_no_select.png'),
               ),
               SizedBox(width: 10),
               Text(
-                item.name,
+                item.name!,
                 textAlign: TextAlign.start,
                 style: TextStyle(
                     fontFamily: Strings.font_book,
@@ -726,7 +726,7 @@ Widget itemBenefits (BuildContext context, DataBenefitsInfoVO item, Function fun
 }
 
 /*Container values service*/
-Widget containerValuesService (BuildContext context, String discount, String costBasic, String total, Function function) {
+Widget containerValuesService (BuildContext context, String? discount, String? costBasic, String? total, Function function) {
   return Container(
     decoration: BoxDecoration(
       borderRadius: BorderRadius.only(topLeft: Radius.circular(12),topRight: Radius.circular(12)),
@@ -873,7 +873,7 @@ Widget itemCheckSameDifferentRoutine (BuildContext context, String name, bool st
 }
 
 /*Item areas*/
-Widget itemArea(BuildContext context,DataAreasServiceInfoAreaDetailVO item,int idArea,Function functionLess,Function functionMore,Function function,Function functionSelect) {
+Widget itemArea(BuildContext context,DataAreasServiceInfoAreaDetailVO item,int? idArea,Function functionLess,Function functionMore,Function function,Function functionSelect) {
   return Container(
     child: Stack(
       children: [
@@ -884,7 +884,7 @@ Widget itemArea(BuildContext context,DataAreasServiceInfoAreaDetailVO item,int i
             height: 145, width: 145,
             decoration: BoxDecoration(
                 color: CustomColors.grayBackground,
-                border: Border.all(color: item.select?CustomColors.blueLightLabel:CustomColors.grayBackground,width: 1),
+                border: Border.all(color: item.select!?CustomColors.blueLightLabel:CustomColors.grayBackground,width: 1),
                 borderRadius: BorderRadius.all(Radius.circular(5))
             ),
             child: Stack(
@@ -902,12 +902,12 @@ Widget itemArea(BuildContext context,DataAreasServiceInfoAreaDetailVO item,int i
                   child: FadeInImage.assetNetwork(
                     fit: BoxFit.cover,
                     placeholder: '',
-                    image: item.photoUrl,
+                    image: item.photoUrl!,
                     height: 145, width: 145,
                   ),
                 ),
                 Visibility(
-                  visible: item.select,
+                  visible: item.select!,
                   child: Container(
                     height: 145, width: 145,
                     decoration: BoxDecoration(
@@ -960,7 +960,7 @@ Widget itemArea(BuildContext context,DataAreasServiceInfoAreaDetailVO item,int i
               ),
               SizedBox(height: 5),
               Text(
-                item.name,
+                item.name!,
                 textAlign: TextAlign.center,
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
@@ -1005,7 +1005,7 @@ Widget itemArea(BuildContext context,DataAreasServiceInfoAreaDetailVO item,int i
 }
 
 /*Item other areas*/
-Widget itemOtherArea(BuildContext context,DataAreasServiceInfoAreaDetailVO item,int idArea, Function function, Function functionSelect) {
+Widget itemOtherArea(BuildContext context,DataAreasServiceInfoAreaDetailVO item,int? idArea, Function function, Function functionSelect) {
   return Container(
     child: Stack(
       children: [
@@ -1036,13 +1036,13 @@ Widget itemOtherArea(BuildContext context,DataAreasServiceInfoAreaDetailVO item,
                     child: FadeInImage.assetNetwork(
                       fit: BoxFit.cover,
                       placeholder: '',
-                      image: item.photoUrl,
+                      image: item.photoUrl!,
                       height: 145, width: 145,
                     ),
                   ),
                 ),
                 Visibility(
-                  visible: item.select,
+                  visible: item.select!,
                   child: Container(
                     height: 145, width: 145,
                     decoration: BoxDecoration(
@@ -1097,7 +1097,7 @@ Widget itemOtherArea(BuildContext context,DataAreasServiceInfoAreaDetailVO item,
               ),
               SizedBox(height: 5),
               Text(
-                item.name,
+                item.name!,
                 textAlign: TextAlign.center,
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
@@ -1194,7 +1194,7 @@ Widget itemAreaSummaryService (BuildContext context,DataAreasServiceInfoAreaVO i
                       child: FadeInImage.assetNetwork(
                         fit: BoxFit.cover,
                         placeholder: '',
-                        image: item.area.photoUrl,
+                        image: item.area!.photoUrl!,
                         height: 60, width: 60,
                       ),
                     ),
@@ -1208,7 +1208,7 @@ Widget itemAreaSummaryService (BuildContext context,DataAreasServiceInfoAreaVO i
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    item.area.name,
+                    item.area!.name!,
                     textAlign: TextAlign.start,
                     style: TextStyle(
                         fontFamily: Strings.font_book,
@@ -1217,7 +1217,7 @@ Widget itemAreaSummaryService (BuildContext context,DataAreasServiceInfoAreaVO i
                     ),
                   ),
                   Visibility(
-                    visible: item.area.quantity==0?false:true,
+                    visible: item.area!.quantity==0?false:true,
                     child: Container(
                       padding: EdgeInsets.only(top: 3,bottom: 3,left: 8,right: 8),
                       margin: EdgeInsets.only(top: 5),
@@ -1226,7 +1226,7 @@ Widget itemAreaSummaryService (BuildContext context,DataAreasServiceInfoAreaVO i
                         borderRadius: BorderRadius.all(Radius.circular(5))
                       ),
                       child: Text(
-                        item.area.quantityUpdate.toString(),
+                        item.area!.quantityUpdate.toString(),
                         textAlign: TextAlign.start,
                         style: TextStyle(
                             fontFamily: Strings.font_book,

@@ -12,11 +12,11 @@ class HelperServicesBookings {
   final prefs = PreferencesUser();
 
   /*Services*/
-  Future<DataServicesVO> helperServices(BuildContext context, dynamic response) async{
+  Future<DataServicesVO?> helperServices(BuildContext context, dynamic response) async{
     var decodeJSON = jsonDecode(response.body);
     ResponseServices data = ResponseServices.fromJson(decodeJSON);
     if(data.code.toString()=="100"){
-      if(data.data.property.isEmpty){
+      if(data.data!.property!.isEmpty){
         return DataServicesVO();
       }else{
         return data.data;
@@ -27,11 +27,11 @@ class HelperServicesBookings {
   }
 
   /*Type Services*/
-  Future<DataDurationServicesVO> helperTypeServices(BuildContext context, dynamic response) async{
+  Future<DataDurationServicesVO?> helperTypeServices(BuildContext context, dynamic response) async{
     var decodeJSON = jsonDecode(response.body);
     ResponseDurationServices data = ResponseDurationServices.fromJson(decodeJSON);
     if(data.code.toString()=="100"){
-      if(data.data.typeservice.isEmpty){
+      if(data.data!.typeservice!.isEmpty){
         return DataDurationServicesVO();
       }else{
         return data.data;
@@ -42,11 +42,11 @@ class HelperServicesBookings {
   }
 
   /*Ranges time*/
-  Future<DataRangeTimeServiceVO> helperRangesTime(BuildContext context, dynamic response) async{
+  Future<DataRangeTimeServiceVO?> helperRangesTime(BuildContext context, dynamic response) async{
     var decodeJSON = jsonDecode(response.body);
     ResponseRangeTimeService data = ResponseRangeTimeService.fromJson(decodeJSON);
     if(data.code.toString()=="100"){
-      if(data.data.hoursInitial[0].hours.isEmpty){
+      if(data.data!.hoursInitial![0].hours!.isEmpty){
         return DataRangeTimeServiceVO();
       }else{
         return data.data;
@@ -57,11 +57,11 @@ class HelperServicesBookings {
   }
 
   /*Contact WhatsApp Service*/
-  Future<DataWhatsAppVO> helperWhatsAppService(BuildContext context, dynamic response) async{
+  Future<DataWhatsAppVO?> helperWhatsAppService(BuildContext context, dynamic response) async{
     var decodeJSON = jsonDecode(response.body);
     ResponseWhatsApp data = ResponseWhatsApp.fromJson(decodeJSON);
     if(data.code.toString()=="100"){
-      if(data.data.items.isEmpty){
+      if(data.data!.items!.isEmpty){
         return DataWhatsAppVO();
       }else{
         return data.data;
@@ -72,11 +72,11 @@ class HelperServicesBookings {
   }
 
   /*Areas service*/
-  Future<DataAreasServiceVO> helperAreasService(BuildContext context, dynamic response) async{
+  Future<DataAreasServiceVO?> helperAreasService(BuildContext context, dynamic response) async{
     var decodeJSON = jsonDecode(response.body);
     ResponseAreasService data = ResponseAreasService.fromJson(decodeJSON);
     if(data.code.toString()=="100"){
-      if(data.data.items.isEmpty){
+      if(data.data!.items!.isEmpty){
         return DataAreasServiceVO();
       }else{
         return data.data;

@@ -12,7 +12,7 @@ import 'package:toc_toc/src/Utils/functions.dart';
 import 'package:toc_toc/src/Utils/preferences_user.dart';
 import 'package:toc_toc/src/Utils/strings.dart';
 import 'package:toc_toc/src/Utils/validators.dart';
-import 'package:blurrycontainer/blurrycontainer.dart';
+
 
 class LoginPage extends StatefulWidget {
   Login createState() => Login();
@@ -20,18 +20,18 @@ class LoginPage extends StatefulWidget {
 class Login extends State<LoginPage> {
   final prefs = PreferencesUser();
   final GlobalKey<ScaffoldState> _scaffoldKey = new GlobalKey<ScaffoldState>();
-  BuildContext scaffoldContext;
+  BuildContext? scaffoldContext;
   var _controllerEmail = TextEditingController();
   var _controllerPassword = TextEditingController();
   var _emailFocus = FocusNode();
   var _passwordFocus = FocusNode();
-  ProviderOnboarding provider;
+  late ProviderOnboarding provider;
   final servicesOnboarding = new ServicesOnboarding();
 
   @override
   void initState() {
     provider = Provider.of<ProviderOnboarding>(this.context,listen: false);
-    WidgetsBinding.instance.addPostFrameCallback((_) {
+    WidgetsBinding.instance!.addPostFrameCallback((_) {
       provider.viewPwd = true;
       provider.loadingBtn = false;
     });
@@ -88,7 +88,7 @@ class Login extends State<LoginPage> {
                     decoration: BoxDecoration(
                         borderRadius: BorderRadius.only(topLeft: Radius.circular(15), topRight: Radius.circular(15))
                     ),
-                    child: BlurryContainer(blur: 5,bgColor: CustomColors.white.withOpacity(.5),borderRadius: BorderRadius.only(topLeft: Radius.circular(15), topRight: Radius.circular(15)),child: SingleChildScrollView(physics:BouncingScrollPhysics(),child: _items())),
+                    //child: BlurryContainer(blur: 5,bgColor: CustomColors.white.withOpacity(.5),borderRadius: BorderRadius.only(topLeft: Radius.circular(15), topRight: Radius.circular(15)),child: SingleChildScrollView(physics:BouncingScrollPhysics(),child: _items())),
                   ),
                 ),
               ),

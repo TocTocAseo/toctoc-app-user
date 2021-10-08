@@ -1,8 +1,8 @@
 class ResponseMachines{
-  int code;
-  DataMachinesVO data;
-  bool status;
-  String message;
+  int? code;
+  DataMachinesVO? data;
+  bool? status;
+  String? message;
   ResponseMachines({ this.code, this.data, this.status, this.message});
   ResponseMachines.fromJson(Map<String, dynamic> json) {
     code = json['code'];
@@ -14,7 +14,7 @@ class ResponseMachines{
     final Map<String, dynamic> data = new Map<String, dynamic>();
     data['code'] = this.code;
     if (this.data != null) {
-      data['data'] = this.data.toJson();
+      data['data'] = this.data!.toJson();
     }
     data['status'] = this.status;
     data['message'] = this.message;
@@ -23,32 +23,32 @@ class ResponseMachines{
 }
 
 class DataMachinesVO {
-  List<DataMachinesInfoVO> items;
+  List<DataMachinesInfoVO>? items;
   DataMachinesVO({this.items});
   DataMachinesVO.fromJson(Map<String, dynamic> json) {
     if(json['items'].toString().isEmpty){
     }else{
       if (json['items'] != null) {
-        items = new List<DataMachinesInfoVO>();
-        json['items'].forEach((v) { items.add(new DataMachinesInfoVO.fromJson(v)); });
+        items = [];
+        json['items'].forEach((v) { items!.add(new DataMachinesInfoVO.fromJson(v)); });
       }
     }
   }
   Map<String, dynamic> toJson() {
     final Map<String, dynamic> data = new Map<String, dynamic>();
     if (this.items != null) {
-      data['items'] = this.items.map((v) => v.toJson()).toList();
+      data['items'] = this.items!.map((v) => v.toJson()).toList();
     }
     return data;
   }
 }
 class DataMachinesInfoVO {
-  int id;
-  String name;
-  String description;
-  String aditionalText;
-  String price;
-  String photoUrl;
+  int? id;
+  String? name;
+  String? description;
+  String? aditionalText;
+  String? price;
+  String? photoUrl;
   DataMachinesInfoVO({this.id, this.name, this.description, this.aditionalText, this.price, this.photoUrl});
   DataMachinesInfoVO.fromJson(Map<String, dynamic> json) {
     id = json['id'];

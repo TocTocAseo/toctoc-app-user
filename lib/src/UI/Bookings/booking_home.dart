@@ -27,8 +27,8 @@ class BookingHomePage extends StatefulWidget {
 class BookingHome extends State<BookingHomePage>{
   final prefs = PreferencesUser();
   final GlobalKey<ScaffoldState> _scaffoldKey = new GlobalKey<ScaffoldState>();
-  ProviderBookings provider;
-  ProviderHome providerHome;
+  late ProviderBookings provider;
+  late ProviderHome providerHome;
   final servicesBookings = new ServicesBookings();
   bool viewCalendarComplete = false;
   bool closeView = false;
@@ -40,15 +40,15 @@ class BookingHome extends State<BookingHomePage>{
   void initState() {
     provider = Provider.of<ProviderBookings>(this.context,listen: false);
     providerHome = Provider.of<ProviderHome>(this.context,listen: false);
-    WidgetsBinding.instance.addPostFrameCallback((_) {
+    WidgetsBinding.instance!.addPostFrameCallback((_) {
       provider.selectedDays = {};
-      provider.daysService = List<DateTime>();
+      provider.daysService = [];
       provider.loadingView = true;
       provider.selectSameHour = false;
-      provider.rangesServices = List<DataRangeTimeServiceInfoVO>();
+      provider.rangesServices = [];
       provider.rangeServiceSelect = null;
       provider.typesServiceSelect = null;
-      provider.typesService=List<DataDurationServicesInfoVO>();
+      provider.typesService= [];
     });
     _initCreateService();
     _typeServices();
@@ -103,7 +103,7 @@ class BookingHome extends State<BookingHomePage>{
               child: SnackBarInternet(),
             ),
             /*App Bar*/
-            appBarWithoutMenuWithoutCurve(context,providerHome.serviceSelect.name),
+            appBarWithoutMenuWithoutCurve(context,providerHome.serviceSelect?.name??''),
           ],
         ),
       ),
@@ -179,7 +179,7 @@ class BookingHome extends State<BookingHomePage>{
                     height: 25, width: MediaQuery.of(context).size.width,
                     decoration: BoxDecoration(color: CustomColors.white,border: Border.all(color: CustomColors.white,width: 0),borderRadius: BorderRadius.only(topLeft: Radius.circular(21),topRight: Radius.circular(21))),
                     child: InkWell(
-                      onTap: (){_calendarExpanded();},
+                      //onTap: (){_calendarExpanded();},
                       child: FadeIn(
                         duration: Duration(milliseconds: 500),
                         delay: Duration(milliseconds: 900),
@@ -285,12 +285,13 @@ class BookingHome extends State<BookingHomePage>{
   _calendar(){
     return Container(
       child: TableCalendar(
+        lastDay: DateTime(2080),
+        focusedDay: DateTime.now(),
         locale: 'es_ES',
-        calendarController: provider.calendarController,
-        initialCalendarFormat: CalendarFormat.week,
-        formatAnimation: FormatAnimation.slide,
-        startDay: DateTime.now(),
-        events: provider.selectedDays,
+        calendarFormat: CalendarFormat.week,
+        formatAnimationCurve: Curves.easeInOut,
+        firstDay: DateTime.now(),
+        //events: provider.selectedDays,
         //startDay: null,
         startingDayOfWeek: StartingDayOfWeek.monday,
         availableGestures: AvailableGestures.horizontalSwipe,
@@ -307,15 +308,14 @@ class BookingHome extends State<BookingHomePage>{
           ),
         ),
         calendarStyle: CalendarStyle(
-          contentPadding: EdgeInsets.all(10),
-          selectedColor: CustomColors.white.withOpacity(.5),
-          selectedStyle: TextStyle(color: CustomColors.white,),
-          weekendStyle: TextStyle(color: CustomColors.blueDark,fontFamily: Strings.font_book, fontSize: Dimens.fontSize16),
-          todayColor: CustomColors.blue.withOpacity(.4),
-          weekdayStyle: TextStyle(color: CustomColors.grayBorder,fontFamily: Strings.font_book, fontSize: Dimens.fontSize16),
-          markersColor: CustomColors.grayBackground.withOpacity(.7),
+          //selectedColor: CustomColors.white.withOpacity(.5),
+          //selectedStyle: TextStyle(color: CustomColors.white,),
+          //weekendStyle: TextStyle(color: CustomColors.blueDark,fontFamily: Strings.font_book, fontSize: Dimens.fontSize16),
+          //todayColor: CustomColors.blue.withOpacity(.4),
+          //weekdayStyle: TextStyle(color: CustomColors.grayBorder,fontFamily: Strings.font_book, fontSize: Dimens.fontSize16),
+          //markersColor: CustomColors.grayBackground.withOpacity(.7),
           outsideDaysVisible: false,
-          eventDayStyle: TextStyle(color: CustomColors.grayBorder,fontFamily: Strings.font_book, fontSize: Dimens.fontSize16),
+          //eventDayStyle: TextStyle(color: CustomColors.grayBorder,fontFamily: Strings.font_book, fontSize: Dimens.fontSize16),
         ),
         headerStyle: HeaderStyle(
             formatButtonVisible: false,
@@ -324,14 +324,14 @@ class BookingHome extends State<BookingHomePage>{
               color: Colors.white,
               borderRadius: BorderRadius.circular(16.0),
             ),
-            centerHeaderTitle: true,
+            //centerHeaderTitle: true,
             titleTextStyle: TextStyle(
               fontSize: Dimens.fontSize17,
               fontFamily: Strings.font_bold,
               color: CustomColors.white,
             )
         ),
-        onDaySelected: _onDaySelected,
+        //onDaySelected: _onDaySelected,
       )
     );
   }
@@ -343,7 +343,7 @@ class BookingHome extends State<BookingHomePage>{
         items: provider.rangesServices.map((item){
           return DropdownMenuItem(
             child: Text(
-              item.open+' - '+item.close,
+              item.open!+' - '+item.close!,
               textAlign: TextAlign.center,
               style: TextStyle(
                   fontFamily: Strings.font_book,
@@ -371,13 +371,13 @@ class BookingHome extends State<BookingHomePage>{
           fit: BoxFit.cover,
           image: AssetImage('assets/images/ic_arrow_drop.png'),
         ),
-        onChanged: (value) {
+        onChanged: (dynamic value) {
           provider.rangeServiceSelect = value;
         });
   }
 
   /*Expanded calendar*/
-  _calendarExpanded(){
+ /* _calendarExpanded(){
     if(provider.calendarController.calendarFormat==CalendarFormat.month){
       provider.updateFormatCalendar=CalendarFormat.week;
       viewCalendarComplete = false;
@@ -385,7 +385,7 @@ class BookingHome extends State<BookingHomePage>{
       provider.updateFormatCalendar=CalendarFormat.month;
       viewCalendarComplete = true;
     }
-  }
+  }*/
 
   /*Init view*/
   _initCreateService() async{
@@ -395,13 +395,13 @@ class BookingHome extends State<BookingHomePage>{
 
   /*Select hours service*/
   _selectTypeService(DataDurationServicesInfoVO itemType) {
-    if(provider.selectedDays.isEmpty){
+    if(provider.selectedDays!.isEmpty){
       functions.openSnackBarInfo(context, Strings.no_select_days_service, CustomColors.red, 'ic_sad.png');
     }else{
       for(var item in provider.typesService){
         if(item.id==itemType.id){
           item.select = true;
-          provider.rangesServices = List<DataRangeTimeServiceInfoVO>();
+          provider.rangesServices = [];
           provider.typesServiceSelect = item;
           provider.rangeServiceSelect = null;
           _rangesTime();
@@ -428,11 +428,11 @@ class BookingHome extends State<BookingHomePage>{
 
   /*Create list events*/
   _events(DateTime daySelect) {
-    if(!provider.selectedDays.containsKey(daySelect)) {
+    if(!provider.selectedDays!.containsKey(daySelect)) {
       provider.addSelectedDays = daySelect;
     }else{
       provider.removeSelectedDays = daySelect;
-      if(provider.selectedDays.isEmpty){
+      if(provider.selectedDays!.isEmpty){
         provider.selectSameHour = false;
         provider.rangeServiceSelect = null;
       }
@@ -441,7 +441,7 @@ class BookingHome extends State<BookingHomePage>{
 
   /*Continue service*/
   _continueService() {
-    validators.createServiceHouse(context, provider.selectedDays.isEmpty?false:true, provider.typesServiceSelect==null?false:true, _eventContinueService);
+    validators.createServiceHouse(context, provider.selectedDays!.isEmpty?false:true, provider.typesServiceSelect==null?false:true, _eventContinueService);
   }
 
   _eventContinueService() async {
@@ -477,10 +477,10 @@ class BookingHome extends State<BookingHomePage>{
   }
 
   _eventTypeServices() async {
-    var request = await servicesBookings.typeServices(this.context, limit, provider.page, providerHome.serviceSelect.id,_eventTimeOutTypeServices);
-    if(request.typeservice!=null){
+    var request = await (servicesBookings.typeServices(this.context, limit, provider.page, providerHome.serviceSelect!.id,_eventTimeOutTypeServices) );
+    if(request!.typeservice!=null){
       await Future.delayed(Duration(milliseconds: 500));
-      for(var item in request.typeservice){provider.addTypeService = item;}
+      for(var item in request.typeservice!){provider.addTypeService = item;}
       provider.totalPage=request.totalPages;
       provider.loadingView = false;
       provider.viewEmpty = false;
@@ -491,7 +491,7 @@ class BookingHome extends State<BookingHomePage>{
       }else{
         provider.viewEmpty = true;
         provider.loadingView = false;
-        provider.typesService=List<DataDurationServicesInfoVO>();
+        provider.typesService=[];
       }
     }
   }
@@ -506,12 +506,12 @@ class BookingHome extends State<BookingHomePage>{
   }
 
   _eventRangesTime() async {
-    var request = await servicesBookings.rangeTime(this.context, provider.typesServiceSelect.id.toString(), _eventTimeOutRangeTime);
-    if(request.hoursInitial[0].hours!=null){
+    var request = await (servicesBookings.rangeTime(this.context, provider.typesServiceSelect!.id.toString(), _eventTimeOutRangeTime));
+    if(request!.hoursInitial![0].hours!=null){
       await Future.delayed(Duration(milliseconds: 500));
-      for(var item in request.hoursInitial[0].hours){provider.addRangeService = item;}
+      for(var item in request.hoursInitial![0].hours!){provider.addRangeService = item;}
     }else{
-      provider.rangesServices = List<DataRangeTimeServiceInfoVO>();
+      provider.rangesServices = [];
     }
   }
 

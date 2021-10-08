@@ -30,7 +30,7 @@ class AddAddressPage extends StatefulWidget {
 class AddAddress extends State<AddAddressPage>{
   final prefs = PreferencesUser();
   final GlobalKey<ScaffoldState> _scaffoldKey = new GlobalKey<ScaffoldState>();
-  ProviderMyAddress provider;
+  late ProviderMyAddress provider;
   final servicesAddress = new ServicesAddress();
   var _controllerAddressNumberOne = TextEditingController();
   var _controllerAddressNumberTwo = TextEditingController();
@@ -48,23 +48,23 @@ class AddAddress extends State<AddAddressPage>{
   @override
   void initState() {
     provider = Provider.of<ProviderMyAddress>(this.context,listen: false);
-    WidgetsBinding.instance.addPostFrameCallback((_) {
+    WidgetsBinding.instance!.addPostFrameCallback((_) {
       provider.loadingView = true;
       provider.viewEmpty = false;
       provider.loadingBtn = false;
       provider.address = '';
       provider.citySelect = null;
-      provider.countries = List<DataCountriesInfoVO>();
+      provider.countries = [];
       provider.countrySelect = null;
-      provider.states = List<DataStatesInfoVO>();
+      provider.states = [];
       provider.stateSelect = null;
-      provider.cities = List<DataCitiesInfoVO>();
+      provider.cities = [];
       provider.typeViaSelect = null;
-      provider.typesVia = List<DataTypesViaVO>();
+      provider.typesVia = [];
       provider.propertySelect = null;
-      provider.property = List<DataPropertyVO>();
+      provider.property = [];
       provider.typePropertySelect = null;
-      provider.typesProperty = List<DataTypesPropertyVO>();
+      provider.typesProperty = [];
     });
     _countries();
     init();
@@ -250,7 +250,7 @@ class AddAddress extends State<AddAddressPage>{
         items: provider.states.map((item){
           return DropdownMenuItem(
             child: Text(
-              item.name,
+              item.name!,
               textAlign: TextAlign.center,
               style: TextStyle(
                   fontFamily: Strings.font_book,
@@ -283,10 +283,10 @@ class AddAddress extends State<AddAddressPage>{
           fit: BoxFit.cover,
           image: AssetImage('assets/images/ic_arrow_drop.png'),
         ),
-        onChanged: (value) {
+        onChanged: (dynamic value) {
           provider.stateSelect = value;
           provider.citySelect = null;
-          provider.cities = List<DataCitiesInfoVO>();
+          provider.cities = [];
           _cities();
         });
   }
@@ -298,7 +298,7 @@ class AddAddress extends State<AddAddressPage>{
         items: provider.cities.map((item){
           return DropdownMenuItem(
             child: Text(
-              item.name,
+              item.name!,
               textAlign: TextAlign.center,
               style: TextStyle(
                   fontFamily: Strings.font_book,
@@ -331,10 +331,10 @@ class AddAddress extends State<AddAddressPage>{
           fit: BoxFit.cover,
           image: AssetImage('assets/images/ic_arrow_drop.png'),
         ),
-        onChanged: (value) {
+        onChanged: (dynamic value) {
           provider.citySelect = value;
           provider.districtSelect = null;
-          provider.district = List<DataDistrictInfoVO>();
+          provider.district = [];
           _district();
         });
   }
@@ -346,7 +346,7 @@ class AddAddress extends State<AddAddressPage>{
         items: provider.typesVia.map((item){
           return DropdownMenuItem(
             child: Text(
-              item.typeViaName,
+              item.typeViaName!,
               textAlign: TextAlign.center,
               style: TextStyle(
                   fontFamily: Strings.font_book,
@@ -379,7 +379,7 @@ class AddAddress extends State<AddAddressPage>{
           fit: BoxFit.cover,
           image: AssetImage('assets/images/ic_arrow_drop.png'),
         ),
-        onChanged: (value) {
+        onChanged: (dynamic value) {
           provider.typeViaSelect = value;
         });
   }
@@ -391,7 +391,7 @@ class AddAddress extends State<AddAddressPage>{
         items: provider.property.map((item){
           return DropdownMenuItem(
             child: Text(
-              item.propertyName,
+              item.propertyName!,
               textAlign: TextAlign.center,
               style: TextStyle(
                   fontFamily: Strings.font_book,
@@ -424,7 +424,7 @@ class AddAddress extends State<AddAddressPage>{
           fit: BoxFit.cover,
           image: AssetImage('assets/images/ic_arrow_drop.png'),
         ),
-        onChanged: (value) {
+        onChanged: (dynamic value) {
           provider.propertySelect = value;
         });
   }
@@ -436,7 +436,7 @@ class AddAddress extends State<AddAddressPage>{
         items: provider.typesProperty.map((item){
           return DropdownMenuItem(
             child: Text(
-              item.typePropertyName,
+              item.typePropertyName!,
               textAlign: TextAlign.center,
               style: TextStyle(
                   fontFamily: Strings.font_book,
@@ -469,7 +469,7 @@ class AddAddress extends State<AddAddressPage>{
           fit: BoxFit.cover,
           image: AssetImage('assets/images/ic_arrow_drop.png'),
         ),
-        onChanged: (value) {
+        onChanged: (dynamic value) {
           provider.typePropertySelect = value;
         });
   }
@@ -604,7 +604,7 @@ class AddAddress extends State<AddAddressPage>{
         items: provider.district.map((item){
           return DropdownMenuItem(
             child: Text(
-              item.name,
+              item.name!,
               textAlign: TextAlign.center,
               style: TextStyle(
                   fontFamily: Strings.font_book,
@@ -637,7 +637,7 @@ class AddAddress extends State<AddAddressPage>{
           fit: BoxFit.cover,
           image: AssetImage('assets/images/ic_arrow_drop.png'),
         ),
-        onChanged: (value) {
+        onChanged: (dynamic value) {
           provider.districtSelect = value;
         });
   }
@@ -719,14 +719,14 @@ class AddAddress extends State<AddAddressPage>{
     validators.connectionStatus(context, _eventCountries);
   }
   _eventCountries() async {
-    var request = await servicesAddress.countries(this.context, _eventTimeOut);
-    if(request.items[0]!=null){
+    var request = await (servicesAddress.countries(this.context, _eventTimeOut));
+    if(request!.items![0]!=null){
       await Future.delayed(Duration(milliseconds: 500));
-      for(var item in request.items){provider.addCountry = item;}
+      for(var item in request.items!){provider.addCountry = item;}
       provider.countrySelect = provider.countries[0];
       _states();
     }else{
-      provider.countries = List<DataCountriesInfoVO>();
+      provider.countries = [];
     }
   }
 
@@ -735,12 +735,12 @@ class AddAddress extends State<AddAddressPage>{
     validators.connectionStatus(context, _eventStates);
   }
   _eventStates() async {
-    var request = await servicesAddress.states(this.context, provider.countrySelect.id.toString(), _eventTimeOut);
-    if(request.items[0]!=null){
+    var request = await (servicesAddress.states(this.context, provider.countrySelect.id.toString(), _eventTimeOut));
+    if(request!.items![0]!=null){
       await Future.delayed(Duration(milliseconds: 500));
-      for(var item in request.items){provider.addState = item;}
+      for(var item in request.items!){provider.addState = item;}
     }else{
-      provider.states = List<DataStatesInfoVO>();
+      provider.states = [];
     }
   }
 
@@ -749,12 +749,12 @@ class AddAddress extends State<AddAddressPage>{
     validators.connectionStatus(context, _eventCities);
   }
   _eventCities() async {
-    var request = await servicesAddress.cities(this.context, provider.stateSelect==null?'0':provider.stateSelect.id.toString(), _eventTimeOut);
-    if(request.items[0]!=null){
+    var request = await (servicesAddress.cities(this.context, provider.stateSelect==null?'0':provider.stateSelect.id.toString(), _eventTimeOut));
+    if(request!.items![0]!=null){
       await Future.delayed(Duration(milliseconds: 500));
-      for(var item in request.items){provider.addCity = item;}
+      for(var item in request.items!){provider.addCity = item;}
     }else{
-      provider.cities = List<DataCitiesInfoVO>();
+      provider.cities = [];
     }
   }
 
@@ -763,12 +763,12 @@ class AddAddress extends State<AddAddressPage>{
     validators.connectionStatus(context, _eventDistrict);
   }
   _eventDistrict() async {
-    var request = await servicesAddress.district(this.context, provider.citySelect==null?'0':provider.citySelect.id.toString(), _eventTimeOut);
-    if(request.items[0]!=null){
+    var request = await (servicesAddress.district(this.context, provider.citySelect==null?'0':provider.citySelect.id.toString(), _eventTimeOut));
+    if(request!.items![0]!=null){
       await Future.delayed(Duration(milliseconds: 500));
-      for(var item in request.items){provider.addDistrict = item;}
+      for(var item in request!.items!){provider.addDistrict = item;}
     }else{
-      provider.district = List<DataDistrictInfoVO>();
+      provider.district = [];
     }
   }
 

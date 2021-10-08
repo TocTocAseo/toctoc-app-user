@@ -1,5 +1,4 @@
 import 'package:animate_do/animate_do.dart';
-import 'package:blurrycontainer/blurrycontainer.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_staggered_animations/flutter_staggered_animations.dart';
@@ -24,16 +23,16 @@ class SelectAccessPage extends StatefulWidget {
 class SelectAccess extends State<SelectAccessPage> {
   final prefs = PreferencesUser();
   final GlobalKey<ScaffoldState> _scaffoldKey = new GlobalKey<ScaffoldState>();
-  ProviderOnboarding provider;
+  ProviderOnboarding? provider;
   final servicesOnboarding = new ServicesOnboarding();
   final FirebaseAuth _firebaseAuth = FirebaseAuth.instance;
   final GoogleSignIn _googleSignIn = new GoogleSignIn();
-  DataAuthGoogleVO dataAuthGoogle;
+  late DataAuthGoogleVO dataAuthGoogle;
 
   @override
   void initState() {
     provider = Provider.of<ProviderOnboarding>(this.context,listen: false);
-    WidgetsBinding.instance.addPostFrameCallback((_) {
+    WidgetsBinding.instance!.addPostFrameCallback((_) {
     });
     super.initState();
   }
@@ -101,7 +100,7 @@ class SelectAccess extends State<SelectAccessPage> {
                     decoration: BoxDecoration(
                         borderRadius: BorderRadius.only(topLeft: Radius.circular(15), topRight: Radius.circular(15))
                     ),
-                    child: BlurryContainer(blur: 5,bgColor: CustomColors.white.withOpacity(.5),borderRadius: BorderRadius.only(topLeft: Radius.circular(15), topRight: Radius.circular(15)),child: SingleChildScrollView(physics:BouncingScrollPhysics(),child: _items())),
+                    //child: BlurryContainer(blur: 5,bgColor: CustomColors.white.withOpacity(.5),borderRadius: BorderRadius.only(topLeft: Radius.circular(15), topRight: Radius.circular(15)),child: SingleChildScrollView(physics:BouncingScrollPhysics(),child: _items())),
                   ),
                 ),
               ),
@@ -182,25 +181,14 @@ class SelectAccess extends State<SelectAccessPage> {
   /*View login google*/
   _openLoginGoogle() async{
     _googleSignIn.signOut();
-    final GoogleSignInAccount googleUser = await _googleSignIn.signIn();
-    final GoogleSignInAuthentication googleAuth =await googleUser.authentication;
-    final AuthCredential credential = GoogleAuthProvider.getCredential(
+    final GoogleSignInAccount? googleUser = await (_googleSignIn.signIn());
+    final GoogleSignInAuthentication googleAuth =await googleUser!.authentication!;
+    final AuthCredential credential = GoogleAuthProvider.credential(
       accessToken: googleAuth.accessToken,
       idToken: googleAuth.idToken,
     );
 
-    final FirebaseUser user = (await _firebaseAuth.signInWithCredential(credential)).user;
-    DataDetailsAuthGoogleVO providerInfo = new DataDetailsAuthGoogleVO(user.providerId);
-    List<DataDetailsAuthGoogleVO> providerData = new List<DataDetailsAuthGoogleVO>();
-    providerData.add(providerInfo);
-
-    dataAuthGoogle = new DataAuthGoogleVO(
-      user.providerId,
-      user.displayName,
-      user.photoUrl,
-      user.email,
-      providerData,
-    );
+    final user = (await _firebaseAuth.signInWithCredential(credential)).user;
     _validateEmail();
     return user;
   }

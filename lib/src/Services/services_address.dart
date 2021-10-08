@@ -21,10 +21,10 @@ class ServicesAddress {
   HelperServicesAddress helperServicesAddress = HelperServicesAddress();
 
   /*Countries*/
-  Future<DataCountriesVO> countries(BuildContext context, Function function) async {
+  Future<DataCountriesVO?> countries(BuildContext context, Function function) async {
     try {
-      var response = await http.get(ApiConstants.apiCountries,
-          headers: apiConstants.getHeaderAuthToken(prefs.authToken.toString())).timeout(const Duration(seconds: ApiConstants.timeOut)).catchError((value){
+      var response = await http.get(Uri.parse(ApiConstants.apiCountries),
+          headers: apiConstants.getHeaderAuthToken(prefs.authToken.toString()) as Map<String, String>?).timeout(const Duration(seconds: ApiConstants.timeOut)).catchError((value){
         functions.timeOut(context, true, function);
       });
       return helperServicesAddress.helperCountries(context, response);
@@ -34,10 +34,10 @@ class ServicesAddress {
   }
 
   /*States*/
-  Future<DataStatesVO> states(BuildContext context, String idCountry, Function function) async {
+  Future<DataStatesVO?> states(BuildContext context, String idCountry, Function function) async {
     try {
-      var response = await http.get(ApiConstants.apiStates+idCountry,
-          headers: apiConstants.getHeaderAuthToken(prefs.authToken.toString())).timeout(const Duration(seconds: ApiConstants.timeOut)).catchError((value){
+      var response = await http.get(Uri.parse(ApiConstants.apiStates+idCountry),
+          headers: apiConstants.getHeaderAuthToken(prefs.authToken.toString()) as Map<String, String>?).timeout(const Duration(seconds: ApiConstants.timeOut)).catchError((value){
         functions.timeOut(context, true, function);
       });
       return helperServicesAddress.helperStates(context, response);
@@ -47,10 +47,10 @@ class ServicesAddress {
   }
 
   /*Cities*/
-  Future<DataCitiesVO> cities(BuildContext context, String idState, Function function) async {
+  Future<DataCitiesVO?> cities(BuildContext context, String idState, Function function) async {
     try {
-      var response = await http.get(ApiConstants.apiCities+idState,
-          headers: apiConstants.getHeaderAuthToken(prefs.authToken.toString())).timeout(const Duration(seconds: ApiConstants.timeOut)).catchError((value){
+      var response = await http.get(Uri.parse(ApiConstants.apiCities+idState),
+          headers: apiConstants.getHeaderAuthToken(prefs.authToken.toString()) as Map<String, String>?).timeout(const Duration(seconds: ApiConstants.timeOut)).catchError((value){
         functions.timeOut(context, true, function);
       });
       return helperServicesAddress.helperCities(context, response);
@@ -60,10 +60,10 @@ class ServicesAddress {
   }
 
   /*District*/
-  Future<DataDistrictVO> district(BuildContext context, String idCity, Function function) async {
+  Future<DataDistrictVO?> district(BuildContext context, String idCity, Function function) async {
     try {
-      var response = await http.get(ApiConstants.apiDistrict+idCity,
-          headers: apiConstants.getHeaderAuthToken(prefs.authToken.toString())).timeout(const Duration(seconds: ApiConstants.timeOut)).catchError((value){
+      var response = await http.get(Uri.parse(ApiConstants.apiDistrict+idCity),
+          headers: apiConstants.getHeaderAuthToken(prefs.authToken.toString()) as Map<String, String>?).timeout(const Duration(seconds: ApiConstants.timeOut)).catchError((value){
         functions.timeOut(context, true, function);
       });
       return helperServicesAddress.helperDistrict(context, response);
@@ -91,7 +91,7 @@ class ServicesAddress {
     };
     var body = jsonEncode(jsonData);
     try {
-      var response = await http.post(ApiConstants.apiAddAddress, headers: apiConstants.getHeaderAuthToken(prefs.authToken.toString()), body: body)
+      var response = await http.post(Uri.parse(ApiConstants.apiAddAddress), headers: apiConstants.getHeaderAuthToken(prefs.authToken.toString()) as Map<String, String>?, body: body)
           .timeout(const Duration(seconds: ApiConstants.timeOut)).catchError((value){
         functions.timeOut(context, false, function);
       });
@@ -104,7 +104,7 @@ class ServicesAddress {
   }
 
   /*Address*/
-  Future<DataAddressVO> address(BuildContext context, int limit, int offset, Function function) async {
+  Future<DataAddressVO?> address(BuildContext context, int limit, int? offset, Function function) async {
     /*Map jsonData = {
       "limit" : limit,
       "offset" : offset,
@@ -112,8 +112,8 @@ class ServicesAddress {
     };
     var body = jsonEncode(jsonData);*/
     try {
-      var response = await http.get(ApiConstants.apiAddress,
-          headers: apiConstants.getHeaderAuthToken(prefs.authToken.toString())).timeout(const Duration(seconds: ApiConstants.timeOut)).catchError((value){
+      var response = await http.get(Uri.parse(ApiConstants.apiAddress),
+          headers: apiConstants.getHeaderAuthToken(prefs.authToken.toString()) as Map<String, String>?).timeout(const Duration(seconds: ApiConstants.timeOut)).catchError((value){
         functions.timeOut(context, true, function);
       });
       return helperServicesAddress.helperAddress(context, response);
@@ -123,14 +123,14 @@ class ServicesAddress {
   }
 
   /*Delete address*/
-  Future<bool> deleteAddress(BuildContext context, int addressId, Function function) async {
+  Future<bool> deleteAddress(BuildContext context, int? addressId, Function function) async {
     functions.openLoading(context);
     Map jsonData = {
       "addressId" : addressId,
     };
     var body = jsonEncode(jsonData);
     try {
-      var response = await http.post(ApiConstants.apiDeleteAddress, headers: apiConstants.getHeaderAuthToken(prefs.authToken.toString()), body: body)
+      var response = await http.post(Uri.parse(ApiConstants.apiDeleteAddress), headers: apiConstants.getHeaderAuthToken(prefs.authToken.toString()) as Map<String, String>?, body: body)
           .timeout(const Duration(seconds: ApiConstants.timeOut)).catchError((value){
         functions.timeOut(context, false, function);
       });

@@ -7,7 +7,7 @@ class ProviderHelpCenter with ChangeNotifier{
   bool _loadingDetailView = true;
   bool _viewEmpty = false;
 
-  get loadingView {
+  bool get loadingView {
     return _loadingView;
   }
   set loadingView(bool loadingView) {
@@ -15,7 +15,7 @@ class ProviderHelpCenter with ChangeNotifier{
     notifyListeners();
   }
 
-  get loadingDetailView {
+ bool get loadingDetailView {
     return _loadingDetailView;
   }
   set loadingDetailView(bool loadingDetailView) {
@@ -23,7 +23,7 @@ class ProviderHelpCenter with ChangeNotifier{
     notifyListeners();
   }
 
-  get viewEmpty {
+  bool get viewEmpty {
     return _viewEmpty;
   }
   set viewEmpty(bool viewEmpty) {

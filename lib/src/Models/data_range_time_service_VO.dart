@@ -1,8 +1,8 @@
 class ResponseRangeTimeService{
-  int code;
-  DataRangeTimeServiceVO data;
-  bool status;
-  String message;
+  int? code;
+  DataRangeTimeServiceVO? data;
+  bool? status;
+  String? message;
   ResponseRangeTimeService({ this.code, this.data, this.status, this.message});
   ResponseRangeTimeService.fromJson(Map<String, dynamic> json) {
     code = json['code'];
@@ -14,7 +14,7 @@ class ResponseRangeTimeService{
     final Map<String, dynamic> data = new Map<String, dynamic>();
     data['code'] = this.code;
     if (this.data != null) {
-      data['data'] = this.data.toJson();
+      data['data'] = this.data!.toJson();
     }
     data['status'] = this.status;
     data['message'] = this.message;
@@ -23,51 +23,51 @@ class ResponseRangeTimeService{
 }
 
 class DataRangeTimeServiceVO {
-  List<DataRangeTimeServiceObjectVO> hoursInitial;
+  List<DataRangeTimeServiceObjectVO>? hoursInitial;
   DataRangeTimeServiceVO({this.hoursInitial});
   DataRangeTimeServiceVO.fromJson(Map<String, dynamic> json) {
     if(json['hours'].toString().isEmpty){
     }else{
       if (json['hours'] != null) {
-        hoursInitial = new List<DataRangeTimeServiceObjectVO>();
-        json['hours'].forEach((v) { hoursInitial.add(new DataRangeTimeServiceObjectVO.fromJson(v)); });
+        hoursInitial = [];
+        json['hours'].forEach((v) { hoursInitial!.add(new DataRangeTimeServiceObjectVO.fromJson(v)); });
       }
     }
   }
   Map<String, dynamic> toJson() {
     final Map<String, dynamic> data = new Map<String, dynamic>();
     if (this.hoursInitial != null) {
-      data['hours'] = this.hoursInitial.map((v) => v.toJson()).toList();
+      data['hours'] = this.hoursInitial!.map((v) => v.toJson()).toList();
     }
     return data;
   }
 }
 
 class DataRangeTimeServiceObjectVO {
-  List<DataRangeTimeServiceInfoVO> hours;
+  List<DataRangeTimeServiceInfoVO>? hours;
   DataRangeTimeServiceObjectVO({this.hours});
   DataRangeTimeServiceObjectVO.fromJson(Map<String, dynamic> json) {
     if(json['hours'].toString().isEmpty){
     }else{
       if (json['hours'] != null) {
-        hours = new List<DataRangeTimeServiceInfoVO>();
-        json['hours'].forEach((v) { hours.add(new DataRangeTimeServiceInfoVO.fromJson(v)); });
+        hours = [];
+        json['hours'].forEach((v) { hours!.add(new DataRangeTimeServiceInfoVO.fromJson(v)); });
       }
     }
   }
   Map<String, dynamic> toJson() {
     final Map<String, dynamic> data = new Map<String, dynamic>();
     if (this.hours != null) {
-      data['hours'] = this.hours.map((v) => v.toJson()).toList();
+      data['hours'] = this.hours!.map((v) => v.toJson()).toList();
     }
     return data;
   }
 }
 
 class DataRangeTimeServiceInfoVO {
-  int id;
-  String open;
-  String close;
+  int? id;
+  String? open;
+  String? close;
   bool select=false;
   DataRangeTimeServiceInfoVO({this.id, this.open, this.close});
   DataRangeTimeServiceInfoVO.fromJson(Map<String, dynamic> json) {

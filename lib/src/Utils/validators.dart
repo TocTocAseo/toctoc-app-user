@@ -70,7 +70,7 @@ class Validators {
 
   /*Create New Pwd*/
   createNewPwd(BuildContext context, String pwd, String pwdConfirm, Function function) {
-    RegExp expRegPwd = RegExp(patternPassword);
+    RegExp expRegPwd = RegExp(patternPassword as String);
     if(pwd.trim().isEmpty) {
       functions.openSnackBarInfo(context, Strings.empty_pwd_new, CustomColors.red, 'ic_sad.png');
     } else if(pwdConfirm.trim().isEmpty) {
@@ -119,7 +119,7 @@ class Validators {
 
   /*Create New Pwd User*/
   createNewPwdUser(BuildContext context, String pwd, String pwdConfirm, bool acceptTerms, Function function) {
-    RegExp expRegPwd = RegExp(patternPassword);
+    RegExp expRegPwd = RegExp(patternPassword as String);
     _closeDialog(){Navigator.pop(context);}
     if(!acceptTerms) {
       dialogDefault(context, '', Strings.no_select_terms, Strings.accept, _closeDialog);
@@ -193,8 +193,8 @@ class Validators {
   }
 
   /*Validator register address*/
-  registerAddress(BuildContext context, DataStatesInfoVO state, DataCitiesInfoVO city, DataTypesViaVO typeVia, String addressNumberOne, String addressNumberTwo, String addressNumberThree, DataPropertyVO property,
-      String nameAddress, DataDistrictInfoVO district, String neighborhoodAddress, DataTypesPropertyVO typeProperty, Function function) {
+  registerAddress(BuildContext context, DataStatesInfoVO? state, DataCitiesInfoVO? city, DataTypesViaVO? typeVia, String addressNumberOne, String addressNumberTwo, String addressNumberThree, DataPropertyVO? property,
+      String nameAddress, DataDistrictInfoVO? district, String neighborhoodAddress, DataTypesPropertyVO? typeProperty, Function function) {
     if(state==null||state.name==''){
       if(functions.flushStatus==FlushbarStatus.DISMISSED){functions.openSnackBarInfo(context, Strings.invalid_state, CustomColors.red, 'ic_sad.png');}
     } else if(city==null||city.name==''){
@@ -220,8 +220,8 @@ class Validators {
   }
 
   /*Continue custom service*/
-  continueCustomService(BuildContext context, DataSummaryServiceVO services, Function function) {
-    if(services==null||services.services.length==0){
+  continueCustomService(BuildContext context, DataSummaryServiceVO? services, Function function) {
+    if(services==null||services.services!.length==0){
       if(functions.flushStatus==FlushbarStatus.DISMISSED){functions.openSnackBarInfo(context, Strings.no_select_area, CustomColors.red, 'ic_sad.png');}
     } else {
       function();
@@ -238,7 +238,7 @@ class Validators {
   }
 
   /*Select professional*/
-  selectProfessional(BuildContext context, DataProfessionalsVO professional, Function function) {
+  selectProfessional(BuildContext context, DataProfessionalsVO? professional, Function function) {
     if(professional==null){
       if(functions.flushStatus==FlushbarStatus.DISMISSED){functions.openSnackBarInfo(context, Strings.no_select_professional, CustomColors.red, 'ic_sad.png');}
     } else {

@@ -20,14 +20,14 @@ class BookingDetailAreaPage extends StatefulWidget {
 class BookingDetailArea extends State<BookingDetailAreaPage>{
   final prefs = PreferencesUser();
   final GlobalKey<ScaffoldState> _scaffoldKey = new GlobalKey<ScaffoldState>();
-  ProviderBookings provider;
-  ProviderHome providerHome;
+  late ProviderBookings provider;
+  ProviderHome? providerHome;
 
   @override
   void initState() {
     provider = Provider.of<ProviderBookings>(this.context,listen: false);
     providerHome = Provider.of<ProviderHome>(this.context,listen: false);
-    WidgetsBinding.instance.addPostFrameCallback((_) {
+    WidgetsBinding.instance!.addPostFrameCallback((_) {
       if(provider.primaryAreaSelect==null){
         provider.areaSelect = provider.secondaryAreaSelect;
       }else{
@@ -140,7 +140,7 @@ class BookingDetailArea extends State<BookingDetailAreaPage>{
               child: FadeInImage.assetNetwork(
                 fit: BoxFit.cover,
                 placeholder: '',
-                image: provider.areaSelect.photoUrl,
+                image: provider.areaSelect?.photoUrl??'',
                 height: MediaQuery.of(context).size.height*.35,
                 width: MediaQuery.of(context).size.height,
               ),
@@ -172,7 +172,7 @@ class BookingDetailArea extends State<BookingDetailAreaPage>{
                   child: FadeInImage.assetNetwork(
                     fit: BoxFit.cover,
                     placeholder: 'assets/images/ic_house.png',
-                    image: provider.areaSelect.icon,
+                    image: provider.areaSelect?.icon??'',
                     height: 40, width: 40,
                   ),
                 ),
@@ -185,7 +185,7 @@ class BookingDetailArea extends State<BookingDetailAreaPage>{
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                        Text(
-                            provider.areaSelect.name,
+                            provider.areaSelect?.name??'',
                             textAlign: TextAlign.start,
                             maxLines: 2,
                             style: TextStyle(
@@ -195,7 +195,7 @@ class BookingDetailArea extends State<BookingDetailAreaPage>{
                             ),
                           ),
                         Text(
-                            Strings.service+provider.typesServiceSelect.name,
+                            Strings.service+(provider.typesServiceSelect?.name??''),
                             textAlign: TextAlign.start,
                             maxLines: 2,
                             style: TextStyle(

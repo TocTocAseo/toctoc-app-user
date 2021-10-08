@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_swiper/flutter_swiper.dart';
 import 'package:smooth_page_indicator/smooth_page_indicator.dart';
 import 'package:toc_toc/src/UI/Onboarding/Widgets/widgets_onboarding.dart';
 import 'package:toc_toc/src/Utils/colors.dart';
@@ -17,18 +16,18 @@ class Tour extends State<TourPage> {
   List<String> titlesTour = [Strings.title_tour_1, Strings.title_tour_2, Strings.title_tour_3];
   List<String> textTour = [Strings.message_tour_1, Strings.message_tour_2, Strings.message_tour_3];
   List<String> imagesTour = ['assets/images/img_tour_one.jpg','assets/images/img_tour_two.jpg','assets/images/img_tour_three.jpg'];
-  SwiperController controllerSlider;
+  //SwiperController controllerSlider;
   int position = 0;
 
   @override
   void initState() {
-    controllerSlider = SwiperController();
+    //controllerSlider = SwiperController();
     super.initState();
   }
 
   @override
   void dispose() {
-    controllerSlider.dispose();
+    //controllerSlider.dispose();
     super.dispose();
   }
 
@@ -56,7 +55,7 @@ class Tour extends State<TourPage> {
         children: [
 
           /*Item tour*/
-          Align(
+          /*Align(
             alignment: Alignment.topCenter,
             child: Container(
               width: MediaQuery.of(context).size.width,
@@ -79,7 +78,7 @@ class Tour extends State<TourPage> {
                 loop: false,
               ),
             ),
-          ),
+          ),*/
           Align(
             alignment: Alignment.bottomCenter,
             child: Container(
@@ -90,7 +89,7 @@ class Tour extends State<TourPage> {
                 effect:  JumpingDotEffect(
                   activeDotColor: CustomColors.blue,
                   dotColor: CustomColors.white.withOpacity(.2),
-                  elevation: 10,
+                  //elevation: 10,
                   radius: 10,
                   dotHeight: 12,
                   dotWidth: 12

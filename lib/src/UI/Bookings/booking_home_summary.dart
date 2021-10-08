@@ -27,16 +27,16 @@ class BookingHomeSummaryPage extends StatefulWidget {
 class BookingHomeSummary extends State<BookingHomeSummaryPage>{
   final prefs = PreferencesUser();
   final GlobalKey<ScaffoldState> _scaffoldKey = new GlobalKey<ScaffoldState>();
-  ProviderBookings provider;
+  late ProviderBookings provider;
   final servicesBookings = new ServicesBookings();
 
   @override
   void initState() {
     provider = Provider.of<ProviderBookings>(this.context,listen: false);
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      provider.daysService = List<DateTime>();
+    WidgetsBinding.instance!.addPostFrameCallback((_) {
+      provider.daysService = List<DateTime?>();
       provider.selectedDays.entries.map((e) => provider.addDayService=e.key).toList();
-      provider.daysService.sort((dayA, dayB) => dayA.compareTo(dayB));
+      provider.daysService.sort((dayA, dayB) => dayA!.compareTo(dayB!));
       provider.benefits = List<DataBenefitsInfoVO>();
       provider.benefitSelect = null;
       provider.whatsAppContact='';
@@ -276,11 +276,11 @@ class BookingHomeSummary extends State<BookingHomeSummaryPage>{
   }
 
   _eventContactWhatsAppService() async {
-    var request = await servicesBookings.whatsAppService(context, _eventTimeOutRangeTime);
+    var request = await (servicesBookings.whatsAppService(context, _eventTimeOutRangeTime) as FutureOr<DataWhatsAppVO>);
     if(request.items!=null){
       await Future.delayed(Duration(milliseconds: 500));
       provider.loadingView = false;
-      provider.whatsAppContact = request.items[0].phoneNumber;
+      provider.whatsAppContact = request.items![0].phoneNumber;
     }else{
       await Future.delayed(Duration(milliseconds: 500));
       provider.loadingView = false;

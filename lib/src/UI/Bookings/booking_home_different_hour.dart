@@ -22,16 +22,16 @@ class BookingHomeDifferentHourPage extends StatefulWidget {
 class BookingHomeDifferentHour extends State<BookingHomeDifferentHourPage>{
   final prefs = PreferencesUser();
   final GlobalKey<ScaffoldState> _scaffoldKey = new GlobalKey<ScaffoldState>();
-  ProviderBookings provider;
+  late ProviderBookings provider;
 
   @override
   void initState() {
     provider = Provider.of<ProviderBookings>(this.context,listen: false);
-    WidgetsBinding.instance.addPostFrameCallback((_) {
+    WidgetsBinding.instance!.addPostFrameCallback((_) {
       provider.dayServiceDifferentHourSelect = null;
-      provider.daysService = List<DateTime>();
-      provider.selectedDays.entries.map((e) => provider.addDayService=e.key).toList();
-      provider.daysService.sort((dayA, dayB) => dayA.compareTo(dayB));
+      provider.daysService = [];
+      provider.selectedDays!.entries.map((e) => provider.addDayService=e.key).toList();
+      provider.daysService.sort((dayA, dayB) => dayA!.compareTo(dayB!));
       _initDays();
     });
     super.initState();
@@ -83,7 +83,7 @@ class BookingHomeDifferentHour extends State<BookingHomeDifferentHourPage>{
               child: SnackBarInternet(),
             ),
             /*App Bar*/
-            appBarWithoutMenuSubtitle(context,Strings.house,provider.typesServiceSelect.name),
+            appBarWithoutMenuSubtitle(context,Strings.house,provider.typesServiceSelect?.name??''),
           ],
         ),
       ),
@@ -146,7 +146,7 @@ class BookingHomeDifferentHour extends State<BookingHomeDifferentHourPage>{
           padding: EdgeInsets.all(0.0),
           physics: NeverScrollableScrollPhysics(),
           shrinkWrap: true,
-          itemCount: provider.selectedDays.length,
+          itemCount: provider.selectedDays!.length,
           scrollDirection: Axis.vertical,
           itemBuilder: (BuildContext context, int index){
             return AnimationConfiguration.staggeredList(
@@ -168,7 +168,7 @@ class BookingHomeDifferentHour extends State<BookingHomeDifferentHourPage>{
   }
 
   _initDays() {
-    provider.daysServiceDifferentHour = List<DataServiceDateDifferentHour>();
+    provider.daysServiceDifferentHour = [];
     for(var item in provider.daysService){provider.addDayServiceDifferentHour=DataServiceDateDifferentHour(date: item,hour: '',select: false);}
   }
 

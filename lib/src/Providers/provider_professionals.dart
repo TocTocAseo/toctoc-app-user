@@ -5,10 +5,10 @@ class ProviderProfessionals with ChangeNotifier{
   bool _loadingView = true;
   bool _viewEmpty = false;
   bool _loadingBtn = false;
-  List<DataProfessionalsVO> _professionals = List<DataProfessionalsVO>();
-  DataProfessionalsVO _professionalSelect;
+  List<DataProfessionalsVO> _professionals = [];
+  DataProfessionalsVO? _professionalSelect;
 
-  get loadingView {
+  bool get loadingView {
     return _loadingView;
   }
   set loadingView(bool loadingView) {
@@ -16,7 +16,7 @@ class ProviderProfessionals with ChangeNotifier{
     notifyListeners();
   }
 
-  get viewEmpty {
+  bool get viewEmpty {
     return _viewEmpty;
   }
   set viewEmpty(bool viewEmpty) {
@@ -24,7 +24,7 @@ class ProviderProfessionals with ChangeNotifier{
     notifyListeners();
   }
 
-  get loadingBtn {
+  bool get loadingBtn {
     return _loadingBtn;
   }
   set loadingBtn(bool loadingBtn) {
@@ -45,10 +45,10 @@ class ProviderProfessionals with ChangeNotifier{
     notifyListeners();
   }
 
-  get professionalSelect {
+  DataProfessionalsVO? get professionalSelect {
     return _professionalSelect;
   }
-  set professionalSelect(DataProfessionalsVO professionalSelect) {
+  set professionalSelect(DataProfessionalsVO? professionalSelect) {
     this._professionalSelect = professionalSelect;
     notifyListeners();
   }

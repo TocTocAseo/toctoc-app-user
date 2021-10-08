@@ -4,7 +4,7 @@ import 'package:connectivity/connectivity.dart';
 
 class ConnectionAdmin {
 
-  String _lookUpAddress;
+  String? _lookUpAddress;
   static final ConnectionAdmin _singleton = ConnectionAdmin._internal();
   ConnectionAdmin._internal();
   static ConnectionAdmin getInstance() => _singleton;
@@ -34,7 +34,7 @@ class ConnectionAdmin {
     assert(_lookUpAddress != null || _lookUpAddress != '');
     //bool previousConnection = hasConnection;
     try {
-      final result = await InternetAddress.lookup(_lookUpAddress);
+      final result = await InternetAddress.lookup(_lookUpAddress!);
       if (result.isNotEmpty && result[0].rawAddress.isNotEmpty) {
         hasConnection = true;
       } else {

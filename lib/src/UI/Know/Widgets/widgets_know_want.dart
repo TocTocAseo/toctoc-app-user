@@ -6,7 +6,7 @@ import 'package:toc_toc/src/Utils/dimens.dart';
 import 'package:toc_toc/src/Utils/strings.dart';
 
 /*Item home*/
-Widget itemKnowWant (BuildContext context, String nameItem, String iconItem, bool select, Function function) {
+Widget itemKnowWant (BuildContext context, String nameItem, String iconItem, bool? select, Function function) {
   return Container(
     margin: EdgeInsets.only(right: 10),
     height: 70,

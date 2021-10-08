@@ -27,21 +27,21 @@ class ProfessionalsPage extends StatefulWidget {
 class Professionals extends State<ProfessionalsPage>{
   final prefs = PreferencesUser();
   final GlobalKey<ScaffoldState> _scaffoldKey = new GlobalKey<ScaffoldState>();
-  ProviderProfessionals provider;
+  late ProviderProfessionals provider;
   var _controllerSearch = TextEditingController();
   var _searchFocus = FocusNode();
-  List<DataProfessionalsVO> professionals = List<DataProfessionalsVO>();
+  List<DataProfessionalsVO> professionals = [];
   RefreshController refreshController = RefreshController(initialRefresh: false);
 
   @override
   void initState() {
     provider = Provider.of<ProviderProfessionals>(this.context,listen: false);
-    WidgetsBinding.instance.addPostFrameCallback((_) {
+    WidgetsBinding.instance!.addPostFrameCallback((_) {
       provider.loadingView = true;
       provider.viewEmpty = false;
       provider.loadingBtn = false;
       provider.professionalSelect = null;
-      provider.professionals = List<DataProfessionalsVO>();
+      provider.professionals = [];
       //Temp
       init();
     });
@@ -265,7 +265,7 @@ class Professionals extends State<ProfessionalsPage>{
     provider.professionalSelect = null;
     provider.viewEmpty = false;
     provider.loadingView = true;
-    provider.professionals = List<DataProfessionalsVO>();
+    provider.professionals = [];
     init();
   }
 
@@ -284,7 +284,7 @@ class Professionals extends State<ProfessionalsPage>{
     provider.viewEmpty = false;
     provider.loadingView = true;
     //provider.page = 0;
-    provider.professionals = List<DataProfessionalsVO>();
+    provider.professionals = [];
     init();
     refreshController.refreshCompleted();
   }
@@ -304,8 +304,8 @@ class Professionals extends State<ProfessionalsPage>{
   _selectProfessional(DataProfessionalsVO itemProfessional) {
     for(var item in provider.professionals){
       if(item.id==itemProfessional.id){
-        item.select = !item.select;
-        if(item.select){
+        item.select = !item.select!;
+        if(item.select!){
           provider.professionalSelect = item;
         }else{
           provider.professionalSelect = null;
@@ -337,9 +337,9 @@ class Professionals extends State<ProfessionalsPage>{
   /*Search professional*/
   _searchProfessional() {
     if(_controllerSearch.text.length>0){
-      List<DataProfessionalsVO> professionalsTemp = List<DataProfessionalsVO>();
+      List<DataProfessionalsVO> professionalsTemp = [];
       for(var item in professionals){
-        if(validators.filterNameProfessional(item.name, _controllerSearch.text)){
+        if(validators.filterNameProfessional(item.name!, _controllerSearch.text)){
           professionalsTemp.add(item);
         }
       }

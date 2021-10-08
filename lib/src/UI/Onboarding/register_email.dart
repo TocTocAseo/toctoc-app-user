@@ -19,7 +19,7 @@ class RegisterEmailPage extends StatefulWidget {
 class RegisterEmail extends State<RegisterEmailPage> {
   final prefs = PreferencesUser();
   final GlobalKey<ScaffoldState> _scaffoldKey = new GlobalKey<ScaffoldState>();
-  ProviderOnboarding provider;
+  late ProviderOnboarding provider;
   final servicesOnboarding = new ServicesOnboarding();
   var _controllerEmail = TextEditingController();
   var _emailFocus = FocusNode();
@@ -27,7 +27,7 @@ class RegisterEmail extends State<RegisterEmailPage> {
   @override
   void initState() {
     provider = Provider.of<ProviderOnboarding>(this.context,listen: false);
-    WidgetsBinding.instance.addPostFrameCallback((_) {
+    WidgetsBinding.instance!.addPostFrameCallback((_) {
       provider.loadingBtn = false;
     });
     super.initState();

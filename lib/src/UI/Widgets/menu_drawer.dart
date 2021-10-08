@@ -24,8 +24,8 @@ class _MenuDrawerPage extends State<MenuDrawer> {
 
   var dataUser = DataUserVO();
   final prefs = PreferencesUser();
-  var items = List<DataItemMenu>();
-  var itemsHelp = List<DataItemMenu>();
+  var items = [];
+  var itemsHelp = [];
   Singleton singleton = Singleton();
   String idShowCoachHome = 'keyHome';
   String idShowCoachNotifications = 'keyNotifications';
@@ -35,16 +35,16 @@ class _MenuDrawerPage extends State<MenuDrawer> {
   String idShowCoachHelp = 'keyHelp';
   String idShowCoachKnow = 'keyKnow';
   String idShowCoachLogOut = 'keyLogOut';
-  String name;
-  String photo;
+  String? name;
+  String? photo;
 
   @override
   void initState() {
     if(prefs.dataUser!="0"){
       var decodeJSON = jsonDecode(prefs.dataUser);
       dataUser = DataUserVO.fromJson(decodeJSON);
-      name = dataUser.user.fullname;
-      photo = dataUser.user.photoUrl;
+      name = dataUser.user!.fullname;
+      photo = dataUser.user!.photoUrl;
     }else{
       name = 'Invitado';
       photo = '';
@@ -112,7 +112,7 @@ class _MenuDrawerPage extends State<MenuDrawer> {
               if(prefs.dataUser!="0"){
                 if(singleton.idItemMenu!=0){
                   Navigator.pop(context);
-                  Future.delayed(const Duration(milliseconds: 500),(){functions.openProfile(singleton.contextGlobal);});
+                  Future.delayed(const Duration(milliseconds: 500),(){functions.openProfile(singleton.contextGlobal!);});
                   singleton.idItemMenu=0;
                 }else{
                   Navigator.pop(context);
@@ -148,7 +148,7 @@ class _MenuDrawerPage extends State<MenuDrawer> {
                                   width: 45,
                                   fit: BoxFit.cover,
                                   placeholder: AssetImage(''),
-                                  image: NetworkImage(photo)
+                                  image: NetworkImage(photo!)
                               )
                           ],
                         ),
@@ -175,7 +175,7 @@ class _MenuDrawerPage extends State<MenuDrawer> {
                               ),
                             ),
                             Text(
-                              name,
+                              name!,
                               textAlign: TextAlign.start,
                               maxLines: 2,
                               style: TextStyle(
@@ -327,7 +327,7 @@ class _MenuDrawerPage extends State<MenuDrawer> {
     itemsHelp.add(DataItemMenu(idItem: 6,key:idShowCoachHelp,msgTutorial:Strings.msg_tutorial_menu_help,nameItem: Strings.center_help, iconItem: 'assets/images/ic_help_center.png'));
     itemsHelp.add(DataItemMenu(idItem: 7,key:idShowCoachKnow,msgTutorial:Strings.msg_tutorial_menu_know,nameItem: Strings.you_know, iconItem: 'assets/images/ic_know.png'));
     if(prefs.viewTutorialMenu=='0'){
-    WidgetsBinding.instance.addPostFrameCallback((_) async{
+    WidgetsBinding.instance!.addPostFrameCallback((_) async{
       FeatureDiscovery.discoverFeatures(context,<String> [
         idShowCoachHome,
         idShowCoachNotifications,

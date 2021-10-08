@@ -8,9 +8,9 @@ class Singleton {
     //init
   }
   /*Global app context*/
-  BuildContext contextGlobal;
+  BuildContext? contextGlobal;
   /*Version app*/
-  String versionApp;
+  String? versionApp;
   /*Has connection*/
   bool hasConnection = true;
   /*Id item menu select*/

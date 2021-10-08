@@ -19,12 +19,12 @@ class NotificationsPage extends StatefulWidget {
 class Notifications extends State<NotificationsPage>{
   final prefs = PreferencesUser();
   final GlobalKey<ScaffoldState> _scaffoldKey = new GlobalKey<ScaffoldState>();
-  ProviderNotifications provider;
+  late ProviderNotifications provider;
 
   @override
   void initState() {
     provider = Provider.of<ProviderNotifications>(this.context,listen: false);
-    WidgetsBinding.instance.addPostFrameCallback((_) {
+    WidgetsBinding.instance!.addPostFrameCallback((_) {
       provider.loadingView = true;
       provider.viewEmpty = false;
     });
@@ -127,6 +127,6 @@ class Notifications extends State<NotificationsPage>{
   }
 
   /*View menu drawer*/
-  openMenuDrawer(){_scaffoldKey.currentState.openDrawer();}
+  openMenuDrawer(){_scaffoldKey.currentState!.openDrawer();}
 
 }

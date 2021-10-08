@@ -1,8 +1,8 @@
 class ResponseVerifyCode{
-  int code;
-  DataVerifyCodeVO data;
-  bool status;
-  String message;
+  int? code;
+  DataVerifyCodeVO? data;
+  bool? status;
+  String? message;
   ResponseVerifyCode({ this.code, this.data, this.status, this.message});
   ResponseVerifyCode.fromJson(Map<String, dynamic> json) {
     code = json['code'];
@@ -14,7 +14,7 @@ class ResponseVerifyCode{
     final Map<String, dynamic> data = new Map<String, dynamic>();
     data['code'] = this.code;
     if (this.data != null) {
-      data['data'] = this.data.toJson();
+      data['data'] = this.data!.toJson();
     }
     data['status'] = this.status;
     data['message'] = this.message;
@@ -23,7 +23,7 @@ class ResponseVerifyCode{
 }
 
 class DataVerifyCodeVO {
-  String authToken;
+  String? authToken;
   DataVerifyCodeVO({this.authToken});
 
   DataVerifyCodeVO.fromJson(Map<String, dynamic> json) {

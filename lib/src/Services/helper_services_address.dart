@@ -14,11 +14,11 @@ class HelperServicesAddress {
   final prefs = PreferencesUser();
 
   /*Countries*/
-  Future<DataCountriesVO> helperCountries(BuildContext context, dynamic response) async{
+  Future<DataCountriesVO?> helperCountries(BuildContext context, dynamic response) async{
     var decodeJSON = jsonDecode(response.body);
     ResponseCountries data = ResponseCountries.fromJson(decodeJSON);
     if(data.code.toString()=="100"){
-      if(data.data.items.isEmpty){
+      if(data.data!.items!.isEmpty){
         return DataCountriesVO();
       }else{
         return data.data;
@@ -29,11 +29,11 @@ class HelperServicesAddress {
   }
 
   /*States*/
-  Future<DataStatesVO> helperStates(BuildContext context, dynamic response) async{
+  Future<DataStatesVO?> helperStates(BuildContext context, dynamic response) async{
     var decodeJSON = jsonDecode(response.body);
     ResponseStates data = ResponseStates.fromJson(decodeJSON);
     if(data.code.toString()=="100"){
-      if(data.data.items.isEmpty){
+      if(data.data!.items!.isEmpty){
         return DataStatesVO();
       }else{
         return data.data;
@@ -44,11 +44,11 @@ class HelperServicesAddress {
   }
 
   /*Cities*/
-  Future<DataCitiesVO> helperCities(BuildContext context, dynamic response) async{
+  Future<DataCitiesVO?> helperCities(BuildContext context, dynamic response) async{
     var decodeJSON = jsonDecode(response.body);
     ResponseCities data = ResponseCities.fromJson(decodeJSON);
     if(data.code.toString()=="100"){
-      if(data.data.items.isEmpty){
+      if(data.data!.items!.isEmpty){
         return DataCitiesVO();
       }else{
         return data.data;
@@ -59,11 +59,11 @@ class HelperServicesAddress {
   }
 
   /*District*/
-  Future<DataDistrictVO> helperDistrict(BuildContext context, dynamic response) async{
+  Future<DataDistrictVO?> helperDistrict(BuildContext context, dynamic response) async{
     var decodeJSON = jsonDecode(response.body);
     ResponseDistrict data = ResponseDistrict.fromJson(decodeJSON);
     if(data.code.toString()=="100"){
-      if(data.data.items.isEmpty){
+      if(data.data!.items!.isEmpty){
         return DataDistrictVO();
       }else{
         return data.data;
@@ -82,17 +82,17 @@ class HelperServicesAddress {
       return true;
     } else {
       Navigator.pop(context);
-      functions.openSnackBarInfo(context, data.message, CustomColors.red, 'ic_sad.png');
+      functions.openSnackBarInfo(context, data.message!, CustomColors.red, 'ic_sad.png');
       return false;
     }
   }
 
   /*Address*/
-  Future<DataAddressVO> helperAddress(BuildContext context, dynamic response) async{
+  Future<DataAddressVO?> helperAddress(BuildContext context, dynamic response) async{
     var decodeJSON = jsonDecode(response.body);
     ResponseAddress data = ResponseAddress.fromJson(decodeJSON);
     if(data.code.toString()=="100"){
-      if(data.data.items.isEmpty){
+      if(data.data!.items!.isEmpty){
         return DataAddressVO();
       }else{
         return data.data;
@@ -111,7 +111,7 @@ class HelperServicesAddress {
       return true;
     } else {
       Navigator.pop(context);
-      functions.openSnackBarInfo(context, data.message, CustomColors.red, 'ic_sad.png');
+      functions.openSnackBarInfo(context, data.message!, CustomColors.red, 'ic_sad.png');
       return false;
     }
   }

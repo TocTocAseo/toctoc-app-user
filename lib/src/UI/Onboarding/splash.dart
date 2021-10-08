@@ -11,12 +11,12 @@ class SplashPage extends StatefulWidget {
 class Splash extends State<SplashPage> with SingleTickerProviderStateMixin{
   final prefs = PreferencesUser();
   final GlobalKey<ScaffoldState> _scaffoldKey = new GlobalKey<ScaffoldState>();
-  AnimationController _controllerAnimation;
+  AnimationController? _controllerAnimation;
 
   @override
   void initState() {
     _controllerAnimation = AnimationController(vsync: this,duration: Duration(milliseconds: 3500));
-    _controllerAnimation.value=0;
+    _controllerAnimation!.value=0;
     _initAnimation();
     Future.delayed(const Duration(milliseconds: 4000),(){validateView();});
     super.initState();
@@ -24,7 +24,7 @@ class Splash extends State<SplashPage> with SingleTickerProviderStateMixin{
 
   @override
   void dispose() {
-    _controllerAnimation.dispose();
+    _controllerAnimation!.dispose();
     super.dispose();
   }
 
@@ -69,7 +69,7 @@ class Splash extends State<SplashPage> with SingleTickerProviderStateMixin{
                     fit: BoxFit.contain,
                     repeat: true,
                     onLoaded: (composition) {
-                      _controllerAnimation
+                      _controllerAnimation!
                         ..duration = composition.duration;
                     },
                   ),
@@ -88,7 +88,7 @@ class Splash extends State<SplashPage> with SingleTickerProviderStateMixin{
                     fit: BoxFit.contain,
                     repeat: true,
                     onLoaded: (composition) {
-                      _controllerAnimation
+                      _controllerAnimation!
                         ..duration = composition.duration;
                     },
                   ),
@@ -158,8 +158,8 @@ class Splash extends State<SplashPage> with SingleTickerProviderStateMixin{
 
   /*Init Animation*/
   _initAnimation() async{
-    _controllerAnimation.duration = Duration(milliseconds: 3500);
-    _controllerAnimation.repeat();
+    _controllerAnimation!.duration = Duration(milliseconds: 3500);
+    _controllerAnimation!.repeat();
   }
 
 }

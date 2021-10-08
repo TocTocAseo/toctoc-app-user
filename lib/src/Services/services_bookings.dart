@@ -19,7 +19,7 @@ class ServicesBookings {
   HelperServicesBookings helperProviderBookings = HelperServicesBookings();
 
   /*Services*/
-  Future<DataServicesVO> services(BuildContext context, int limit, int offset, Function function) async {
+  Future<DataServicesVO?> services(BuildContext context, int limit, int? offset, Function function) async {
     Map jsonData = {
       "limit" : limit,
       "offset" : offset,
@@ -27,8 +27,8 @@ class ServicesBookings {
     };
     var body = jsonEncode(jsonData);
     try {
-      var response = await http.post(ApiConstants.apiServices,
-          headers: apiConstants.getHeaderAuthToken(prefs.authToken.toString()), body: body).timeout(const Duration(seconds: ApiConstants.timeOut)).catchError((value){
+      var response = await http.post(Uri.parse(ApiConstants.apiServices),
+          headers: apiConstants.getHeaderAuthToken(prefs.authToken.toString()) as Map<String, String>?, body: body).timeout(const Duration(seconds: ApiConstants.timeOut)).catchError((value){
         functions.timeOut(context, true, function);
       });
       return helperProviderBookings.helperServices(context, response);
@@ -38,7 +38,7 @@ class ServicesBookings {
   }
 
   /*Type Services*/
-  Future<DataDurationServicesVO> typeServices(BuildContext context, int limit, int offset, int idService, Function function) async {
+  Future<DataDurationServicesVO?> typeServices(BuildContext context, int limit, int offset, int? idService, Function function) async {
     Map jsonData = {
       "limit" : limit,
       "offset" : offset,
@@ -46,8 +46,8 @@ class ServicesBookings {
     };
     var body = jsonEncode(jsonData);
     try {
-      var response = await http.post(ApiConstants.apiTypeServices,
-          headers: apiConstants.getHeaderAuthToken(prefs.authToken.toString()), body: body).timeout(const Duration(seconds: ApiConstants.timeOut)).catchError((value){
+      var response = await http.post(Uri.parse(ApiConstants.apiTypeServices),
+          headers: apiConstants.getHeaderAuthToken(prefs.authToken.toString()) as Map<String, String>?, body: body).timeout(const Duration(seconds: ApiConstants.timeOut)).catchError((value){
         functions.timeOut(context, true, function);
       });
       return helperProviderBookings.helperTypeServices(context, response);
@@ -57,14 +57,14 @@ class ServicesBookings {
   }
 
   /*Ranges time*/
-  Future<DataRangeTimeServiceVO> rangeTime(BuildContext context, String id, Function function) async {
+  Future<DataRangeTimeServiceVO?> rangeTime(BuildContext context, String id, Function function) async {
     Map jsonData = {
       "id" : id
     };
     var body = jsonEncode(jsonData);
     try {
-      var response = await http.post(ApiConstants.apiRangesTime,
-          headers: apiConstants.getHeaderAuthToken(prefs.authToken.toString()), body: body).timeout(const Duration(seconds: ApiConstants.timeOut)).catchError((value){
+      var response = await http.post(Uri.parse(ApiConstants.apiRangesTime),
+          headers: apiConstants.getHeaderAuthToken(prefs.authToken.toString()) as Map<String, String>?, body: body).timeout(const Duration(seconds: ApiConstants.timeOut)).catchError((value){
         functions.timeOut(context, true, function);
       });
       return helperProviderBookings.helperRangesTime(context, response);
@@ -74,10 +74,10 @@ class ServicesBookings {
   }
 
   /*Contact WhatsApp Service*/
-  Future<DataWhatsAppVO> whatsAppService(BuildContext context, Function function) async {
+  Future<DataWhatsAppVO?> whatsAppService(BuildContext context, Function function) async {
     try {
-      var response = await http.get(ApiConstants.apiContactWhatsApp+'CO',
-          headers: apiConstants.getHeaderAuthToken(prefs.authToken.toString())).timeout(const Duration(seconds: ApiConstants.timeOut)).catchError((value){
+      var response = await http.get(Uri.parse(ApiConstants.apiContactWhatsApp+'CO'),
+          headers: apiConstants.getHeaderAuthToken(prefs.authToken.toString()) as Map<String, String>?).timeout(const Duration(seconds: ApiConstants.timeOut)).catchError((value){
         functions.timeOut(context, true, function);
       });
       return helperProviderBookings.helperWhatsAppService(context, response);
@@ -87,10 +87,10 @@ class ServicesBookings {
   }
 
   /*Areas service*/
-  Future<DataAreasServiceVO> areasService(BuildContext context, String serviceTypeId, String propertyId, Function function) async {
+  Future<DataAreasServiceVO?> areasService(BuildContext context, String serviceTypeId, String propertyId, Function function) async {
     try {
-      var response = await http.get(ApiConstants.apiAreasService+'37'+'/'+propertyId,
-          headers: apiConstants.getHeaderAuthToken(prefs.authToken.toString())).timeout(const Duration(seconds: ApiConstants.timeOut)).catchError((value){
+      var response = await http.get(Uri.parse(ApiConstants.apiAreasService+'37'+'/'+propertyId),
+          headers: apiConstants.getHeaderAuthToken(prefs.authToken.toString()) as Map<String, String>?).timeout(const Duration(seconds: ApiConstants.timeOut)).catchError((value){
         functions.timeOut(context, true, function);
       });
       return helperProviderBookings.helperAreasService(context, response);

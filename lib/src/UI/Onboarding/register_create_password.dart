@@ -20,7 +20,7 @@ class RegisterCreatePasswordPage extends StatefulWidget {
 class RegisterCreatePassword extends State<RegisterCreatePasswordPage> {
   final prefs = PreferencesUser();
   final GlobalKey<ScaffoldState> _scaffoldKey = new GlobalKey<ScaffoldState>();
-  ProviderOnboarding provider;
+  late ProviderOnboarding provider;
   final servicesOnboarding = new ServicesOnboarding();
   var _controllerPassword = TextEditingController();
   var _controllerPasswordRepeat = TextEditingController();
@@ -30,7 +30,7 @@ class RegisterCreatePassword extends State<RegisterCreatePasswordPage> {
   @override
   void initState() {
     provider = Provider.of<ProviderOnboarding>(this.context,listen: false);
-    WidgetsBinding.instance.addPostFrameCallback((_) {
+    WidgetsBinding.instance!.addPostFrameCallback((_) {
       provider.viewPwd = true;
       provider.viewPwdConfirm = true;
       provider.loadingBtn = false;

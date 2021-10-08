@@ -5,7 +5,7 @@ class ProviderNotifications with ChangeNotifier{
   bool _loadingView = true;
   bool _viewEmpty = false;
 
-  get loadingView {
+   bool get loadingView {
     return _loadingView;
   }
   set loadingView(bool loadingView) {
@@ -13,7 +13,7 @@ class ProviderNotifications with ChangeNotifier{
     notifyListeners();
   }
 
-  get viewEmpty {
+   bool get viewEmpty {
     return _viewEmpty;
   }
   set viewEmpty(bool viewEmpty) {

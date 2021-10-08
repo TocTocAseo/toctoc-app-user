@@ -22,15 +22,15 @@ class BookingHomeSameHourPage extends StatefulWidget {
 class BookingHomeSameHour extends State<BookingHomeSameHourPage>{
   final prefs = PreferencesUser();
   final GlobalKey<ScaffoldState> _scaffoldKey = new GlobalKey<ScaffoldState>();
-  ProviderBookings provider;
+  late ProviderBookings provider;
 
   @override
   void initState() {
     provider = Provider.of<ProviderBookings>(this.context,listen: false);
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      provider.daysService = List<DateTime>();
-      provider.selectedDays.entries.map((e) => provider.addDayService=e.key).toList();
-      provider.daysService.sort((dayA, dayB) => dayA.compareTo(dayB));
+    WidgetsBinding.instance!.addPostFrameCallback((_) {
+      provider.daysService = [];
+      provider.selectedDays!.entries.map((e) => provider.addDayService=e.key).toList();
+      provider.daysService.sort((dayA, dayB) => dayA!.compareTo(dayB!));
       _initDays();
     });
     super.initState();
@@ -82,7 +82,7 @@ class BookingHomeSameHour extends State<BookingHomeSameHourPage>{
               child: SnackBarInternet(),
             ),
             /*App Bar*/
-            appBarWithoutMenuSubtitle(context,Strings.house,provider.typesServiceSelect.name),
+            appBarWithoutMenuSubtitle(context,Strings.house,provider.typesServiceSelect?.name??''),
           ],
         ),
       ),
@@ -156,7 +156,7 @@ class BookingHomeSameHour extends State<BookingHomeSameHourPage>{
                   verticalOffset: 50.0,
                   curve: Curves.decelerate,
                   child: FadeInAnimation(
-                      child: itemDayServiceSameHour(context,utils.formatDate(provider.daysService[index].toString()),provider.rangeServiceSelect.open+' - '+provider.rangeServiceSelect.close,provider.daysServiceDifferentHour[index],provider.daysService[index],_removeDayService)
+                      child: itemDayServiceSameHour(context,utils.formatDate(provider.daysService[index].toString()),(provider.rangeServiceSelect!.open)+' - '+(provider.rangeServiceSelect.close),provider.daysServiceDifferentHour[index],provider.daysService[index],_removeDayService)
                   ),
                 )
             );

@@ -12,13 +12,13 @@ class ContainerLoadingAnim extends StatefulWidget{
 
 class ContainerLoadingAnimState extends State<ContainerLoadingAnim> with SingleTickerProviderStateMixin{
 
-  AnimationController _controllerAnimation;
-  ProviderOnboarding providerOnboarding;
+  AnimationController? _controllerAnimation;
+  ProviderOnboarding? providerOnboarding;
 
   @override
   void initState() {
     _controllerAnimation = AnimationController(vsync: this,duration: Duration(milliseconds: 2000));
-    _controllerAnimation.value=0;
+    _controllerAnimation!.value=0;
     providerOnboarding = Provider.of<ProviderOnboarding>(this.context,listen: false);
     _initAnimation();
     super.initState();
@@ -26,7 +26,7 @@ class ContainerLoadingAnimState extends State<ContainerLoadingAnim> with SingleT
 
   @override
   void dispose() {
-    _controllerAnimation.dispose();
+    _controllerAnimation!.dispose();
     super.dispose();
   }
 
@@ -47,7 +47,7 @@ class ContainerLoadingAnimState extends State<ContainerLoadingAnim> with SingleT
             fit: BoxFit.contain,
             repeat: true,
             onLoaded: (composition) {
-              _controllerAnimation
+              _controllerAnimation!
                 ..duration = composition.duration;
             },
           ),
@@ -58,7 +58,7 @@ class ContainerLoadingAnimState extends State<ContainerLoadingAnim> with SingleT
 
   /*Init Animation*/
   _initAnimation() {
-    _controllerAnimation.duration = Duration(milliseconds: 2000);
-    _controllerAnimation.repeat();
+    _controllerAnimation!.duration = Duration(milliseconds: 2000);
+    _controllerAnimation!.repeat();
   }
 }

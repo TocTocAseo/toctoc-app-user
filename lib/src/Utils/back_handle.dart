@@ -24,7 +24,7 @@ class _BackHandle {
     }
   }
 
-  startTimeout([int milliseconds]) {
+  startTimeout([int? milliseconds]) {
     var duration = milliseconds == null ? timeout : ms * milliseconds;
     return new Timer(duration, handleTimeout);
   }

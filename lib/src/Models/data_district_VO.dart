@@ -1,8 +1,8 @@
 class ResponseDistrict{
-  int code;
-  DataDistrictVO data;
-  bool status;
-  String message;
+  int? code;
+  DataDistrictVO? data;
+  bool? status;
+  String? message;
   ResponseDistrict({ this.code, this.data, this.status, this.message});
   ResponseDistrict.fromJson(Map<String, dynamic> json) {
     code = json['code'];
@@ -14,7 +14,7 @@ class ResponseDistrict{
     final Map<String, dynamic> data = new Map<String, dynamic>();
     data['code'] = this.code;
     if (this.data != null) {
-      data['data'] = this.data.toJson();
+      data['data'] = this.data!.toJson();
     }
     data['status'] = this.status;
     data['message'] = this.message;
@@ -23,28 +23,28 @@ class ResponseDistrict{
 }
 
 class DataDistrictVO {
-  List<DataDistrictInfoVO> items;
+  List<DataDistrictInfoVO>? items;
   DataDistrictVO({this.items});
   DataDistrictVO.fromJson(Map<String, dynamic> json) {
     if(json['items'].toString().isEmpty){
     }else{
       if (json['items'] != null) {
-        items = new List<DataDistrictInfoVO>();
-        json['items'].forEach((v) { items.add(new DataDistrictInfoVO.fromJson(v)); });
+        items = [];
+        json['items'].forEach((v) { items!.add(new DataDistrictInfoVO.fromJson(v)); });
       }
     }
   }
   Map<String, dynamic> toJson() {
     final Map<String, dynamic> data = new Map<String, dynamic>();
     if (this.items != null) {
-      data['items'] = this.items.map((v) => v.toJson()).toList();
+      data['items'] = this.items!.map((v) => v.toJson()).toList();
     }
     return data;
   }
 }
 class DataDistrictInfoVO {
-  int id;
-  String name;
+  int? id;
+  String? name;
   DataDistrictInfoVO({this.id, this.name});
   DataDistrictInfoVO.fromJson(Map<String, dynamic> json) {
     id = json['id'];

@@ -12,13 +12,13 @@ class ProviderOnboarding with ChangeNotifier{
   bool _loadingBtn = false;
   bool _acceptTerms = false;
   bool _animWelcome = true;
-  String _emailRecovery = '';
-  File _imageUser;
+  String? _emailRecovery = '';
+  File? _imageUser;
   DataRegisterUserVO _dataUserRegister = DataRegisterUserVO();
   String _phoneVerify = '';
   String _nameUser = '';
 
-  get viewPwdOld {
+ bool get viewPwdOld {
     return _viewPwdOld;
   }
   set viewPwdOld(bool viewPwdOld) {
@@ -26,7 +26,7 @@ class ProviderOnboarding with ChangeNotifier{
     notifyListeners();
   }
 
-  get viewPwd {
+ bool get viewPwd {
     return _viewPwd;
   }
   set viewPwd(bool viewPwd) {
@@ -34,7 +34,7 @@ class ProviderOnboarding with ChangeNotifier{
     notifyListeners();
   }
 
-  get viewPwdConfirm {
+   bool get viewPwdConfirm {
     return _viewPwdConfirm;
   }
   set viewPwdConfirm(bool viewPwdConfirm) {
@@ -42,7 +42,7 @@ class ProviderOnboarding with ChangeNotifier{
     notifyListeners();
   }
 
-  get viewKeyBoard {
+  bool get viewKeyBoard {
     return _viewKeyBoard;
   }
   set viewKeyBoard(bool viewKeyBoard) {
@@ -50,7 +50,7 @@ class ProviderOnboarding with ChangeNotifier{
     notifyListeners();
   }
 
-  get loadingBtn {
+  bool get loadingBtn {
     return _loadingBtn;
   }
   set loadingBtn(bool loadingBtn) {
@@ -58,7 +58,7 @@ class ProviderOnboarding with ChangeNotifier{
     notifyListeners();
   }
 
-  get acceptTerms {
+  bool get acceptTerms {
     return _acceptTerms;
   }
   set acceptTerms(bool acceptTerms) {
@@ -66,7 +66,7 @@ class ProviderOnboarding with ChangeNotifier{
     notifyListeners();
   }
 
-  get animWelcome {
+ bool get animWelcome {
     return _animWelcome;
   }
   set animWelcome(bool animWelcome) {
@@ -74,23 +74,23 @@ class ProviderOnboarding with ChangeNotifier{
     notifyListeners();
   }
 
-  get emailRecovery {
+    String? get emailRecovery {
     return _emailRecovery;
   }
-  set emailRecovery(String emailRecovery) {
+  set emailRecovery(String? emailRecovery) {
     this._emailRecovery = emailRecovery;
     notifyListeners();
   }
 
-  get imageUser {
+   File? get imageUser {
     return _imageUser;
   }
-  set imageUser(File imageUser) {
+  set imageUser(File? imageUser) {
     this._imageUser = imageUser;
     notifyListeners();
   }
 
-  get dataUserRegister {
+  DataRegisterUserVO get dataUserRegister {
     return _dataUserRegister;
   }
   set dataUserRegister(DataRegisterUserVO dataUserRegister) {
@@ -98,7 +98,7 @@ class ProviderOnboarding with ChangeNotifier{
     notifyListeners();
   }
 
-  get phoneVerify {
+  String get phoneVerify {
     return _phoneVerify;
   }
   set phoneVerify(String phoneVerify) {
@@ -106,7 +106,7 @@ class ProviderOnboarding with ChangeNotifier{
     notifyListeners();
   }
 
-  get nameUser {
+  String get nameUser {
     return _nameUser;
   }
   set nameUser(String nameUser) {

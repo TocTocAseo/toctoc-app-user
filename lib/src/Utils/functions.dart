@@ -1,7 +1,7 @@
 import 'package:another_flushbar/flushbar.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_page_transition/flutter_page_transition.dart';
 import 'package:flutter_styled_toast/flutter_styled_toast.dart';
+import 'package:page_transition/page_transition.dart';
 import 'package:toc_toc/src/UI/Bookings/Widgets/dialog_delete.dart';
 import 'package:toc_toc/src/UI/Bookings/booking_detail_area.dart';
 import 'package:toc_toc/src/UI/Bookings/booking_home.dart';
@@ -74,13 +74,13 @@ class Functions {
             LoadingAnimated()));
   }
 
-  Flushbar flush;
+  Flushbar? flush;
   FlushbarStatus flushStatus= FlushbarStatus.DISMISSED;
   FlushbarStatus openSnackBarInfo(BuildContext context, String message, Color color, String icon){
     flush = Flushbar(
       margin: EdgeInsets.only(left: 20, right: 20, bottom: 0),
       backgroundColor: color,
-      borderColor: CustomColors.transparent,
+      //borderColor: CustomColorsparent,
       borderWidth: 0.0,
       padding: EdgeInsets.only(left: 15, right: 15, top: 15, bottom: 15),
       onTap: (flush) => flush.dismiss(),
@@ -98,7 +98,7 @@ class Functions {
             fontFamily: Strings.font_book
         ),
       ),
-      borderRadius: 10,
+      borderRadius: BorderRadius.circular(10),
       dismissDirection: FlushbarDismissDirection.VERTICAL,
       barBlur: 1.0,
       boxShadows: [
@@ -112,7 +112,7 @@ class Functions {
       animationDuration: Duration(milliseconds: 700),
       forwardAnimationCurve: Curves.decelerate,
       reverseAnimationCurve: Curves.easeInOutCubic,
-    )..onStatusChanged = (FlushbarStatus status) {
+    );/*..onStatusChanged = (FlushbarStatus status) {
       switch (status) {
         case FlushbarStatus.SHOWING:
           {
@@ -138,6 +138,10 @@ class Functions {
     }
       ..show(context);
     return flushStatus;
+  }
+  
+  */
+
   }
 
   /*Toast message default*/
@@ -185,19 +189,19 @@ class Functions {
 
   /*View Tour*/
   openTour(BuildContext context) {
-    Navigator.of(context).pushReplacement(PageTransition(type: PageTransitionType.fadeIn,
+    Navigator.of(context).pushReplacement(PageTransition(type: PageTransitionType.fade,
         curve: Curves.decelerate, duration: Duration(milliseconds: 500), child: TourPage()));
   }
 
   /*View Select Access*/
   openSelectAccess(BuildContext context) {
-    Navigator.of(context).pushReplacement(PageTransition(type: PageTransitionType.fadeIn,
+    Navigator.of(context).pushReplacement(PageTransition(type: PageTransitionType.fade,
         curve: Curves.decelerate, duration: Duration(milliseconds: 500), child: SelectAccessPage()));
   }
 
   /*View Login*/
   openLogin(BuildContext context) {
-    Navigator.of(context).push(PageTransition(type: PageTransitionType.slideInLeft,
+    Navigator.of(context).push(PageTransition(type: PageTransitionType.leftToRight,
         curve: Curves.decelerate, duration: Duration(milliseconds: 500), child: LoginPage()));
   }
 
@@ -208,61 +212,61 @@ class Functions {
 
   /*View Recovery Pwd*/
   openRecoveryPwd(BuildContext context) {
-    Navigator.of(context).push(PageTransition(type: PageTransitionType.slideInLeft,
+    Navigator.of(context).push(PageTransition(type: PageTransitionType.leftToRight,
         curve: Curves.decelerate, duration: Duration(milliseconds: 500), child: RecoveryPasswordPage()));
   }
 
   /*View Verification Code Pwd*/
   openVerificationCodePwd(BuildContext context) {
-    Navigator.of(context).push(PageTransition(type: PageTransitionType.slideInLeft,
+    Navigator.of(context).push(PageTransition(type: PageTransitionType.leftToRight,
         curve: Curves.decelerate, duration: Duration(milliseconds: 500), child: CodeVerificationPwdPage()));
   }
 
   /*View Restore Pwd*/
   openRestorePwd(BuildContext context) {
-    Navigator.of(context).push(PageTransition(type: PageTransitionType.slideInLeft,
+    Navigator.of(context).push(PageTransition(type: PageTransitionType.leftToRight,
         curve: Curves.decelerate, duration: Duration(milliseconds: 500), child: RestorePasswordPage()));
   }
 
   /*View Register Name*/
   openRegisterName(BuildContext context) {
-    Navigator.of(context).push(PageTransition(type: PageTransitionType.slideInLeft,
+    Navigator.of(context).push(PageTransition(type: PageTransitionType.leftToRight,
         curve: Curves.decelerate, duration: Duration(milliseconds: 500), child: RegisterNamePage()));
   }
 
   /*View Register Email*/
   openRegisterEmail(BuildContext context) {
-    Navigator.of(context).push(PageTransition(type: PageTransitionType.slideInLeft,
+    Navigator.of(context).push(PageTransition(type: PageTransitionType.leftToRight,
         curve: Curves.decelerate, duration: Duration(milliseconds: 500), child: RegisterEmailPage()));
   }
 
   /*View Register Phone*/
   openRegisterPhone(BuildContext context) {
-    Navigator.of(context).push(PageTransition(type: PageTransitionType.slideInLeft,
+    Navigator.of(context).push(PageTransition(type: PageTransitionType.leftToRight,
         curve: Curves.decelerate, duration: Duration(milliseconds: 500), child: RegisterPhonePage()));
   }
 
   /*View Verification Code Phone*/
   openVerificationCodePhone(BuildContext context) {
-    Navigator.of(context).push(PageTransition(type: PageTransitionType.slideInLeft,
+    Navigator.of(context).push(PageTransition(type: PageTransitionType.leftToRight,
         curve: Curves.decelerate, duration: Duration(milliseconds: 500), child: RegisterVerificationCodePage()));
   }
 
   /*View Create Password User*/
   openCreatePasswordUser(BuildContext context) {
-    Navigator.of(context).push(PageTransition(type: PageTransitionType.slideInLeft,
+    Navigator.of(context).push(PageTransition(type: PageTransitionType.leftToRight,
         curve: Curves.decelerate, duration: Duration(milliseconds: 500), child: RegisterCreatePasswordPage()));
   }
 
   /*View Welcome User*/
   openWelcomeUser(BuildContext context) {
-    Navigator.of(context).push(PageTransition(type: PageTransitionType.fadeIn,
+    Navigator.of(context).push(PageTransition(type: PageTransitionType.fade,
         curve: Curves.decelerate, duration: Duration(milliseconds: 500), child: WelcomePage()));
   }
 
   /*View Welcome Home*/
   openWelcomeHome(BuildContext context) {
-    Navigator.of(context).push(PageTransition(type: PageTransitionType.slideInLeft,
+    Navigator.of(context).push(PageTransition(type: PageTransitionType.leftToRight,
         curve: Curves.decelerate, duration: Duration(milliseconds: 500), child: WelcomeHomePage()));
   }
 
@@ -273,49 +277,49 @@ class Functions {
 
   /*View Home*/
   openHome(BuildContext context) {
-    Navigator.of(context).pushReplacement(PageTransition(type: PageTransitionType.slideInUp,
+    Navigator.of(context).pushReplacement(PageTransition(type: PageTransitionType.bottomToTop,
         curve: Curves.decelerate, duration: Duration(milliseconds: 500), child: HomePage()));
   }
 
   /*View Booking Home*/
   openBookingHome(BuildContext context) {
-    Navigator.of(context).push(PageTransition(type: PageTransitionType.slideInUp,
+    Navigator.of(context).push(PageTransition(type: PageTransitionType.bottomToTop,
         curve: Curves.decelerate, duration: Duration(milliseconds: 500), child: BookingHomePage()));
   }
 
   /*View Booking Home Same Hour*/
   openBookingHomeSameHour(BuildContext context) {
-    Navigator.of(context).push(PageTransition(type: PageTransitionType.slideInUp,
+    Navigator.of(context).push(PageTransition(type: PageTransitionType.bottomToTop,
         curve: Curves.decelerate, duration: Duration(milliseconds: 500), child: BookingHomeSameHourPage()));
   }
 
   /*View Booking Home Different Hour*/
   openBookingHomeDifferentHour(BuildContext context) {
-    Navigator.of(context).push(PageTransition(type: PageTransitionType.slideInUp,
+    Navigator.of(context).push(PageTransition(type: PageTransitionType.bottomToTop,
         curve: Curves.decelerate, duration: Duration(milliseconds: 500), child: BookingHomeDifferentHourPage()));
   }
 
   /*View Booking Home Select Hour of Service Day*/
   openBookingHomeSelectHourServiceDay(BuildContext context) {
-    Navigator.of(context).push(PageTransition(type: PageTransitionType.slideInUp,
+    Navigator.of(context).push(PageTransition(type: PageTransitionType.bottomToTop,
         curve: Curves.decelerate, duration: Duration(milliseconds: 500), child: BookingHomeSelectHourDayPage()));
   }
 
   /*View Booking Home Summary*/
   openBookingHomeSummary(BuildContext context) {
-    Navigator.of(context).pushReplacement(PageTransition(type: PageTransitionType.slideInUp,
+    Navigator.of(context).pushReplacement(PageTransition(type: PageTransitionType.bottomToTop,
         curve: Curves.decelerate, duration: Duration(milliseconds: 500), child: BookingHomeSummaryPage()));
   }
 
   /*View Booking Home Custom Service*/
   openBookingHomeCustomService(BuildContext context) {
-    Navigator.of(context).pushReplacement(PageTransition(type: PageTransitionType.slideInUp,
+    Navigator.of(context).pushReplacement(PageTransition(type: PageTransitionType.bottomToTop,
         curve: Curves.decelerate, duration: Duration(milliseconds: 500), child: BookingHomeCustomServicePage()));
   }
 
   /*View Booking Home Custom Service Detail*/
   openBookingHomeCustomServiceDetail(BuildContext context, Function function) {
-    Navigator.of(context).push(PageTransition(type: PageTransitionType.fadeIn,
+    Navigator.of(context).push(PageTransition(type: PageTransitionType.fade,
         curve: Curves.decelerate, duration: Duration(milliseconds: 500), child: BookingHomeCustomServiceDetailPage())).then((value){
       if (value != null && value.containsKey('update')) {
         if (value['update']) {
@@ -327,19 +331,19 @@ class Functions {
 
   /*View Booking Detail Area*/
   openBookingDetailArea(BuildContext context) {
-    Navigator.of(context).push(PageTransition(type: PageTransitionType.slideInUp,
+    Navigator.of(context).push(PageTransition(type: PageTransitionType.bottomToTop,
         curve: Curves.decelerate, duration: Duration(milliseconds: 500), child: BookingDetailAreaPage()));
   }
 
   /*View professionals*/
   openProfessionals(BuildContext context) {
-    Navigator.of(context).push(PageTransition(type: PageTransitionType.slideInUp,
+    Navigator.of(context).push(PageTransition(type: PageTransitionType.bottomToTop,
         curve: Curves.decelerate, duration: Duration(milliseconds: 500), child: ProfessionalsPage()));
   }
 
   /*View professional selected*/
   openProfessionalSelected(BuildContext context, Function function) {
-    Navigator.of(context).push(PageTransition(type: PageTransitionType.slideInUp,
+    Navigator.of(context).push(PageTransition(type: PageTransitionType.bottomToTop,
         curve: Curves.decelerate, duration: Duration(milliseconds: 500), child: ProfessionalSelectedPage())).then((value){
       if (value != null && value.containsKey('update')) {
         if (value['update']) {
@@ -351,7 +355,7 @@ class Functions {
 
   /*View detail professional*/
   openDetailProfessional(BuildContext context) {
-    Navigator.of(context).push(PageTransition(type: PageTransitionType.slideInUp,
+    Navigator.of(context).push(PageTransition(type: PageTransitionType.bottomToTop,
         curve: Curves.decelerate, duration: Duration(milliseconds: 500), child: ProfessionalDetailPage()));
   }
 
@@ -362,7 +366,7 @@ class Functions {
 
   /*View Profile*/
   openProfile(BuildContext context) {
-    Navigator.of(context).pushReplacement(PageTransition(type: PageTransitionType.slideInUp,
+    Navigator.of(context).pushReplacement(PageTransition(type: PageTransitionType.bottomToTop,
         curve: Curves.decelerate, duration: Duration(milliseconds: 500), child: ProfilePage()));
   }
 
@@ -373,25 +377,25 @@ class Functions {
 
   /*View Notifications*/
   openNotifications(BuildContext context) {
-    Navigator.of(context).pushReplacement(PageTransition(type: PageTransitionType.slideInUp,
+    Navigator.of(context).pushReplacement(PageTransition(type: PageTransitionType.bottomToTop,
         curve: Curves.decelerate, duration: Duration(milliseconds: 500), child: NotificationsPage()));
   }
 
   /*View My Address*/
   openMyAddress(BuildContext context) {
-    Navigator.of(context).pushReplacement(PageTransition(type: PageTransitionType.slideInUp,
+    Navigator.of(context).pushReplacement(PageTransition(type: PageTransitionType.bottomToTop,
         curve: Curves.decelerate, duration: Duration(milliseconds: 500), child: MyAddressPage()));
   }
 
   /*View Add Address*/
   openAddAddress(BuildContext context) {
-    Navigator.of(context).push(PageTransition(type: PageTransitionType.slideInUp,
+    Navigator.of(context).push(PageTransition(type: PageTransitionType.bottomToTop,
         curve: Curves.decelerate, duration: Duration(milliseconds: 500), child: AddAddressPage()));
   }
 
   /*View Set Address*/
   openSetAddress(BuildContext context) {
-    Navigator.of(context).push(PageTransition(type: PageTransitionType.slideInUp,
+    Navigator.of(context).push(PageTransition(type: PageTransitionType.bottomToTop,
         curve: Curves.decelerate, duration: Duration(milliseconds: 500), child: SetAddressPage()));
   }
 
@@ -402,19 +406,19 @@ class Functions {
 
   /*View Help Center*/
   openHelpCenter(BuildContext context) {
-    Navigator.of(context).pushReplacement(PageTransition(type: PageTransitionType.slideInUp,
+    Navigator.of(context).pushReplacement(PageTransition(type: PageTransitionType.bottomToTop,
         curve: Curves.decelerate, duration: Duration(milliseconds: 500), child: HelpCenterPage()));
   }
 
   /*View Help Center Detail*/
   openHelpCenterDetail(BuildContext context) {
-    Navigator.of(context).push(PageTransition(type: PageTransitionType.fadeIn,
+    Navigator.of(context).push(PageTransition(type: PageTransitionType.fade,
         curve: Curves.decelerate, duration: Duration(milliseconds: 500), child: HelpCenterDetailPage()));
   }
 
   /*View Know Want*/
   openKnowWant(BuildContext context) {
-    Navigator.of(context).pushReplacement(PageTransition(type: PageTransitionType.slideInUp,
+    Navigator.of(context).pushReplacement(PageTransition(type: PageTransitionType.bottomToTop,
         curve: Curves.decelerate, duration: Duration(milliseconds: 500), child: KnowWantPage()));
   }
 
@@ -428,18 +432,24 @@ class Functions {
     dialogLogOut(context);
   }
 
+    /*Event for close menu*/
+    _closeMenu(BuildContext context) async{
+      Navigator.pop(context);
+      Future.delayed(Duration(milliseconds: 2500));
+    }
+
   /*View item menu*/
-  openItemMenu(BuildContext context, int idItem) {
+  openItemMenu(BuildContext context, int? idItem) {
     if(idItem!=singleton.idItemMenu) {
       switch(idItem) {
         case 1:
           Navigator.pop(context);
-          Future.delayed(const Duration(milliseconds: 500),(){openHome(singleton.contextGlobal);});
+          Future.delayed(const Duration(milliseconds: 500),(){openHome(singleton.contextGlobal!);});
           singleton.idItemMenu=1;
           break;
         case 2:
           Navigator.pop(context);
-          Future.delayed(const Duration(milliseconds: 500),(){openNotifications(singleton.contextGlobal);});
+          Future.delayed(const Duration(milliseconds: 500),(){openNotifications(singleton.contextGlobal!);});
           singleton.idItemMenu=2;
           break;
         case 3:
@@ -456,17 +466,17 @@ class Functions {
           break;
         case 5:
           Navigator.pop(context);
-          Future.delayed(const Duration(milliseconds: 500),(){openMyAddress(singleton.contextGlobal);});
+          Future.delayed(const Duration(milliseconds: 500),(){openMyAddress(singleton.contextGlobal!);});
           singleton.idItemMenu=5;
           break;
         case 6:
           Navigator.pop(context);
-          Future.delayed(const Duration(milliseconds: 500),(){openHelpCenter(singleton.contextGlobal);});
+          Future.delayed(const Duration(milliseconds: 500),(){openHelpCenter(singleton.contextGlobal!);});
           singleton.idItemMenu=6;
           break;
         case 7:
           Navigator.pop(context);
-          Future.delayed(const Duration(milliseconds: 500),(){openKnowWant(singleton.contextGlobal);});
+          Future.delayed(const Duration(milliseconds: 500),(){openKnowWant(singleton.contextGlobal!);});
           singleton.idItemMenu=7;
           break;
       }
@@ -475,12 +485,9 @@ class Functions {
     }
   }
 
-  /*Event for close menu*/
-  _closeMenu(BuildContext context) async{
-    Navigator.pop(context);
-    Future.delayed(Duration(milliseconds: 2500));
-  }
+
 
 }
+
 
 final functions = Functions();

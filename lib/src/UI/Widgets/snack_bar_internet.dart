@@ -13,9 +13,9 @@ class SnackBarInternet extends StatefulWidget{
 }
 
 class SnackBarInternetState extends State<SnackBarInternet> with SingleTickerProviderStateMixin{
-  AnimationController controller;
-  Animation<Offset> offset;
-  ProviderGlobal providerGlobal;
+  late AnimationController controller;
+  late Animation<Offset> offset;
+  late ProviderGlobal providerGlobal;
   ConnectionAdmin connectionStatus = ConnectionAdmin.getInstance();
 
   @override

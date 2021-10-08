@@ -5,9 +5,9 @@ class ProviderKnow with ChangeNotifier{
 
   bool _loadingView = true;
   bool _loadingDetailView = true;
-  List<DataPetsVO> _pets = List<DataPetsVO>();
+  List<DataPetsVO> _pets = [];
 
-  get loadingView {
+  bool get loadingView {
     return _loadingView;
   }
   set loadingView(bool loadingView) {
@@ -15,7 +15,7 @@ class ProviderKnow with ChangeNotifier{
     notifyListeners();
   }
 
-  get loadingDetailView {
+  bool get loadingDetailView {
     return _loadingDetailView;
   }
   set loadingDetailView(bool loadingDetailView) {

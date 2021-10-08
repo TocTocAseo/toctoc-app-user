@@ -19,15 +19,15 @@ class WelcomePage extends StatefulWidget {
 class Welcome extends State<WelcomePage> with SingleTickerProviderStateMixin{
   final prefs = PreferencesUser();
   final GlobalKey<ScaffoldState> _scaffoldKey = new GlobalKey<ScaffoldState>();
-  ProviderOnboarding provider;
-  AnimationController _controllerAnimation;
+  late ProviderOnboarding provider;
+  AnimationController? _controllerAnimation;
 
   @override
   void initState() {
     _controllerAnimation = AnimationController(vsync: this,duration: Duration(milliseconds: 4000));
-    _controllerAnimation.value=0;
+    _controllerAnimation!.value=0;
     provider = Provider.of<ProviderOnboarding>(this.context,listen: false);
-    WidgetsBinding.instance.addPostFrameCallback((_) {
+    WidgetsBinding.instance!.addPostFrameCallback((_) {
       provider.loadingBtn = false;
       provider.animWelcome = true;
     });
@@ -44,7 +44,7 @@ class Welcome extends State<WelcomePage> with SingleTickerProviderStateMixin{
   Widget build(BuildContext context) {
     provider = Provider.of<ProviderOnboarding>(this.context);
     return WillPopScope(
-      onWillPop: (){return;},
+      onWillPop: (){return;} as Future<bool> Function()?,
       child: Scaffold(
         key: _scaffoldKey,
         body: Builder(
@@ -128,7 +128,7 @@ class Welcome extends State<WelcomePage> with SingleTickerProviderStateMixin{
                       fit: BoxFit.contain,
                       repeat: true,
                       onLoaded: (composition) {
-                        _controllerAnimation
+                        _controllerAnimation!
                           ..duration = composition.duration;
                       },
                     ),
@@ -156,8 +156,8 @@ class Welcome extends State<WelcomePage> with SingleTickerProviderStateMixin{
   /*Init Animation*/
   _initAnimation() async{
     await Future.delayed(Duration(milliseconds: 800));
-    _controllerAnimation.duration = Duration(milliseconds: 2500);
-    _controllerAnimation.forward();
+    _controllerAnimation!.duration = Duration(milliseconds: 2500);
+    _controllerAnimation!.forward();
     await Future.delayed(Duration(milliseconds: 2900));
     provider.animWelcome = false;
   }
