@@ -17,15 +17,15 @@ class ImagePickerHandler {
   /*Event for open camera*/
   openCamera() async {
     imagePicker.dismissDialog();
-    var image = await (ImagePicker().pickImage(source: ImageSource.camera) as FutureOr<XFile>);
-    cropImage(image);
+    var image = await (ImagePicker().pickImage(source: ImageSource.camera) );
+    cropImage(image!);
   }
 
   /*Event for open gallery*/
   openGallery() async {
     imagePicker.dismissDialog();
-    var image = await (ImagePicker().pickImage(source: ImageSource.gallery) as FutureOr<XFile>);
-    cropImage(image);
+    var image = await (ImagePicker().pickImage(source: ImageSource.gallery) );
+    cropImage(image!);
   }
 
   /*Initialize image picker*/

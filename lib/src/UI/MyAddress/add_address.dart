@@ -766,7 +766,7 @@ class AddAddress extends State<AddAddressPage>{
     var request = await (servicesAddress.district(this.context, provider.citySelect==null?'0':provider.citySelect!.id.toString(), _eventTimeOut));
     if(request!.items![0]!=null){
       await Future.delayed(Duration(milliseconds: 500));
-      for(var item in request!.items!){provider.addDistrict = item;}
+      for(var item in request.items!){provider.addDistrict = item;}
     }else{
       provider.district = [];
     }

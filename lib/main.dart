@@ -1,4 +1,5 @@
 import 'package:feature_discovery/feature_discovery.dart';
+import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -53,50 +54,63 @@ class StateMyApp extends State<MyApp>{
     SystemChrome.setPreferredOrientations(
         [DeviceOrientation.portraitUp, DeviceOrientation.portraitDown]
     );
-    return MultiProvider(
-      providers: [
-        ChangeNotifierProvider(create: (_) => ProviderGlobal(),),
-        ChangeNotifierProvider(create: (_) => ProviderOnboarding(),),
-        ChangeNotifierProvider(create: (_) => ProviderHome(),),
-        ChangeNotifierProvider(create: (_) => ProviderHelpCenter(),),
-        ChangeNotifierProvider(create: (_) => ProviderNotifications(),),
-        ChangeNotifierProvider(create: (_) => ProviderMyAddress(),),
-        ChangeNotifierProvider(create: (_) => ProviderKnow(),),
-        ChangeNotifierProvider(create: (_) => ProviderBookings(),),
-        ChangeNotifierProvider(create: (_) => ProviderProfessionals(),),
-      ],
-      child: MaterialApp(
-        builder: (BuildContext context, Widget? child) {
-          final MediaQueryData data = MediaQuery.of(context);
-          return FeatureDiscovery(
-            recordStepsInSharedPreferences: false,
-            child: MediaQuery(
-              data: data.copyWith(textScaleFactor: 1.0),
-              child: child!,
+    return FutureBuilder<FirebaseApp>(
+      future: Firebase.initializeApp(),
+      builder: (context, snapshot) {
+        if(snapshot.connectionState == ConnectionState.done){
+          return MultiProvider(
+            providers: [
+              ChangeNotifierProvider(create: (_) => ProviderGlobal(),),
+              ChangeNotifierProvider(create: (_) => ProviderOnboarding(),),
+              ChangeNotifierProvider(create: (_) => ProviderHome(),),
+              ChangeNotifierProvider(create: (_) => ProviderHelpCenter(),),
+              ChangeNotifierProvider(create: (_) => ProviderNotifications(),),
+              ChangeNotifierProvider(create: (_) => ProviderMyAddress(),),
+              ChangeNotifierProvider(create: (_) => ProviderKnow(),),
+              ChangeNotifierProvider(create: (_) => ProviderBookings(),),
+              ChangeNotifierProvider(create: (_) => ProviderProfessionals(),),
+            ],
+            child: MaterialApp(
+              builder: (BuildContext context, Widget? child) {
+                final MediaQueryData data = MediaQuery.of(context);
+                return FeatureDiscovery(
+                  recordStepsInSharedPreferences: false,
+                  child: MediaQuery(
+                    data: data.copyWith(textScaleFactor: 1.0),
+                    child: child!,
+                  ),
+                );
+              },
+              debugShowCheckedModeBanner: false,
+              localizationsDelegates: [
+                // this line is important
+                //RefreshLocalizations.delegate,
+                DefaultCupertinoLocalizations.delegate,
+                GlobalWidgetsLocalizations.delegate,
+                GlobalMaterialLocalizations.delegate,
+                GlobalCupertinoLocalizations.delegate,
+              ],
+              locale: Locale('es', 'ES'),
+              supportedLocales: [
+                const Locale('en', 'US'),
+                const Locale('es', 'ES'),
+              ],
+              localeResolutionCallback:
+                  (Locale? locale, Iterable<Locale> supportedLocales) {
+                return locale;
+              },
+              //theme: ThemeData(primarySwatch: Colors.white),
+              home: SplashPage(),
             ),
           );
-        },
-        debugShowCheckedModeBanner: false,
-        localizationsDelegates: [
-          // this line is important
-          //RefreshLocalizations.delegate,
-          DefaultCupertinoLocalizations.delegate,
-          GlobalWidgetsLocalizations.delegate,
-          GlobalMaterialLocalizations.delegate,
-          GlobalCupertinoLocalizations.delegate,
-        ],
-        locale: Locale('es', 'ES'),
-        supportedLocales: [
-          const Locale('en', 'US'),
-          const Locale('es', 'ES'),
-        ],
-        localeResolutionCallback:
-            (Locale? locale, Iterable<Locale> supportedLocales) {
-          return locale;
-        },
-        //theme: ThemeData(primarySwatch: Colors.white),
-        home: SplashPage(),
-      ),
+        }
+        else if(snapshot.hasError){
+          return Center(child:Text("ERROR"));
+        }
+        else{
+          return Center(child: CircularProgressIndicator(color:CustomColors.blue),);
+        }
+      }
     );
   }
 

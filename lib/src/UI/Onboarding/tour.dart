@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:smooth_page_indicator/smooth_page_indicator.dart';
+import 'package:flutter_swiper_null_safety/flutter_swiper_null_safety.dart';
+
 import 'package:toc_toc/src/UI/Onboarding/Widgets/widgets_onboarding.dart';
 import 'package:toc_toc/src/Utils/colors.dart';
 import 'package:toc_toc/src/Utils/functions.dart';
@@ -55,12 +57,12 @@ class Tour extends State<TourPage> {
         children: [
 
           /*Item tour*/
-          /*Align(
+          Align(
             alignment: Alignment.topCenter,
             child: Container(
               width: MediaQuery.of(context).size.width,
               height: MediaQuery.of(context).size.height,
-              child: Swiper(
+              child: new Swiper(
                 fade: 0.8,
                 scale: 1,
                 itemBuilder: (BuildContext context, int index){
@@ -71,14 +73,23 @@ class Tour extends State<TourPage> {
                     position = index;
                   });
                 },
-                physics: BouncingScrollPhysics(),
-                controller: controllerSlider,
                 itemCount: 3,
+                physics: BouncingScrollPhysics(),
+                control: new SwiperControl(),
+
+              )
+              /*child: Swiper(
+
                 duration: 500,
                 loop: false,
-              ),
+                autoplay: true,
+
+                scrollDirection: Axis.vertical,
+                pagination: new SwiperPagination(alignment: Alignment.centerRight),
+
+              ),*/
             ),
-          ),*/
+          ),
           Align(
             alignment: Alignment.bottomCenter,
             child: Container(

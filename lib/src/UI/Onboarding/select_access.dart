@@ -1,3 +1,5 @@
+import 'dart:ui';
+
 import 'package:animate_do/animate_do.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
@@ -100,7 +102,10 @@ class SelectAccess extends State<SelectAccessPage> {
                     decoration: BoxDecoration(
                         borderRadius: BorderRadius.only(topLeft: Radius.circular(15), topRight: Radius.circular(15))
                     ),
-                    //child: BlurryContainer(blur: 5,bgColor: CustomColors.white.withOpacity(.5),borderRadius: BorderRadius.only(topLeft: Radius.circular(15), topRight: Radius.circular(15)),child: SingleChildScrollView(physics:BouncingScrollPhysics(),child: _items())),
+                    child: Container(decoration: BoxDecoration(
+                      color: CustomColors.white.withOpacity(.4),borderRadius: BorderRadius.only(topLeft: Radius.circular(15), topRight: Radius.circular(15)),
+                    ),child: BackdropFilter(filter: ImageFilter.blur(sigmaX:1, sigmaY: 1),
+                    child: SingleChildScrollView(physics:BouncingScrollPhysics(),child: _items()))),
                   ),
                 ),
               ),
@@ -182,7 +187,7 @@ class SelectAccess extends State<SelectAccessPage> {
   _openLoginGoogle() async{
     _googleSignIn.signOut();
     final GoogleSignInAccount? googleUser = await (_googleSignIn.signIn());
-    final GoogleSignInAuthentication googleAuth =await googleUser!.authentication!;
+    final GoogleSignInAuthentication googleAuth =await googleUser!.authentication;
     final AuthCredential credential = GoogleAuthProvider.credential(
       accessToken: googleAuth.accessToken,
       idToken: googleAuth.idToken,
@@ -191,7 +196,9 @@ class SelectAccess extends State<SelectAccessPage> {
     final user = (await _firebaseAuth.signInWithCredential(credential)).user;
     _validateEmail();
     return user;
+
   }
+
 
   /*View login apple*/
   _openLoginApple() {

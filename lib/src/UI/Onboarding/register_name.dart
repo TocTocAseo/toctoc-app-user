@@ -129,25 +129,25 @@ class RegisterName extends State<RegisterNamePage> with TickerProviderStateMixin
             delay: Duration(milliseconds: 350),
             child: InkWell(
               onTap: (){_takePhoto();},
-              child: ClipRRect(
-                borderRadius: BorderRadius.all(Radius.circular(50)),
-                child: Stack(
-                  children: [
-                    Image(
-                      height: 100,
-                      width: 100,
-                      fit: BoxFit.cover,
-                      image: AssetImage('assets/images/ic_photo_user.png'),
-                    ),
-                    FadeInImage(
-                        height: 100,
-                        width: 100,
-                        fit: BoxFit.cover,
-                        placeholder: AssetImage(''),
-                        image: (provider.imageUser!=null?
-                        FileImage(provider.imageUser!):AssetImage('')) as ImageProvider<Object>
-                    )
-                  ],
+              child: Container(
+                height: 100, width: 100,
+                child: ClipRRect(
+                  borderRadius: BorderRadius.all(Radius.circular(50)),
+                  child: Stack(
+                    children: [
+                      ClipRRect(
+                        borderRadius: BorderRadius.all(Radius.circular(100)),
+                        child: FadeInImage(
+                            height: 100,
+                            width: 100,
+                            fit: BoxFit.cover,
+                            placeholder: AssetImage('assets/images/ic_photo_user.png'),
+                            image: (provider.imageUser!=null?
+                            FileImage(provider.imageUser!):AssetImage('assets/images/ic_photo_user.png')) as ImageProvider<Object>
+                        ),
+                      )
+                    ],
+                  ),
                 ),
               ),
             ),

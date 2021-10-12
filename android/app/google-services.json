@@ -14,11 +14,11 @@
       },
       "oauth_client": [
         {
-          "client_id": "864672404652-msf6i6g5nch126nd4asrnb93uet035k8.apps.googleusercontent.com",
+          "client_id": "864672404652-6j71e2j4sk1n56ekn36pb2toe18d518m.apps.googleusercontent.com",
           "client_type": 1,
           "android_info": {
             "package_name": "com.kubo.toctoc",
-            "certificate_hash": "52e10f2a90b68191a19b94a244bc276de39c3435"
+            "certificate_hash": "d6356e9d2dbe8015cab7b762af2e77878d8384bc"
           }
         },
         {

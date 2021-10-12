@@ -41,6 +41,7 @@ import 'package:toc_toc/src/UI/Widgets/dialog_logout.dart';
 import 'package:toc_toc/src/UI/Widgets/dialog_time_out.dart';
 import 'package:toc_toc/src/UI/Widgets/loading.dart';
 import 'package:toc_toc/src/UI/Widgets/loading_animated.dart';
+import 'package:toc_toc/src/UI/Widgets/widgets_custom.dart';
 import 'package:toc_toc/src/Utils/colors.dart';
 import 'package:toc_toc/src/Utils/dimens.dart';
 import 'package:toc_toc/src/Utils/singleton.dart';
@@ -76,7 +77,7 @@ class Functions {
 
   Flushbar? flush;
   FlushbarStatus flushStatus= FlushbarStatus.DISMISSED;
-  FlushbarStatus? openSnackBarInfo(BuildContext context, String message, Color color, String icon){
+  FlushbarStatus? openSnackBarInfo(BuildContext context, String message, Color color, String icon) {
     flush = Flushbar(
       margin: EdgeInsets.only(left: 20, right: 20, bottom: 0),
       backgroundColor: color,
@@ -86,7 +87,7 @@ class Functions {
       onTap: (flush) => flush.dismiss(),
       icon: Image(
         height: 35, width: 35,
-        image: AssetImage('assets/images/'+icon),
+        image: AssetImage('assets/images/' + icon),
         fit: BoxFit.cover,
       ),
       messageText: Text(
@@ -112,37 +113,37 @@ class Functions {
       animationDuration: Duration(milliseconds: 700),
       forwardAnimationCurve: Curves.decelerate,
       reverseAnimationCurve: Curves.easeInOutCubic,
-    );/*..onStatusChanged = (FlushbarStatus status) {
-      switch (status) {
-        case FlushbarStatus.SHOWING:
-          {
-            flushStatus = status;
-            break;
-          }
-        case FlushbarStatus.IS_APPEARING:
-          {
-            flushStatus = status;
-            break;
-          }
-        case FlushbarStatus.IS_HIDING:
-          {
-            flushStatus = status;
-            break;
-          }
-        case FlushbarStatus.DISMISSED:
-          {
-            flushStatus = status;
-            break;
-          }
-      }
-    }
+    )
+      /*..onStatusChanged = (FlushbarStatus status) {
+        switch (status) {
+          case FlushbarStatus.SHOWING:
+            {
+              flushStatus = status;
+              break;
+            }
+          case FlushbarStatus.IS_APPEARING:
+            {
+              flushStatus = status;
+              break;
+            }
+          case FlushbarStatus.IS_HIDING:
+            {
+              flushStatus = status;
+              break;
+            }
+          case FlushbarStatus.DISMISSED:
+            {
+              flushStatus = status;
+              break;
+            }
+        }
+      }*/
       ..show(context);
     return flushStatus;
   }
-  
-  */
 
-  }
+
+
 
   /*Toast message default*/
   openToast(String message) {
