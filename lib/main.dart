@@ -4,6 +4,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:google_sign_in/google_sign_in.dart';
 import 'package:provider/provider.dart';
 import 'package:toc_toc/src/Providers/provider_bookings.dart';
 import 'package:toc_toc/src/Providers/provider_global.dart';
@@ -30,13 +31,13 @@ void main() async {
   runApp(MyApp());
 }
 
-class MyApp extends StatefulWidget{
+class MyApp extends StatefulWidget {
   StateMyApp createState() => StateMyApp();
 }
 
-class StateMyApp extends State<MyApp>{
+class StateMyApp extends State<MyApp> {
   final singleton = Singleton();
-  final prefs     = PreferencesUser();
+  final prefs = PreferencesUser();
 
   @override
   void initState() {
@@ -49,69 +50,83 @@ class StateMyApp extends State<MyApp>{
     singleton.contextGlobal = context;
     SystemChrome.setSystemUIOverlayStyle(SystemUiOverlayStyle(
         statusBarColor: CustomColors.transparent,
-        statusBarIconBrightness: Brightness.light
-    ));
+        statusBarIconBrightness: Brightness.light));
     SystemChrome.setPreferredOrientations(
-        [DeviceOrientation.portraitUp, DeviceOrientation.portraitDown]
-    );
+        [DeviceOrientation.portraitUp, DeviceOrientation.portraitDown]);
     return FutureBuilder<FirebaseApp>(
-      future: Firebase.initializeApp(),
-      builder: (context, snapshot) {
-        if(snapshot.connectionState == ConnectionState.done){
-          return MultiProvider(
-            providers: [
-              ChangeNotifierProvider(create: (_) => ProviderGlobal(),),
-              ChangeNotifierProvider(create: (_) => ProviderOnboarding(),),
-              ChangeNotifierProvider(create: (_) => ProviderHome(),),
-              ChangeNotifierProvider(create: (_) => ProviderHelpCenter(),),
-              ChangeNotifierProvider(create: (_) => ProviderNotifications(),),
-              ChangeNotifierProvider(create: (_) => ProviderMyAddress(),),
-              ChangeNotifierProvider(create: (_) => ProviderKnow(),),
-              ChangeNotifierProvider(create: (_) => ProviderBookings(),),
-              ChangeNotifierProvider(create: (_) => ProviderProfessionals(),),
-            ],
-            child: MaterialApp(
-              builder: (BuildContext context, Widget? child) {
-                final MediaQueryData data = MediaQuery.of(context);
-                return FeatureDiscovery(
-                  recordStepsInSharedPreferences: false,
-                  child: MediaQuery(
-                    data: data.copyWith(textScaleFactor: 1.0),
-                    child: child!,
-                  ),
-                );
-              },
-              debugShowCheckedModeBanner: false,
-              localizationsDelegates: [
-                // this line is important
-                //RefreshLocalizations.delegate,
-                DefaultCupertinoLocalizations.delegate,
-                GlobalWidgetsLocalizations.delegate,
-                GlobalMaterialLocalizations.delegate,
-                GlobalCupertinoLocalizations.delegate,
+        future: Firebase.initializeApp(),
+        builder: (context, snapshot) {
+          if (snapshot.connectionState == ConnectionState.done) {
+            return MultiProvider(
+              providers: [
+                ChangeNotifierProvider(
+                  create: (_) => ProviderGlobal(),
+                ),
+                ChangeNotifierProvider(
+                  create: (_) => ProviderOnboarding(),
+                ),
+                ChangeNotifierProvider(
+                  create: (_) => ProviderHome(),
+                ),
+                ChangeNotifierProvider(
+                  create: (_) => ProviderHelpCenter(),
+                ),
+                ChangeNotifierProvider(
+                  create: (_) => ProviderNotifications(),
+                ),
+                ChangeNotifierProvider(
+                  create: (_) => ProviderMyAddress(),
+                ),
+                ChangeNotifierProvider(
+                  create: (_) => ProviderKnow(),
+                ),
+                ChangeNotifierProvider(
+                  create: (_) => ProviderBookings(),
+                ),
+                ChangeNotifierProvider(
+                  create: (_) => ProviderProfessionals(),
+                )
               ],
-              locale: Locale('es', 'ES'),
-              supportedLocales: [
-                const Locale('en', 'US'),
-                const Locale('es', 'ES'),
-              ],
-              localeResolutionCallback:
-                  (Locale? locale, Iterable<Locale> supportedLocales) {
-                return locale;
-              },
-              //theme: ThemeData(primarySwatch: Colors.white),
-              home: SplashPage(),
-            ),
-          );
-        }
-        else if(snapshot.hasError){
-          return Center(child:Text("ERROR"));
-        }
-        else{
-          return Center(child: CircularProgressIndicator(color:CustomColors.blue),);
-        }
-      }
-    );
+              child: MaterialApp(
+                builder: (BuildContext context, Widget? child) {
+                  final MediaQueryData data = MediaQuery.of(context);
+                  return FeatureDiscovery(
+                    recordStepsInSharedPreferences: false,
+                    child: MediaQuery(
+                      data: data.copyWith(textScaleFactor: 1.0),
+                      child: child!,
+                    ),
+                  );
+                },
+                debugShowCheckedModeBanner: false,
+                localizationsDelegates: [
+                  // this line is important
+                  //RefreshLocalizations.delegate,
+                  DefaultCupertinoLocalizations.delegate,
+                  GlobalWidgetsLocalizations.delegate,
+                  GlobalMaterialLocalizations.delegate,
+                  GlobalCupertinoLocalizations.delegate,
+                ],
+                locale: Locale('es', 'ES'),
+                supportedLocales: [
+                  const Locale('en', 'US'),
+                  const Locale('es', 'ES'),
+                ],
+                localeResolutionCallback:
+                    (Locale? locale, Iterable<Locale> supportedLocales) {
+                  return locale;
+                },
+                //theme: ThemeData(primarySwatch: Colors.white),
+                home: SplashPage(),
+              ),
+            );
+          } else if (snapshot.hasError) {
+            return Center(child: Text("ERROR"));
+          } else {
+            return Center(
+              child: CircularProgressIndicator(color: CustomColors.blue),
+            );
+          }
+        });
   }
-
 }

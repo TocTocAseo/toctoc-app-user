@@ -28,7 +28,6 @@ class SelectAccess extends State<SelectAccessPage> {
   ProviderOnboarding? provider;
   final servicesOnboarding = new ServicesOnboarding();
   final FirebaseAuth _firebaseAuth = FirebaseAuth.instance;
-  final GoogleSignIn _googleSignIn = new GoogleSignIn();
   late DataAuthGoogleVO dataAuthGoogle;
 
   @override
@@ -162,7 +161,9 @@ class SelectAccess extends State<SelectAccessPage> {
                 children: [
                   btnCustomCircular(context, 'assets/images/ic_facebook.png', CustomColors.white, 45, _openLoginFacebook),
                   SizedBox(width:30),
-                  Visibility(visible:utils.platformDevice(context)==Strings.platform_android?true:false,child: btnCustomCircular(context, 'assets/images/ic_google.png', CustomColors.white, 45, _openLoginGoogle)),
+                  Visibility(visible:utils.platformDevice(context)==Strings.platform_android?true:false,child: btnCustomCircular(context, 'assets/images/ic_google.png', CustomColors.white, 45, (){
+                    _openLoginGoogle();
+                  })),
                   Visibility(visible:utils.platformDevice(context)==Strings.platform_android?false:true,child: btnCustomCircular(context, 'assets/images/ic_apple.png', CustomColors.white, 45, _openLoginApple)),
                 ],
               ),
@@ -183,11 +184,18 @@ class SelectAccess extends State<SelectAccessPage> {
   _openLoginFacebook() {
   }
 
+
+  static GoogleSignIn _googleSignIn = GoogleSignIn (
+  scopes: [
+  'email',
+  ],
+  );
   /*View login google*/
-  _openLoginGoogle() async{
-    _googleSignIn.signOut();
+  Future _openLoginGoogle() async{
+    // _googleSignIn.signOut();
     final GoogleSignInAccount? googleUser = await (_googleSignIn.signIn());
-    final GoogleSignInAuthentication googleAuth =await googleUser!.authentication;
+    print(googleUser);
+   /* final GoogleSignInAuthentication googleAuth =await googleUser!.authentication;
     final AuthCredential credential = GoogleAuthProvider.credential(
       accessToken: googleAuth.accessToken,
       idToken: googleAuth.idToken,
@@ -195,7 +203,7 @@ class SelectAccess extends State<SelectAccessPage> {
 
     final user = (await _firebaseAuth.signInWithCredential(credential)).user;
     _validateEmail();
-    return user;
+    return user;*/
 
   }
 
