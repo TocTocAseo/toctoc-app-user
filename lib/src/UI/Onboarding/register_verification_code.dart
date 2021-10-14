@@ -45,7 +45,7 @@ class RegisterVerificationCode extends State<RegisterVerificationCodePage> {
   Widget build(BuildContext context) {
     provider = Provider.of<ProviderOnboarding>(this.context);
     return WillPopScope(
-      onWillPop: (){return;} as Future<bool> Function()?,
+      onWillPop: () async{return false;},
       child: Scaffold(
         key: _scaffoldKey,
         body: Builder(

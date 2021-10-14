@@ -22,6 +22,14 @@
           }
         },
         {
+          "client_id": "537208417945-d7vk711vur4et3tkro5jl4mgid0s0vj4.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.kubo.toctoc",
+            "certificate_hash": "d6356e9d2dbe8015cab7b762af2e77878d8384bc"
+          }
+        },
+        {
           "client_id": "537208417945-9lv76ahu74bvea0uchk9i7opub8r7co6.apps.googleusercontent.com",
           "client_type": 3
         }
