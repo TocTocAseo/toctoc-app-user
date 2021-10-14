@@ -1,26 +1,44 @@
 {
   "project_info": {
-    "project_number": "864672404652",
-    "project_id": "toc-toc-7d9d3",
-    "storage_bucket": "toc-toc-7d9d3.appspot.com"
+    "project_number": "537208417945",
+    "project_id": "toctocprueba-e5861",
+    "storage_bucket": "toctocprueba-e5861.appspot.com"
   },
   "client": [
     {
       "client_info": {
-        "mobilesdk_app_id": "1:864672404652:android:d8199a1239edf80474fb09",
+        "mobilesdk_app_id": "1:537208417945:android:54b4cbf224c0baf06d5208",
         "android_client_info": {
           "package_name": "com.kubo.toctoc"
         }
       },
-      "oauth_client": [],
+      "oauth_client": [
+        {
+          "client_id": "537208417945-114c71vn9i9smdhvi73u8i0c3f8e1o6g.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.kubo.toctoc",
+            "certificate_hash": "7f8fbd0d14629dfd4d62d5e9a3ade32fe991e4ab"
+          }
+        },
+        {
+          "client_id": "537208417945-9lv76ahu74bvea0uchk9i7opub8r7co6.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
       "api_key": [
         {
-          "current_key": "AIzaSyD24q9J2fY3hz1TVLs8kwmcBJPmz1k0coo"
+          "current_key": "AIzaSyC1fBgv5L6ctyv9Q-oDyoBbbNsN1dMP7SE"
         }
       ],
       "services": {
         "appinvite_service": {
-          "other_platform_oauth_client": []
+          "other_platform_oauth_client": [
+            {
+              "client_id": "537208417945-9lv76ahu74bvea0uchk9i7opub8r7co6.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
         }
       }
     }
