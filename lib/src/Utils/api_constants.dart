@@ -12,7 +12,7 @@ class ApiConstants {
   //static const String urlBase =                 'http://maxxibeachapirestaurant.inkubo.co:50023/v1/';
 
   static const String key_encrypt =               'UnMgmGNjuM8LjmMKWznskPBdhMwnablJ';
-  static const int timeOut =                      20;
+  static const int timeOut =                      40;
   Map getHeaderAccessToken(String accessToken)    {
     var headerAccessToken =                       {"Content-Type": "application/json", 'x-toc-access-token': accessToken};
     return headerAccessToken;
@@ -28,7 +28,7 @@ class ApiConstants {
   static const String apiVerifyCodePwd =          urlBase + 'onboarding/verify-code';
   static const String apiUpdatePwd =              urlBase + 'onboarding/update-password';
   static const String apiValidateEmail =          urlBase + 'onboarding/check-email';
-  static const String apiValidatePhone =          urlBase + 'onboarding/check-phone';
+  static const String apiValidatePhone =          urlBase + 'onboarding/verify-phone';
   static const String apiRegister =               urlBase + 'onboarding/create-account';
   static const String apiServices =               urlBase + 'service/property-list';
   static const String apiTypeServices =           urlBase + 'service/service-list';

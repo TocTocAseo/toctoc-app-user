@@ -143,11 +143,12 @@ class ServicesOnboarding {
   Future<bool> validatePhone(BuildContext context, String phone, Function function) async {
     functions.openLoading(context);
     Map jsonData = {
-      "phoneNumber" : phone,
+      "phoneNumber" : '+57'+phone,
+      "message":''
     };
     var body = jsonEncode(jsonData);
     try {
-      var response = await http.post(Uri.parse(ApiConstants.apiValidatePhone), headers: apiConstants.getHeaderAccessToken(prefs.accessToken.toString()) as Map<String, String>?, body: body)
+      var response = await http.post(Uri.parse(ApiConstants.apiValidatePhone), headers: apiConstants.getHeaderAccessToken(prefs.accessToken.toString()) as Map<String, String>, body: body)
           .timeout(const Duration(seconds: ApiConstants.timeOut)).catchError((value){
         functions.timeOut(context, false, function);
       });

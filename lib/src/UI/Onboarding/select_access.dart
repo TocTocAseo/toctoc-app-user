@@ -28,7 +28,7 @@ class SelectAccess extends State<SelectAccessPage> {
   ProviderOnboarding? provider;
   final servicesOnboarding = new ServicesOnboarding();
   final FirebaseAuth _firebaseAuth = FirebaseAuth.instance;
-  late DataAuthGoogleVO dataAuthGoogle;
+ // late DataAuthGoogleVO dataAuthGoogle;
 
   @override
   void initState() {
@@ -164,7 +164,8 @@ class SelectAccess extends State<SelectAccessPage> {
                   Visibility(visible:utils.platformDevice(context)==Strings.platform_android?true:false,child: btnCustomCircular(context, 'assets/images/ic_google.png', CustomColors.white, 45, (){
                     _openLoginGoogle();
                   })),
-                  Visibility(visible:utils.platformDevice(context)==Strings.platform_android?false:true,child: btnCustomCircular(context, 'assets/images/ic_apple.png', CustomColors.white, 45, _openLoginApple)),
+                  Visibility(visible:utils.platformDevice(context)==Strings.platform_android?false:true,child: btnCustomCircular(context, 'assets/images/ic_apple.png', CustomColors.white, 45, _openLoginApple
+                  )),
                 ],
               ),
             ),
@@ -183,35 +184,6 @@ class SelectAccess extends State<SelectAccessPage> {
   /*View login facebook*/
   _openLoginFacebook() {
   }
-
-
-  static GoogleSignIn _googleSignIn = GoogleSignIn (
-  scopes: [
-  'email',
-  ],
-  );
-  /*View login google*/
-  Future _openLoginGoogle() async{
-    // _googleSignIn.signOut();
-    final GoogleSignInAccount? googleUser = await (_googleSignIn.signIn());
-    print(googleUser);
-   /* final GoogleSignInAuthentication googleAuth =await googleUser!.authentication;
-    final AuthCredential credential = GoogleAuthProvider.credential(
-      accessToken: googleAuth.accessToken,
-      idToken: googleAuth.idToken,
-    );
-
-    final user = (await _firebaseAuth.signInWithCredential(credential)).user;
-    _validateEmail();
-    return user;*/
-
-  }
-
-
-  /*View login apple*/
-  _openLoginApple() {
-  }
-
   /*View home*/
   _openHome() {
     prefs.uidUser = "1";
@@ -221,26 +193,51 @@ class SelectAccess extends State<SelectAccessPage> {
       functions.openHomeSinceWelcome(context);
     }
   }
-
   /*View register*/
   _openRegister() {
     functions.openRegisterName(context);
   }
+  /*View login apple*/
+  _openLoginApple() {
+  }
+
+  static GoogleSignIn _googleSignIn = GoogleSignIn (
+  scopes: [
+  'email',
+  ],
+  );
+  /*View login google*/
+  Future _openLoginGoogle() async{
+    _googleSignIn.signOut();
+    final GoogleSignInAccount? googleUser = await (_googleSignIn.signIn());
+    print(googleUser);
+    final GoogleSignInAuthentication googleAuth =await googleUser!.authentication;
+    final AuthCredential credential = GoogleAuthProvider.credential(
+      accessToken: googleAuth.accessToken,
+      idToken: googleAuth.idToken,
+    );
+
+    final user = (await _firebaseAuth.signInWithCredential(credential)).user;
+    _validateEmail();
+    return user;
+
+  }
+
 
   /*Validate email*/
   _validateEmail() {
       validators.connectionStatus(context, _validatorEmail);
   }
 
-  _validatorEmail() {
+  _validatorEmail(user) {
     FocusScope.of(context).requestFocus(new FocusNode());
-    validators.registerEmailUser(context, dataAuthGoogle.userEmail, _eventValidateEmail);
+    validators.registerEmailUser(context, user.email, _eventValidateEmail);
   }
 
   _eventCloseDialog() {}
 
   /*Event for validate email*/
-  _eventValidateEmail() async {
+  _eventValidateEmail(user) async {
     functions.openLoadingAnimated(context);
     _createRegister();
     /*var request = await servicesOnboarding.validateEmail(context, dataAuthGoogle.userEmail, Strings.type_gm, _eventCloseDialog);
@@ -255,14 +252,14 @@ class SelectAccess extends State<SelectAccessPage> {
       validators.connectionStatus(context, _validatorLogin);
   }
 
-  _validatorLogin() {
+  _validatorLogin(user) {
     FocusScope.of(context).requestFocus(new FocusNode());
-    validators.login(context, dataAuthGoogle.userEmail, '0', _eventLogin);
+    validators.login(context, user.email, '0', _eventLogin);
   }
 
   /*Event for login user*/
-  _eventLogin() async {
-    var request = await servicesOnboarding.login(context, dataAuthGoogle.userEmail, '0', Strings.type_gm, _eventCloseDialog,_eventCloseDialog);
+  _eventLogin(user) async {
+    var request = await servicesOnboarding.login(context, user.email, '0', Strings.type_gm, _eventCloseDialog,_eventCloseDialog);
     if(request){
       Navigator.pop(context);
       if(prefs.viewWelcomeHome=="0"){
@@ -281,8 +278,8 @@ class SelectAccess extends State<SelectAccessPage> {
   }
 
   /*Event for create register*/
-  _eventCreateRegister() async {
-    var request = await servicesOnboarding.register(context, dataAuthGoogle.userName, dataAuthGoogle.userEmail, '0',
+  _eventCreateRegister(user) async {
+    var request = await servicesOnboarding.register(context, user.name, user.email, '0',
         '0', null, Strings.type_gm, _eventCloseDialog);
     if(request){
       _login();
