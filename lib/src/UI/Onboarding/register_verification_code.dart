@@ -116,7 +116,7 @@ class RegisterVerificationCode extends State<RegisterVerificationCodePage> {
             SizedBox(height: 10),
             textFieldCode(context),
             SizedBox(height: 30),
-            labelTextOnTapUnderLine(context, Strings.resend_code, Strings.font_medium, Dimens.fontSize15, TextAlign.center, Alignment.bottomCenter, CustomColors.blackText, _resendCode),
+            labelTextOnTapUnderLine(context, Strings.resend_code, Strings.font_medium, Dimens.fontSize15, TextAlign.center, Alignment.bottomCenter, CustomColors.blackText, _eventSavePhone),
             SizedBox(height: 30),
             Row(
               children: [
@@ -166,15 +166,15 @@ class RegisterVerificationCode extends State<RegisterVerificationCodePage> {
   }
 
   /*Resend code*/
-  _resendCode() async{
+  _eventSavePhone() async {
     provider.loadingBtn = true;
-    functions.openLoading(context);
-    await Future.delayed(Duration(milliseconds: 1500));
-    Navigator.pop(context);
-    provider.loadingBtn = false;
-    functions.openSnackBarInfo(context, 'Código enviado correctamente.', CustomColors.green, 'ic_happy.png');
+    var request = await servicesOnboarding.validatePhone(context, provider.phoneVerify, _eventCloseDialog);
+    if(request){
+      provider.loadingBtn = false;
+    }else{
+      provider.loadingBtn = false;
+    }
   }
-
   /*Send verification code phone*/
   _sendVerificationCode() {
     if(!provider.loadingBtn){
@@ -193,7 +193,7 @@ class RegisterVerificationCode extends State<RegisterVerificationCodePage> {
   _eventSaveVerificationCode() async {
     provider.loadingBtn = true;
     var request = await servicesOnboarding.verifyCode(context, provider.emailRecovery, _controllerCode.text, _eventCloseDialog);
-    if(request){
+    if (request){
       provider.loadingBtn = false;
       _openWelcomeUser();
     }else{

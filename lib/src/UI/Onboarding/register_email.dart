@@ -164,7 +164,7 @@ class RegisterEmail extends State<RegisterEmailPage> {
     provider.loadingBtn = true;
     provider.loadingBtn = false;
     _openRegisterPhone();
-    /*var request = await servicesOnboarding.validateEmail(context, _controllerEmail.text, Strings.type_app, _eventCloseDialog);
+  /*  var request = await servicesOnboarding.validateEmail(context, _controllerEmail.text, Strings.type_app, _eventCloseDialog);
     if(request){
       provider.loadingBtn = false;
       _openRegisterPhone();

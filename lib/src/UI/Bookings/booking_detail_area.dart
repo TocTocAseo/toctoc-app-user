@@ -195,7 +195,7 @@ class BookingDetailArea extends State<BookingDetailAreaPage>{
                             ),
                           ),
                         Text(
-                            Strings.service+(provider.typesServiceSelect?.name??''),
+                            Strings.service+(provider.typesServiceSelect?.ServiceType?.name??''),
                             textAlign: TextAlign.start,
                             maxLines: 2,
                             style: TextStyle(

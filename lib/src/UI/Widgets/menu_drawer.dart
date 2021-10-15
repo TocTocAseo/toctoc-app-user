@@ -44,10 +44,10 @@ class _MenuDrawerPage extends State<MenuDrawer> {
       var decodeJSON = jsonDecode(prefs.dataUser);
       dataUser = DataUserVO.fromJson(decodeJSON);
       name = dataUser.user!.fullname;
-      photo = dataUser.user!.photoUrl;
+      photo = dataUser.user?.photoUrl??"";
     }else{
       name = 'Invitado';
-      photo = '';
+      photo = 'assets/images/ic_photo_user';
     }
     addItems();
     super.initState();
@@ -147,8 +147,11 @@ class _MenuDrawerPage extends State<MenuDrawer> {
                                   height: 45,
                                   width: 45,
                                   fit: BoxFit.cover,
-                                  placeholder: AssetImage(''),
-                                  image: NetworkImage(photo!)
+                                  placeholder: AssetImage('assets/images/ic_photo_user.png'),
+                                  image: NetworkImage(photo!),
+                                  imageErrorBuilder: (_,__,___){
+                                    return Image.asset("assets/images/ic_photo_user.png");
+                                  },
                               )
                           ],
                         ),

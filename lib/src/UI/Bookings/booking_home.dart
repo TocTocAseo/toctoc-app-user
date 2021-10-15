@@ -5,6 +5,7 @@ import 'package:flutter_staggered_animations/flutter_staggered_animations.dart';
 import 'package:provider/provider.dart';
 import 'package:table_calendar/table_calendar.dart';
 import 'package:toc_toc/src/Models/data_duration_services_VO.dart';
+import 'package:toc_toc/src/Models/data_events_calendar.dart';
 import 'package:toc_toc/src/Models/data_range_time_service_VO.dart';
 import 'package:toc_toc/src/Providers/provider_bookings.dart';
 import 'package:toc_toc/src/Providers/provider_home.dart';
@@ -291,6 +292,7 @@ class BookingHome extends State<BookingHomePage>{
         calendarFormat: CalendarFormat.week,
         formatAnimationCurve: Curves.easeInOut,
         firstDay: DateTime.now(),
+        eventLoader: _getEventsForDay,
         //events: provider.selectedDays,
         //startDay: null,
         startingDayOfWeek: StartingDayOfWeek.monday,
@@ -331,7 +333,7 @@ class BookingHome extends State<BookingHomePage>{
               color: CustomColors.white,
             )
         ),
-        //onDaySelected: _onDaySelected,
+        onDaySelected: _onDaySelected,
       )
     );
   }
@@ -422,7 +424,7 @@ class BookingHome extends State<BookingHomePage>{
   _functionDialogWelcome() {Navigator.pop(context);}
 
   /*Select date*/
-  void _onDaySelected(DateTime daySelect, List events, List events2) async{
+  void _onDaySelected(DateTime daySelect, DateTime dayFocus) async{
     _events(daySelect);
   }
 
@@ -478,9 +480,9 @@ class BookingHome extends State<BookingHomePage>{
 
   _eventTypeServices() async {
     var request = await (servicesBookings.typeServices(this.context, limit, provider.page, providerHome.serviceSelect!.id,_eventTimeOutTypeServices) );
-    if(request!.typeservice!=null){
+    if(request!.items!=null){
       await Future.delayed(Duration(milliseconds: 500));
-      for(var item in request.typeservice!){provider.addTypeService = item;}
+      for(var item in request.items!){provider.addTypeService = item;}
       provider.totalPage=request.totalPages;
       provider.loadingView = false;
       provider.viewEmpty = false;
@@ -513,6 +515,12 @@ class BookingHome extends State<BookingHomePage>{
     }else{
       provider.rangesServices = [];
     }
+  }
+
+  List<Event> _getEventsForDay(DateTime day) {
+    // Implementation example
+    _events(day);
+    return _events(day) ?? [];
   }
 
 }

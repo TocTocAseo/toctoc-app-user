@@ -25,16 +25,16 @@ class ResponseDurationServices{
 class DataDurationServicesVO {
   int? totalPages;
   int? currentPage;
-  List<DataDurationServicesInfoVO>? typeservice;
-  DataDurationServicesVO({this.typeservice, this.totalPages, this.currentPage});
+  List<DataDurationServicesInfoVO>? items;
+  DataDurationServicesVO({this.items, this.totalPages, this.currentPage});
   DataDurationServicesVO.fromJson(Map<String, dynamic> json) {
     totalPages = json['totalPages'];
     currentPage = json['currentPage'];
-    if(json['typeservice'].toString().isEmpty){
+    if(json['items'].toString().isEmpty){
     }else{
-      if (json['typeservice'] != null) {
-        typeservice = [];
-        json['typeservice'].forEach((v) { typeservice!.add(new DataDurationServicesInfoVO.fromJson(v)); });
+      if (json['items'] != null) {
+        items = [];
+        json['items'].forEach((v) { items!.add(new DataDurationServicesInfoVO.fromJson(v)); });
       }
     }
   }
@@ -42,8 +42,8 @@ class DataDurationServicesVO {
     final Map<String, dynamic> data = new Map<String, dynamic>();
     data['totalPages'] = this.totalPages;
     data['currentPage'] = this.currentPage;
-    if (this.typeservice != null) {
-      data['typeservice'] = this.typeservice!.map((v) => v.toJson()).toList();
+    if (this.items != null) {
+      data['items'] = this.items!.map((v) => v.toJson()).toList();
     }
     return data;
   }
@@ -51,21 +51,25 @@ class DataDurationServicesVO {
 
 class DataDurationServicesInfoVO {
   int? id;
-  String? name;
+  DataServiceList? ServiceType;
   String? price;
   bool? select = false;
-  DataDurationServicesInfoVO({this.id, this.name, this.price, this.select});
+  DataDurationServicesInfoVO({this.id, this.ServiceType, this.price, this.select});
   DataDurationServicesInfoVO.fromJson(Map<String, dynamic> json) {
     id = json['id'];
-    name = json['name'];
+    ServiceType = json['name'];
     price = json['price'].toString();
   }
 
   Map<String, dynamic> toJson() {
     final Map<String, dynamic> data = new Map<String, dynamic>();
     data['id'] = this.id;
-    data['name'] = this.name;
+    data['name'] = this.ServiceType;
     data['price'] = this.price;
     return data;
   }
+}
+class DataServiceList {
+  int? id;
+  String? name;
 }

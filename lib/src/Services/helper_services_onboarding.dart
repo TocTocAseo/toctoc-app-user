@@ -122,6 +122,7 @@ class HelperServicesOnboarding {
     ResponseDefault data = ResponseDefault.fromJson(decodeJSON);
     if (data.code.toString() == "100") {
       Navigator.pop(context);
+      functions.openSnackBarInfo(context, data.message!, CustomColors.green, 'ic_happy.png');
       return true;
     } else {
       Navigator.pop(context);

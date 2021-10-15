@@ -31,7 +31,7 @@ class HelperServicesBookings {
     var decodeJSON = jsonDecode(response.body);
     ResponseDurationServices data = ResponseDurationServices.fromJson(decodeJSON);
     if(data.code.toString()=="100"){
-      if(data.data!.typeservice!.isEmpty){
+      if(data.data!.items!.isEmpty){
         return DataDurationServicesVO();
       }else{
         return data.data;

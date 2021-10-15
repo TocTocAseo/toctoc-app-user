@@ -1,3 +1,5 @@
+import 'dart:ui';
+
 import 'package:animate_do/animate_do.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_staggered_animations/flutter_staggered_animations.dart';
@@ -11,6 +13,7 @@ import 'package:toc_toc/src/Utils/dimens.dart';
 import 'package:toc_toc/src/Utils/functions.dart';
 import 'package:toc_toc/src/Utils/preferences_user.dart';
 import 'package:toc_toc/src/Utils/strings.dart';
+import 'package:toc_toc/src/Utils/utils.dart';
 import 'package:toc_toc/src/Utils/validators.dart';
 
 
@@ -87,9 +90,16 @@ class Login extends State<LoginPage> {
                     height: MediaQuery.of(context).size.height*.60,
                     decoration: BoxDecoration(
                         borderRadius: BorderRadius.only(topLeft: Radius.circular(15), topRight: Radius.circular(15))
+                    ),child: Container(
+                    height: MediaQuery.of(context).size.height*.60,
+                    decoration: BoxDecoration(
+                        borderRadius: BorderRadius.only(topLeft: Radius.circular(15), topRight: Radius.circular(15))
                     ),
-                    child: _items(),
-                    //child: BlurryContainer(blur: 5,bgColor: CustomColors.white.withOpacity(.5),borderRadius: BorderRadius.only(topLeft: Radius.circular(15), topRight: Radius.circular(15)),child: SingleChildScrollView(physics:BouncingScrollPhysics(),child: _items())),
+                    child: Container(decoration: BoxDecoration(
+                      color: CustomColors.white.withOpacity(.4),borderRadius: BorderRadius.only(topLeft: Radius.circular(15), topRight: Radius.circular(15)),
+                    ),child: BackdropFilter(filter: ImageFilter.blur(sigmaX:1, sigmaY: 1),
+                        child: SingleChildScrollView(physics:BouncingScrollPhysics(),child: _items()))),
+                  ),
                   ),
                 ),
               ),
@@ -144,6 +154,25 @@ class Login extends State<LoginPage> {
                 ),
               ),
               SizedBox(height: 20),
+              SizedBox(height: 25),
+              dividerWhite(context),
+              SizedBox(height: 25),
+              /*Buttons login social media*/
+              Container(
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.center,
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    btnCustomCircular(context, 'assets/images/ic_facebook.png', CustomColors.white, 45, _openLoginFacebook),
+                    SizedBox(width:30),
+                    Visibility(visible:utils.platformDevice(context)==Strings.platform_android?true:false,child: btnCustomCircular(context, 'assets/images/ic_google.png', CustomColors.white, 45, (){
+                      _openLoginGoogle();
+                    })),
+                    Visibility(visible:utils.platformDevice(context)==Strings.platform_android?false:true,child: btnCustomCircular(context, 'assets/images/ic_apple.png', CustomColors.white, 45, _openLoginApple
+                    )),
+                  ],
+                ),
+              ),
             ],
           ),
         ),
@@ -260,5 +289,7 @@ class Login extends State<LoginPage> {
     await Future.delayed(Duration(milliseconds: 150));
     functions.openVerificationCodePhone(context);
   }
-
+  _openLoginFacebook(){}
+  _openLoginGoogle(){}
+  _openLoginApple(){}
 }

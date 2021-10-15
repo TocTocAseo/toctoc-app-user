@@ -51,7 +51,7 @@ Widget itemHome (BuildContext context, String idShowCoachService, DataServicesIn
                     openDuration: Duration(seconds: 1),
                     tapTarget: FadeInImage.assetNetwork(
                       fit: BoxFit.cover,
-                      placeholder: '',
+                      placeholder: 'assets/images/ic_house.png',
                       image: item.photoUrl!,
                       height: 55, width: 55,
                     ),
@@ -59,7 +59,7 @@ Widget itemHome (BuildContext context, String idShowCoachService, DataServicesIn
                       height: 55,
                       width: 55,
                       fit: BoxFit.cover,
-                      placeholder: '',
+                      placeholder: 'assets/images/ic_house.png',
                       image: item.photoUrl!,
                     ),
                   ),

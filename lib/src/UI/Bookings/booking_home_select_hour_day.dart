@@ -87,7 +87,7 @@ class BookingHomeSelectHourDay extends State<BookingHomeSelectHourDayPage>{
               child: SnackBarInternet(),
             ),
             /*App Bar*/
-            appBarWithoutMenuSubtitleWithoutCurve(context,Strings.house,(provider.typesServiceSelect?.name??"")),
+            appBarWithoutMenuSubtitleWithoutCurve(context,Strings.house,(provider.typesServiceSelect?.ServiceType?.name??"")),
           ],
         ),
       ),
