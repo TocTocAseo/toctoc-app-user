@@ -32,9 +32,9 @@ dialogLogOut(BuildContext context) {
       builder: (BuildContext context) {
         return Builder(
             builder: (context) => WillPopScope(
-              onWillPop: () {
-                return;
-              } as Future<bool> Function()?,
+              onWillPop: () async{
+                return false;
+              },
               child: Scaffold(
                 backgroundColor: CustomColors.transparent,
                 body: Container(

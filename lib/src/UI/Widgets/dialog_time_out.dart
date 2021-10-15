@@ -21,9 +21,9 @@ dialogTimeOut(BuildContext context, String title, String message, String txtBtn,
       builder: (BuildContext context) {
         return Builder(
             builder: (context) => WillPopScope(
-              onWillPop: () {
-                return;
-              } as Future<bool> Function()?,
+              onWillPop: () async{
+                return false;
+              } ,
               child: Scaffold(
                 backgroundColor: CustomColors.transparent,
                 body: Container(

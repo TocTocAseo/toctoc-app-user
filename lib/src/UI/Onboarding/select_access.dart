@@ -242,12 +242,13 @@ class SelectAccess extends State<SelectAccessPage> {
   /*Event for validate email*/
   _eventValidateEmail() async {
     functions.openLoadingAnimated(context);
-    var request = await servicesOnboarding.validateEmail(context, dataAuthGoogle.userEmail, Strings.type_gm, _eventCloseDialog);
+    _createRegister();
+    /*var request = await servicesOnboarding.validateEmail(context, dataAuthGoogle.userEmail, Strings.type_gm, _eventCloseDialog);
     if(request){
       _createRegister();
     }else{
       _login();
-    }
+    }*/
   }
 
   _login() {
