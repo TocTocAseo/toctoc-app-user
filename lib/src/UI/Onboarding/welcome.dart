@@ -44,7 +44,7 @@ class Welcome extends State<WelcomePage> with SingleTickerProviderStateMixin{
   Widget build(BuildContext context) {
     provider = Provider.of<ProviderOnboarding>(this.context);
     return WillPopScope(
-      onWillPop: (){return;} as Future<bool> Function()?,
+      onWillPop:  () async {return true;} ,
       child: Scaffold(
         key: _scaffoldKey,
         body: Builder(

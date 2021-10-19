@@ -36,7 +36,13 @@ class BookingHome extends State<BookingHomePage>{
   var limit = 10;
   List<String> rangeTimes4Hours = ['07:00 am - 11:00 am','12:00 am - 03:00 pm','04:00 pm - 08:00 pm'];
   List<String> rangeTimes8Hours = ['07:00 am - 03:00 pm','09:00 am - 05:00 pm'];
-
+  //Calendar
+  DateTime _selectedDay = DateTime.now();
+  DateTime _focusedDay = DateTime.now();
+  CalendarFormat _calendarFormat = CalendarFormat.week;
+  DateTime? _rangeStart;
+  DateTime?_rangeEnd ;
+  RangeSelectionMode _rangeSelectionMode = RangeSelectionMode.toggledOn;
   @override
   void initState() {
     provider = Provider.of<ProviderBookings>(this.context,listen: false);
@@ -285,56 +291,80 @@ class BookingHome extends State<BookingHomePage>{
   /*Calendar select date service*/
   _calendar(){
     return Container(
-      child: TableCalendar(
-        lastDay: DateTime(2080),
-        focusedDay: DateTime.now(),
-        locale: 'es_ES',
-        calendarFormat: CalendarFormat.week,
-        formatAnimationCurve: Curves.easeInOut,
-        firstDay: DateTime.now(),
-        eventLoader: _getEventsForDay,
-        //events: provider.selectedDays,
-        //startDay: null,
-        startingDayOfWeek: StartingDayOfWeek.monday,
-        availableGestures: AvailableGestures.horizontalSwipe,
-        daysOfWeekStyle: DaysOfWeekStyle(
-          weekdayStyle: TextStyle(
-            fontSize: Dimens.fontSize16,
-            color: CustomColors.white,
-            fontFamily: Strings.font_medium,
+      child: Container(
+        child: TableCalendar(
+          firstDay: DateTime.utc(2000, 10, 16),
+          lastDay: DateTime.utc(2080, 3, 14),
+          focusedDay: DateTime.now(),
+          locale: 'es_ES',
+          formatAnimationCurve: Curves.easeInOut,
+          selectedDayPredicate: (DateTime day) {
+            return isSameDay(_selectedDay, day);
+          },
+
+          //Dia seleccionado
+          onDaySelected: (selectedDay, focusedDay) {
+            if (!isSameDay(_selectedDay, selectedDay)) {
+              setState(() {
+                _selectedDay = selectedDay;
+                _focusedDay = focusedDay;
+              });
+            }
+          },
+          //onDaySelected: _onDaySelected,
+          calendarFormat: _calendarFormat,
+          startingDayOfWeek: StartingDayOfWeek.monday,
+          availableGestures: AvailableGestures.horizontalSwipe,
+          onFormatChanged: (format) {
+            setState(() {
+              _calendarFormat = format;
+            });
+          },
+          headerStyle: HeaderStyle(
+              formatButtonVisible: false,
+              formatButtonTextStyle: TextStyle().copyWith(color: Colors.white, fontSize: 15.0),
+              formatButtonDecoration: BoxDecoration(
+                color: Colors.white,
+                borderRadius: BorderRadius.circular(16.0),
+              ),
+              //centerHeaderTitle: true,
+              titleTextStyle: TextStyle(
+                fontSize: Dimens.fontSize17,
+                fontFamily: Strings.font_bold,
+                color: CustomColors.white,
+              )
           ),
-          weekendStyle: TextStyle(
-            color: CustomColors.white,
-            fontSize: Dimens.fontSize16,
-            fontFamily: Strings.font_medium,
+          calendarStyle: CalendarStyle(
+            //selectedColor: CustomColors.white.withOpacity(.5),
+            selectedTextStyle: TextStyle(color: CustomColors.white,),
+            weekendTextStyle: TextStyle(color: CustomColors.blueDark,fontFamily: Strings.font_book, fontSize: Dimens.fontSize16),
+            //todayColor: CustomColors.blue.withOpacity(.4),
+            //weekdayStyle: TextStyle(color: CustomColors.grayBorder,fontFamily: Strings.font_book, fontSize: Dimens.fontSize16),
+            //markersColor: CustomColors.grayBackground.withOpacity(.7),
+            outsideDaysVisible: false,
+            //eventDayStyle: TextStyle(color: CustomColors.grayBorder,fontFamily: Strings.font_book, fontSize: Dimens.fontSize16),
           ),
-        ),
-        calendarStyle: CalendarStyle(
-          //selectedColor: CustomColors.white.withOpacity(.5),
-          //selectedStyle: TextStyle(color: CustomColors.white,),
-          //weekendStyle: TextStyle(color: CustomColors.blueDark,fontFamily: Strings.font_book, fontSize: Dimens.fontSize16),
-          //todayColor: CustomColors.blue.withOpacity(.4),
-          //weekdayStyle: TextStyle(color: CustomColors.grayBorder,fontFamily: Strings.font_book, fontSize: Dimens.fontSize16),
-          //markersColor: CustomColors.grayBackground.withOpacity(.7),
-          outsideDaysVisible: false,
-          //eventDayStyle: TextStyle(color: CustomColors.grayBorder,fontFamily: Strings.font_book, fontSize: Dimens.fontSize16),
-        ),
-        headerStyle: HeaderStyle(
-            formatButtonVisible: false,
-            formatButtonTextStyle: TextStyle().copyWith(color: Colors.white, fontSize: 15.0),
-            formatButtonDecoration: BoxDecoration(
-              color: Colors.white,
-              borderRadius: BorderRadius.circular(16.0),
-            ),
-            //centerHeaderTitle: true,
-            titleTextStyle: TextStyle(
-              fontSize: Dimens.fontSize17,
-              fontFamily: Strings.font_bold,
+          daysOfWeekStyle: DaysOfWeekStyle(
+            weekdayStyle: TextStyle(
+              fontSize: Dimens.fontSize16,
               color: CustomColors.white,
-            )
+              fontFamily: Strings.font_medium,
+            ),
+            weekendStyle: TextStyle(
+              color: CustomColors.white,
+              fontSize: Dimens.fontSize16,
+              fontFamily: Strings.font_medium,
+            ),
+          ),
         ),
-        onDaySelected: _onDaySelected,
-      )
+          //
+          /*TableCalendar(
+            eventLoader: _getEventsForDay,
+            //events: provider.selectedDays,
+            //startDay: null,
+          )*/
+        //
+      ),
     );
   }
 
@@ -427,7 +457,6 @@ class BookingHome extends State<BookingHomePage>{
   void _onDaySelected(DateTime daySelect, DateTime dayFocus) async{
     _events(daySelect);
   }
-
   /*Create list events*/
   _events(DateTime daySelect) {
     if(!provider.selectedDays!.containsKey(daySelect)) {

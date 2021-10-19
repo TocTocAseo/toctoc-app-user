@@ -218,20 +218,24 @@ class SelectAccess extends State<SelectAccessPage> {
     );
 
     final user = (await _firebaseAuth.signInWithCredential(credential)).user;
-    _validateEmail();
+    _validateEmail(user);
     return user;
 
   }
 
 
   /*Validate email*/
-  _validateEmail() {
-      validators.connectionStatus(context, _validatorEmail);
+  _validateEmail(user) {
+      validators.connectionStatus(context, (){
+        _validatorEmail(user);
+      });
   }
 
   _validatorEmail(user) {
     FocusScope.of(context).requestFocus(new FocusNode());
-    validators.registerEmailUser(context, user.email, _eventValidateEmail);
+    validators.registerEmailUser(context, user.email, (){
+      _eventValidateEmail(user);
+    });
   }
 
   _eventCloseDialog() {}
@@ -239,7 +243,7 @@ class SelectAccess extends State<SelectAccessPage> {
   /*Event for validate email*/
   _eventValidateEmail(user) async {
     functions.openLoadingAnimated(context);
-    _createRegister();
+    _createRegister(user);
     /*var request = await servicesOnboarding.validateEmail(context, dataAuthGoogle.userEmail, Strings.type_gm, _eventCloseDialog);
     if(request){
       _createRegister();
@@ -273,13 +277,15 @@ class SelectAccess extends State<SelectAccessPage> {
   }
 
   /*Create register*/
-  _createRegister() {
-      validators.connectionStatus(context, _eventCreateRegister);
+  _createRegister(user) {
+      validators.connectionStatus(context, (){
+        _eventCreateRegister(user);
+      });
   }
 
   /*Event for create register*/
   _eventCreateRegister(user) async {
-    var request = await servicesOnboarding.register(context, user.name, user.email, '0',
+    var request = await servicesOnboarding.register(context, user.displayName, user.email, '0',
         '0', null, Strings.type_gm, _eventCloseDialog);
     if(request){
       _login();
