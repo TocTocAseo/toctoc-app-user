@@ -83,7 +83,7 @@ class BookingHomeDifferentHour extends State<BookingHomeDifferentHourPage>{
               child: SnackBarInternet(),
             ),
             /*App Bar*/
-            appBarWithoutMenuSubtitle(context,Strings.house,provider.typesServiceSelect?.ServiceType?.name??''),
+            appBarWithoutMenuSubtitle(context,Strings.house,provider.typesServiceSelect?.serviceType?.name??''),
           ],
         ),
       ),

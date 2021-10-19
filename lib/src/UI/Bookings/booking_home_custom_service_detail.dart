@@ -140,7 +140,7 @@ class BookingHomeCustomServiceDetail extends State<BookingHomeCustomServiceDetai
                             children: [
                               Image(image: AssetImage('assets/images/ic_check_select.png'),fit: BoxFit.cover,height: 20,width: 20,),
                               SizedBox(width: 15),
-                              labelText(context,  provider.typesServiceSelect?.ServiceType?.name??'', Strings.font_book, Dimens.fontSize19, TextAlign.center, Alignment.center, CustomColors.blackText),
+                              labelText(context,  provider.typesServiceSelect?.serviceType?.name??'', Strings.font_book, Dimens.fontSize19, TextAlign.center, Alignment.center, CustomColors.blackText),
                             ],
                           ),
                         ),

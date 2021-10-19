@@ -138,7 +138,7 @@ class BookingHomeCustomService extends State<BookingHomeCustomServicePage>{
                         labelText(context,  providerHome.serviceSelect?.name??'', Strings.font_semiBold, Dimens.fontSize23, TextAlign.center, Alignment.center, CustomColors.blackText),
                         SizedBox(height: 5),
                         labelText(context,  Strings.protocol_clean, Strings.font_semiBold, Dimens.fontSize23, TextAlign.center, Alignment.center, CustomColors.blackText),
-                        labelText(context,  provider.typesServiceSelect?.ServiceType?.name??'', Strings.font_semiBold, Dimens.fontSize23, TextAlign.center, Alignment.center, CustomColors.blackText),
+                        labelText(context,  provider.typesServiceSelect?.serviceType?.name??'', Strings.font_semiBold, Dimens.fontSize23, TextAlign.center, Alignment.center, CustomColors.blackText),
                         SizedBox(height: 10),
                         labelText(context,  '¡Podrás disfrutar un servicio premium e impecable! Durante este tiempo una de nuestras profesionales se encargará de la limpieza y desinfección de tu hogar de acuerdo a tus prioridades.', Strings.font_medium, Dimens.fontSize15, TextAlign.center, Alignment.center, CustomColors.blackText),
                         SizedBox(height: 25),
@@ -461,7 +461,7 @@ class BookingHomeCustomService extends State<BookingHomeCustomServicePage>{
       List<DataSummaryServiceInfoVO> itemsService = [];
       itemsService.add(DataSummaryServiceInfoVO(
           idTypeService: provider.typesServiceSelect!.id,
-          nameTypeService: provider.typesServiceSelect!.ServiceType!.name,
+          nameTypeService: provider.typesServiceSelect!.serviceType!.name,
           metersProperty: _controllerCount.text,
           date: utils.formatDate(provider.daysServiceDifferentHour[provider.summaryServices.length].date.toString()),
           areas: areasSelected

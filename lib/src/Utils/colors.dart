@@ -11,6 +11,7 @@ class CustomColors {
   static final blueBackgroundLight =      const Color(0xFF45CAE1);
   static final blueLightButton =          const Color(0xFF40C5DE);
   static final blueLightLabel =           const Color(0xFF43C9E2);
+  static final darkBlueSelected=          const Color(0xFF2392A6);
   static final blueLight =                const Color(0xFFDDF4F8);
   static final whiteBorder =              const Color(0xFFFFFCFC);
   static final blueDark =                 const Color(0xFF111B38);
@@ -22,6 +23,7 @@ class CustomColors {
   static final grayLightBackground =      const Color(0xFFF9F9FB);
   static final grayBorder =               const Color(0xFFEAEAEA);
   static final grayText =                 const Color(0xFF707070);
+  static final lightpurple =              const Color (0xFFDA1F5C);
 
   /*Shadow*/
   static final shadowGray =               const Color(0x26000000);

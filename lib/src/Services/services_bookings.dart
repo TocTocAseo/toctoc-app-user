@@ -40,7 +40,7 @@ class ServicesBookings {
   /*Type Services*/
   Future<DataDurationServicesVO?> typeServices(BuildContext context, int limit, int offset, int? idService, Function function) async {
     Map jsonData = {
-      "property" : idService
+      "propertyId" : idService
     };
     var body = jsonEncode(jsonData);
     try {

@@ -35,7 +35,7 @@ Widget itemSelectorHour(BuildContext context, DataDurationServicesInfoVO item, F
           SizedBox(width: 15),
           Expanded(
             child: Text(
-              item.ServiceType?.name??"",
+              item.serviceType?.name??"",
               textAlign: TextAlign.start,
               maxLines: 1,
               style: TextStyle(
