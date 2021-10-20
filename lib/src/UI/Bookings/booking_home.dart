@@ -32,6 +32,7 @@ class BookingHome extends State<BookingHomePage> {
   late ProviderBookings provider;
   late ProviderHome providerHome;
   final servicesBookings = new ServicesBookings();
+  ScrollController controllerScroll = new ScrollController();
   bool viewCalendarComplete = false;
   bool closeView = false;
   var limit = 10;
@@ -102,8 +103,9 @@ class BookingHome extends State<BookingHomePage> {
             Container(
               margin: EdgeInsets.only(top: 70),
               child: SingleChildScrollView(
+                controller: controllerScroll,
                 child: Column(
-                  children: [_itemsHeader(), _itemsBody()],
+                  children: [_itemsHeader(), _itemsBody(context)],
                 ),
               ),
             ),
@@ -171,7 +173,7 @@ class BookingHome extends State<BookingHomePage> {
     );
   }
 
-  _itemsBody() {
+  _itemsBody(context) {
     return Container(
       color: CustomColors.white,
       child: FadeInUpBig(
@@ -283,69 +285,73 @@ class BookingHome extends State<BookingHomePage> {
                       ),
                     ),
               SizedBox(height: 25),
-              Visibility(
-                visible: provider.typesServiceSelect != null ? true : false,
-                child: FadeIn(
-                  duration: Duration(milliseconds: 350),
-                  delay: Duration(milliseconds: 100),
-                  child: Padding(
-                    padding: EdgeInsets.only(left: 30, right: 30),
-                    child: Column(
+              Column(
+                children: [
+                  Visibility(
+                    visible: provider.typesServiceSelect != null ? true : false,
+                    child: FadeIn(
+                      duration: Duration(milliseconds: 350),
+                      delay: Duration(milliseconds: 100),
+                      child: Padding(
+                        padding: EdgeInsets.only(left: 30, right: 30),
+                        child: Column(
+                          children: [
+                            checkServiceSameHour(provider.selectSameHour,
+                                _selectSameHourService),
+                            SizedBox(height: 30),
+                          ],
+                        ),
+                      ),
+                    ),
+                  ),
+                  Visibility(
+                      visible: provider.selectSameHour,
+                      child: FadeIn(
+                        duration: Duration(milliseconds: 350),
+                        delay: Duration(milliseconds: 100),
+                        child: Padding(
+                          padding: EdgeInsets.only(left: 30, right: 30),
+                          child: Column(
+                            children: [
+                              labelText(
+                                  context,
+                                  Strings.hour_want_service,
+                                  Strings.font_bold,
+                                  Dimens.fontSize16,
+                                  TextAlign.center,
+                                  Alignment.center,
+                                  CustomColors.blackText),
+                              SizedBox(height: 15),
+                              fieldSelectDropRangeTime(
+                                  context, dropDownRangesTime()),
+                              SizedBox(height: 30),
+                            ],
+                          ),
+                        ),
+                      )),
+                  Container(
+                    margin: EdgeInsets.only(left: 30, right: 30),
+                    child: Row(
                       children: [
-                        checkServiceSameHour(
-                            provider.selectSameHour, _selectSameHourService),
-                        SizedBox(height: 30),
+                        Expanded(
+                            child: btnCustom(
+                                context,
+                                _continueService,
+                                Strings.continue_tour,
+                                CustomColors.blueDark,
+                                CustomColors.blueDark,
+                                CustomColors.white,
+                                Strings.font_medium,
+                                Dimens.fontSize17,
+                                TextAlign.center,
+                                10,
+                                false)),
                       ],
                     ),
                   ),
-                ),
-              ),
-              Visibility(
-                  visible: provider.selectSameHour,
-                  child: FadeIn(
-                    duration: Duration(milliseconds: 350),
-                    delay: Duration(milliseconds: 100),
-                    child: Padding(
-                      padding: EdgeInsets.only(left: 30, right: 30),
-                      child: Column(
-                        children: [
-                          labelText(
-                              context,
-                              Strings.hour_want_service,
-                              Strings.font_bold,
-                              Dimens.fontSize16,
-                              TextAlign.center,
-                              Alignment.center,
-                              CustomColors.blackText),
-                          SizedBox(height: 15),
-                          fieldSelectDropRangeTime(
-                              context, dropDownRangesTime()),
-                          SizedBox(height: 30),
-                        ],
-                      ),
-                    ),
-                  )),
-              Container(
-                margin: EdgeInsets.only(left: 30, right: 30),
-                child: Row(
-                  children: [
-                    Expanded(
-                        child: btnCustom(
-                            context,
-                            _continueService,
-                            Strings.continue_tour,
-                            CustomColors.blueDark,
-                            CustomColors.blueDark,
-                            CustomColors.white,
-                            Strings.font_medium,
-                            Dimens.fontSize17,
-                            TextAlign.center,
-                            10,
-                            false)),
-                  ],
-                ),
-              ),
-              SizedBox(height: 30),
+                  SizedBox(height: 30),
+                ],
+              )
             ],
           ),
         ),
@@ -353,8 +359,25 @@ class BookingHome extends State<BookingHomePage> {
     );
   }
 
-  /*Calendar select date service*/
   _calendar(context) {
+    return Container(
+      child: TableCalendar(
+        focusedDay: DateTime.now(),
+        firstDay: DateTime.utc(2000),
+        lastDay: DateTime.utc(2080),
+        selectedDayPredicate: (DateTime day) {
+          if (day.isAfter(DateTime.now())) {
+            return provider.selectedDays!.containsKey(day);
+          } else {
+            return false;
+          }
+        },
+        onDaySelected: _onDaySelected,
+      ),
+    );
+  }
+  /*Calendar select date service*/
+  /* _calendar(context) {
     return Container(
       child: Container(
         child: TableCalendar(
@@ -417,7 +440,7 @@ class BookingHome extends State<BookingHomePage> {
         ),
       ),
     );
-  }
+  }*/
 
   /*Widget dropDown ranges time*/
   Widget dropDownRangesTime() {
@@ -496,8 +519,14 @@ class BookingHome extends State<BookingHomePage> {
   }
 
   /*Select same hour service*/
-  _selectSameHourService() {
-    provider.selectSameHour = !provider.selectSameHour;
+  _selectSameHourService() async {
+    await Future.delayed(Duration(milliseconds: 500));
+    if (provider.selectSameHour) {
+      provider.selectSameHour = false;
+    } else {
+      provider.selectSameHour = true;
+    }
+    //provider.selectSameHour = !provider.selectSameHour;
     provider.rangeServiceSelect = null;
   }
 
@@ -516,7 +545,6 @@ class BookingHome extends State<BookingHomePage> {
     try {
       if (!provider.selectedDays!.containsKey(daySelect)) {
         provider.addSelectedDays = daySelect;
-
       } else {
         provider.removeSelectedDays = daySelect;
         if (provider.selectedDays!.isEmpty) {
