@@ -30,7 +30,7 @@ class ApiConstants {
   static const String apiValidateEmail =          urlBase + 'onboarding/check-email';
   static const String apiValidatePhone =          urlBase + 'onboarding/verify-phone';
   static const String apiRegister =               urlBase + 'onboarding/create-account';
-  static const String apiServices =               urlBase + 'service/property-list';
+  static const String apiServices =               urlBase + 'service//property-list';
   static const String apiTypeServices =           urlBase + 'service/service-list';
   static const String apiRangesTime =             urlBase + 'service/service-list-hours';
   static const String apiContactWhatsApp =        urlBase + 'system/contact-number/';

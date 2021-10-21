@@ -55,12 +55,15 @@ class DataServicesInfoVO {
   String? description;
   String? photoUrl;
   bool? hasMachine;
-  DataServicesInfoVO({this.id, this.name, this.description, this.photoUrl, this.hasMachine});
+  DataOptionServicesInfoVO? options;
+  DataServicesInfoVO({this.id, this.name, this.description, this.photoUrl, this.hasMachine, this.options});
   DataServicesInfoVO.fromJson(Map<String, dynamic> json) {
     id = json['id'];
     name = json['name'];
     description = json['description'];
     photoUrl = json['photoUrl'];
+    hasMachine = json['hasMachine'];
+    options = json['options'] != null ? new DataOptionServicesInfoVO.fromJson(json['options']) : null;
   }
 
   Map<String, dynamic> toJson() {
@@ -69,6 +72,30 @@ class DataServicesInfoVO {
     data['name'] = this.name;
     data['description'] = this.description;
     data['photoUrl'] = this.photoUrl;
+    data['hasMachine'] = this.hasMachine;
+    if (this.options != null) {
+      data['options'] = this.options!.toJson();
+    }
+    return data;
+  }
+}
+
+class DataOptionServicesInfoVO {
+  String? status;
+  String? createdAt;
+  String? updatedAt;
+
+  DataOptionServicesInfoVO({this.status, this.createdAt, this.updatedAt});
+  DataOptionServicesInfoVO.fromJson(Map<String, dynamic> json){
+    status = json['status'];
+    createdAt = json['createdAt'];
+    updatedAt = json['updatedAt'];
+  }
+  Map<String, dynamic> toJson(){
+    final Map<String, dynamic> data = new Map<String, dynamic>();
+    data['status'] =this.status;
+    data['createdAt'] =this.createdAt;
+    data['updatedAt'] =this.updatedAt;
     return data;
   }
 }

@@ -32,6 +32,7 @@ class BookingHome extends State<BookingHomePage> {
   late ProviderBookings provider;
   late ProviderHome providerHome;
   final servicesBookings = new ServicesBookings();
+  DateTime selectedDayTemp = DateTime.now();
   ScrollController controllerScroll = new ScrollController();
   bool viewCalendarComplete = false;
   bool closeView = false;
@@ -359,88 +360,78 @@ class BookingHome extends State<BookingHomePage> {
     );
   }
 
-  _calendar(context) {
-    return Container(
-      child: TableCalendar(
-        focusedDay: DateTime.now(),
-        firstDay: DateTime.utc(2000),
-        lastDay: DateTime.utc(2080),
-        selectedDayPredicate: (DateTime day) {
-          if (day.isAfter(DateTime.now())) {
-            return provider.selectedDays!.containsKey(day);
-          } else {
-            return false;
-          }
-        },
-        onDaySelected: _onDaySelected,
-      ),
-    );
-  }
   /*Calendar select date service*/
-  /* _calendar(context) {
+   _calendar(context) {
     return Container(
       child: Container(
-        child: TableCalendar(
-          //events: provider.selectedDays,
-         //eventLoader: _getEventsForDay,
-          firstDay: DateTime.utc(2000, 10, 16),
-          lastDay: DateTime.utc(2080, 3, 14),
-          focusedDay: DateTime.now(),
-          locale: 'es_ES',
-          formatAnimationCurve: Curves.easeInOut,
-          selectedDayPredicate: (DateTime day) {
-            if (day.isAfter(DateTime.now())){
-              return provider.selectedDays!.containsKey(day);
-            }
-              else { return false;}
-          },
-          onDaySelected: _onDaySelected,
-          calendarFormat: _calendarFormat,
-          startingDayOfWeek: StartingDayOfWeek.sunday,
-          availableGestures: AvailableGestures.horizontalSwipe,
-          onFormatChanged: (format) {
-            setState(() {
-              _calendarFormat = format;
-            });
-          },
-          headerStyle: HeaderStyle(
-              formatButtonVisible: false,
-              formatButtonTextStyle:
-                  TextStyle().copyWith(color: Colors.white, fontSize: 15.0),
-              formatButtonDecoration: BoxDecoration(
-                color: Colors.white,
-                borderRadius: BorderRadius.circular(16.0),
+        child: StatefulBuilder(
+          builder: (context, setAnotherState) {
+            return TableCalendar(
+              //events: provider.selectedDays,
+             //eventLoader: _getEventsForDay,
+              firstDay: DateTime.utc(2000, 10, 16),
+              lastDay: DateTime.utc(2080, 3, 14),
+              focusedDay: selectedDayTemp,
+              locale: 'es_ES',
+              formatAnimationCurve: Curves.easeInOut,
+              selectedDayPredicate: (DateTime day) {
+                if (day.isAfter(DateTime.now())){
+                  return provider.selectedDays!.containsKey(day);
+                }
+                  else { return false;}
+              },
+              onDaySelected: (daySelected, dayFocus){
+                selectedDayTemp = daySelected;
+                _onDaySelected(daySelected,dayFocus);
+              },
+              calendarFormat: _calendarFormat,
+              startingDayOfWeek: StartingDayOfWeek.sunday,
+              availableGestures: AvailableGestures.horizontalSwipe,
+              onFormatChanged: (format) {
+                setState(() {
+                  _calendarFormat = format;
+                });
+              },
+              headerStyle: HeaderStyle(
+                  formatButtonVisible: false,
+                  formatButtonTextStyle:
+                      TextStyle().copyWith(color: Colors.white, fontSize: 15.0),
+                  formatButtonDecoration: BoxDecoration(
+                    color: Colors.white,
+                    borderRadius: BorderRadius.circular(16.0),
+                  ),
+                  titleCentered: true,
+                  titleTextStyle: TextStyle(
+                    fontSize: Dimens.fontSize17,
+                    fontFamily: Strings.font_bold,
+                    color: CustomColors.white,
+                  )),
+              calendarStyle: CalendarStyle(
+                defaultTextStyle: TextStyle(color: CustomColors.white),
+                weekendTextStyle: TextStyle(color: CustomColors.lightpurple),
+                selectedDecoration: BoxDecoration(
+                    color: CustomColors.darkBlueSelected.withOpacity(.7),
+                    shape: BoxShape.circle),
+                outsideDaysVisible: false,
               ),
-              titleCentered: true,
-              titleTextStyle: TextStyle(
-                fontSize: Dimens.fontSize17,
-                fontFamily: Strings.font_bold,
-                color: CustomColors.white,
-              )),
-          calendarStyle: CalendarStyle(
-            defaultTextStyle: TextStyle(color: CustomColors.white),
-            weekendTextStyle: TextStyle(color: CustomColors.lightpurple),
-            selectedDecoration: BoxDecoration(
-                color: CustomColors.darkBlueSelected.withOpacity(.7),
-                shape: BoxShape.circle),
-            outsideDaysVisible: false,
-          ),
-          daysOfWeekStyle: DaysOfWeekStyle(
-            weekdayStyle: TextStyle(
-              fontSize: Dimens.fontSize16,
-              color: CustomColors.white,
-              fontFamily: Strings.font_medium,
-            ),
-            weekendStyle: TextStyle(
-              color: CustomColors.white,
-              fontSize: Dimens.fontSize16,
-              fontFamily: Strings.font_medium,
-            ),
-          ),
+              daysOfWeekStyle: DaysOfWeekStyle(
+                weekdayStyle: TextStyle(
+                  fontSize: Dimens.fontSize16,
+                  color: CustomColors.white,
+                  fontFamily: Strings.font_medium,
+                ),
+                weekendStyle: TextStyle(
+                  color: CustomColors.white,
+                  fontSize: Dimens.fontSize16,
+                  fontFamily: Strings.font_medium,
+                ),
+              ),
+            );
+          }
         ),
       ),
     );
-  }*/
+  }
 
   /*Widget dropDown ranges time*/
   Widget dropDownRangesTime() {
