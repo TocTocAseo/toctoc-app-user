@@ -20,7 +20,6 @@ import 'package:toc_toc/src/UI/MyAddress/add_address.dart';
 import 'package:toc_toc/src/UI/MyAddress/my_address.dart';
 import 'package:toc_toc/src/UI/MyAddress/set_address.dart';
 import 'package:toc_toc/src/UI/Notifications/notifications.dart';
-import 'package:toc_toc/src/UI/Onboarding/authentication/google_authentication.dart';
 import 'package:toc_toc/src/UI/Onboarding/change_password.dart';
 import 'package:toc_toc/src/UI/Onboarding/code_verification_pwd.dart';
 import 'package:toc_toc/src/UI/Onboarding/login.dart';

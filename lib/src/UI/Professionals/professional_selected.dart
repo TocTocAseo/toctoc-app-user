@@ -178,7 +178,7 @@ class ProfessionalSelected extends State<ProfessionalSelectedPage>{
                   SizedBox(width: 15),
                   Expanded(
                       child:  Text(
-                        provider.professionalSelect!.name!,
+                        "provider.professionalSelect!.name!",
                         textAlign: TextAlign.start,
                         maxLines: 2,
                         style: TextStyle(

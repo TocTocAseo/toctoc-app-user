@@ -42,6 +42,7 @@ class ApiConstants {
   static const String apiAddAddress =             urlBase + 'address/add-address';
   static const String apiAddress =                urlBase + 'address/addresses';
   static const String apiDeleteAddress =          urlBase + 'address/delete';
+  static const String apiSearchProfessional =      urlBase + '/search-professional';
 
 }
 

@@ -238,7 +238,7 @@ class Validators {
   }
 
   /*Select professional*/
-  selectProfessional(BuildContext context, DataProfessionalsVO? professional, Function function) {
+  selectProfessional(BuildContext context, DataServiceProfessionalInfoVO? professional, Function function) {
     if(professional==null){
       if(functions.flushStatus==FlushbarStatus.DISMISSED){functions.openSnackBarInfo(context, Strings.no_select_professional, CustomColors.red, 'ic_sad.png');}
     } else {

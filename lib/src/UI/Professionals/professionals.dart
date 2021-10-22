@@ -30,7 +30,7 @@ class Professionals extends State<ProfessionalsPage>{
   late ProviderProfessionals provider;
   var _controllerSearch = TextEditingController();
   var _searchFocus = FocusNode();
-  List<DataProfessionalsVO> professionals = [];
+  List<DataServiceProfessionalInfoVO?> professionals = [];
   RefreshController refreshController = RefreshController(initialRefresh: false);
 
   @override
@@ -50,11 +50,7 @@ class Professionals extends State<ProfessionalsPage>{
 
   init()async{
     Future.delayed(const Duration(milliseconds: 2500),(){
-      provider.addProfessional = DataProfessionalsVO(id: 1,name: 'María Tobón',photoUrl: '2332322323.jpg',position: 'Profesional de limpieza',select: false);
-      provider.addProfessional = DataProfessionalsVO(id: 2,name: 'Laura Tobón',photoUrl: '2332322323.jpg',position: 'Profesional de Aseo',select: false);
-      provider.addProfessional = DataProfessionalsVO(id: 3,name: 'Johana Tobón',photoUrl: '2332322323.jpg',position: 'Profesional de limpieza',select: false);
-      provider.addProfessional = DataProfessionalsVO(id: 4,name: 'Sofia Tobón',photoUrl: '2332322323.jpg',position: 'Profesional de limpieza',select: false);
-      provider.addProfessional = DataProfessionalsVO(id: 5,name: 'Yohana Tobón',photoUrl: '2332322323.jpg',position: 'Profesional de limpieza',select: false);
+     // provider.addProfessional = DataProfessionalsVO(id: 1,name: 'María Tobón',photoUrl: '2332322323.jpg',position: 'Profesional de limpieza',select: false);
       provider.loadingView = false;
       professionals = provider.professionals;
     });
@@ -158,7 +154,9 @@ class Professionals extends State<ProfessionalsPage>{
                 verticalOffset: 50.0,
                 curve: Curves.decelerate,
                 child: FadeInAnimation(
-                  child: itemProfessional(context, provider.professionals[index], _openDetailProfessional, _selectProfessional),
+                  child: itemProfessional(context, provider.professionals[index], _openDetailProfessional
+                      //_selectProfessional
+                  ),
                 ),
               )
           );
@@ -270,7 +268,7 @@ class Professionals extends State<ProfessionalsPage>{
   }
 
   /*View detail professional*/
-  _openDetailProfessional(DataProfessionalsVO itemProfessional) {
+  _openDetailProfessional(DataServiceProfessionalInfoVO? itemProfessional) {
     //functions.openBookingHome(context);
     provider.professionalSelect = itemProfessional;
     functions.openDetailProfessional(context);
@@ -301,9 +299,10 @@ class Professionals extends State<ProfessionalsPage>{
   }
 
   /*Select professional*/
-  _selectProfessional(DataProfessionalsVO itemProfessional) {
+ /* _selectProfessional(DataServiceProfessionalInfoVO itemProfessional) {
     for(var item in provider.professionals){
       if(item.id==itemProfessional.id){
+        item.select = !item.select!;
         item.select = !item.select!;
         if(item.select!){
           provider.professionalSelect = item;
@@ -314,7 +313,7 @@ class Professionals extends State<ProfessionalsPage>{
         item.select = false;
       }
     }
-  }
+  }*/
 
   /*Next passed*/
   _continueService() {
@@ -337,9 +336,9 @@ class Professionals extends State<ProfessionalsPage>{
   /*Search professional*/
   _searchProfessional() {
     if(_controllerSearch.text.length>0){
-      List<DataProfessionalsVO> professionalsTemp = [];
+      List<DataServiceProfessionalInfoVO?> professionalsTemp = [];
       for(var item in professionals){
-        if(validators.filterNameProfessional(item.name!, _controllerSearch.text)){
+        if(validators.filterNameProfessional("item.name!", _controllerSearch.text)){
           professionalsTemp.add(item);
         }
       }

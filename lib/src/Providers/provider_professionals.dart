@@ -5,8 +5,8 @@ class ProviderProfessionals with ChangeNotifier{
   bool _loadingView = true;
   bool _viewEmpty = false;
   bool _loadingBtn = false;
-  List<DataProfessionalsVO> _professionals = [];
-  DataProfessionalsVO? _professionalSelect;
+  List<DataServiceProfessionalInfoVO?> _professionals = [];
+  DataServiceProfessionalInfoVO? _professionalSelect;
 
   bool get loadingView {
     return _loadingView;
@@ -32,23 +32,23 @@ class ProviderProfessionals with ChangeNotifier{
     notifyListeners();
   }
 
-  List<DataProfessionalsVO> get professionals {
+  List<DataServiceProfessionalInfoVO?> get professionals {
     return _professionals;
   }
-  set professionals(List<DataProfessionalsVO> professionals) {
+  set professionals(List<DataServiceProfessionalInfoVO?> professionals) {
     this._professionals=professionals;
     notifyListeners();
   }
 
-  set addProfessional(DataProfessionalsVO professional) {
+  set addProfessional(DataServiceProfessionalInfoVO? professional) {
     this._professionals.add(professional);
     notifyListeners();
   }
 
-  DataProfessionalsVO? get professionalSelect {
+  DataServiceProfessionalInfoVO? get professionalSelect {
     return _professionalSelect;
   }
-  set professionalSelect(DataProfessionalsVO? professionalSelect) {
+  set professionalSelect(DataServiceProfessionalInfoVO? professionalSelect) {
     this._professionalSelect = professionalSelect;
     notifyListeners();
   }

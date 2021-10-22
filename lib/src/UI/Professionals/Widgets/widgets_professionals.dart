@@ -8,18 +8,21 @@ import 'package:toc_toc/src/Utils/dimens.dart';
 import 'package:toc_toc/src/Utils/strings.dart';
 
 /*Items professionals*/
-Widget itemProfessional (BuildContext context, DataProfessionalsVO item, Function function, Function functionSelect) {
+Widget itemProfessional (BuildContext context, DataServiceProfessionalInfoVO? item, Function function
+    //Function functionSelect
+    ) {
   return Column(
     children: [
       btn.Bounce(
         duration: Duration(milliseconds: 50),
-        onPressed: (){functionSelect(item);},
+       onPressed: (){},
+       // onPressed: (){functionSelect(item);},
         child: Container(
           padding: EdgeInsets.only(left: 12,right: 12,top: 15,bottom: 10),
           decoration: BoxDecoration(
               borderRadius: BorderRadius.all(Radius.circular(5)),
-              color: item.select!?CustomColors.blueBackgroundLight.withOpacity(.1):CustomColors.white,
-              border: Border.all(color: item.select!?CustomColors.blue:CustomColors.grayBorder)
+            //  color: item.select!?CustomColors.blueBackgroundLight.withOpacity(.1):CustomColors.white,
+             // border: Border.all(color: item.select!?CustomColors.blue:CustomColors.grayBorder)
           ),
           child: Row(
             crossAxisAlignment: CrossAxisAlignment.center,
@@ -46,12 +49,12 @@ Widget itemProfessional (BuildContext context, DataProfessionalsVO item, Functio
                         delay: Duration(milliseconds: 300),
                         child: ClipRRect(
                           borderRadius: BorderRadius.all(Radius.circular(60)),
-                          child: FadeInImage.assetNetwork(
+                         /* child: FadeInImage.assetNetwork(
                             fit: BoxFit.cover,
                             placeholder: '',
                             image: item.photoUrl!,
                             height: 60, width: 60,
-                          ),
+                          ),*/
                         ),
                       ),
                     ],
@@ -69,7 +72,8 @@ Widget itemProfessional (BuildContext context, DataProfessionalsVO item, Functio
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          item.name!,
+                          "Nombre del profesional",
+                         // item.name! ,
                           textAlign: TextAlign.start,
                           maxLines: 2,
                           style: TextStyle(
@@ -79,7 +83,8 @@ Widget itemProfessional (BuildContext context, DataProfessionalsVO item, Functio
                           ),
                         ),
                         Text(
-                          item.position!,
+                          "Cargo de la persona",
+                          //item.position!,
                           textAlign: TextAlign.start,
                           maxLines: 2,
                           style: TextStyle(
@@ -116,7 +121,7 @@ Widget itemProfessional (BuildContext context, DataProfessionalsVO item, Functio
                 ),
               ),
               SizedBox(width: 15),
-              Image(image: item.select!?AssetImage('assets/images/ic_check_select.png'):AssetImage('assets/images/ic_check_no_select.png'),width: 18,height: 18,fit: BoxFit.cover,),
+             // Image(image: item.select!?AssetImage('assets/images/ic_check_select.png'):AssetImage('assets/images/ic_check_no_select.png'),width: 18,height: 18,fit: BoxFit.cover,),
             ],
           ),
         ),
