@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter/cupertino.dart';
+import 'package:toc_toc/src/Models/data_dates.dart';
 import 'package:toc_toc/src/Models/data_professionals_VO.dart';
 import 'package:toc_toc/src/Services/helper_services_professionals.dart';
 import 'package:toc_toc/src/Utils/api_constants.dart';
@@ -15,7 +16,7 @@ class ServicesProfessional {
   HelperServicesprofessionals helperProviderProfessionals = HelperServicesprofessionals();
 
   /*Search professional services*/
-Future<DataProfessionalsVO?> services(BuildContext context, String city, String type, String dates, String name, Function function) async{
+Future<DataProfessionalsVO?> services(BuildContext context, int city, String type, List<DataDates> dates, String name, Function function) async{
   Map jsonData ={
     "city" : city,
     "type" : type,

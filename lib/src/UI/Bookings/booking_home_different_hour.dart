@@ -196,7 +196,8 @@ class BookingHomeDifferentHour extends State<BookingHomeDifferentHourPage>{
 
   /*View summary service*/
   _openViewSummaryService(){
-    functions.openBookingHomeSummary(context);
+   // functions.openBookingHomeSummary(context);
+    functions.openProfessionals(context);
   }
 
 }

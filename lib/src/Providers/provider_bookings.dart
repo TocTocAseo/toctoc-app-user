@@ -168,7 +168,8 @@ class ProviderBookings with ChangeNotifier{
     return _selectedDays;
   }
   set selectedDays(Map<DateTime, List<Event>>? selectedDays) {
-    this._selectedDays = selectedDays;
+     this._selectedDays = selectedDays;
+
     notifyListeners();
   }
   set addSelectedDays(DateTime daySelect) {

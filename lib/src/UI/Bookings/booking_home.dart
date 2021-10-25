@@ -359,7 +359,6 @@ class BookingHome extends State<BookingHomePage> {
       ),
     );
   }
-
   /*Calendar select date service*/
    _calendar(context) {
     return Container(

@@ -6,10 +6,14 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_spinkit/flutter_spinkit.dart';
 import 'package:flutter_staggered_animations/flutter_staggered_animations.dart';
+import 'package:intl/intl.dart';
 import 'package:provider/provider.dart';
 import 'package:pull_to_refresh/pull_to_refresh.dart';
+import 'package:toc_toc/src/Models/data_dates.dart';
 import 'package:toc_toc/src/Models/data_professionals_VO.dart';
+import 'package:toc_toc/src/Providers/provider_bookings.dart';
 import 'package:toc_toc/src/Providers/provider_professionals.dart';
+import 'package:toc_toc/src/Services/services_profesional.dart';
 import 'package:toc_toc/src/UI/Professionals/Widgets/widgets_professionals.dart';
 import 'package:toc_toc/src/UI/Widgets/menu_drawer.dart';
 import 'package:toc_toc/src/UI/Widgets/widgets_custom.dart';
@@ -25,35 +29,55 @@ class ProfessionalsPage extends StatefulWidget {
   Professionals createState() => Professionals();
 }
 class Professionals extends State<ProfessionalsPage>{
+
   final prefs = PreferencesUser();
   final GlobalKey<ScaffoldState> _scaffoldKey = new GlobalKey<ScaffoldState>();
   late ProviderProfessionals provider;
+  late ProviderBookings providerDate;
+  final servicesProfessionals = new ServicesProfessional();
   var _controllerSearch = TextEditingController();
   var _searchFocus = FocusNode();
   List<DataServiceProfessionalInfoVO?> professionals = [];
   RefreshController refreshController = RefreshController(initialRefresh: false);
-
+//temp
+  int city = 1;
+  String type = 'all';
   @override
   void initState() {
     provider = Provider.of<ProviderProfessionals>(this.context,listen: false);
+    providerDate = Provider.of<ProviderBookings>(context, listen: false);
     WidgetsBinding.instance!.addPostFrameCallback((_) {
       provider.loadingView = true;
       provider.viewEmpty = false;
       provider.loadingBtn = false;
       provider.professionalSelect = null;
       provider.professionals = [];
-      //Temp
-      init();
+      providerDate.selectedDays={};
+      providerDate.daysServiceDifferentHour = [];
+
+
+      /*List professionals*/
+      _services();
     });
     super.initState();
   }
 
-  init()async{
-    Future.delayed(const Duration(milliseconds: 2500),(){
-     // provider.addProfessional = DataProfessionalsVO(id: 1,name: 'María Tobón',photoUrl: '2332322323.jpg',position: 'Profesional de limpieza',select: false);
-      provider.loadingView = false;
-      professionals = provider.professionals;
+  _services(){
+  validators.connectionStatus(context, _eventService);
+  }
+  _eventService()async{
+    providerDate.selectedDays?.forEach((key, value) {
+      var data = DataDates (
+        date:DateFormat.yMMMMd("es_CO").format(key),
+      );
     });
+    providerDate.daysServiceDifferentHour.forEach((element) {
+      var hour = providerDate.daysServiceDifferentHour.join("");
+      print(hour);
+      var hourTemp =hour.split("-");
+      
+    });
+    //var request = await(servicesProfessionals.services(context, city, type, dates, name, function) );
   }
 
   @override
@@ -264,7 +288,7 @@ class Professionals extends State<ProfessionalsPage>{
     provider.viewEmpty = false;
     provider.loadingView = true;
     provider.professionals = [];
-    init();
+    _services();
   }
 
   /*View detail professional*/
@@ -283,7 +307,7 @@ class Professionals extends State<ProfessionalsPage>{
     provider.loadingView = true;
     //provider.page = 0;
     provider.professionals = [];
-    init();
+    _services();
     refreshController.refreshCompleted();
   }
 
