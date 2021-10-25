@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_staggered_animations/flutter_staggered_animations.dart';
 import 'package:provider/provider.dart';
 import 'package:table_calendar/table_calendar.dart';
+import 'package:toc_toc/src/Models/data_dates.dart';
 import 'package:toc_toc/src/Models/data_duration_services_VO.dart';
 import 'package:toc_toc/src/Models/data_events_calendar.dart';
 import 'package:toc_toc/src/Models/data_range_time_service_VO.dart';
@@ -368,20 +369,20 @@ class BookingHome extends State<BookingHomePage> {
             return TableCalendar(
               //events: provider.selectedDays,
              //eventLoader: _getEventsForDay,
-              firstDay: DateTime.utc(2000, 10, 16),
+              firstDay: DateTime.now(),
               lastDay: DateTime.utc(2080, 3, 14),
               focusedDay: selectedDayTemp,
+              rangeStartDay: DateTime.now(),
               locale: 'es_ES',
               formatAnimationCurve: Curves.easeInOut,
               selectedDayPredicate: (DateTime day) {
                 if (day.isAfter(DateTime.now())){
-                  return provider.selectedDays!.containsKey(day);
-                }
-                  else { return false;}
+                  return provider.selectedDaysContainsKey(day);
+                } else { return false;}
               },
               onDaySelected: (daySelected, dayFocus){
                 selectedDayTemp = daySelected;
-                _onDaySelected(daySelected,dayFocus);
+                _onDaySelected(DataDates(date:daySelected),dayFocus);
               },
               calendarFormat: _calendarFormat,
               startingDayOfWeek: StartingDayOfWeek.sunday,
@@ -526,8 +527,8 @@ class BookingHome extends State<BookingHomePage> {
   }
 
   /*Select date*/
-  void _onDaySelected(DateTime daySelect, DateTime dayFocus) async {
-    _events(daySelect);
+  void _onDaySelected(DataDates daySelect, DateTime dayFocus) async {
+    _events(daySelect.date);
   }
 
   /*Create list events*/
@@ -642,9 +643,9 @@ class BookingHome extends State<BookingHomePage> {
     }
   }
 
-  List<Event> _getEventsForDay(DateTime day) {
+ /* List<Event> _getEventsForDay(DateTime day) {
     // Implementation example
-    _events(day);
-    return _events(day) ?? [];
-  }
+    _events(DataDates(date:day));
+    return _events(DataDates(date:day)) ?? [];
+  }*/
 }

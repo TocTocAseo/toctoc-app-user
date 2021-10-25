@@ -175,7 +175,7 @@ class BookingHomeSelectHourDay extends State<BookingHomeSelectHourDayPage>{
                   children: [
                     labelText(context, Strings.date_your_service, Strings.font_bold, Dimens.fontSize19, TextAlign.center, Alignment.center, CustomColors.white),
                     SizedBox(height: 15),
-                    labelText(context, utils.formatDate(provider.dayServiceDifferentHourSelect!.date!.toString()), Strings.font_bold, Dimens.fontSize23, TextAlign.center, Alignment.center, CustomColors.white),
+                    labelText(context, utils.formatDate(provider.dayServiceDifferentHourSelect!.date.toString()), Strings.font_bold, Dimens.fontSize23, TextAlign.center, Alignment.center, CustomColors.white),
                   ],
                 ),
               ),
@@ -237,7 +237,7 @@ class BookingHomeSelectHourDay extends State<BookingHomeSelectHourDayPage>{
   _addHour() async{
     if(provider.rangeServiceSelect!=null){
       for(var item in provider.daysServiceDifferentHour){
-        if(item.date.toString()==provider.dayServiceDifferentHourSelect!.date!.toString()){
+        if(item.date.toString()==provider.dayServiceDifferentHourSelect!.date.toString()){
           item.hour = (provider.rangeServiceSelect!.open!)+' - '+(provider.rangeServiceSelect!.close!);
           provider.updateHourDayServiceDifferentHour = item;
         }

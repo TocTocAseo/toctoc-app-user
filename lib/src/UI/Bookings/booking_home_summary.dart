@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_staggered_animations/flutter_staggered_animations.dart';
 import 'package:provider/provider.dart';
 import 'package:toc_toc/src/Models/data_benefits_VO.dart';
+import 'package:toc_toc/src/Models/data_dates.dart';
 import 'package:toc_toc/src/Models/data_service_date_different_hour.dart';
 import 'package:toc_toc/src/Models/data_value_service_VO.dart';
 import 'package:toc_toc/src/Providers/provider_bookings.dart';
@@ -172,7 +173,7 @@ class BookingHomeSummary extends State<BookingHomeSummaryPage>{
                   verticalOffset: 50.0,
                   curve: Curves.decelerate,
                   child: FadeInAnimation(
-                      child: itemDayServiceSummaryBooking(context,utils.formatDate(provider.daysService[index].toString()),(provider.rangeServiceSelect!.open!)+' - '+(provider.rangeServiceSelect!.close!),provider.daysServiceDifferentHour[index],provider.daysService[index],_removeDayService)
+                      child: itemDayServiceSummaryBooking(context,utils.formatDate(provider.daysService[index].toString()),(provider.rangeServiceSelect!.open!)+' - '+(provider.rangeServiceSelect!.close!),provider.daysServiceDifferentHour[index],provider.daysService[index]!,_removeDayService)
                   ),
                 )
             );
@@ -213,7 +214,7 @@ class BookingHomeSummary extends State<BookingHomeSummaryPage>{
 
   _initDays() {
     provider.daysServiceDifferentHour = [];
-    for(var item in provider.daysService){provider.addDayServiceDifferentHour=DataServiceDateDifferentHour(date: item,hour: (provider.rangeServiceSelect!.open!)+' - '+(provider.rangeServiceSelect!.close!),select: false);}
+    for(var item in provider.daysService){provider.addDayServiceDifferentHour=DataServiceDateDifferentHour(date: item!,hour: (provider.rangeServiceSelect!.open!)+' - '+(provider.rangeServiceSelect!.close!),select: false);}
   }
 
   /*Calculate value of service*/

@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'dart:math';
 
 import 'package:animate_do/animate_do.dart';
@@ -52,9 +53,6 @@ class Professionals extends State<ProfessionalsPage>{
       provider.loadingBtn = false;
       provider.professionalSelect = null;
       provider.professionals = [];
-      providerDate.selectedDays={};
-      providerDate.daysServiceDifferentHour = [];
-
 
       /*List professionals*/
       _services();
@@ -65,19 +63,23 @@ class Professionals extends State<ProfessionalsPage>{
   _services(){
   validators.connectionStatus(context, _eventService);
   }
-  _eventService()async{
-    providerDate.selectedDays?.forEach((key, value) {
-      var data = DataDates (
-        date:DateFormat.yMMMMd("es_CO").format(key),
-      );
-    });
-    providerDate.daysServiceDifferentHour.forEach((element) {
-      var hour = providerDate.daysServiceDifferentHour.join("");
-      print(hour);
-      var hourTemp =hour.split("-");
-      
-    });
-    //var request = await(servicesProfessionals.services(context, city, type, dates, name, function) );
+  _eventService() async {
+    print(providerDate.daysServiceDifferentHour);
+    List<DataDates> listDates = [];
+    providerDate.daysServiceDifferentHour.forEach((value) {
+        var tempArryHour = value.hour?.split("-");
+        var startHour = tempArryHour![0];
+        var endtHour = tempArryHour[1];
+
+      DataDates data = DataDates(date:value.date ,startHour:int.parse(startHour), endtHour: int.parse(endtHour));
+      listDates.add(data);
+
+
+    }
+    );
+    // pendiente hacer el enconde del print en el servicio
+    //print(jsonEncode(data.toJson()));
+    //var request = await servicesProfessionals.services(context, city, type, listDates, name, function) ;
   }
 
   @override
@@ -219,7 +221,8 @@ class Professionals extends State<ProfessionalsPage>{
             /*Btn select automatic*/
             Row(
               children: [
-                Expanded(child: btnCustom(context, _selectAutomaticProfessional, Strings.select_automatic, CustomColors.blue, CustomColors.blue, CustomColors.white, Strings.font_semiBold, Dimens.fontSize16, TextAlign.center, 20, provider.loadingBtn)),
+                //_selectAutomaticProfessional
+                Expanded(child: btnCustom(context, _eventService, Strings.select_automatic, CustomColors.blue, CustomColors.blue, CustomColors.white, Strings.font_semiBold, Dimens.fontSize16, TextAlign.center, 20, provider.loadingBtn)),
               ],
             ),
           ],

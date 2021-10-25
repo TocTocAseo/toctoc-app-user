@@ -3,6 +3,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_staggered_animations/flutter_staggered_animations.dart';
 import 'package:provider/provider.dart';
+import 'package:toc_toc/src/Models/data_dates.dart';
 import 'package:toc_toc/src/Models/data_service_date_different_hour.dart';
 import 'package:toc_toc/src/Providers/provider_bookings.dart';
 import 'package:toc_toc/src/UI/Bookings/Widgets/widgets_bookings.dart';
@@ -169,7 +170,7 @@ class BookingHomeDifferentHour extends State<BookingHomeDifferentHourPage>{
 
   _initDays() {
     provider.daysServiceDifferentHour = [];
-    for(var item in provider.daysService){provider.addDayServiceDifferentHour=DataServiceDateDifferentHour(date: item,hour: '',select: false);}
+    for(var item in provider.daysService){provider.addDayServiceDifferentHour=DataServiceDateDifferentHour(date: item!,hour: '',select: false);}
   }
 
   /*Remove day service*/
@@ -196,8 +197,7 @@ class BookingHomeDifferentHour extends State<BookingHomeDifferentHourPage>{
 
   /*View summary service*/
   _openViewSummaryService(){
-   // functions.openBookingHomeSummary(context);
-    functions.openProfessionals(context);
+   functions.openBookingHomeSummary(context);
   }
 
 }

@@ -1,7 +1,10 @@
+import 'dart:math';
+
 import 'package:flutter/material.dart';
 import 'package:table_calendar/table_calendar.dart';
 import 'package:toc_toc/src/Models/data_areas_service_VO.dart';
 import 'package:toc_toc/src/Models/data_benefits_VO.dart';
+import 'package:toc_toc/src/Models/data_dates.dart';
 import 'package:toc_toc/src/Models/data_duration_services_VO.dart';
 import 'package:toc_toc/src/Models/data_events_calendar.dart';
 import 'package:toc_toc/src/Models/data_range_time_service_VO.dart';
@@ -160,13 +163,28 @@ class ProviderBookings with ChangeNotifier{
     notifyListeners();
   }
   set removeDayService(DateTime daySelect) {
-    this._daysService.remove(daySelect);
+    this._daysService.forEach((day){
+      if(daySelect==day){
+        _daysService.remove(day);
+      }
+    });
     notifyListeners();
   }
 
   Map<DateTime, List<Event>>? get selectedDays {
     return _selectedDays;
   }
+
+  bool selectedDaysContainsKey(DateTime date){
+     bool result = false;
+       selectedDays?.entries.forEach((element) {
+         if(element.key==date){
+           result = true;
+         }
+       });
+       return result;
+  }
+
   set selectedDays(Map<DateTime, List<Event>>? selectedDays) {
      this._selectedDays = selectedDays;
 
@@ -178,7 +196,7 @@ class ProviderBookings with ChangeNotifier{
     notifyListeners();
   }
   set removeSelectedDays(DateTime daySelect) {
-    this._selectedDays!.remove(daySelect);
+     selectedDays!.remove(daySelect);
     notifyListeners();
   }
 
