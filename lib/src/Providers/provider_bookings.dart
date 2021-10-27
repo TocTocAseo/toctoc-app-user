@@ -28,7 +28,6 @@ class ProviderBookings with ChangeNotifier{
   DataRangeTimeServiceInfoVO? _rangeServiceSelect;
   List<DataBenefitsInfoVO> _benefits = [];
   List<DataAreasServiceInfoAreaVO> _primaryAreas = [];
-  List<DataAreasServiceInfoAreaVO> _secondaryAreas = [];
   DataAreasServiceInfoAreaDetailVO? _areaSelect;
   DataAreasServiceInfoAreaDetailVO? _primaryAreaSelect;
   DataAreasServiceInfoAreaDetailVO? _secondaryAreaSelect;
@@ -305,18 +304,6 @@ class ProviderBookings with ChangeNotifier{
   }
   set addPrimaryArea(DataAreasServiceInfoAreaVO primaryArea) {
     this._primaryAreas.add(primaryArea);
-    notifyListeners();
-  }
-
-  List<DataAreasServiceInfoAreaVO> get secondaryAreas {
-    return _secondaryAreas;
-  }
-  set secondaryAreas(List<DataAreasServiceInfoAreaVO> secondaryAreas) {
-    this._secondaryAreas=secondaryAreas;
-    notifyListeners();
-  }
-  set addSecondaryAreas(DataAreasServiceInfoAreaVO secondaryArea) {
-    this._secondaryAreas.add(secondaryArea);
     notifyListeners();
   }
 

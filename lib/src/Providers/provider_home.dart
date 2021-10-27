@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:toc_toc/src/Models/data_duration_services_VO.dart';
 import 'package:toc_toc/src/Models/data_services_VO.dart';
 
 class ProviderHome with ChangeNotifier{
@@ -11,7 +12,6 @@ class ProviderHome with ChangeNotifier{
   DataServicesInfoVO? _serviceSelect;
   bool _loadingView = true;
   bool _viewEmpty = false;
-
   bool get loadingBtn {
     return _loadingBtn;
   }
