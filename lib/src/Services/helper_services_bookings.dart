@@ -72,17 +72,17 @@ class HelperServicesBookings {
   }
 
   /*Areas service*/
-  Future<DataAreasServiceVO?> helperAreasService(BuildContext context, dynamic response) async{
+  Future<Data?> helperAreasService(BuildContext context, dynamic response) async{
     var decodeJSON = jsonDecode(response.body);
     ResponseAreasService data = ResponseAreasService.fromJson(decodeJSON);
     if(data.code.toString()=="100"){
       if(data.data!.items!.isEmpty){
-        return DataAreasServiceVO();
+        return Data();
       }else{
         return data.data;
       }
     }else {
-      return DataAreasServiceVO();
+      return Data();
     }
   }
 

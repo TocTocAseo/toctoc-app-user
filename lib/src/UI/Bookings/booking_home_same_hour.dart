@@ -157,7 +157,7 @@ class BookingHomeSameHour extends State<BookingHomeSameHourPage>{
                   verticalOffset: 50.0,
                   curve: Curves.decelerate,
                   child: FadeInAnimation(
-                      child: itemDayServiceSameHour(context,utils.formatDate(provider.daysService[index].toString()),(provider.rangeServiceSelect!.open!)+' - '+(provider.rangeServiceSelect!.close!),provider.daysServiceDifferentHour[index],provider.daysService[index],_removeDayService)
+                      child: itemDayServiceSameHour(context,utils.formatDate(provider.daysService[index]!.toString()),(provider.rangeServiceSelect!.open!)+' - '+(provider.rangeServiceSelect!.close!),provider.daysServiceDifferentHour[index],provider.daysService[index],_removeDayService)
                   ),
                 )
             );

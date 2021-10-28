@@ -141,7 +141,7 @@ class MyAddress extends State<MyAddressPage>{
                   verticalOffset: 50.0,
                   curve: Curves.decelerate,
                   child: FadeInAnimation(
-                      child: itemAddress(context,provider.addressList[index],_deleteAddress)
+                      child: itemAddress(context,provider.addressList[index],_deleteAddress, _selectAddres)
                   ),
                 )
             );
@@ -150,7 +150,10 @@ class MyAddress extends State<MyAddressPage>{
       ),
     );
   }
-
+_selectAddres(DataAddressInfoVO item) {
+  provider.addressSelect = item;
+  functions.openProfessionals(context);
+}
   _footer() {
     return Container(
       height: 70,

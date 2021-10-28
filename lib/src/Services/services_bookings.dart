@@ -85,7 +85,7 @@ class ServicesBookings {
   }
 
   /*Areas service*/
-  Future<DataAreasServiceVO?> areasService(BuildContext context, String serviceTypeId, String propertyId, Function function) async {
+  Future<Data?> areasService(BuildContext context, String serviceTypeId, String propertyId, Function function) async {
     try {
       var response = await http.get(Uri.parse(ApiConstants.apiAreasService+serviceTypeId+'/'+propertyId),
           headers: apiConstants.getHeaderAuthToken(prefs.authToken.toString()) as Map<String, String>?).timeout(const Duration(seconds: ApiConstants.timeOut)).catchError((value){
@@ -93,7 +93,7 @@ class ServicesBookings {
       });
       return helperProviderBookings.helperAreasService(context, response);
     } on SocketException catch (_) {
-      return DataAreasServiceVO();
+      return Data();
     }
   }
 

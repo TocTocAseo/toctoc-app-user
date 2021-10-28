@@ -873,7 +873,7 @@ Widget itemCheckSameDifferentRoutine (BuildContext context, String name, bool st
 }
 
 /*Item areas*/
-Widget itemArea(BuildContext context,DataAreasServiceInfoAreaDetailVO item,int? idArea,Function functionLess,Function functionMore,Function function,Function functionSelect) {
+Widget itemArea(BuildContext context,Area item,int? idArea,Function functionLess,Function functionMore,Function function,Function functionSelect) {
   return Container(
     child: Stack(
       children: [
@@ -1005,7 +1005,7 @@ Widget itemArea(BuildContext context,DataAreasServiceInfoAreaDetailVO item,int? 
 }
 
 /*Item other areas*/
-Widget itemOtherArea(BuildContext context,DataAreasServiceInfoAreaDetailVO item,int? idArea, Function function, Function functionSelect) {
+Widget itemOtherArea(BuildContext context,Area item,int? idArea, Function function, Function functionSelect) {
   return Container(
     child: Stack(
       children: [
@@ -1164,7 +1164,7 @@ Widget itemInformationDetailArea (BuildContext context) {
 }
 
 /*Item area summary service*/
-Widget itemAreaSummaryService (BuildContext context,DataAreasServiceInfoAreaVO item) {
+Widget itemAreaSummaryService (BuildContext context,PropertyServiceArea item) {
   return Container(
     child: Column(
       children: [

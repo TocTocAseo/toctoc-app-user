@@ -9,6 +9,7 @@ import 'package:toc_toc/src/Providers/provider_bookings.dart';
 import 'package:toc_toc/src/Providers/provider_home.dart';
 import 'package:toc_toc/src/Services/services_bookings.dart';
 import 'package:toc_toc/src/UI/Bookings/Widgets/widgets_bookings.dart';
+import 'package:toc_toc/src/UI/Home/home.dart';
 import 'package:toc_toc/src/UI/Onboarding/Widgets/widgets_onboarding.dart';
 import 'package:toc_toc/src/UI/Widgets/widgets_custom.dart';
 import 'package:toc_toc/src/Utils/colors.dart';
@@ -86,7 +87,7 @@ class BookingHomeCustomServiceDetail extends State<BookingHomeCustomServiceDetai
               ),),
             ),
             /*App Bar*/
-            appBarWithoutMenuSubtitleCustomFunction(context,Strings.custom_your_service,utils.formatDate(provider.daysServiceDifferentHour[provider.summaryServices.length].date.toString()),_backView),
+            appBarWithoutMenuSubtitleCustomFunction(context,Strings.custom_your_service,utils.formatDate(provider.daysServiceDifferentHour[provider.daysServiceDifferentHourCurrentIndex].date.toString()),_backView),
           ],
         ),
       ),
@@ -153,6 +154,9 @@ class BookingHomeCustomServiceDetail extends State<BookingHomeCustomServiceDetai
                         SizedBox(height: 10),
                       ],
                     ),
+                  ),
+                  Container (
+                    child: Text(Strings.addSteamMachine),
                   ),
                   Container(height: 15,width: MediaQuery.of(context).size.width,decoration: BoxDecoration(color: CustomColors.grayBackground),),
                   _footer()

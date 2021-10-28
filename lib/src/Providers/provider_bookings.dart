@@ -27,10 +27,10 @@ class ProviderBookings with ChangeNotifier{
   List<DataRangeTimeServiceInfoVO> _rangesServices = [];
   DataRangeTimeServiceInfoVO? _rangeServiceSelect;
   List<DataBenefitsInfoVO> _benefits = [];
-  List<DataAreasServiceInfoAreaVO> _primaryAreas = [];
-  DataAreasServiceInfoAreaDetailVO? _areaSelect;
-  DataAreasServiceInfoAreaDetailVO? _primaryAreaSelect;
-  DataAreasServiceInfoAreaDetailVO? _secondaryAreaSelect;
+  List<PropertyServiceArea> _primaryAreas = [];
+  Area? _areaSelect;
+  Area? _primaryAreaSelect;
+  Area? _secondaryAreaSelect;
   List<DataSummaryServiceVO?> _summaryServices = [];
   DataSummaryServiceVO? _summaryService;
   String? _whatsAppContact = '';
@@ -47,6 +47,7 @@ class ProviderBookings with ChangeNotifier{
   bool _loadingViewSecondaryArea = false;
   bool _addComment = false;
   bool _loadingBtn = false;
+  int _daysServiceDifferentHourCurrentIndex = 0;
 
   int get page {
     return _page;
@@ -220,6 +221,15 @@ class ProviderBookings with ChangeNotifier{
     notifyListeners();
   }
 
+  int get daysServiceDifferentHourCurrentIndex {
+    return _daysServiceDifferentHourCurrentIndex;
+  }
+
+  set daysServiceDifferentHourCurrentIndex(int  daysServiceDifferentHourCurrentIndex) {
+    this._daysServiceDifferentHourCurrentIndex = daysServiceDifferentHourCurrentIndex;
+    notifyListeners();
+  }
+
   set addDayServiceDifferentHour(DataServiceDateDifferentHour dayService) {
     this._daysServiceDifferentHour.add(dayService);
     notifyListeners();
@@ -295,38 +305,38 @@ class ProviderBookings with ChangeNotifier{
     notifyListeners();
   }
 
-  List<DataAreasServiceInfoAreaVO> get primaryAreas {
+  List<PropertyServiceArea> get primaryAreas {
     return _primaryAreas;
   }
-  set primaryAreas(List<DataAreasServiceInfoAreaVO> primaryAreas) {
+  set primaryAreas(List<PropertyServiceArea> primaryAreas) {
     this._primaryAreas=primaryAreas;
     notifyListeners();
   }
-  set addPrimaryArea(DataAreasServiceInfoAreaVO primaryArea) {
+  set addPrimaryArea(PropertyServiceArea primaryArea) {
     this._primaryAreas.add(primaryArea);
     notifyListeners();
   }
 
-  DataAreasServiceInfoAreaDetailVO? get areaSelect {
+  Area? get areaSelect {
     return _areaSelect;
   }
-  set areaSelect(DataAreasServiceInfoAreaDetailVO? areaSelect) {
+  set areaSelect(Area? areaSelect) {
     this._areaSelect = areaSelect;
     notifyListeners();
   }
 
- DataAreasServiceInfoAreaDetailVO? get primaryAreaSelect {
+  Area? get primaryAreaSelect {
     return _primaryAreaSelect;
   }
-  set primaryAreaSelect(DataAreasServiceInfoAreaDetailVO? primaryAreaSelect) {
+  set primaryAreaSelect(Area? primaryAreaSelect) {
     this._primaryAreaSelect = primaryAreaSelect;
     notifyListeners();
   }
 
-  DataAreasServiceInfoAreaDetailVO? get secondaryAreaSelect {
+  Area? get secondaryAreaSelect {
     return _secondaryAreaSelect;
   }
-  set secondaryAreaSelect(DataAreasServiceInfoAreaDetailVO? secondaryAreaSelect) {
+  set secondaryAreaSelect(Area? secondaryAreaSelect) {
     this._secondaryAreaSelect = secondaryAreaSelect;
     notifyListeners();
   }

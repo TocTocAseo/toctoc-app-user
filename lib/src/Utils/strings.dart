@@ -173,6 +173,7 @@ class Strings {
   static const String total =                     'Descuento';
   static const String brilliant =                 '¡Genial!';
   static const String custom_your_service =       'Personaliza tu servicio';
+  static const String addSteamMachine =           '¿Deseas agregar máquina a vapor?';
   static const String protocol_clean =            'Tu protocolo de aseo';
   static const String view_more =                 'Ver más';
   static const String add_other_activities =      'Agregar otras actividades';

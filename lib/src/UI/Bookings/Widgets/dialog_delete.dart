@@ -17,8 +17,8 @@ dialogDelete(BuildContext context, String message, String txtBtnLeft, String txt
         return Builder(
             builder: (context) => WillPopScope(
               onWillPop: () {
-                return;
-              } as Future<bool> Function()?,
+                return Future<bool>.value(true);
+              },
               child: Scaffold(
                 backgroundColor: CustomColors.transparent,
                 body: Container(

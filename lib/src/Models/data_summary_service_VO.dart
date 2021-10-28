@@ -12,6 +12,6 @@ class DataSummaryServiceInfoVO {
   String? nameTypeService;
   String? date;
   String? metersProperty;
-  List<DataAreasServiceInfoAreaVO>? areas;
+  List<PropertyServiceArea>? areas;
   DataSummaryServiceInfoVO({this.idTypeService,this.nameTypeService,this.date,this.metersProperty,this.areas});
 }

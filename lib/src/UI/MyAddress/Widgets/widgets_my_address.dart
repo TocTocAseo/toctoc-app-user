@@ -51,14 +51,14 @@ Widget fieldTextAddress (BuildContext context, Widget field) {
 }
 
 /*Item address*/
-Widget itemAddress (BuildContext context, DataAddressInfoVO item, Function functionDelete) {
+Widget itemAddress (BuildContext context, DataAddressInfoVO item, Function functionDelete, Function SelectAdress) {
   return Column(
     children: [
       Material(
         borderRadius: BorderRadius.all(Radius.circular(5)),
         color: CustomColors.white,
         child: InkWell(
-          onTap: (){},
+          onTap: (){ SelectAdress(item);},
           splashColor: CustomColors.blueLight,
           highlightColor: CustomColors.blueLight,
           borderRadius: BorderRadius.all(Radius.circular(5)),

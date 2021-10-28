@@ -11,6 +11,8 @@ import 'package:toc_toc/src/Providers/provider_home.dart';
 import 'package:toc_toc/src/Services/services_bookings.dart';
 import 'package:toc_toc/src/UI/Bookings/Widgets/dialog_service_whatsapp.dart';
 import 'package:toc_toc/src/UI/Bookings/Widgets/widgets_bookings.dart';
+import 'package:toc_toc/src/UI/Home/home.dart';
+import 'package:toc_toc/src/UI/MyAddress/my_address.dart';
 import 'package:toc_toc/src/UI/Onboarding/Widgets/widgets_onboarding.dart';
 import 'package:toc_toc/src/UI/Widgets/dialog_default.dart';
 import 'package:toc_toc/src/UI/Widgets/widgets_custom.dart';
@@ -64,6 +66,7 @@ class BookingHomeCustomService extends State<BookingHomeCustomServicePage>{
   Widget build(BuildContext context) {
     provider = Provider.of<ProviderBookings>(this.context);
     providerHome = Provider.of<ProviderHome>(this.context);
+
     return Scaffold(
       key: _scaffoldKey,
       body: Builder(
@@ -97,7 +100,7 @@ class BookingHomeCustomService extends State<BookingHomeCustomServicePage>{
               ),),
             ),
             /*App Bar*/
-            appBarWithoutMenuSubtitle(context,Strings.custom_your_service,utils.formatDate(provider.daysServiceDifferentHour[provider.summaryServices.length].date.toString())),
+            appBarWithoutMenuSubtitle(context,Strings.custom_your_service,utils.formatDate(provider.daysServiceDifferentHour[provider.daysServiceDifferentHourCurrentIndex].date.toString())),
           ],
         ),
       ),
@@ -385,14 +388,14 @@ class BookingHomeCustomService extends State<BookingHomeCustomServicePage>{
   }
 
   /*View Detail Area Primary*/
-  _openDetailAreaPrimary(DataAreasServiceInfoAreaDetailVO item) {
+  _openDetailAreaPrimary(Area item) {
     provider.primaryAreaSelect = item;
     provider.secondaryAreaSelect = null;
     functions.openBookingDetailArea(context);
   }
 
   /*Select Area Primary*/
-  _selectAreaPrimary(DataAreasServiceInfoAreaDetailVO item, int idItemArea) {
+  _selectAreaPrimary(Area item, int idItemArea) {
     for(var item in provider.primaryAreas){
       if(item.id==idItemArea){
         item.area!.select=!item.area!.select!;
@@ -402,7 +405,7 @@ class BookingHomeCustomService extends State<BookingHomeCustomServicePage>{
   }
 
   /*Less quantity of area*/
-  _lessQuantity(DataAreasServiceInfoAreaDetailVO itemArea, int idItemArea) {
+  _lessQuantity(Area itemArea, int idItemArea) {
     provider.primaryAreaSelect = itemArea;
     for(var item in provider.primaryAreas){
       if(item.id==idItemArea){
@@ -415,7 +418,7 @@ class BookingHomeCustomService extends State<BookingHomeCustomServicePage>{
   }
 
   /*More quantity of area*/
-  _moreQuantity(DataAreasServiceInfoAreaDetailVO itemArea, int idItemArea) {
+  _moreQuantity(Area itemArea, int idItemArea) {
     provider.primaryAreaSelect = itemArea;
     for(var item in provider.primaryAreas){
       if(item.id==idItemArea){
@@ -430,7 +433,7 @@ class BookingHomeCustomService extends State<BookingHomeCustomServicePage>{
   /*Summary service*/
   _summaryService() {
     //provider.summaryServices = List<DataSummaryServiceVO>();
-    List<DataAreasServiceInfoAreaVO> areasSelected = [];
+    List<PropertyServiceArea> areasSelected = [];
     for(var item in provider.primaryAreas){
       if(item.area!.select!){
         areasSelected.add(item);
@@ -462,8 +465,17 @@ class BookingHomeCustomService extends State<BookingHomeCustomServicePage>{
     provider.viewEmptyPrimaryArea = false;
     provider.primaryAreaSelect = null;
     provider.primaryAreas = [];
-    await Future.delayed(Duration(milliseconds: 100));
-    _areasService();
+    if(provider.daysServiceDifferentHour.length-1==provider.daysServiceDifferentHourCurrentIndex){
+      Navigator.push(context, MaterialPageRoute<void>(
+          builder: (BuildContext context) =>  MyAddressPage ()));
+
+    }
+    if(provider.daysServiceDifferentHour.length-1>provider.daysServiceDifferentHourCurrentIndex){
+      provider.daysServiceDifferentHourCurrentIndex++;
+      await Future.delayed(Duration(milliseconds: 100));
+      _areasService();
+    }
+
   }
 
   /*Areas service*/
@@ -475,9 +487,9 @@ class BookingHomeCustomService extends State<BookingHomeCustomServicePage>{
     var request = await (servicesBookings.areasService(context, provider.typesServiceSelect?.serviceType?.id.toString()??"1", providerHome.serviceSelect?.id.toString()??"1", _eventTimeOutAreasService));
     if(request!.items!=null){
       /*Primary Areas*/
-      if(request.items![0].primaryArea!=null){
+      if(request.items![0].propertyServiceArea!=null){
         await Future.delayed(Duration(milliseconds: 500));
-        for(var item in request.items![0].primaryArea!){provider.addPrimaryArea = item;}
+        for(var item in request.items![0].propertyServiceArea!){provider.addPrimaryArea = item;}
         provider.loadingViewPrimaryArea = false;
         provider.viewEmptyPrimaryArea = false;
       }else{
