@@ -30,7 +30,7 @@ class ApiConstants {
   static const String apiValidateEmail =          urlBase + 'onboarding/check-email';
   static const String apiValidatePhone =          urlBase + 'onboarding/verify-phone';
   static const String apiRegister =               urlBase + 'onboarding/create-account';
-  static const String apiServices =               urlBase + 'service//property-list';
+  static const String apiServices =               urlBase + 'service/property-list';
   static const String apiTypeServices =           urlBase + 'service/service-list';
   static const String apiRangesTime =             urlBase + 'service/service-list-hours';
   static const String apiContactWhatsApp =        urlBase + 'system/contact-number/';
@@ -42,7 +42,8 @@ class ApiConstants {
   static const String apiAddAddress =             urlBase + 'address/add-address';
   static const String apiAddress =                urlBase + 'address/addresses';
   static const String apiDeleteAddress =          urlBase + 'address/delete';
-  static const String apiSearchProfessional =      urlBase + '/search-professional';
+  static const String apiSearchProfessional =     urlBase + '/search-professional';
+  static const String apiGift =                   urlBase + 'service/gifts';
 
 }
 

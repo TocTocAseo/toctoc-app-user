@@ -6,6 +6,7 @@ import 'package:provider/provider.dart';
 import 'package:toc_toc/src/Models/data_dates.dart';
 import 'package:toc_toc/src/Models/data_service_date_different_hour.dart';
 import 'package:toc_toc/src/Providers/provider_bookings.dart';
+import 'package:toc_toc/src/Services/services_bookings.dart';
 import 'package:toc_toc/src/UI/Bookings/Widgets/widgets_bookings.dart';
 import 'package:toc_toc/src/UI/Onboarding/Widgets/widgets_onboarding.dart';
 import 'package:toc_toc/src/UI/Widgets/snack_bar_internet.dart';
@@ -24,6 +25,7 @@ class BookingHomeDifferentHour extends State<BookingHomeDifferentHourPage>{
   final prefs = PreferencesUser();
   final GlobalKey<ScaffoldState> _scaffoldKey = new GlobalKey<ScaffoldState>();
   late ProviderBookings provider;
+  final servicesBookings = new ServicesBookings();
 
   @override
   void initState() {
@@ -200,4 +202,4 @@ class BookingHomeDifferentHour extends State<BookingHomeDifferentHourPage>{
    functions.openBookingHomeSummary(context);
   }
 
-}
+  }

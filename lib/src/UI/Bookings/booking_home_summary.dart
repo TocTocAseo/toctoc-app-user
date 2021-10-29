@@ -25,7 +25,8 @@ import 'package:toc_toc/src/Utils/validators.dart';
 class BookingHomeSummaryPage extends StatefulWidget {
   BookingHomeSummary createState() => BookingHomeSummary();
 }
-class BookingHomeSummary extends State<BookingHomeSummaryPage>{
+
+class BookingHomeSummary extends State<BookingHomeSummaryPage> {
   final prefs = PreferencesUser();
   final GlobalKey<ScaffoldState> _scaffoldKey = new GlobalKey<ScaffoldState>();
   late ProviderBookings provider;
@@ -33,19 +34,27 @@ class BookingHomeSummary extends State<BookingHomeSummaryPage>{
 
   @override
   void initState() {
-    provider = Provider.of<ProviderBookings>(this.context,listen: false);
+    provider = Provider.of<ProviderBookings>(this.context, listen: false);
     WidgetsBinding.instance!.addPostFrameCallback((_) {
       provider.daysService = [];
-      provider.selectedDays!.entries.map((e) => provider.addDayService=e.key).toList();
+      provider.selectedDays!.entries
+          .map((e) => provider.addDayService = e.key)
+          .toList();
       provider.daysService.sort((dayA, dayB) => dayA!.compareTo(dayB!));
       provider.benefits = [];
       provider.benefitSelect = null;
-      provider.whatsAppContact='';
+      provider.whatsAppContact = '';
       provider.loadingView = true;
       //TEMP
-      provider.addBenefit=DataBenefitsInfoVO(id: 1,name: 'Descuento Extra del 3%',value: '2000',select: false);
-      provider.addBenefit=DataBenefitsInfoVO(id: 2,name: 'Bono Extra del 8%',value: '20000',select: false);
-      provider.addBenefit=DataBenefitsInfoVO(id: 3,name: 'Máquina de Vapor (Elimina ácaros)',value: '0',select: false);
+      provider.addBenefit = DataBenefitsInfoVO(
+          id: 1, name: 'Descuento Extra del 3%', value: '2000', select: false);
+      provider.addBenefit = DataBenefitsInfoVO(
+          id: 2, name: 'Bono Extra del 8%', value: '20000', select: false);
+      provider.addBenefit = DataBenefitsInfoVO(
+          id: 3,
+          name: 'Máquina de Vapor (Elimina ácaros)',
+          value: '0',
+          select: false);
       _initDays();
       _calculateCostService();
       _contactWhatsAppService();
@@ -64,7 +73,7 @@ class BookingHomeSummary extends State<BookingHomeSummaryPage>{
     return Scaffold(
       key: _scaffoldKey,
       body: Builder(
-        builder: (context){
+        builder: (context) {
           return _body(context);
         },
       ),
@@ -87,11 +96,11 @@ class BookingHomeSummary extends State<BookingHomeSummaryPage>{
             /*Body form*/
             Container(
               margin: EdgeInsets.only(top: 130),
-              child: SingleChildScrollView(child: Column(
-                children: [
-                  _items()
-                ],
-              ),),
+              child: SingleChildScrollView(
+                child: Column(
+                  children: [_items()],
+                ),
+              ),
             ),
             /*Bar internet*/
             Align(
@@ -99,14 +108,15 @@ class BookingHomeSummary extends State<BookingHomeSummaryPage>{
               child: SnackBarInternet(),
             ),
             /*App Bar*/
-            appBarWithoutMenuSubtitle(context,Strings.house,provider.typesServiceSelect?.serviceType?.name??""),
+            appBarWithoutMenuSubtitle(context, Strings.house,
+                provider.typesServiceSelect?.serviceType?.name ?? ""),
           ],
         ),
       ),
     );
   }
 
-  _items(){
+  _items() {
     return FadeInDownBig(
       duration: Duration(milliseconds: 500),
       delay: Duration(milliseconds: 450),
@@ -132,19 +142,52 @@ class BookingHomeSummary extends State<BookingHomeSummaryPage>{
                 ),
                 children: [
                   SizedBox(height: 10),
-                  labelText(context, Strings.days_services, Strings.font_bold, Dimens.fontSize16, TextAlign.center, Alignment.center, CustomColors.blackText),
+                  labelText(
+                      context,
+                      Strings.days_services,
+                      Strings.font_bold,
+                      Dimens.fontSize16,
+                      TextAlign.center,
+                      Alignment.center,
+                      CustomColors.blackText),
                   SizedBox(height: 15),
                   _listDaysService(),
                   SizedBox(height: 20),
-                  containerCustomService(context,provider.loadingView,provider.whatsAppContact,_contactWhatsApp),
+                  containerCustomService(context, provider.loadingView,
+                      provider.whatsAppContact, _contactWhatsApp),
                   SizedBox(height: 20),
-                  labelText(context, Strings.extra_benefits, Strings.font_bold, Dimens.fontSize17, TextAlign.center, Alignment.center, CustomColors.black),
-                  labelText(context, Strings.select_extra_benefits, Strings.font_book, Dimens.fontSize16, TextAlign.center, Alignment.center, CustomColors.blackText),
-                  Divider(color: CustomColors.grayBorder,height: 25,),
+                  labelText(
+                      context,
+                      Strings.extra_benefits,
+                      Strings.font_bold,
+                      Dimens.fontSize17,
+                      TextAlign.center,
+                      Alignment.center,
+                      CustomColors.black),
+                  labelText(
+                      context,
+                      Strings.select_extra_benefits,
+                      Strings.font_book,
+                      Dimens.fontSize16,
+                      TextAlign.center,
+                      Alignment.center,
+                      CustomColors.blackText),
+                  Divider(
+                    color: CustomColors.grayBorder,
+                    height: 25,
+                  ),
                   SizedBox(height: 10),
                   _listBenefits(),
                   SizedBox(height: 20),
-                  FadeInUp(delay:Duration(milliseconds: 450),duration:Duration(milliseconds: 550),child: containerValuesService(context, provider.valueService?.discount, provider.valueService?.costBasic, provider.valueService?.costTotal, _continueCreateService))
+                  FadeInUp(
+                      delay: Duration(milliseconds: 450),
+                      duration: Duration(milliseconds: 550),
+                      child: containerValuesService(
+                          context,
+                          provider.valueService?.discount,
+                          provider.valueService?.costBasic,
+                          provider.valueService?.costTotal,
+                          _continueCreateService))
                 ],
               ),
             ),
@@ -154,17 +197,17 @@ class BookingHomeSummary extends State<BookingHomeSummaryPage>{
     );
   }
 
-  _listDaysService(){
+  _listDaysService() {
     return Padding(
-      padding: const EdgeInsets.only(left: 0,right: 0, top: 15),
+      padding: const EdgeInsets.only(left: 0, right: 0, top: 15),
       child: AnimationLimiter(
         child: ListView.builder(
           padding: EdgeInsets.all(0.0),
           physics: NeverScrollableScrollPhysics(),
           shrinkWrap: true,
-          itemCount: provider.selectedDays?.length??0,
+          itemCount: provider.selectedDays?.length ?? 0,
           scrollDirection: Axis.vertical,
-          itemBuilder: (BuildContext context, int index){
+          itemBuilder: (BuildContext context, int index) {
             return AnimationConfiguration.staggeredList(
                 position: index,
                 delay: Duration(milliseconds: 250),
@@ -173,19 +216,26 @@ class BookingHomeSummary extends State<BookingHomeSummaryPage>{
                   verticalOffset: 50.0,
                   curve: Curves.decelerate,
                   child: FadeInAnimation(
-                      child: itemDayServiceSummaryBooking(context,utils.formatDate(provider.daysService[index].toString()),(provider.rangeServiceSelect!.open!)+' - '+(provider.rangeServiceSelect!.close!),provider.daysServiceDifferentHour[index],provider.daysService[index]!,_removeDayService)
-                  ),
-                )
-            );
+                      child: itemDayServiceSummaryBooking(
+                          context,
+                          utils.formatDate(
+                              provider.daysService[index].toString()),
+                          (provider.rangeServiceSelect!.open!) +
+                              ' - ' +
+                              (provider.rangeServiceSelect!.close!),
+                          provider.daysServiceDifferentHour[index],
+                          provider.daysService[index]!,
+                          _removeDayService)),
+                ));
           },
         ),
       ),
     );
   }
 
-  _listBenefits(){
+  _listBenefits() {
     return Padding(
-      padding: const EdgeInsets.only(left: 0,right: 0, top: 0),
+      padding: const EdgeInsets.only(left: 0, right: 0, top: 0),
       child: AnimationLimiter(
         child: ListView.builder(
           padding: EdgeInsets.all(0.0),
@@ -193,19 +243,17 @@ class BookingHomeSummary extends State<BookingHomeSummaryPage>{
           shrinkWrap: true,
           itemCount: provider.benefits.length,
           scrollDirection: Axis.vertical,
-          itemBuilder: (BuildContext context, int index){
+          itemBuilder: (BuildContext context, int index) {
             return AnimationConfiguration.staggeredList(
                 position: index,
                 delay: Duration(milliseconds: 250),
                 duration: Duration(milliseconds: 700),
                 child: SlideAnimation(
-                  verticalOffset: 50.0,
-                  curve: Curves.decelerate,
-                  child: FadeInAnimation(
-                      child: itemBenefits(context,provider.benefits[index],_selectBenefit)
-                  ),
-                )
-            );
+                    verticalOffset: 50.0,
+                    curve: Curves.decelerate,
+                    child: FadeInAnimation(
+                        child: itemBenefits(context, provider.benefits[index],
+                            _selectBenefit)),));
           },
         ),
       ),
@@ -214,26 +262,35 @@ class BookingHomeSummary extends State<BookingHomeSummaryPage>{
 
   _initDays() {
     provider.daysServiceDifferentHour = [];
-    for(var item in provider.daysService){provider.addDayServiceDifferentHour=DataServiceDateDifferentHour(date: item!,hour: (provider.rangeServiceSelect!.open!)+' - '+(provider.rangeServiceSelect!.close!),select: false);}
+    for (var item in provider.daysService) {
+      provider.addDayServiceDifferentHour = DataServiceDateDifferentHour(
+          date: item!,
+          hour: (provider.rangeServiceSelect!.open!) +
+              ' - ' +
+              (provider.rangeServiceSelect!.close!),
+          select: false);
+    }
   }
 
   /*Calculate value of service*/
   _calculateCostService() {
     String discount = '10000';
-    double costBasic = double.parse(provider.typesServiceSelect!.price!)*provider.daysService.length;
+    double costBasic = double.parse(provider.typesServiceSelect!.price!) *
+        provider.daysService.length;
     double costTotal = costBasic - double.parse(discount);
     provider.valueService = DataValueServiceVO(
-      discount: discount, costBasic: costBasic.toString(), costTotal: costTotal.toString()
-    );
+        discount: discount,
+        costBasic: costBasic.toString(),
+        costTotal: costTotal.toString());
   }
 
   /*Remove day service*/
-  _removeDayService(DateTime day, DataServiceDateDifferentHour item) async{
+  _removeDayService(DateTime day, DataServiceDateDifferentHour item) async {
     provider.removeSelectedDays = day;
     provider.removeDayService = day;
     provider.removeDayServiceDifferentHour = item;
     _calculateCostService();
-    if(provider.daysService.isEmpty){
+    if (provider.daysService.isEmpty) {
       await Future.delayed(Duration(milliseconds: 300));
       Navigator.pop(context);
     }
@@ -245,20 +302,25 @@ class BookingHomeSummary extends State<BookingHomeSummaryPage>{
   }
 
   /*Select benefit*/
-  _selectBenefit(DataBenefitsInfoVO itemBenefit) async{
-    for(var item in provider.benefits){
-      if(item.id==itemBenefit.id){
+  _selectBenefit(DataBenefitsInfoVO itemBenefit) async {
+    for (var item in provider.benefits) {
+      if (item.id == itemBenefit.id) {
         item.select = true;
         provider.benefitSelect = item;
-      }else{
+      } else {
         item.select = false;
       }
     }
     await Future.delayed(Duration(milliseconds: 500));
-    dialogBenefit(context, Strings.brilliant, 'Tienes un obsequio de Máquina de vapor (Elimina ácaros)', Strings.accept, _closeDialogBenefit);
+    dialogBenefit(
+        context,
+        Strings.brilliant,
+        'Tienes un obsequio de Máquina de vapor (Elimina ácaros)',
+        Strings.accept,
+        _closeDialogBenefit);
   }
 
-  _closeDialogBenefit(){
+  _closeDialogBenefit() {
     Navigator.pop(context);
   }
 
@@ -277,16 +339,16 @@ class BookingHomeSummary extends State<BookingHomeSummaryPage>{
   }
 
   _eventContactWhatsAppService() async {
-    var request = await (servicesBookings.whatsAppService(context, _eventTimeOutRangeTime));
-    if(request!.items!=null){
+    var request = await (servicesBookings.whatsAppService(
+        context, _eventTimeOutRangeTime));
+    if (request!.items != null) {
       await Future.delayed(Duration(milliseconds: 500));
       provider.loadingView = false;
       provider.whatsAppContact = request.items![0].phoneNumber;
-    }else{
+    } else {
       await Future.delayed(Duration(milliseconds: 500));
       provider.loadingView = false;
-      provider.whatsAppContact='';
+      provider.whatsAppContact = '';
     }
   }
-
 }

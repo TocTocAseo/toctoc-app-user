@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:toc_toc/src/Models/data_areas_service_VO.dart';
 import 'package:toc_toc/src/Models/data_duration_services_VO.dart';
+import 'package:toc_toc/src/Models/data_gifts.dart';
 import 'package:toc_toc/src/Models/data_range_time_service_VO.dart';
 import 'package:toc_toc/src/Models/data_services_VO.dart';
 import 'package:toc_toc/src/Models/data_whatsapp_contact_VO.dart';
@@ -25,7 +26,6 @@ class HelperServicesBookings {
       return DataServicesVO();
     }
   }
-
   /*Type Services*/
   Future<DataDurationServicesVO?> helperTypeServices(BuildContext context, dynamic response) async{
     var decodeJSON = jsonDecode(response.body);

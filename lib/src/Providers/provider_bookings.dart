@@ -7,6 +7,7 @@ import 'package:toc_toc/src/Models/data_benefits_VO.dart';
 import 'package:toc_toc/src/Models/data_dates.dart';
 import 'package:toc_toc/src/Models/data_duration_services_VO.dart';
 import 'package:toc_toc/src/Models/data_events_calendar.dart';
+import 'package:toc_toc/src/Models/data_gifts.dart';
 import 'package:toc_toc/src/Models/data_range_time_service_VO.dart';
 import 'package:toc_toc/src/Models/data_service_date_different_hour.dart';
 import 'package:toc_toc/src/Models/data_summary_service_VO.dart';
@@ -17,7 +18,6 @@ class ProviderBookings with ChangeNotifier{
   int _page = 0;
   int? _totalPage = 0;
   bool _selectSameHour = false;
-/*  CalendarController _calendarController = CalendarController();*/
   Map<DateTime, List<Event>>? _selectedDays;
   List<DateTime?> _daysService = [];
   List<DataDurationServicesInfoVO> _typesService =[];
@@ -128,19 +128,6 @@ class ProviderBookings with ChangeNotifier{
     this._selectSameHour = selectSameHour;
     notifyListeners();
   }
-
-  /*get calendarController {
-    return _calendarController;
-  }
-*//*  set calendarController(CalendarController calendarController) {
-    this._calendarController = calendarController;
-    notifyListeners();
-  }*//*
-
-  set updateFormatCalendar(CalendarFormat formatCalendar) {
-    this._calendarController.setCalendarFormat(formatCalendar);
-    notifyListeners();
-  }*/
 
    DataRangeTimeServiceInfoVO? get  rangeServiceSelect {
     return _rangeServiceSelect;

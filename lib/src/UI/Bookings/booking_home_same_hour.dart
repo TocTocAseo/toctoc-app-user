@@ -6,6 +6,7 @@ import 'package:provider/provider.dart';
 import 'package:toc_toc/src/Models/data_dates.dart';
 import 'package:toc_toc/src/Models/data_service_date_different_hour.dart';
 import 'package:toc_toc/src/Providers/provider_bookings.dart';
+import 'package:toc_toc/src/Services/services_bookings.dart';
 import 'package:toc_toc/src/UI/Bookings/Widgets/widgets_bookings.dart';
 import 'package:toc_toc/src/UI/Onboarding/Widgets/widgets_onboarding.dart';
 import 'package:toc_toc/src/UI/Widgets/snack_bar_internet.dart';
@@ -16,21 +17,26 @@ import 'package:toc_toc/src/Utils/functions.dart';
 import 'package:toc_toc/src/Utils/preferences_user.dart';
 import 'package:toc_toc/src/Utils/strings.dart';
 import 'package:toc_toc/src/Utils/utils.dart';
+import 'package:toc_toc/src/Utils/validators.dart';
 
 class BookingHomeSameHourPage extends StatefulWidget {
   BookingHomeSameHour createState() => BookingHomeSameHour();
 }
-class BookingHomeSameHour extends State<BookingHomeSameHourPage>{
+
+class BookingHomeSameHour extends State<BookingHomeSameHourPage> {
   final prefs = PreferencesUser();
   final GlobalKey<ScaffoldState> _scaffoldKey = new GlobalKey<ScaffoldState>();
   late ProviderBookings provider;
+  final servicesBookings = new ServicesBookings();
 
   @override
   void initState() {
-    provider = Provider.of<ProviderBookings>(this.context,listen: false);
+    provider = Provider.of<ProviderBookings>(this.context, listen: false);
     WidgetsBinding.instance!.addPostFrameCallback((_) {
       provider.daysService = [];
-      provider.selectedDays!.entries.map((e) => provider.addDayService=e.key).toList();
+      provider.selectedDays!.entries
+          .map((e) => provider.addDayService = e.key)
+          .toList();
       provider.daysService.sort((dayA, dayB) => dayA!.compareTo(dayB!));
       _initDays();
     });
@@ -48,7 +54,7 @@ class BookingHomeSameHour extends State<BookingHomeSameHourPage>{
     return Scaffold(
       key: _scaffoldKey,
       body: Builder(
-        builder: (context){
+        builder: (context) {
           return _body(context);
         },
       ),
@@ -71,11 +77,11 @@ class BookingHomeSameHour extends State<BookingHomeSameHourPage>{
             /*Body form*/
             Container(
               margin: EdgeInsets.only(top: 130),
-              child: SingleChildScrollView(child: Column(
-                children: [
-                  _items()
-                ],
-              ),),
+              child: SingleChildScrollView(
+                child: Column(
+                  children: [_items()],
+                ),
+              ),
             ),
             /*Bar internet*/
             Align(
@@ -83,14 +89,15 @@ class BookingHomeSameHour extends State<BookingHomeSameHourPage>{
               child: SnackBarInternet(),
             ),
             /*App Bar*/
-            appBarWithoutMenuSubtitle(context,Strings.house,provider.typesServiceSelect?.serviceType?.name??''),
+            appBarWithoutMenuSubtitle(context, Strings.house,
+                provider.typesServiceSelect?.serviceType?.name ?? ''),
           ],
         ),
       ),
     );
   }
 
-  _items(){
+  _items() {
     return FadeInDownBig(
       duration: Duration(milliseconds: 500),
       delay: Duration(milliseconds: 450),
@@ -116,15 +123,34 @@ class BookingHomeSameHour extends State<BookingHomeSameHourPage>{
                 ),
                 children: [
                   SizedBox(height: 10),
-                  labelText(context, Strings.days_services, Strings.font_bold, Dimens.fontSize16, TextAlign.center, Alignment.center, CustomColors.blackText),
+                  labelText(
+                      context,
+                      Strings.days_services,
+                      Strings.font_bold,
+                      Dimens.fontSize16,
+                      TextAlign.center,
+                      Alignment.center,
+                      CustomColors.blackText),
                   SizedBox(height: 15),
                   _listDaysService(),
                   SizedBox(height: 30),
                   Container(
-                    margin: EdgeInsets.only(left: 25,right: 25),
+                    margin: EdgeInsets.only(left: 25, right: 25),
                     child: Row(
                       children: [
-                        Expanded(child: btnCustom(context, _openViewSummaryService, Strings.continue_tour, CustomColors.blueDark, CustomColors.blueDark, CustomColors.white, Strings.font_semiBold, Dimens.fontSize17, TextAlign.center, 10, false)),
+                        Expanded(
+                            child: btnCustom(
+                                context,
+                                _openViewSummaryService,
+                                Strings.continue_tour,
+                                CustomColors.blueDark,
+                                CustomColors.blueDark,
+                                CustomColors.white,
+                                Strings.font_semiBold,
+                                Dimens.fontSize17,
+                                TextAlign.center,
+                                10,
+                                false)),
                       ],
                     ),
                   ),
@@ -138,17 +164,17 @@ class BookingHomeSameHour extends State<BookingHomeSameHourPage>{
     );
   }
 
-  _listDaysService(){
+  _listDaysService() {
     return Padding(
-      padding: const EdgeInsets.only(left: 15,right: 15, top: 15),
+      padding: const EdgeInsets.only(left: 15, right: 15, top: 15),
       child: AnimationLimiter(
         child: ListView.builder(
           padding: EdgeInsets.all(0.0),
           physics: NeverScrollableScrollPhysics(),
           shrinkWrap: true,
-          itemCount: provider.selectedDays?.length??0,
+          itemCount: provider.selectedDays?.length ?? 0,
           scrollDirection: Axis.vertical,
-          itemBuilder: (BuildContext context, int index){
+          itemBuilder: (BuildContext context, int index) {
             return AnimationConfiguration.staggeredList(
                 position: index,
                 delay: Duration(milliseconds: 250),
@@ -157,10 +183,17 @@ class BookingHomeSameHour extends State<BookingHomeSameHourPage>{
                   verticalOffset: 50.0,
                   curve: Curves.decelerate,
                   child: FadeInAnimation(
-                      child: itemDayServiceSameHour(context,utils.formatDate(provider.daysService[index]!.toString()),(provider.rangeServiceSelect!.open!)+' - '+(provider.rangeServiceSelect!.close!),provider.daysServiceDifferentHour[index],provider.daysService[index],_removeDayService)
-                  ),
-                )
-            );
+                      child: itemDayServiceSameHour(
+                          context,
+                          utils.formatDate(
+                              provider.daysService[index]!.toString()),
+                          (provider.rangeServiceSelect!.open!) +
+                              ' - ' +
+                              (provider.rangeServiceSelect!.close!),
+                          provider.daysServiceDifferentHour[index],
+                          provider.daysService[index],
+                          _removeDayService)),
+                ));
           },
         ),
       ),
@@ -169,23 +202,29 @@ class BookingHomeSameHour extends State<BookingHomeSameHourPage>{
 
   _initDays() {
     provider.daysServiceDifferentHour = [];
-    for(var item in provider.daysService){provider.addDayServiceDifferentHour=DataServiceDateDifferentHour(date: item!,hour: (provider.rangeServiceSelect!.open!)+' - '+(provider.rangeServiceSelect!.close!),select: false);}
+    for (var item in provider.daysService) {
+      provider.addDayServiceDifferentHour = DataServiceDateDifferentHour(
+          date: item!,
+          hour: (provider.rangeServiceSelect!.open!) +
+              ' - ' +
+              (provider.rangeServiceSelect!.close!),
+          select: false);
+    }
   }
 
   /*Remove day service*/
-  _removeDayService(DateTime day, DataServiceDateDifferentHour item) async{
+  _removeDayService(DateTime day, DataServiceDateDifferentHour item) async {
     provider.removeSelectedDays = day;
     provider.removeDayService = day;
     provider.removeDayServiceDifferentHour = item;
-    if(provider.daysService.isEmpty){
+    if (provider.daysService.isEmpty) {
       await Future.delayed(Duration(milliseconds: 300));
       Navigator.pop(context);
     }
   }
 
   /*View summary service*/
-  _openViewSummaryService(){
+  _openViewSummaryService() {
     functions.openBookingHomeSummary(context);
   }
-
 }

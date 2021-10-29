@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:animate_do/animate_do.dart';
 import 'package:feature_discovery/feature_discovery.dart';
 import 'package:flutter/cupertino.dart';
@@ -5,6 +7,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_staggered_animations/flutter_staggered_animations.dart';
 import 'package:provider/provider.dart';
 import 'package:pull_to_refresh/pull_to_refresh.dart';
+import 'package:toc_toc/src/Models/data_gifts.dart';
 import 'package:toc_toc/src/Models/data_services_VO.dart';
 import 'package:toc_toc/src/Providers/provider_global.dart';
 import 'package:toc_toc/src/Providers/provider_home.dart';
@@ -14,6 +17,7 @@ import 'package:toc_toc/src/UI/Onboarding/Widgets/widgets_onboarding.dart';
 import 'package:toc_toc/src/UI/Widgets/container_no_internet.dart';
 import 'package:toc_toc/src/UI/Widgets/menu_drawer.dart';
 import 'package:toc_toc/src/UI/Widgets/widgets_custom.dart';
+import 'package:toc_toc/src/Utils/api_constants.dart';
 import 'package:toc_toc/src/Utils/back_handle.dart';
 import 'package:toc_toc/src/Utils/colors.dart';
 import 'package:toc_toc/src/Utils/connection_admin.dart';
@@ -22,6 +26,8 @@ import 'package:toc_toc/src/Utils/functions.dart';
 import 'package:toc_toc/src/Utils/preferences_user.dart';
 import 'package:toc_toc/src/Utils/strings.dart';
 import 'package:toc_toc/src/Utils/validators.dart';
+
+import 'package:http/http.dart' as http;
 
 class HomePage extends StatefulWidget {
   Home createState() => Home();
@@ -226,7 +232,7 @@ class Home extends State<HomePage>{
             SizedBox(height: 25),
             FadeInDown(delay:Duration(milliseconds: 300),duration: Duration(milliseconds: 450),child: labelText(context, Strings.select_type_service, Strings.font_semiBold, Dimens.fontSize16, TextAlign.center, Alignment.topCenter, CustomColors.blackText)),
             SizedBox(height: 20),
-            provider.loadingView?listLoading(this.context, 10, itemLoadingServiceHome(this.context)):_listItems(),
+            provider.loadingView?listLoading(this.context, 10, itemLoadingServiceHome(this.context)):_listItems()
           ],
         ),
       ),
@@ -239,6 +245,7 @@ class Home extends State<HomePage>{
   /*View service*/
   _openService(DataServicesInfoVO item) {
     provider.serviceSelect = item;
+    giftService();
     functions.openBookingHome(context);
    // functions.openProfessionals(context);
   }
@@ -293,5 +300,13 @@ class Home extends State<HomePage>{
         refreshController.loadComplete();
       }
   }
-
+  Future<Gifta> giftService() async{
+    final response = await http.get(Uri.parse(ApiConstants.apiGift+'/'+'1'+'/'+'154'),
+        headers: apiConstants.getHeaderAuthToken(prefs.authToken.toString()) as Map<String, String>?);
+    if(response.statusCode == 200){
+      return Gifta.fromJson(json.decode(response.body));
+    }else {
+      throw Exception ("Fallo get");
+    }
+  }
 }

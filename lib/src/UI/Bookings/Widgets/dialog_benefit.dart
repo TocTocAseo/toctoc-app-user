@@ -18,8 +18,8 @@ dialogBenefit(BuildContext context, String title, String message, String txtBtn,
         return Builder(
             builder: (context) => WillPopScope(
               onWillPop: () {
-                return;
-              } as Future<bool> Function()?,
+                return Future<bool>.value(true);
+              },
               child: Scaffold(
                 backgroundColor: CustomColors.transparent,
                 body: Container(

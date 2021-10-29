@@ -4,6 +4,7 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:toc_toc/src/Models/data_areas_service_VO.dart';
 import 'package:toc_toc/src/Models/data_duration_services_VO.dart';
+import 'package:toc_toc/src/Models/data_gifts.dart';
 import 'package:toc_toc/src/Models/data_range_time_service_VO.dart';
 import 'package:toc_toc/src/Models/data_services_VO.dart';
 import 'package:toc_toc/src/Models/data_whatsapp_contact_VO.dart';
@@ -70,6 +71,26 @@ class ServicesBookings {
       return DataRangeTimeServiceVO();
     }
   }
+  /*Gift service*/
+  Future<Gifta> giftService() async{
+    final response = await http.get(Uri.parse(ApiConstants.apiGift+'/'+'1'+'/'+'154'));
+    if(response.statusCode == 200){
+      return Gifta.fromJson(json.decode(response.body));
+    }else {
+      throw Exception ("Fallo get");
+    }
+  }
+  /*Future<DataGift?>giftService(BuildContext context,int numberDays,int propertyFunction, Function function) async {
+    try{
+      var response = await http.get(Uri.parse(ApiConstants.apiGift+'/'+'1'+'/'+'154'),
+          headers: apiConstants.getHeaderAuthToken(prefs.authToken.toString()) as Map<String, String>?).timeout(const Duration(seconds: ApiConstants.timeOut)).catchError((value){
+        functions.timeOut(context, true, function);
+      });
+      return helperProviderBookings.helperGiftService(context, response);
+    }on SocketException catch(_){
+      return DataGift();
+    }
+  }*/
 
   /*Contact WhatsApp Service*/
   Future<DataWhatsAppVO?> whatsAppService(BuildContext context, Function function) async {

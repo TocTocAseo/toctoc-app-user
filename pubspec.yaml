@@ -66,6 +66,7 @@ dependencies:
   geocoding: ^2.0.1
   carousel_slider: ^4.0.0
   intl: ^0.17.0
+  epayco: ^0.0.1
 
 dev_dependencies:
   flutter_test:
