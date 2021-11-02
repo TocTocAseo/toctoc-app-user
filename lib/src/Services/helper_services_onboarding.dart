@@ -1,20 +1,22 @@
 import 'dart:convert';
 
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 import 'package:toc_toc/src/Models/data_access_token_VO.dart';
 import 'package:toc_toc/src/Models/data_default_VO.dart';
 import 'package:toc_toc/src/Models/data_user_VO.dart';
 import 'package:toc_toc/src/Models/data_verify_code_VO.dart';
+import 'package:toc_toc/src/Providers/provider_onboarding.dart';
 import 'package:toc_toc/src/UI/Widgets/dialog_default.dart';
 import 'package:toc_toc/src/Utils/colors.dart';
 import 'package:toc_toc/src/Utils/functions.dart';
 import 'package:toc_toc/src/Utils/preferences_user.dart';
 import 'package:toc_toc/src/Utils/strings.dart';
-import 'package:toc_toc/src/Utils/utils.dart';
 
 class HelperServicesOnboarding {
 
   final prefs = PreferencesUser();
+
 
   /*Access Token*/
   Future<bool> helperAccessToken(dynamic response) async{
@@ -30,6 +32,8 @@ class HelperServicesOnboarding {
 
   /*Login*/
   Future<bool> helperLogin(BuildContext context, dynamic response, Function functionVerifyAccount) async{
+    ProviderOnboarding providerOnboarding = Provider.of<ProviderOnboarding>(context,listen: false);
+
     var decodeJSON = jsonDecode(response.body);
     ResponseLogin data = ResponseLogin.fromJson(decodeJSON);
     if (data.code.toString() == "100") {
@@ -38,9 +42,12 @@ class HelperServicesOnboarding {
           user: data.data!.user,
           authToken: data.data!.authToken
       );
+
       prefs.dataUser = jsonEncode(dataUser);
       prefs.uidUser = data.data!.user!.id!;
       prefs.authToken = data.data!.authToken!;
+      var holi = DataUserVO.fromJson(jsonDecode(prefs.dataUser));
+      providerOnboarding.dataUserVO = holi;
       return true;
     } else if(data.code.toString() == "102"){
       Navigator.pop(context);

@@ -48,7 +48,15 @@ class ProviderBookings with ChangeNotifier{
   bool _addComment = false;
   bool _loadingBtn = false;
   int _daysServiceDifferentHourCurrentIndex = 0;
+  String _type = "diff";
 
+  String get type{
+    return _type;
+  }
+  set type (String type){
+    this._type = type;
+    notifyListeners();
+  }
   void addGift (ItemsGift giftList){
     _giftList!.add(giftList);
     notifyListeners();

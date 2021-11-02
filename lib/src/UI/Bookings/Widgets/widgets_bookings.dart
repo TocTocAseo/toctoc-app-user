@@ -927,8 +927,8 @@ Widget itemArea(BuildContext context,Area item,int? idArea,Function functionLess
                   borderRadius: BorderRadius.all(Radius.circular(5)),
                   child: FadeInImage.assetNetwork(
                     fit: BoxFit.cover,
-                    placeholder: '',
-                    image: item.photoUrl!,
+                    placeholder: 'assets/images/img_logo_toctoc.png',
+                    image: item.photoUrl??'assets/images/img_logo_toctoc.png',
                     height: 145, width: 145,
                   ),
                 ),

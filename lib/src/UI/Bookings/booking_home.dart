@@ -514,8 +514,11 @@ class BookingHome extends State<BookingHomePage> {
     await Future.delayed(Duration(milliseconds: 500));
     if (provider.selectSameHour) {
       provider.selectSameHour = false;
+      provider.type = "diff";
+      //type false
     } else {
       provider.selectSameHour = true;
+      provider.type = "all";
     }
     //provider.selectSameHour = !provider.selectSameHour;
     provider.rangeServiceSelect = null;
@@ -552,7 +555,6 @@ class BookingHome extends State<BookingHomePage> {
 
   /*Continue service*/
   _continueService() {
-    //servicesBookings.giftService(context, provider.selectedDays!.length.toString(), (providerHome.serviceSelect?.id??0).toString(), (){});
     validators.createServiceHouse(
         context,
         provider.selectedDays!.isEmpty ? false : true,

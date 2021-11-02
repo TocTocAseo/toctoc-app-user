@@ -30,8 +30,8 @@ Future<DataProfessionalsVO?> services(BuildContext context, int city, String typ
       functions.timeOut(context, true, function);
     });
     return helperProviderProfessionals.helperProfessionalServices(context, response);
-  }on SocketException catch (_) {
-    return DataProfessionalsVO();
+  } catch (_) {
+    return null;
   }
 }
 

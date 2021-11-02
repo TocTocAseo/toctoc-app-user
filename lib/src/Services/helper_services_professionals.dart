@@ -18,7 +18,7 @@ class HelperServicesprofessionals {
         return data.data;
       }
     }else {
-      return DataProfessionalsVO();
+      return null;
     }
   }
 }

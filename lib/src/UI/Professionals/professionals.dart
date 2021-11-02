@@ -5,20 +5,19 @@ import 'package:animate_do/animate_do.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:flutter_spinkit/flutter_spinkit.dart';
 import 'package:flutter_staggered_animations/flutter_staggered_animations.dart';
-import 'package:intl/intl.dart';
 import 'package:provider/provider.dart';
 import 'package:pull_to_refresh/pull_to_refresh.dart';
 import 'package:toc_toc/src/Models/data_dates.dart';
 import 'package:toc_toc/src/Models/data_professionals_VO.dart';
 import 'package:toc_toc/src/Providers/provider_bookings.dart';
+import 'package:toc_toc/src/Providers/provider_my_address.dart';
+import 'package:toc_toc/src/Providers/provider_onboarding.dart';
 import 'package:toc_toc/src/Providers/provider_professionals.dart';
 import 'package:toc_toc/src/Services/services_profesional.dart';
 import 'package:toc_toc/src/UI/Professionals/Widgets/widgets_professionals.dart';
 import 'package:toc_toc/src/UI/Widgets/menu_drawer.dart';
 import 'package:toc_toc/src/UI/Widgets/widgets_custom.dart';
-import 'package:toc_toc/src/Utils/back_handle.dart';
 import 'package:toc_toc/src/Utils/colors.dart';
 import 'package:toc_toc/src/Utils/dimens.dart';
 import 'package:toc_toc/src/Utils/functions.dart';
@@ -29,23 +28,30 @@ import 'package:toc_toc/src/Utils/validators.dart';
 class ProfessionalsPage extends StatefulWidget {
   Professionals createState() => Professionals();
 }
-class Professionals extends State<ProfessionalsPage>{
 
+class Professionals extends State<ProfessionalsPage> {
   final prefs = PreferencesUser();
   final GlobalKey<ScaffoldState> _scaffoldKey = new GlobalKey<ScaffoldState>();
   late ProviderProfessionals provider;
   late ProviderBookings providerDate;
+  late ProviderMyAddress providerAddress;
+  late ProviderOnboarding providerOnboarding;
+  final preferencesUser = PreferencesUser();
   final servicesProfessionals = new ServicesProfessional();
   var _controllerSearch = TextEditingController();
   var _searchFocus = FocusNode();
   List<DataServiceProfessionalInfoVO?> professionals = [];
-  RefreshController refreshController = RefreshController(initialRefresh: false);
-//temp
-  int city = 1;
+  RefreshController refreshController =
+      RefreshController(initialRefresh: false);
+  //temp
   String type = 'all';
   @override
   void initState() {
-    provider = Provider.of<ProviderProfessionals>(this.context,listen: false);
+    providerOnboarding =
+        Provider.of<ProviderOnboarding>(this.context, listen: false);
+    providerAddress =
+        Provider.of<ProviderMyAddress>(this.context, listen: false);
+    provider = Provider.of<ProviderProfessionals>(this.context, listen: false);
     providerDate = Provider.of<ProviderBookings>(context, listen: false);
     WidgetsBinding.instance!.addPostFrameCallback((_) {
       provider.loadingView = true;
@@ -53,33 +59,46 @@ class Professionals extends State<ProfessionalsPage>{
       provider.loadingBtn = false;
       provider.professionalSelect = null;
       provider.professionals = [];
-
-      /*List professionals*/
       _services();
     });
     super.initState();
   }
 
-  _services(){
-  validators.connectionStatus(context, _eventService);
+  _services() {
+    validators.connectionStatus(context, _eventService);
   }
+
   _eventService() async {
-    print(providerDate.daysServiceDifferentHour);
+    print(providerDate.type);
     List<DataDates> listDates = [];
     providerDate.daysServiceDifferentHour.forEach((value) {
-        var tempArryHour = value.hour?.split("-");
-        var startHour = tempArryHour![0];
-        var endtHour = tempArryHour[1];
+      var tempArryHour = value.hour?.split("-");
+      var startHourtemp = tempArryHour![0].split(":");
+      var startHour = startHourtemp[0];
+      var endtHourTemp = tempArryHour[1].split(":");
+      var endtHour = endtHourTemp[0];
 
-      DataDates data = DataDates(date:value.date ,startHour:int.parse(startHour), endtHour: int.parse(endtHour));
+      DataDates data = DataDates(
+          date: value.date,
+          startHour: int.parse(startHour),
+          endtHour: int.parse(endtHour));
       listDates.add(data);
-
-
+    });
+    // ProviderOnboarding es temporal, se debe colocar el nombre del profesional a buscar
+    var request = await servicesProfessionals.services(
+        context,
+        providerAddress.citySelect?.id ?? 0,
+        providerDate.type,
+        listDates,
+        providerOnboarding.dataUserVO?.user?.fullname ?? "",
+        () {});
+    print(request);
+    if (request != null) {
+      return provider.professionals;
+    } else {
+      functions.openSnackBarInfo(
+          context, Strings.message_time_out, CustomColors.red, 'ic_sad.png');
     }
-    );
-    // pendiente hacer el enconde del print en el servicio
-    //print(jsonEncode(data.toJson()));
-    //var request = await servicesProfessionals.services(context, city, type, listDates, name, function) ;
   }
 
   @override
@@ -101,7 +120,7 @@ class Professionals extends State<ProfessionalsPage>{
           ),
           child: MenuDrawer()),
       body: Builder(
-        builder: (context){
+        builder: (context) {
           return _body(context);
         },
       ),
@@ -123,40 +142,53 @@ class Professionals extends State<ProfessionalsPage>{
               color: CustomColors.white,
             ),
             /*Body form*/
-            provider.viewEmpty?
-            Center(
-                child: containerEmpty(context, 'assets/images/ic_empty_notifications.png', Strings.professionals_empty, Strings.professionals_empty_msg)
-            ):
-            Container(
-              margin: EdgeInsets.only(top: 140),
-              child: SmartRefresher(
-                enablePullDown: true,
-                enablePullUp: false,
-                //enablePullUp: provider.professionals.length==(provider.page+1)*limit?true:false,
-                footer: ClassicFooter(
-                  loadingText: 'Cargando...',
-                  textStyle: TextStyle(fontFamily: Strings.font_book,fontSize: Dimens.fontSize17,color: CustomColors.blue),
-                ),
-                header: MaterialClassicHeader(
-                  color: CustomColors.white,
-                  backgroundColor: CustomColors.blue,
-                ),
-                physics: BouncingScrollPhysics(),
-                controller: refreshController,
-                onRefresh: _onRefresh,
-                onLoading: _onLoading,
-                child: SingleChildScrollView(
-                  child: Padding(
-                    padding: const EdgeInsets.only(left: 10,right: 10),
-                    child: provider.loadingView?listLoading(this.context, 10, itemLoadingProfessionals(this.context)):_listItems(),
+            provider.viewEmpty
+                ? Center(
+                    child: containerEmpty(
+                        context,
+                        'assets/images/ic_empty_notifications.png',
+                        Strings.professionals_empty,
+                        Strings.professionals_empty_msg))
+                : Container(
+                    margin: EdgeInsets.only(top: 140),
+                    child: SmartRefresher(
+                      enablePullDown: true,
+                      enablePullUp: false,
+                      //enablePullUp: provider.professionals.length==(provider.page+1)*limit?true:false,
+                      footer: ClassicFooter(
+                        loadingText: 'Cargando...',
+                        textStyle: TextStyle(
+                            fontFamily: Strings.font_book,
+                            fontSize: Dimens.fontSize17,
+                            color: CustomColors.blue),
+                      ),
+                      header: MaterialClassicHeader(
+                        color: CustomColors.white,
+                        backgroundColor: CustomColors.blue,
+                      ),
+                      physics: BouncingScrollPhysics(),
+                      controller: refreshController,
+                      onRefresh: _onRefresh,
+                      onLoading: _onLoading,
+                      child: SingleChildScrollView(
+                        child: Padding(
+                          padding: const EdgeInsets.only(left: 10, right: 10),
+                          child: provider.loadingView
+                              ? listLoading(this.context, 10,
+                                  itemLoadingProfessionals(this.context))
+                              : _listItems(),
+                        ),
+                      ),
+                    ),
                   ),
-                ),
-              ),
-            ),
             /*Footer option*/
-            Align(alignment:Alignment.bottomCenter,child: provider.viewEmpty?Container():_footer(),),
+            Align(
+              alignment: Alignment.bottomCenter,
+              child: provider.viewEmpty ? Container() : _footer(),
+            ),
             /*App Bar*/
-            appBarWithoutMenuAndSearchBox(context,Strings.select_professionals,_search()),
+            appBarWithoutMenuAndSearchBox(
+                context, Strings.select_professionals, _search()),
           ],
         ),
       ),
@@ -166,12 +198,16 @@ class Professionals extends State<ProfessionalsPage>{
   _listItems() {
     return AnimationLimiter(
       child: ListView.builder(
-        padding: EdgeInsets.only(top: 20, bottom: provider.professionalSelect==null?65:125, left: 10,right: 10),
+        padding: EdgeInsets.only(
+            top: 20,
+            bottom: provider.professionalSelect == null ? 65 : 125,
+            left: 10,
+            right: 10),
         physics: NeverScrollableScrollPhysics(),
         shrinkWrap: true,
         itemCount: provider.professionals.length,
         scrollDirection: Axis.vertical,
-        itemBuilder: (BuildContext context, int index){
+        itemBuilder: (BuildContext context, int index) {
           return AnimationConfiguration.staggeredList(
               position: index,
               delay: Duration(milliseconds: 250),
@@ -180,12 +216,12 @@ class Professionals extends State<ProfessionalsPage>{
                 verticalOffset: 50.0,
                 curve: Curves.decelerate,
                 child: FadeInAnimation(
-                  child: itemProfessional(context, provider.professionals[index], _openDetailProfessional
+                  child: itemProfessional(context,
+                      provider.professionals[index], _openDetailProfessional
                       //_selectProfessional
-                  ),
+                      ),
                 ),
-              )
-          );
+              ));
         },
       ),
     );
@@ -196,24 +232,35 @@ class Professionals extends State<ProfessionalsPage>{
       delay: Duration(milliseconds: 300),
       duration: Duration(milliseconds: 500),
       child: Container(
-        height: provider.professionalSelect==null?75:120,
+        height: provider.professionalSelect == null ? 75 : 120,
         padding: EdgeInsets.only(left: 40, right: 40, bottom: 15),
         width: MediaQuery.of(context).size.width,
         decoration: BoxDecoration(
           gradient: LinearGradient(
               begin: Alignment.topCenter,
               end: Alignment.bottomCenter,
-              colors: CustomColors.gradientWhite
-          ),
+              colors: CustomColors.gradientWhite),
         ),
         child: Column(
           children: [
             /*Btn next*/
             Visibility(
-              visible: provider.professionalSelect==null?false:true,
+              visible: provider.professionalSelect == null ? false : true,
               child: Row(
                 children: [
-                  Expanded(child: btnCustom(context, _continueService, Strings.next, CustomColors.blueDark, CustomColors.blueDark, CustomColors.white, Strings.font_semiBold, Dimens.fontSize19, TextAlign.center, 20, false)),
+                  Expanded(
+                      child: btnCustom(
+                          context,
+                          _continueService,
+                          Strings.next,
+                          CustomColors.blueDark,
+                          CustomColors.blueDark,
+                          CustomColors.white,
+                          Strings.font_semiBold,
+                          Dimens.fontSize19,
+                          TextAlign.center,
+                          20,
+                          false)),
                 ],
               ),
             ),
@@ -222,7 +269,19 @@ class Professionals extends State<ProfessionalsPage>{
             Row(
               children: [
                 //_selectAutomaticProfessional
-                Expanded(child: btnCustom(context, _eventService, Strings.select_automatic, CustomColors.blue, CustomColors.blue, CustomColors.white, Strings.font_semiBold, Dimens.fontSize16, TextAlign.center, 20, provider.loadingBtn)),
+                Expanded(
+                    child: btnCustom(
+                        context,
+                        _eventService,
+                        Strings.select_automatic,
+                        CustomColors.blue,
+                        CustomColors.blue,
+                        CustomColors.white,
+                        Strings.font_semiBold,
+                        Dimens.fontSize16,
+                        TextAlign.center,
+                        20,
+                        provider.loadingBtn)),
               ],
             ),
           ],
@@ -234,7 +293,7 @@ class Professionals extends State<ProfessionalsPage>{
   _search() {
     return Container(
       width: MediaQuery.of(context).size.width,
-      padding: EdgeInsets.only(left: 10, right: 10,top: 0,bottom: 0),
+      padding: EdgeInsets.only(left: 10, right: 10, top: 0, bottom: 0),
       decoration: BoxDecoration(
         color: CustomColors.white,
         borderRadius: BorderRadius.all(Radius.circular(5)),
@@ -243,14 +302,27 @@ class Professionals extends State<ProfessionalsPage>{
         children: [
           Expanded(child: textFieldSearch()),
           SizedBox(width: 5),
-          InkWell(onTap:(){if(_controllerSearch.text.length>0){_updateView();}},child: Image(image: _controllerSearch.text.length>0?AssetImage('assets/images/ic_close_red.png'):AssetImage('assets/images/ic_search.png'),width: 25,height: 25,fit: BoxFit.cover,))
+          InkWell(
+              onTap: () {
+                if (_controllerSearch.text.length > 0) {
+                  _updateView();
+                }
+              },
+              child: Image(
+                image: _controllerSearch.text.length > 0
+                    ? AssetImage('assets/images/ic_close_red.png')
+                    : AssetImage('assets/images/ic_search.png'),
+                width: 25,
+                height: 25,
+                fit: BoxFit.cover,
+              ))
         ],
       ),
     );
   }
 
   /*Widget text field search*/
-  Widget textFieldSearch () {
+  Widget textFieldSearch() {
     return TextFormField(
       controller: _controllerSearch,
       decoration: InputDecoration(
@@ -262,15 +334,12 @@ class Professionals extends State<ProfessionalsPage>{
           hintStyle: TextStyle(
               fontFamily: Strings.font_light,
               fontSize: Dimens.fontSize17,
-              color: CustomColors.grayText
-          )
-      ),
+              color: CustomColors.grayText)),
       style: TextStyle(
           fontFamily: Strings.font_book,
           fontSize: Dimens.fontSize17,
-          color: CustomColors.blackText
-      ),
-      onEditingComplete: (){
+          color: CustomColors.blackText),
+      onEditingComplete: () {
         _searchProfessional();
         FocusScope.of(context).requestFocus(new FocusNode());
       },
@@ -284,7 +353,7 @@ class Professionals extends State<ProfessionalsPage>{
   }
 
   /*Update view*/
-  _updateView() async{
+  _updateView() async {
     await Future.delayed(Duration(milliseconds: 350));
     _controllerSearch.text = '';
     provider.professionalSelect = null;
@@ -315,18 +384,18 @@ class Professionals extends State<ProfessionalsPage>{
   }
 
   /*Refresh list loading*/
-  void _onLoading() async{
+  void _onLoading() async {
     await Future.delayed(Duration(milliseconds: 1000));
-    if(mounted)
+    if (mounted)
       //if(provider.services.length == (provider.page+1)*limit){
-        //provider.page = provider.page + 1;
-        //_services();
-        refreshController.loadComplete();
-      //}
+      //provider.page = provider.page + 1;
+      //_services();
+      refreshController.loadComplete();
+    //}
   }
 
   /*Select professional*/
- /* _selectProfessional(DataServiceProfessionalInfoVO itemProfessional) {
+  /* _selectProfessional(DataServiceProfessionalInfoVO itemProfessional) {
     for(var item in provider.professionals){
       if(item.id==itemProfessional.id){
         item.select = !item.select!;
@@ -344,12 +413,13 @@ class Professionals extends State<ProfessionalsPage>{
 
   /*Next passed*/
   _continueService() {
-    validators.selectProfessional(context, provider.professionalSelect, _eventContinueService);
+    validators.selectProfessional(
+        context, provider.professionalSelect, _eventContinueService);
   }
 
   /*Next passed*/
   _eventContinueService() {
-    functions.openProfessionalSelected(context,_updateView);
+    functions.openProfessionalSelected(context, _updateView);
   }
 
   /*Select automatic professional*/
@@ -357,20 +427,21 @@ class Professionals extends State<ProfessionalsPage>{
     Random random = new Random();
     int randomNumber = random.nextInt(provider.professionals.length);
     provider.professionalSelect = provider.professionals[randomNumber];
-    validators.selectProfessional(context, provider.professionalSelect, _eventContinueService);
+    validators.selectProfessional(
+        context, provider.professionalSelect, _eventContinueService);
   }
 
   /*Search professional*/
   _searchProfessional() {
-    if(_controllerSearch.text.length>0){
+    if (_controllerSearch.text.length > 0) {
       List<DataServiceProfessionalInfoVO?> professionalsTemp = [];
-      for(var item in professionals){
-        if(validators.filterNameProfessional("item.name!", _controllerSearch.text)){
+      for (var item in professionals) {
+        if (validators.filterNameProfessional(
+            "item.name!", _controllerSearch.text)) {
           professionalsTemp.add(item);
         }
       }
       provider.professionals = professionalsTemp;
     }
   }
-
 }

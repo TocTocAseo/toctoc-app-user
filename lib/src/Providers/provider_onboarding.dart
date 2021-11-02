@@ -2,6 +2,7 @@ import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:toc_toc/src/Models/data_register_user_VO.dart';
+import 'package:toc_toc/src/Models/data_user_VO.dart';
 
 class ProviderOnboarding with ChangeNotifier{
 
@@ -15,9 +16,17 @@ class ProviderOnboarding with ChangeNotifier{
   String? _emailRecovery = '';
   File? _imageUser;
   DataRegisterUserVO _dataUserRegister = DataRegisterUserVO();
+  DataUserVO? _dataUserVO;
   String _phoneVerify = '';
   String _nameUser = '';
 
+  DataUserVO? get dataUserVO{
+    return _dataUserVO;
+  }
+  set dataUserVO (DataUserVO? dataUserVO){
+    this._dataUserVO = dataUserVO;
+    notifyListeners();
+  }
  bool get viewPwdOld {
     return _viewPwdOld;
   }
