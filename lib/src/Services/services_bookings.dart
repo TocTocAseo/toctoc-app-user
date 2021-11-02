@@ -18,7 +18,7 @@ class ServicesBookings {
 
   final prefs = PreferencesUser();
   HelperServicesBookings helperProviderBookings = HelperServicesBookings();
-
+   final List<GiftProperties> giftProperties = [];
   /*Services*/
   Future<DataServicesVO?> services(BuildContext context, int limit, int? offset, Function function) async {
     Map jsonData = {
@@ -72,25 +72,18 @@ class ServicesBookings {
     }
   }
   /*Gift service*/
-  Future<Gifta> giftService() async{
-    final response = await http.get(Uri.parse(ApiConstants.apiGift+'/'+'1'+'/'+'154'));
-    if(response.statusCode == 200){
-      return Gifta.fromJson(json.decode(response.body));
-    }else {
-      throw Exception ("Fallo get");
-    }
-  }
-  /*Future<DataGift?>giftService(BuildContext context,int numberDays,int propertyFunction, Function function) async {
+  Future<List<ItemsGift>?>giftService(BuildContext context,String numberDays,String propertyFunction, Function function) async {
     try{
-      var response = await http.get(Uri.parse(ApiConstants.apiGift+'/'+'1'+'/'+'154'),
+      var response = await http.get(Uri.parse(ApiConstants.apiGift+'/'+numberDays+'/'+propertyFunction),
           headers: apiConstants.getHeaderAuthToken(prefs.authToken.toString()) as Map<String, String>?).timeout(const Duration(seconds: ApiConstants.timeOut)).catchError((value){
         functions.timeOut(context, true, function);
       });
       return helperProviderBookings.helperGiftService(context, response);
-    }on SocketException catch(_){
-      return DataGift();
+    } catch(_){
+      print(_);
+      return null;
     }
-  }*/
+  }
 
   /*Contact WhatsApp Service*/
   Future<DataWhatsAppVO?> whatsAppService(BuildContext context, Function function) async {

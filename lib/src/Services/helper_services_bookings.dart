@@ -41,6 +41,17 @@ class HelperServicesBookings {
     }
   }
 
+  /*Gift service*/
+  Future<List<ItemsGift>?>helperGiftService(BuildContext context, dynamic response) async {
+    var decodeJSON = jsonDecode(response.body);
+    Gifta data = Gifta.fromJson(decodeJSON);
+    if(data.code.toString()=="100"){
+      if(data.data!.items!.isEmpty){
+        return null;
+      }else{return data.data!.items;}
+    }else{print(data.code);}
+  }
+
   /*Ranges time*/
   Future<DataRangeTimeServiceVO?> helperRangesTime(BuildContext context, dynamic response) async{
     var decodeJSON = jsonDecode(response.body);

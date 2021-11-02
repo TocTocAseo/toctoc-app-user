@@ -25,8 +25,9 @@ class ProviderBookings with ChangeNotifier{
   List<DataServiceDateDifferentHour> _daysServiceDifferentHour = [];
   DataServiceDateDifferentHour? _dayServiceDifferentHourSelect;
   List<DataRangeTimeServiceInfoVO> _rangesServices = [];
+  List<ItemsGift>? _giftList =[];
+  ItemsGift? _gift;
   DataRangeTimeServiceInfoVO? _rangeServiceSelect;
-  List<DataBenefitsInfoVO> _benefits = [];
   List<PropertyServiceArea> _primaryAreas = [];
   Area? _areaSelect;
   Area? _primaryAreaSelect;
@@ -34,7 +35,6 @@ class ProviderBookings with ChangeNotifier{
   List<DataSummaryServiceVO?> _summaryServices = [];
   DataSummaryServiceVO? _summaryService;
   String? _whatsAppContact = '';
-  DataBenefitsInfoVO? _benefitSelect;
   DataValueServiceVO? _valueService;
   bool _checkSameRoutineService = false;
   bool _checkDifferentRoutineService = false;
@@ -49,6 +49,28 @@ class ProviderBookings with ChangeNotifier{
   bool _loadingBtn = false;
   int _daysServiceDifferentHourCurrentIndex = 0;
 
+  void addGift (ItemsGift giftList){
+    _giftList!.add(giftList);
+    notifyListeners();
+  }
+
+  List<ItemsGift>? get giftList {
+    return _giftList;
+  }
+
+  set giftList (List<ItemsGift>? giftList){
+    _giftList = giftList;
+    notifyListeners();
+  }
+
+  ItemsGift? get gift{
+    return _gift;
+  }
+
+  set gift (ItemsGift? gift){
+    _gift = _gift;
+    notifyListeners();
+  }
   int get page {
     return _page;
   }
@@ -199,7 +221,6 @@ class ProviderBookings with ChangeNotifier{
     this._rangesServices.add(rangeService);
     notifyListeners();
   }
-
   List<DataServiceDateDifferentHour> get daysServiceDifferentHour {
     return _daysServiceDifferentHour;
   }
@@ -268,27 +289,6 @@ class ProviderBookings with ChangeNotifier{
   }
   set whatsAppContact(String? whatsAppContact) {
     this._whatsAppContact = whatsAppContact;
-    notifyListeners();
-  }
-
-  List<DataBenefitsInfoVO> get benefits {
-    return _benefits;
-  }
-  set benefits(List<DataBenefitsInfoVO> benefits) {
-    this._benefits=benefits;
-    notifyListeners();
-  }
-
-  set addBenefit(DataBenefitsInfoVO benefit) {
-    this._benefits.add(benefit);
-    notifyListeners();
-  }
-
- DataBenefitsInfoVO? get benefitSelect {
-    return _benefitSelect;
-  }
-  set benefitSelect(DataBenefitsInfoVO? benefitSelect) {
-    this._benefitSelect = benefitSelect;
     notifyListeners();
   }
 

@@ -7,6 +7,7 @@ import 'package:shimmer/shimmer.dart';
 import 'package:toc_toc/src/Models/data_areas_service_VO.dart';
 import 'package:toc_toc/src/Models/data_benefits_VO.dart';
 import 'package:toc_toc/src/Models/data_duration_services_VO.dart';
+import 'package:toc_toc/src/Models/data_gifts.dart';
 import 'package:toc_toc/src/Models/data_range_time_service_VO.dart';
 import 'package:toc_toc/src/Models/data_service_date_different_hour.dart';
 import 'package:toc_toc/src/UI/Widgets/widgets_custom.dart';
@@ -691,33 +692,58 @@ Widget containerCustomService (BuildContext context,bool viewLoading, String? ph
 }
 
 /*Item benefits*/
-Widget itemBenefits (BuildContext context, DataBenefitsInfoVO item, Function function) {
+Widget itemBenefits (BuildContext context, ItemsGift item, Function function) {
   return Column(
     children: [
       InkWell(
         onTap: (){function(item);},
         child: Container(
-          child: Row(
-            crossAxisAlignment: CrossAxisAlignment.center,
-            mainAxisAlignment: MainAxisAlignment.start,
+          child: Column(
             children: [
-              Image(
-                height: 20,width: 20,
-                fit: BoxFit.cover,
-                image: item.select!?AssetImage('assets/images/ic_star_select.png'):AssetImage('assets/images/ic_star_no_select.png'),
+              Row(
+                crossAxisAlignment: CrossAxisAlignment.center,
+                mainAxisAlignment: MainAxisAlignment.start,
+                children: [
+                  Image(
+                    height: 20,width: 20,
+                    fit: BoxFit.cover,
+                    image: item.select!?AssetImage('assets/images/ic_star_select.png'):AssetImage('assets/images/ic_star_no_select.png'),
+                  ),
+                  SizedBox(width: 10),
+                  Text(
+                    "Descuento extra del "+item.giftProperties!.discountPercent.toString()+"%",
+                    textAlign: TextAlign.start,
+                    style: TextStyle(
+                        fontFamily: Strings.font_book,
+                        fontSize: Dimens.fontSize16,
+                        color: CustomColors.blackText
+                    ),
+                  ),
+                ],
               ),
-              SizedBox(width: 10),
-              Text(
-                item.name!,
-                textAlign: TextAlign.start,
-                style: TextStyle(
-                    fontFamily: Strings.font_book,
-                    fontSize: Dimens.fontSize16,
-                    color: CustomColors.blackText
-                ),
+              Row(
+                crossAxisAlignment: CrossAxisAlignment.center,
+                mainAxisAlignment: MainAxisAlignment.start,
+                children: [
+                  Image(
+                    height: 20,width: 20,
+                    fit: BoxFit.cover,
+                    image: item.select!?AssetImage('assets/images/ic_star_select.png'):AssetImage('assets/images/ic_star_no_select.png'),
+                  ),
+                  SizedBox(width: 10),
+                  Text(
+                    item.giftProperties!.machine!.name.toString(),
+                    textAlign: TextAlign.start,
+                    style: TextStyle(
+                        fontFamily: Strings.font_book,
+                        fontSize: Dimens.fontSize16,
+                        color: CustomColors.blackText
+                    ),
+                  ),
+                ],
               ),
             ],
-          ),
+          )
         ),
       ),
       SizedBox(height: 10)

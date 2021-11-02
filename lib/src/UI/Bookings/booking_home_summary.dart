@@ -3,11 +3,11 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_staggered_animations/flutter_staggered_animations.dart';
 import 'package:provider/provider.dart';
-import 'package:toc_toc/src/Models/data_benefits_VO.dart';
-import 'package:toc_toc/src/Models/data_dates.dart';
+import 'package:toc_toc/src/Models/data_gifts.dart';
 import 'package:toc_toc/src/Models/data_service_date_different_hour.dart';
 import 'package:toc_toc/src/Models/data_value_service_VO.dart';
 import 'package:toc_toc/src/Providers/provider_bookings.dart';
+import 'package:toc_toc/src/Providers/provider_home.dart';
 import 'package:toc_toc/src/Services/services_bookings.dart';
 import 'package:toc_toc/src/UI/Bookings/Widgets/dialog_benefit.dart';
 import 'package:toc_toc/src/UI/Bookings/Widgets/widgets_bookings.dart';
@@ -30,31 +30,23 @@ class BookingHomeSummary extends State<BookingHomeSummaryPage> {
   final prefs = PreferencesUser();
   final GlobalKey<ScaffoldState> _scaffoldKey = new GlobalKey<ScaffoldState>();
   late ProviderBookings provider;
+  late ProviderHome providerHome;
   final servicesBookings = new ServicesBookings();
 
   @override
   void initState() {
     provider = Provider.of<ProviderBookings>(this.context, listen: false);
-    WidgetsBinding.instance!.addPostFrameCallback((_) {
+    providerHome = Provider.of<ProviderHome>(this.context, listen: false);
+    WidgetsBinding.instance!.addPostFrameCallback((_) async {
+      List<ItemsGift>? list = await servicesBookings.giftService(context, provider.selectedDays!.length.toString(), (providerHome.serviceSelect?.id??0).toString(), (){});
+      provider.giftList = list;
       provider.daysService = [];
       provider.selectedDays!.entries
           .map((e) => provider.addDayService = e.key)
           .toList();
       provider.daysService.sort((dayA, dayB) => dayA!.compareTo(dayB!));
-      provider.benefits = [];
-      provider.benefitSelect = null;
       provider.whatsAppContact = '';
       provider.loadingView = true;
-      //TEMP
-      provider.addBenefit = DataBenefitsInfoVO(
-          id: 1, name: 'Descuento Extra del 3%', value: '2000', select: false);
-      provider.addBenefit = DataBenefitsInfoVO(
-          id: 2, name: 'Bono Extra del 8%', value: '20000', select: false);
-      provider.addBenefit = DataBenefitsInfoVO(
-          id: 3,
-          name: 'Máquina de Vapor (Elimina ácaros)',
-          value: '0',
-          select: false);
       _initDays();
       _calculateCostService();
       _contactWhatsAppService();
@@ -241,7 +233,7 @@ class BookingHomeSummary extends State<BookingHomeSummaryPage> {
           padding: EdgeInsets.all(0.0),
           physics: NeverScrollableScrollPhysics(),
           shrinkWrap: true,
-          itemCount: provider.benefits.length,
+          itemCount: provider.giftList!.length,
           scrollDirection: Axis.vertical,
           itemBuilder: (BuildContext context, int index) {
             return AnimationConfiguration.staggeredList(
@@ -249,11 +241,12 @@ class BookingHomeSummary extends State<BookingHomeSummaryPage> {
                 delay: Duration(milliseconds: 250),
                 duration: Duration(milliseconds: 700),
                 child: SlideAnimation(
-                    verticalOffset: 50.0,
-                    curve: Curves.decelerate,
-                    child: FadeInAnimation(
-                        child: itemBenefits(context, provider.benefits[index],
-                            _selectBenefit)),));
+                  verticalOffset: 50.0,
+                  curve: Curves.decelerate,
+                  child: FadeInAnimation(
+                      child: itemBenefits(
+                          context, provider.giftList![index], _selectBenefit)),
+                ));
           },
         ),
       ),
@@ -302,11 +295,11 @@ class BookingHomeSummary extends State<BookingHomeSummaryPage> {
   }
 
   /*Select benefit*/
-  _selectBenefit(DataBenefitsInfoVO itemBenefit) async {
-    for (var item in provider.benefits) {
-      if (item.id == itemBenefit.id) {
+  _selectBenefit(ItemsGift? itemBenefit) async {
+    for (var item in provider.giftList??[]) {
+      if (item.id == itemBenefit!.id) {
         item.select = true;
-        provider.benefitSelect = item;
+        provider.gift = item;
       } else {
         item.select = false;
       }

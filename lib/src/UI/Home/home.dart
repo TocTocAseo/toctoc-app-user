@@ -245,7 +245,6 @@ class Home extends State<HomePage>{
   /*View service*/
   _openService(DataServicesInfoVO item) {
     provider.serviceSelect = item;
-    giftService();
     functions.openBookingHome(context);
    // functions.openProfessionals(context);
   }
@@ -299,14 +298,5 @@ class Home extends State<HomePage>{
         _services();
         refreshController.loadComplete();
       }
-  }
-  Future<Gifta> giftService() async{
-    final response = await http.get(Uri.parse(ApiConstants.apiGift+'/'+'1'+'/'+'154'),
-        headers: apiConstants.getHeaderAuthToken(prefs.authToken.toString()) as Map<String, String>?);
-    if(response.statusCode == 200){
-      return Gifta.fromJson(json.decode(response.body));
-    }else {
-      throw Exception ("Fallo get");
-    }
   }
 }

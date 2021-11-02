@@ -6,8 +6,6 @@ import 'package:provider/provider.dart';
 import 'package:table_calendar/table_calendar.dart';
 import 'package:toc_toc/src/Models/data_dates.dart';
 import 'package:toc_toc/src/Models/data_duration_services_VO.dart';
-import 'package:toc_toc/src/Models/data_events_calendar.dart';
-import 'package:toc_toc/src/Models/data_range_time_service_VO.dart';
 import 'package:toc_toc/src/Providers/provider_bookings.dart';
 import 'package:toc_toc/src/Providers/provider_home.dart';
 import 'package:toc_toc/src/Services/services_bookings.dart';
@@ -25,6 +23,7 @@ import 'package:toc_toc/src/Utils/validators.dart';
 
 class BookingHomePage extends StatefulWidget {
   BookingHome createState() => BookingHome();
+
 }
 
 class BookingHome extends State<BookingHomePage> {
@@ -49,6 +48,7 @@ class BookingHome extends State<BookingHomePage> {
   ];
   //Calendar
   CalendarFormat _calendarFormat = CalendarFormat.month;
+
 
   @override
   void initState() {
@@ -552,12 +552,14 @@ class BookingHome extends State<BookingHomePage> {
 
   /*Continue service*/
   _continueService() {
+    //servicesBookings.giftService(context, provider.selectedDays!.length.toString(), (providerHome.serviceSelect?.id??0).toString(), (){});
     validators.createServiceHouse(
         context,
         provider.selectedDays!.isEmpty ? false : true,
         provider.typesServiceSelect == null ? false : true,
         _eventContinueService);
   }
+
 
   _eventContinueService() async {
     if (provider.selectSameHour) {
