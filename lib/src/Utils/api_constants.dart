@@ -14,11 +14,11 @@ class ApiConstants {
   static const String key_encrypt =               'UnMgmGNjuM8LjmMKWznskPBdhMwnablJ';
   static const int timeOut =                      40;
   Map getHeaderAccessToken(String accessToken)    {
-    var headerAccessToken =                       {"Content-Type": "application/json", 'x-toc-access-token': accessToken};
+    var headerAccessToken =                       {"Content-Type": "application/json", 'X-TOC-Access-Token': accessToken};
     return headerAccessToken;
   }
   Map getHeaderAuthToken(String authToken)      {
-    var headerAuthToken =                       {"Content-Type": "application/json", 'X-toc-Auth-Token': authToken};
+    var headerAuthToken =                       {"Content-Type": "application/json", 'X-TOC-Auth-Token': authToken};
     return headerAuthToken;
   }
 
