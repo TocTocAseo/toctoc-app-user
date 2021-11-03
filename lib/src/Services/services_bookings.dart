@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:toc_toc/src/Models/data_areas_service_VO.dart';
 import 'package:toc_toc/src/Models/data_duration_services_VO.dart';
 import 'package:toc_toc/src/Models/data_gifts.dart';
+import 'package:toc_toc/src/Models/data_machines_VO.dart';
 import 'package:toc_toc/src/Models/data_range_time_service_VO.dart';
 import 'package:toc_toc/src/Models/data_services_VO.dart';
 import 'package:toc_toc/src/Models/data_whatsapp_contact_VO.dart';
@@ -71,12 +72,23 @@ class ServicesBookings {
       return DataRangeTimeServiceVO();
     }
   }
+
+ /*Machine service*/
+  /*Future<List<DataMachinesInfoVO>?>machineService(BuildContext context)async{
+    try{
+      var response = await http.get(Uri.parse(ApiConstants.apiGetMachines),
+      headers: apiConstants.getHeaderAuthToken(authToken))
+    }catch(_){
+      print(_);
+    }
+  }*/
+
   /*Gift service*/
-  Future<List<ItemsGift>?>giftService(BuildContext context,String numberDays,String propertyFunction, Function function) async {
+  Future<List<ItemsGift>?>giftService(BuildContext context,String numberDays,String propertyFunction) async {
     try{
       var response = await http.get(Uri.parse(ApiConstants.apiGift+'/'+numberDays+'/'+propertyFunction),
-          headers: apiConstants.getHeaderAuthToken(prefs.authToken.toString()) as Map<String, String>?).timeout(const Duration(seconds: ApiConstants.timeOut)).catchError((value){
-        functions.timeOut(context, true, function);
+          headers: apiConstants.getHeaderAuthToken(prefs.accessToken.toString()) as Map<String, String>?).timeout(const Duration(seconds: ApiConstants.timeOut)).catchError((value){
+       //functions.timeOut(context, true, function);
       });
       return helperProviderBookings.helperGiftService(context, response);
     } catch(_){

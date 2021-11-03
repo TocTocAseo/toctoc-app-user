@@ -16,7 +16,7 @@ class ServicesProfessional {
   HelperServicesprofessionals helperProviderProfessionals = HelperServicesprofessionals();
 
   /*Search professional services*/
-Future<DataProfessionalsVO?> services(BuildContext context, int city, String type, List<DataDates> dates, String name, Function function) async{
+Future<List<DataServiceProfessionalInfoVO>?> services(BuildContext context, int city, String type, List<DataDates> dates, String name) async{
   Map jsonData ={
     "city" : city,
     "type" : type,
@@ -27,7 +27,7 @@ Future<DataProfessionalsVO?> services(BuildContext context, int city, String typ
   try{
     var response = await http.post(Uri.parse(ApiConstants.apiSearchProfessional),
         headers: apiConstants.getHeaderAuthToken(prefs.authToken.toString()) as Map<String, String>?, body: body).timeout(const Duration(seconds: ApiConstants.timeOut)).catchError((value){
-      functions.timeOut(context, true, function);
+      //functions.timeOut(context, true, function);
     });
     return helperProviderProfessionals.helperProfessionalServices(context, response);
   } catch (_) {

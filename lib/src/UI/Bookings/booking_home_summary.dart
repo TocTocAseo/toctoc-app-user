@@ -38,7 +38,7 @@ class BookingHomeSummary extends State<BookingHomeSummaryPage> {
     provider = Provider.of<ProviderBookings>(this.context, listen: false);
     providerHome = Provider.of<ProviderHome>(this.context, listen: false);
     WidgetsBinding.instance!.addPostFrameCallback((_) async {
-      List<ItemsGift>? list = await servicesBookings.giftService(context, provider.selectedDays!.length.toString(), (providerHome.serviceSelect?.id??0).toString(), (){});
+      List<ItemsGift>? list = await servicesBookings.giftService(context, provider.selectedDays!.length.toString(), (providerHome.serviceSelect?.id??0).toString());
       provider.giftList = list;
       provider.daysService = [];
       provider.selectedDays!.entries
@@ -233,7 +233,7 @@ class BookingHomeSummary extends State<BookingHomeSummaryPage> {
           padding: EdgeInsets.all(0.0),
           physics: NeverScrollableScrollPhysics(),
           shrinkWrap: true,
-          itemCount: provider.giftList!.length,
+          itemCount: provider.giftList?.length??0,
           scrollDirection: Axis.vertical,
           itemBuilder: (BuildContext context, int index) {
             return AnimationConfiguration.staggeredList(

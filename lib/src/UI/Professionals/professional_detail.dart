@@ -131,9 +131,9 @@ class ProfessionalDetail extends State<ProfessionalDetailPage>{
               ),
               children: [
                 SizedBox(height: 70),
-                labelText(context, "provider.professionalSelect!.name!", Strings.font_bold, Dimens.fontSize19, TextAlign.center, Alignment.topCenter, CustomColors.blackText),
+                labelText(context, provider.professionalSelect?.fullname??"Maria Rojas", Strings.font_bold, Dimens.fontSize19, TextAlign.center, Alignment.topCenter, CustomColors.blackText),
                 SizedBox(height: 5),
-                labelText(context, "provider.professionalSelect!.position!", Strings.font_book, Dimens.fontSize17, TextAlign.center, Alignment.topCenter, CustomColors.blackText),
+                labelText(context, provider.professionalSelect?.occupation??"Empleada", Strings.font_book, Dimens.fontSize17, TextAlign.center, Alignment.topCenter, CustomColors.blackText),
                 SizedBox(height: 5),
                 Container(height: 1,width: 150,color: CustomColors.grayBorder,),
                 SizedBox(height: 5),
@@ -144,7 +144,7 @@ class ProfessionalDetail extends State<ProfessionalDetailPage>{
                     children: [
                       Image(image: AssetImage('assets/images/ic_star_select.png'),fit: BoxFit.cover,height: 17,width: 17,),
                       SizedBox(width: 5),
-                      labelText(context, '5', Strings.font_book, Dimens.fontSize17, TextAlign.center, Alignment.topCenter, CustomColors.blackText),
+                      labelText(context, provider.professionalSelect!.rate.toString(), Strings.font_book, Dimens.fontSize17, TextAlign.center, Alignment.topCenter, CustomColors.blackText),
                     ],
                   ),
                 ),
@@ -155,13 +155,13 @@ class ProfessionalDetail extends State<ProfessionalDetailPage>{
                     crossAxisAlignment: CrossAxisAlignment.center,
                     mainAxisAlignment: MainAxisAlignment.start,
                     children: [
-                      Image(image: AssetImage('assets/images/ic_skills.png'),fit: BoxFit.cover,height: 17,width: 17,),
-                      SizedBox(width: 5),
+                      Image(image: AssetImage('assets/images/ic_skills.png'),fit: BoxFit.cover,height: 40,width: 40,),
+                      SizedBox(width: 1),
                       labelText(context, Strings.my_abilities, Strings.font_semiBold, Dimens.fontSize17, TextAlign.start, Alignment.centerLeft, CustomColors.blackText),
                     ],
                   ),
                 ),
-                SizedBox(height: 15),
+                SizedBox(height: 10),
                 Container(
                   padding: EdgeInsets.all(17),
                   decoration: BoxDecoration(
@@ -169,7 +169,7 @@ class ProfessionalDetail extends State<ProfessionalDetailPage>{
                     border: Border.all(color: CustomColors.grayBorder, width: 1),
                     color: CustomColors.grayBackground.withOpacity(.5)
                   ),
-                  child: labelText(context, 'Mantener la organización, atención, control y pulcritud en todo momento. Habilidad para trabajar en equipo. Prestar especial cuidado al manejar productos o herramientas.', Strings.font_book, Dimens.fontSize15, TextAlign.justify, Alignment.center, CustomColors.blackText),
+                  child: labelText(context,provider.professionalSelect?.skill??"Organizada y Responsable", Strings.font_book, Dimens.fontSize15, TextAlign.justify, Alignment.center, CustomColors.blackText),
                 ),
                 SizedBox(height: 30),
                 FadeInUpBig(duration:Duration(milliseconds: 500),delay:Duration(milliseconds: 620),child: btnCustom(context, _continueService, Strings.select, CustomColors.blue, CustomColors.blue, CustomColors.white, Strings.font_semiBold, Dimens.fontSize17, TextAlign.center, 50, false)),

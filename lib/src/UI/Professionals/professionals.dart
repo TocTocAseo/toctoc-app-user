@@ -55,11 +55,12 @@ class Professionals extends State<ProfessionalsPage> {
     providerDate = Provider.of<ProviderBookings>(context, listen: false);
     WidgetsBinding.instance!.addPostFrameCallback((_) {
       provider.loadingView = true;
-      provider.viewEmpty = false;
+      provider.viewEmpty = true;
       provider.loadingBtn = false;
       provider.professionalSelect = null;
       provider.professionals = [];
       _services();
+
     });
     super.initState();
   }
@@ -85,16 +86,17 @@ class Professionals extends State<ProfessionalsPage> {
       listDates.add(data);
     });
     // ProviderOnboarding es temporal, se debe colocar el nombre del profesional a buscar
-    var request = await servicesProfessionals.services(
+    List<DataServiceProfessionalInfoVO>? request = await servicesProfessionals.services(
         context,
         providerAddress.citySelect?.id ?? 0,
         providerDate.type,
         listDates,
-        providerOnboarding.dataUserVO?.user?.fullname ?? "",
-        () {});
+        providerOnboarding.dataUserVO?.user?.fullname ?? "");
     print(request);
     if (request != null) {
-      return provider.professionals;
+      provider.professionals = request;
+      provider.viewEmpty = false;
+      provider.loadingView = false;
     } else {
       functions.openSnackBarInfo(
           context, Strings.message_time_out, CustomColors.red, 'ic_sad.png');
@@ -154,7 +156,6 @@ class Professionals extends State<ProfessionalsPage> {
                     child: SmartRefresher(
                       enablePullDown: true,
                       enablePullUp: false,
-                      //enablePullUp: provider.professionals.length==(provider.page+1)*limit?true:false,
                       footer: ClassicFooter(
                         loadingText: 'Cargando...',
                         textStyle: TextStyle(
@@ -174,7 +175,7 @@ class Professionals extends State<ProfessionalsPage> {
                         child: Padding(
                           padding: const EdgeInsets.only(left: 10, right: 10),
                           child: provider.loadingView
-                              ? listLoading(this.context, 10,
+                              ? listLoading(this.context, provider.professionals.length,
                                   itemLoadingProfessionals(this.context))
                               : _listItems(),
                         ),

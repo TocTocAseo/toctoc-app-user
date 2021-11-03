@@ -45,7 +45,7 @@ class DataProfessionalsVO {
   }
 }
 class DataServiceProfessionalInfoVO{
-  int? id;
+  String? id;
   String? fullname;
   String? occupation;
   String? photoUrl;

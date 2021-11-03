@@ -5,7 +5,6 @@ import 'package:flutter_bounce/flutter_bounce.dart' as btn;
 import 'package:flutter_spinkit/flutter_spinkit.dart';
 import 'package:shimmer/shimmer.dart';
 import 'package:toc_toc/src/Models/data_areas_service_VO.dart';
-import 'package:toc_toc/src/Models/data_benefits_VO.dart';
 import 'package:toc_toc/src/Models/data_duration_services_VO.dart';
 import 'package:toc_toc/src/Models/data_gifts.dart';
 import 'package:toc_toc/src/Models/data_range_time_service_VO.dart';
@@ -16,6 +15,7 @@ import 'package:toc_toc/src/Utils/dimens.dart';
 import 'package:toc_toc/src/Utils/functions.dart';
 import 'package:toc_toc/src/Utils/strings.dart';
 import 'package:toc_toc/src/Utils/utils.dart';
+import 'package:transparent_image/transparent_image.dart';
 
 /*Item selector type hour service*/
 Widget itemSelectorHour(BuildContext context, DataDurationServicesInfoVO item, Function function) {
@@ -925,9 +925,9 @@ Widget itemArea(BuildContext context,Area item,int? idArea,Function functionLess
                 ),
                 ClipRRect(
                   borderRadius: BorderRadius.all(Radius.circular(5)),
-                  child: FadeInImage.assetNetwork(
-                    fit: BoxFit.cover,
-                    placeholder: 'assets/images/img_logo_toctoc.png',
+                  child: FadeInImage.memoryNetwork(
+                    fit: BoxFit.fill,
+                    placeholder: kTransparentImage,
                     image: item.photoUrl??'assets/images/img_logo_toctoc.png',
                     height: 145, width: 145,
                   ),

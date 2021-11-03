@@ -8,14 +8,14 @@ class HelperServicesprofessionals {
   final prefs = PreferencesUser();
 
   /*Profesionals services*/
-  Future<DataProfessionalsVO?> helperProfessionalServices (BuildContext context, dynamic response)async{
+  Future<List<DataServiceProfessionalInfoVO>?> helperProfessionalServices (BuildContext context, dynamic response)async{
     var decodeJSON = jsonDecode(response.body);
     ResponseServicesProfessional data = ResponseServicesProfessional.fromJson(decodeJSON);
     if(data.code.toString()=="100"){
       if(data.data!.items!.isEmpty){
-        return DataProfessionalsVO();
+        return null;
       }else{
-        return data.data;
+        return data.data!.items;
       }
     }else {
       return null;

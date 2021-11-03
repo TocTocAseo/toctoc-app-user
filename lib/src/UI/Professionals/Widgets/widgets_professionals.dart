@@ -21,8 +21,8 @@ Widget itemProfessional (BuildContext context, DataServiceProfessionalInfoVO? it
           padding: EdgeInsets.only(left: 12,right: 12,top: 15,bottom: 10),
           decoration: BoxDecoration(
               borderRadius: BorderRadius.all(Radius.circular(5)),
-            //  color: item.select!?CustomColors.blueBackgroundLight.withOpacity(.1):CustomColors.white,
-             // border: Border.all(color: item.select!?CustomColors.blue:CustomColors.grayBorder)
+             /* color: item.select!?CustomColors.blueBackgroundLight.withOpacity(.1):CustomColors.white,
+              border: Border.all(color: item.select!?CustomColors.blue:CustomColors.grayBorder)*/
           ),
           child: Row(
             crossAxisAlignment: CrossAxisAlignment.center,
@@ -49,12 +49,12 @@ Widget itemProfessional (BuildContext context, DataServiceProfessionalInfoVO? it
                         delay: Duration(milliseconds: 300),
                         child: ClipRRect(
                           borderRadius: BorderRadius.all(Radius.circular(60)),
-                         /* child: FadeInImage.assetNetwork(
+                          child: FadeInImage.assetNetwork(
                             fit: BoxFit.cover,
-                            placeholder: '',
-                            image: item.photoUrl!,
+                            placeholder: 'assets/images/ic_photo_user.png',
+                            image: item?.photoUrl??"assets/images/ic_photo_user.png",
                             height: 60, width: 60,
-                          ),*/
+                          ),
                         ),
                       ),
                     ],
@@ -72,8 +72,7 @@ Widget itemProfessional (BuildContext context, DataServiceProfessionalInfoVO? it
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          "Nombre del profesional",
-                         // item.name! ,
+                          item?.fullname??"Marta Rojas",
                           textAlign: TextAlign.start,
                           maxLines: 2,
                           style: TextStyle(
@@ -83,8 +82,7 @@ Widget itemProfessional (BuildContext context, DataServiceProfessionalInfoVO? it
                           ),
                         ),
                         Text(
-                          "Cargo de la persona",
-                          //item.position!,
+                          item?.occupation??"Empleada",
                           textAlign: TextAlign.start,
                           maxLines: 2,
                           style: TextStyle(
