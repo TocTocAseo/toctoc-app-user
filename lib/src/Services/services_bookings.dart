@@ -19,7 +19,7 @@ class ServicesBookings {
 
   final prefs = PreferencesUser();
   HelperServicesBookings helperProviderBookings = HelperServicesBookings();
-   final List<GiftProperties> giftProperties = [];
+  final List<GiftProperties> giftProperties = [];
   /*Services*/
   Future<DataServicesVO?> services(BuildContext context, int limit, int? offset, Function function) async {
     Map jsonData = {
@@ -73,7 +73,7 @@ class ServicesBookings {
     }
   }
 
- /*Machine service*/
+  /*Machine service*/
   /*Future<List<DataMachinesInfoVO>?>machineService(BuildContext context)async{
     try{
       var response = await http.get(Uri.parse(ApiConstants.apiGetMachines),
@@ -87,8 +87,8 @@ class ServicesBookings {
   Future<List<ItemsGift>?>giftService(BuildContext context,String numberDays,String propertyFunction) async {
     try{
       var response = await http.get(Uri.parse(ApiConstants.apiGift+'/'+numberDays+'/'+propertyFunction),
-          headers: apiConstants.getHeaderAuthToken(prefs.accessToken.toString()) as Map<String, String>?).timeout(const Duration(seconds: ApiConstants.timeOut)).catchError((value){
-       //functions.timeOut(context, true, function);
+          headers: apiConstants.getHeaderAuthToken(prefs.authToken.toString()) as Map<String, String>?).timeout(const Duration(seconds: ApiConstants.timeOut)).catchError((value){
+        //functions.timeOut(context, true, function);
       });
       return helperProviderBookings.helperGiftService(context, response);
     } catch(_){

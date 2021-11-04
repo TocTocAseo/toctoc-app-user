@@ -1,9 +1,9 @@
 class Gifta {
   Gifta({
-      this.code, 
-      this.message, 
-      this.status, 
-      this.data,});
+    this.code,
+    this.message,
+    this.status,
+    this.data,});
 
   Gifta.fromJson(dynamic json) {
     code = json['code'];
@@ -31,8 +31,8 @@ class Gifta {
 
 class DataGift {
   DataGift({
-      this.totalItems, 
-      this.items,});
+    this.totalItems,
+    this.items,});
 
   DataGift.fromJson(dynamic json) {
     totalItems = json['totalItems'];
@@ -59,10 +59,10 @@ class DataGift {
 
 class ItemsGift {
   ItemsGift({
-      this.id,
-      this.start,
-      this.end,
-      this.giftProperties,});
+    this.id,
+    this.start,
+    this.end,
+    this.giftProperties,});
 
   ItemsGift.fromJson(dynamic json) {
     id = json['id'];
@@ -91,16 +91,16 @@ class ItemsGift {
 
 class GiftProperties {
   GiftProperties({
-      this.id,
-      this.discountPercent,
-      this.name,
-      this.hours,
-      this.giftType,
-      this.machine,});
+    this.id,
+    this.discountPercent,
+    this.name,
+    this.hours,
+    this.giftType,
+    this.machine,});
 
   GiftProperties.fromJson(dynamic json) {
     id = json['id'];
-    discountPercent = json['discountPercent'];
+    discountPercent = json['discountPercent']?.toDouble()??0;
     name = json['name'];
     hours = json['hours'];
     giftType = json['giftType'];

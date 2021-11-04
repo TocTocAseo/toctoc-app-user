@@ -160,7 +160,8 @@ class BookingHomeDifferentHour extends State<BookingHomeDifferentHourPage>{
                   verticalOffset: 50.0,
                   curve: Curves.decelerate,
                   child: FadeInAnimation(
-                      child: itemDayServiceDifferentHour(context,provider.daysServiceDifferentHour[index],provider.daysService[index],_removeDayService,_addHourService)
+                      child: itemDayServiceDifferentHour(context,provider.daysServiceDifferentHour[index],
+                          provider.daysService[index],_removeDayService,_addHourService)
                   ),
                 )
             );
@@ -199,7 +200,7 @@ class BookingHomeDifferentHour extends State<BookingHomeDifferentHourPage>{
 
   /*View summary service*/
   _openViewSummaryService(){
-   functions.openBookingHomeSummary(context);
+    functions.openBookingHomeSummary(context);
   }
 
-  }
+}
