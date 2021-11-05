@@ -48,7 +48,7 @@ class BookingHomeSummary extends State<BookingHomeSummaryPage> {
       provider.whatsAppContact = '';
       provider.loadingView = true;
       _initDays();
-      _calculateCostService();
+      _calculateCostService("0");
       _contactWhatsAppService();
     });
     super.initState();
@@ -266,8 +266,8 @@ class BookingHomeSummary extends State<BookingHomeSummaryPage> {
   }
 
   /*Calculate value of service*/
-  _calculateCostService() {
-    String discount = '10000';
+  _calculateCostService(String value) {
+    String discount =  value;
     double costBasic = double.parse(provider.typesServiceSelect!.price!) *
         provider.daysService.length;
     double costTotal = costBasic - double.parse(discount);
@@ -282,7 +282,6 @@ class BookingHomeSummary extends State<BookingHomeSummaryPage> {
     provider.removeSelectedDays = day;
     provider.removeDayService = day;
     provider.removeDayServiceDifferentHour = item;
-    _calculateCostService();
     if (provider.daysService.isEmpty) {
       await Future.delayed(Duration(milliseconds: 300));
       Navigator.pop(context);
@@ -304,18 +303,13 @@ class BookingHomeSummary extends State<BookingHomeSummaryPage> {
         item.select = false;
       }
     }
-    await Future.delayed(Duration(milliseconds: 500));
-    dialogBenefit(
-        context,
-        Strings.brilliant,
-        'Tienes un obsequio de Máquina de vapor (Elimina ácaros)',
-        Strings.accept,
-        _closeDialogBenefit);
+    if(itemBenefit?.giftProperties?.giftType=="discount"){
+      _calculateCostService(itemBenefit?.giftProperties?.discountPercent?.toString()??"0");
+    }
+
   }
 
-  _closeDialogBenefit() {
-    Navigator.pop(context);
-  }
+
 
   /*Continue creation service*/
   _continueCreateService() {

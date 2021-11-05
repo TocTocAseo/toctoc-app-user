@@ -74,7 +74,7 @@ class ItemsGift {
   int? start;
   int? end;
   GiftProperties? giftProperties;
-  bool? select = true;
+  bool? select = false;
 
   Map<String, dynamic> toJson() {
     final map = <String, dynamic>{};

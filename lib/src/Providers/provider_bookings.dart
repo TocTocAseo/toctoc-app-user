@@ -180,11 +180,7 @@ class ProviderBookings with ChangeNotifier{
     notifyListeners();
   }
   set removeDayService(DateTime daySelect) {
-    this._daysService.forEach((day){
-      if(daySelect==day){
-        _daysService.remove(day);
-      }
-    });
+    _daysService.remove(daySelect);
     notifyListeners();
   }
 

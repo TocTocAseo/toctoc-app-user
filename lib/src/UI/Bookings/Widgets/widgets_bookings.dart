@@ -691,6 +691,7 @@ Widget containerCustomService (BuildContext context,bool viewLoading, String? ph
   );
 }
 
+
 /*Item benefits*/
 Widget itemBenefits (BuildContext context, ItemsGift item, Function function) {
   return Column(
@@ -711,28 +712,7 @@ Widget itemBenefits (BuildContext context, ItemsGift item, Function function) {
                   ),
                   SizedBox(width: 10),
                   Text(
-                    "Descuento extra del "+item.giftProperties!.discountPercent.toString()+"%",
-                    textAlign: TextAlign.start,
-                    style: TextStyle(
-                        fontFamily: Strings.font_book,
-                        fontSize: Dimens.fontSize16,
-                        color: CustomColors.blackText
-                    ),
-                  ),
-                ],
-              ),
-              Row(
-                crossAxisAlignment: CrossAxisAlignment.center,
-                mainAxisAlignment: MainAxisAlignment.start,
-                children: [
-                  Image(
-                    height: 20,width: 20,
-                    fit: BoxFit.cover,
-                    image: item.select!?AssetImage('assets/images/ic_star_select.png'):AssetImage('assets/images/ic_star_no_select.png'),
-                  ),
-                  SizedBox(width: 10),
-                  Text(
-                    item.giftProperties!.machine!.name.toString(),
+                    _calculateBenefit(item),
                     textAlign: TextAlign.start,
                     style: TextStyle(
                         fontFamily: Strings.font_book,
@@ -749,6 +729,20 @@ Widget itemBenefits (BuildContext context, ItemsGift item, Function function) {
       SizedBox(height: 10)
     ],
   );
+}
+/*Calculate gift with discount, machine or reforichment*/
+_calculateBenefit(ItemsGift item){
+  switch(item.giftProperties!.giftType){
+    case "machine":
+      String text = item.giftProperties?.machine?.name??"";
+      return text;
+    case "discount":
+      String text = "Descuento de "+(item.giftProperties?.discountPercent??0).toString()+"%";
+      return text;
+    case "reforichment":
+      String text = (item.giftProperties?.hours??0).toString()+"horas extra";
+      return text;
+  }
 }
 
 /*Container values service*/
