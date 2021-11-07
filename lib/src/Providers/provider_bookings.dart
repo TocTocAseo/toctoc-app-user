@@ -28,7 +28,9 @@ class ProviderBookings with ChangeNotifier{
   List<ItemsGift>? _giftList =[];
   ItemsGift? _gift;
   DataRangeTimeServiceInfoVO? _rangeServiceSelect;
+  List<PropertyServiceArea> _Areas = [];
   List<PropertyServiceArea> _primaryAreas = [];
+  List<PropertyServiceArea> _secondaryAreas = [];
   Area? _areaSelect;
   Area? _primaryAreaSelect;
   Area? _secondaryAreaSelect;
@@ -49,6 +51,15 @@ class ProviderBookings with ChangeNotifier{
   bool _loadingBtn = false;
   int _daysServiceDifferentHourCurrentIndex = 0;
   String _type = "diff";
+  double? _selectDiscount =0;
+
+  double? get selectDiscount {
+    return _selectDiscount;
+  }
+  set selectDiscount (double? selectDiscount){
+    this._selectDiscount = selectDiscount;
+    notifyListeners();
+  }
 
   String get type{
     return _type;
@@ -296,6 +307,18 @@ class ProviderBookings with ChangeNotifier{
     notifyListeners();
   }
 
+  List<PropertyServiceArea> get areas {
+    return _Areas;
+  }
+  set areas(List<PropertyServiceArea> areas) {
+    this._Areas=areas;
+    notifyListeners();
+  }
+  set addArea(PropertyServiceArea area) {
+    this._Areas.add(area);
+    notifyListeners();
+  }
+
   List<PropertyServiceArea> get primaryAreas {
     return _primaryAreas;
   }
@@ -303,8 +326,11 @@ class ProviderBookings with ChangeNotifier{
     this._primaryAreas=primaryAreas;
     notifyListeners();
   }
-  set addPrimaryArea(PropertyServiceArea primaryArea) {
-    this._primaryAreas.add(primaryArea);
+  List<PropertyServiceArea> get secondaryAreas {
+    return _secondaryAreas;
+  }
+  set secondaryAreas (List<PropertyServiceArea> secondaryAreas) {
+    this._secondaryAreas=secondaryAreas;
     notifyListeners();
   }
 

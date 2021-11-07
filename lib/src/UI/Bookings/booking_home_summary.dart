@@ -9,7 +9,6 @@ import 'package:toc_toc/src/Models/data_value_service_VO.dart';
 import 'package:toc_toc/src/Providers/provider_bookings.dart';
 import 'package:toc_toc/src/Providers/provider_home.dart';
 import 'package:toc_toc/src/Services/services_bookings.dart';
-import 'package:toc_toc/src/UI/Bookings/Widgets/dialog_benefit.dart';
 import 'package:toc_toc/src/UI/Bookings/Widgets/widgets_bookings.dart';
 import 'package:toc_toc/src/UI/Onboarding/Widgets/widgets_onboarding.dart';
 import 'package:toc_toc/src/UI/Widgets/snack_bar_internet.dart';
@@ -48,7 +47,7 @@ class BookingHomeSummary extends State<BookingHomeSummaryPage> {
       provider.whatsAppContact = '';
       provider.loadingView = true;
       _initDays();
-      _calculateCostService("0");
+      _calculateCostService();
       _contactWhatsAppService();
     });
     super.initState();
@@ -266,13 +265,13 @@ class BookingHomeSummary extends State<BookingHomeSummaryPage> {
   }
 
   /*Calculate value of service*/
-  _calculateCostService(String value) {
-    String discount =  value;
+  _calculateCostService() {
     double costBasic = double.parse(provider.typesServiceSelect!.price!) *
         provider.daysService.length;
-    double costTotal = costBasic - double.parse(discount);
+    double discount = provider.selectDiscount??0;
+    double costTotal = costBasic - ((discount)*costBasic);
     provider.valueService = DataValueServiceVO(
-        discount: discount,
+        discount: (discount*costBasic).toString(),
         costBasic: costBasic.toString(),
         costTotal: costTotal.toString());
   }
@@ -298,14 +297,15 @@ class BookingHomeSummary extends State<BookingHomeSummaryPage> {
     for (var item in provider.giftList??[]) {
       if (item.id == itemBenefit!.id) {
         item.select = true;
+        if(itemBenefit.giftProperties!.giftType=="discount"){
+          provider.selectDiscount = item.giftProperties!.discountPercent;
+        }
         provider.gift = item;
       } else {
         item.select = false;
       }
     }
-    if(itemBenefit?.giftProperties?.giftType=="discount"){
-      _calculateCostService(itemBenefit?.giftProperties?.discountPercent?.toString()??"0");
-    }
+    _calculateCostService();
 
   }
 

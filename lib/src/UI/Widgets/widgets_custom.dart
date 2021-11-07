@@ -1,4 +1,3 @@
-
 import 'package:animate_do/animate_do.dart';
 import 'package:feature_discovery/feature_discovery.dart';
 import 'package:flutter/cupertino.dart';
@@ -17,46 +16,66 @@ import 'package:toc_toc/src/Utils/strings.dart';
 Singleton singleton = Singleton();
 final prefs = PreferencesUser();
 
-Widget btnCustom(BuildContext context, Function function, String text, Color colorBtn, Color colorBorder,
-    Color colorText, String fontFamily, double fontSize, TextAlign textAlign, double marginHorizontal, bool loading) {
+Widget btnCustom(
+    BuildContext context,
+    Function function,
+    String text,
+    Color colorBtn,
+    Color colorBorder,
+    Color colorText,
+    String fontFamily,
+    double fontSize,
+    TextAlign textAlign,
+    double marginHorizontal,
+    bool loading) {
   return Material(
-        color: colorBtn,
-        borderRadius: BorderRadius.all(Radius.circular(5)),
-        child: InkWell(
-        onTap: (){function();},
-        splashColor: CustomColors.shadowGray,
-        borderRadius: BorderRadius.all(Radius.circular(5)),
-        child: Container(
-        padding: EdgeInsets.only(left: marginHorizontal, right: marginHorizontal, top: 10, bottom: 10),
+    color: colorBtn,
+    borderRadius: BorderRadius.all(Radius.circular(5)),
+    child: InkWell(
+      onTap: () {
+        function();
+      },
+      splashColor: CustomColors.shadowGray,
+      borderRadius: BorderRadius.all(Radius.circular(5)),
+      child: Container(
+        padding: EdgeInsets.only(
+            left: marginHorizontal,
+            right: marginHorizontal,
+            top: 10,
+            bottom: 10),
         decoration: BoxDecoration(
-          color: CustomColors.transparent,
-          border: Border.all(color: colorBorder, width: 1),
-          borderRadius: BorderRadius.all(Radius.circular(5))
-        ),
-        child: loading?SpinKitThreeBounce(
-          color: colorText,
-          size: 20.0,
-          ):Text(
-          text,
-          textAlign: textAlign,
-          maxLines: 1,
-          style: TextStyle(
-            fontFamily: fontFamily,
-            fontSize: fontSize,
-            color: colorText
-          ),
-        ),
+            color: CustomColors.transparent,
+            border: Border.all(color: colorBorder, width: 1),
+            borderRadius: BorderRadius.all(Radius.circular(5))),
+        child: loading
+            ? SpinKitThreeBounce(
+                color: colorText,
+                size: 20.0,
+              )
+            : Text(
+                text,
+                textAlign: textAlign,
+                maxLines: 1,
+                style: TextStyle(
+                    fontFamily: fontFamily,
+                    fontSize: fontSize,
+                    color: colorText),
+              ),
       ),
     ),
   );
 }
 
-Widget btnCustomCircular (BuildContext context, String icon, Color color, double size, Function function) {
+Widget btnCustomCircular(BuildContext context, String icon, Color color,
+    double size, Function function) {
   return animBtn.Bounce(
-    onPressed: (){function();},
+    onPressed: () {
+      function();
+    },
     duration: Duration(milliseconds: 150),
     child: Container(
-      height: size, width: size,
+      height: size,
+      width: size,
       decoration: BoxDecoration(
         color: CustomColors.transparent,
         shape: BoxShape.circle,
@@ -64,7 +83,8 @@ Widget btnCustomCircular (BuildContext context, String icon, Color color, double
       child: ClipRRect(
         borderRadius: BorderRadius.all(Radius.circular(size)),
         child: Image(
-          height: size, width: size,
+          height: size,
+          width: size,
           image: AssetImage(icon),
           fit: BoxFit.fill,
         ),
@@ -74,7 +94,8 @@ Widget btnCustomCircular (BuildContext context, String icon, Color color, double
 }
 
 /*TextField*/
-Widget textField (BuildContext context, Color color, Color colorBorder, String icon, Widget textField) {
+Widget textField(BuildContext context, Color color, Color colorBorder,
+    String icon, Widget textField) {
   return Container(
     width: MediaQuery.of(context).size.width,
     padding: EdgeInsets.only(left: 10, right: 15, top: 0, bottom: 0),
@@ -86,11 +107,14 @@ Widget textField (BuildContext context, Color color, Color colorBorder, String i
     child: Row(
       children: [
         Image(
-          width: 30, height: 30,
+          width: 30,
+          height: 30,
           fit: BoxFit.cover,
           image: AssetImage(icon),
         ),
-        SizedBox(width: 5,),
+        SizedBox(
+          width: 5,
+        ),
         Expanded(child: textField),
       ],
     ),
@@ -98,7 +122,8 @@ Widget textField (BuildContext context, Color color, Color colorBorder, String i
 }
 
 /*TextField*/
-Widget textFieldWithoutIcon (BuildContext context, Color color, Color colorBorder, Widget textField) {
+Widget textFieldWithoutIcon(
+    BuildContext context, Color color, Color colorBorder, Widget textField) {
   return Container(
     width: MediaQuery.of(context).size.width,
     padding: EdgeInsets.only(left: 10, right: 15, top: 0, bottom: 0),
@@ -116,7 +141,15 @@ Widget textFieldWithoutIcon (BuildContext context, Color color, Color colorBorde
 }
 
 /*TextField Password*/
-Widget textFieldPwd (BuildContext context, Color color, Color colorBorder, Color colorEye, String icon, bool viewPwd, Widget textField, Function function) {
+Widget textFieldPwd(
+    BuildContext context,
+    Color color,
+    Color colorBorder,
+    Color colorEye,
+    String icon,
+    bool viewPwd,
+    Widget textField,
+    Function function) {
   return Container(
     width: MediaQuery.of(context).size.width,
     padding: EdgeInsets.only(left: 10, right: 10, top: 0, bottom: 0),
@@ -128,20 +161,30 @@ Widget textFieldPwd (BuildContext context, Color color, Color colorBorder, Color
     child: Row(
       children: [
         Image(
-          width: 30, height: 30,
+          width: 30,
+          height: 30,
           fit: BoxFit.cover,
           image: AssetImage(icon),
         ),
-        SizedBox(width: 5,),
+        SizedBox(
+          width: 5,
+        ),
         Expanded(child: textField),
-        SizedBox(width: 5,),
+        SizedBox(
+          width: 5,
+        ),
         InkWell(
-          onTap: (){function();},
+          onTap: () {
+            function();
+          },
           child: Image(
-            width: 30, height: 30,
+            width: 30,
+            height: 30,
             fit: BoxFit.cover,
             color: colorEye,
-            image: AssetImage(!viewPwd?'assets/images/ic_eye.png':'assets/images/ic_not_eye.png'),
+            image: AssetImage(!viewPwd
+                ? 'assets/images/ic_eye.png'
+                : 'assets/images/ic_not_eye.png'),
           ),
         ),
       ],
@@ -150,7 +193,14 @@ Widget textFieldPwd (BuildContext context, Color color, Color colorBorder, Color
 }
 
 /*TextField Password withoutIcon*/
-Widget textFieldPwdWithoutIcon (BuildContext context, Color color, Color colorBorder, Color colorEye, bool viewPwd, Widget textField, Function function) {
+Widget textFieldPwdWithoutIcon(
+    BuildContext context,
+    Color color,
+    Color colorBorder,
+    Color colorEye,
+    bool viewPwd,
+    Widget textField,
+    Function function) {
   return Container(
     width: MediaQuery.of(context).size.width,
     padding: EdgeInsets.only(left: 5, right: 5, top: 0, bottom: 0),
@@ -162,14 +212,21 @@ Widget textFieldPwdWithoutIcon (BuildContext context, Color color, Color colorBo
     child: Row(
       children: [
         Expanded(child: textField),
-        SizedBox(width: 5,),
+        SizedBox(
+          width: 5,
+        ),
         InkWell(
-          onTap: (){function();},
+          onTap: () {
+            function();
+          },
           child: Image(
-            width: 25, height: 25,
+            width: 25,
+            height: 25,
             fit: BoxFit.cover,
             color: colorEye,
-            image: AssetImage(viewPwd?'assets/images/ic_eye.png':'assets/images/ic_not_eye.png'),
+            image: AssetImage(viewPwd
+                ? 'assets/images/ic_eye.png'
+                : 'assets/images/ic_not_eye.png'),
           ),
         ),
       ],
@@ -178,9 +235,10 @@ Widget textFieldPwdWithoutIcon (BuildContext context, Color color, Color colorBo
 }
 
 /*App bar only back transparent*/
-Widget aapBarOnlyBack (BuildContext context) {
+Widget aapBarOnlyBack(BuildContext context) {
   return Container(
-    width: MediaQuery.of(context).size.width, height: 60,
+    width: MediaQuery.of(context).size.width,
+    height: 60,
     color: CustomColors.transparent,
     alignment: Alignment.topCenter,
     padding: EdgeInsets.all(10),
@@ -189,7 +247,7 @@ Widget aapBarOnlyBack (BuildContext context) {
         Align(
           alignment: Alignment.centerLeft,
           child: InkWell(
-            onTap: (){
+            onTap: () {
               Navigator.pop(context);
             },
             child: Container(
@@ -197,7 +255,8 @@ Widget aapBarOnlyBack (BuildContext context) {
                 duration: Duration(milliseconds: 600),
                 delay: Duration(milliseconds: 150),
                 child: Image(
-                  height: 40, width: 40,
+                  height: 40,
+                  width: 40,
                   fit: BoxFit.cover,
                   image: AssetImage('assets/images/ic_back.png'),
                 ),
@@ -211,19 +270,20 @@ Widget aapBarOnlyBack (BuildContext context) {
 }
 
 /*App bar only back transparent*/
-Widget aapBarOnlyBackWithoutSafeArea (BuildContext context) {
+Widget aapBarOnlyBackWithoutSafeArea(BuildContext context) {
   return Container(
-    width: MediaQuery.of(context).size.width, height: 65,
+    width: MediaQuery.of(context).size.width,
+    height: 65,
     color: CustomColors.transparent,
     alignment: Alignment.topCenter,
-    padding: EdgeInsets.only(left: 10,right: 10,top: 25),
-    margin: EdgeInsets.only(left: 10,top: 10),
+    padding: EdgeInsets.only(left: 10, right: 10, top: 25),
+    margin: EdgeInsets.only(left: 10, top: 10),
     child: Stack(
       children: [
         Align(
           alignment: Alignment.centerLeft,
           child: InkWell(
-            onTap: (){
+            onTap: () {
               Navigator.pop(context);
             },
             child: Container(
@@ -232,7 +292,8 @@ Widget aapBarOnlyBackWithoutSafeArea (BuildContext context) {
                 delay: Duration(milliseconds: 150),
                 child: Image(
                   color: CustomColors.blueDark,
-                  height: 45, width: 45,
+                  height: 45,
+                  width: 45,
                   fit: BoxFit.cover,
                   image: AssetImage('assets/images/ic_back.png'),
                 ),
@@ -246,7 +307,7 @@ Widget aapBarOnlyBackWithoutSafeArea (BuildContext context) {
 }
 
 /*App bar only logo*/
-Widget appBarOnlyLogo (BuildContext context) {
+Widget appBarOnlyLogo(BuildContext context) {
   return FadeInDown(
     duration: Duration(milliseconds: 500),
     delay: Duration(milliseconds: 100),
@@ -261,14 +322,17 @@ Widget appBarOnlyLogo (BuildContext context) {
               duration: Duration(milliseconds: 400),
               delay: Duration(milliseconds: 500),
               child: Image(
-                height: 30, width: 130,
+                height: 30,
+                width: 130,
                 fit: BoxFit.cover,
                 image: AssetImage('assets/images/img_logo_toctoc_white.png'),
               ),
             ),
           ),
           InkWell(
-            onTap: (){Navigator.pop(context);},
+            onTap: () {
+              Navigator.pop(context);
+            },
             child: Padding(
               padding: const EdgeInsets.only(left: 15),
               child: Align(
@@ -279,7 +343,8 @@ Widget appBarOnlyLogo (BuildContext context) {
                   child: Image(
                     fit: BoxFit.cover,
                     image: AssetImage('assets/images/ic_back_blue.png'),
-                    height: 30, width: 30,
+                    height: 30,
+                    width: 30,
                   ),
                 ),
               ),
@@ -292,17 +357,19 @@ Widget appBarOnlyLogo (BuildContext context) {
 }
 
 /*App bar menu*/
-Widget appBar (BuildContext context,String title,Function function) {
+Widget appBar(BuildContext context, String title, Function function) {
   return FadeInDown(
     duration: Duration(milliseconds: 450),
     delay: Duration(milliseconds: 50),
     child: Container(
-      height: 70, width: MediaQuery.of(context).size.width,
+      height: 70,
+      width: MediaQuery.of(context).size.width,
       padding: EdgeInsets.only(left: 12, right: 12, top: 20, bottom: 20),
       decoration: BoxDecoration(
-        borderRadius: BorderRadius.only(bottomLeft: Radius.circular(12), bottomRight: Radius.circular(12)),
-        color: CustomColors.blue
-      ),
+          borderRadius: BorderRadius.only(
+              bottomLeft: Radius.circular(12),
+              bottomRight: Radius.circular(12)),
+          color: CustomColors.blue),
       child: Stack(
         children: [
           Center(
@@ -318,20 +385,22 @@ Widget appBar (BuildContext context,String title,Function function) {
                   style: TextStyle(
                       fontFamily: Strings.font_semiBold,
                       fontSize: Dimens.fontSize23,
-                      color: CustomColors.white
-                  ),
+                      color: CustomColors.white),
                 ),
               ),
             ),
           ),
           InkWell(
-            onTap: (){function();},
+            onTap: () {
+              function();
+            },
             child: Align(
               alignment: Alignment.centerLeft,
               child: Image(
                 fit: BoxFit.cover,
                 image: AssetImage('assets/images/ic_menu.png'),
-                height: 30, width: 30,
+                height: 30,
+                width: 30,
               ),
             ),
           ),
@@ -342,17 +411,19 @@ Widget appBar (BuildContext context,String title,Function function) {
 }
 
 /*App bar without menu*/
-Widget appBarWithoutMenu (BuildContext context,String title) {
+Widget appBarWithoutMenu(BuildContext context, String title) {
   return FadeInDown(
     duration: Duration(milliseconds: 0),
     delay: Duration(milliseconds: 0),
     child: Container(
-      height: 70, width: MediaQuery.of(context).size.width,
+      height: 70,
+      width: MediaQuery.of(context).size.width,
       padding: EdgeInsets.only(left: 12, right: 12, top: 20, bottom: 20),
       decoration: BoxDecoration(
-          borderRadius: BorderRadius.only(bottomLeft: Radius.circular(12), bottomRight: Radius.circular(12)),
-          color: CustomColors.blue
-      ),
+          borderRadius: BorderRadius.only(
+              bottomLeft: Radius.circular(12),
+              bottomRight: Radius.circular(12)),
+          color: CustomColors.blue),
       child: Stack(
         children: [
           Center(
@@ -368,20 +439,22 @@ Widget appBarWithoutMenu (BuildContext context,String title) {
                   style: TextStyle(
                       fontFamily: Strings.font_semiBold,
                       fontSize: Dimens.fontSize23,
-                      color: CustomColors.white
-                  ),
+                      color: CustomColors.white),
                 ),
               ),
             ),
           ),
           InkWell(
-            onTap: (){Navigator.pop(context);},
+            onTap: () {
+              Navigator.pop(context);
+            },
             child: Align(
               alignment: Alignment.centerLeft,
               child: Image(
                 fit: BoxFit.cover,
                 image: AssetImage('assets/images/ic_back_blue.png'),
-                height: 30, width: 30,
+                height: 30,
+                width: 30,
               ),
             ),
           ),
@@ -392,17 +465,19 @@ Widget appBarWithoutMenu (BuildContext context,String title) {
 }
 
 /*App bar without menu and double line*/
-Widget appBarWithoutMenuDoubleLine (BuildContext context,String title) {
+Widget appBarWithoutMenuDoubleLine(BuildContext context, String title) {
   return FadeInDown(
     duration: Duration(milliseconds: 0),
     delay: Duration(milliseconds: 0),
     child: Container(
-      height: 100, width: MediaQuery.of(context).size.width,
+      height: 100,
+      width: MediaQuery.of(context).size.width,
       padding: EdgeInsets.only(left: 12, right: 12, top: 20, bottom: 20),
       decoration: BoxDecoration(
-          borderRadius: BorderRadius.only(bottomLeft: Radius.circular(12), bottomRight: Radius.circular(12)),
-          color: CustomColors.blue
-      ),
+          borderRadius: BorderRadius.only(
+              bottomLeft: Radius.circular(12),
+              bottomRight: Radius.circular(12)),
+          color: CustomColors.blue),
       child: Stack(
         children: [
           Align(
@@ -419,20 +494,22 @@ Widget appBarWithoutMenuDoubleLine (BuildContext context,String title) {
                   style: TextStyle(
                       fontFamily: Strings.font_semiBold,
                       fontSize: Dimens.fontSize23,
-                      color: CustomColors.white
-                  ),
+                      color: CustomColors.white),
                 ),
               ),
             ),
           ),
           InkWell(
-            onTap: (){ Navigator.of(context).pop({'update' : true});},
+            onTap: () {
+              Navigator.of(context).pop({'update': true});
+            },
             child: Align(
               alignment: Alignment.topLeft,
               child: Image(
                 fit: BoxFit.cover,
                 image: AssetImage('assets/images/ic_back_blue.png'),
-                height: 30, width: 30,
+                height: 30,
+                width: 30,
               ),
             ),
           ),
@@ -443,17 +520,20 @@ Widget appBarWithoutMenuDoubleLine (BuildContext context,String title) {
 }
 
 /*App bar without menu and search box*/
-Widget appBarWithoutMenuAndSearchBox (BuildContext context,String title,Widget search) {
+Widget appBarWithoutMenuAndSearchBox(
+    BuildContext context, String title, Widget search) {
   return FadeInDown(
     duration: Duration(milliseconds: 0),
     delay: Duration(milliseconds: 0),
     child: Container(
-      height: 140, width: MediaQuery.of(context).size.width,
+      height: 140,
+      width: MediaQuery.of(context).size.width,
       padding: EdgeInsets.only(left: 12, right: 12, top: 15, bottom: 10),
       decoration: BoxDecoration(
-          borderRadius: BorderRadius.only(bottomLeft: Radius.circular(12), bottomRight: Radius.circular(12)),
-          color: CustomColors.blue
-      ),
+          borderRadius: BorderRadius.only(
+              bottomLeft: Radius.circular(12),
+              bottomRight: Radius.circular(12)),
+          color: CustomColors.blue),
       child: Stack(
         children: [
           Align(
@@ -472,8 +552,7 @@ Widget appBarWithoutMenuAndSearchBox (BuildContext context,String title,Widget s
                       style: TextStyle(
                           fontFamily: Strings.font_semiBold,
                           fontSize: Dimens.fontSize20,
-                          color: CustomColors.white
-                      ),
+                          color: CustomColors.white),
                     ),
                     SizedBox(height: 10),
                     Row(
@@ -487,16 +566,20 @@ Widget appBarWithoutMenuAndSearchBox (BuildContext context,String title,Widget s
             ),
           ),
           Container(
-            height: 30, width: 30,
+            height: 30,
+            width: 30,
             child: InkWell(
-              onTap: (){Navigator.pop(context);},
+              onTap: () {
+                Navigator.pop(context);
+              },
               child: Align(
                 alignment: Alignment.topLeft,
                 child: Image(
-                    fit: BoxFit.cover,
-                    image: AssetImage('assets/images/ic_back_blue.png'),
-                    height: 30, width: 30,
-                  ),
+                  fit: BoxFit.cover,
+                  image: AssetImage('assets/images/ic_back_blue.png'),
+                  height: 30,
+                  width: 30,
+                ),
               ),
             ),
           ),
@@ -507,17 +590,19 @@ Widget appBarWithoutMenuAndSearchBox (BuildContext context,String title,Widget s
 }
 
 /*App bar set address*/
-Widget appBarSetAddress (BuildContext context,String? address,bool loading) {
+Widget appBarSetAddress(BuildContext context, String? address, bool loading) {
   return FadeInDown(
     duration: Duration(milliseconds: 450),
     delay: Duration(milliseconds: 50),
     child: Container(
-      height: 120, width: MediaQuery.of(context).size.width,
+      height: 120,
+      width: MediaQuery.of(context).size.width,
       padding: EdgeInsets.only(left: 12, right: 12, top: 20, bottom: 20),
       decoration: BoxDecoration(
-          borderRadius: BorderRadius.only(bottomLeft: Radius.circular(12), bottomRight: Radius.circular(12)),
-          color: CustomColors.blue
-      ),
+          borderRadius: BorderRadius.only(
+              bottomLeft: Radius.circular(12),
+              bottomRight: Radius.circular(12)),
+          color: CustomColors.blue),
       child: Stack(
         children: [
           Center(
@@ -535,8 +620,7 @@ Widget appBarSetAddress (BuildContext context,String? address,bool loading) {
                       style: TextStyle(
                           fontFamily: Strings.font_semiBold,
                           fontSize: Dimens.fontSize23,
-                          color: CustomColors.white
-                      ),
+                          color: CustomColors.white),
                     ),
                     SizedBox(height: 5),
                     Text(
@@ -546,35 +630,38 @@ Widget appBarSetAddress (BuildContext context,String? address,bool loading) {
                       style: TextStyle(
                           fontFamily: Strings.font_medium,
                           fontSize: Dimens.fontSize17,
-                          color: CustomColors.white
-                      ),
+                          color: CustomColors.white),
                     ),
-                    loading?SpinKitThreeBounce(
-                        color: CustomColors.white,
-                        size: 20.0,
-                    ):Text(
-                      address!,
-                      textAlign: TextAlign.center,
-                      maxLines: 1,
-                      style: TextStyle(
-                          fontFamily: Strings.font_semiBold,
-                          fontSize: Dimens.fontSize19,
-                          color: CustomColors.white
-                      ),
-                    ),
+                    loading
+                        ? SpinKitThreeBounce(
+                            color: CustomColors.white,
+                            size: 20.0,
+                          )
+                        : Text(
+                            address!,
+                            textAlign: TextAlign.center,
+                            maxLines: 1,
+                            style: TextStyle(
+                                fontFamily: Strings.font_semiBold,
+                                fontSize: Dimens.fontSize19,
+                                color: CustomColors.white),
+                          ),
                   ],
                 ),
               ),
             ),
           ),
           InkWell(
-            onTap: (){Navigator.pop(context);},
+            onTap: () {
+              Navigator.pop(context);
+            },
             child: Align(
               alignment: Alignment.topLeft,
               child: Image(
                 fit: BoxFit.cover,
                 image: AssetImage('assets/images/ic_back_blue.png'),
-                height: 30, width: 30,
+                height: 30,
+                width: 30,
               ),
             ),
           ),
@@ -585,16 +672,15 @@ Widget appBarSetAddress (BuildContext context,String? address,bool loading) {
 }
 
 /*App bar without menu and without curve*/
-Widget appBarWithoutMenuWithoutCurve (BuildContext context,String title) {
+Widget appBarWithoutMenuWithoutCurve(BuildContext context, String title) {
   return FadeInDown(
     duration: Duration(milliseconds: 0),
     delay: Duration(milliseconds: 0),
     child: Container(
-      height: 70, width: MediaQuery.of(context).size.width,
+      height: 70,
+      width: MediaQuery.of(context).size.width,
       padding: EdgeInsets.only(left: 12, right: 12, top: 20, bottom: 20),
-      decoration: BoxDecoration(
-          color: CustomColors.blue
-      ),
+      decoration: BoxDecoration(color: CustomColors.blue),
       child: Stack(
         children: [
           Center(
@@ -610,14 +696,15 @@ Widget appBarWithoutMenuWithoutCurve (BuildContext context,String title) {
                   style: TextStyle(
                       fontFamily: Strings.font_semiBold,
                       fontSize: Dimens.fontSize23,
-                      color: CustomColors.white
-                  ),
+                      color: CustomColors.white),
                 ),
               ),
             ),
           ),
           InkWell(
-            onTap: (){Navigator.pop(context);},
+            onTap: () {
+              Navigator.pop(context);
+            },
             child: Align(
               alignment: Alignment.centerLeft,
               child: ZoomIn(
@@ -626,7 +713,8 @@ Widget appBarWithoutMenuWithoutCurve (BuildContext context,String title) {
                 child: Image(
                   fit: BoxFit.cover,
                   image: AssetImage('assets/images/ic_back_blue.png'),
-                  height: 30, width: 30,
+                  height: 30,
+                  width: 30,
                 ),
               ),
             ),
@@ -638,7 +726,8 @@ Widget appBarWithoutMenuWithoutCurve (BuildContext context,String title) {
 }
 
 /*App bar without menu and subtitle*/
-Widget appBarWithoutMenuSubtitle (BuildContext context,String title,String subtitle) {
+Widget appBarWithoutMenuSubtitle(
+    BuildContext context, String title, String subtitle) {
   return FadeInDown(
     duration: Duration(milliseconds: 0),
     delay: Duration(milliseconds: 0),
@@ -649,32 +738,50 @@ Widget appBarWithoutMenuSubtitle (BuildContext context,String title,String subti
           delay: Duration(milliseconds: 450),
           child: Container(
             margin: EdgeInsets.only(top: 70),
-            width: MediaQuery.of(context).size.width, height: 60,
+            width: MediaQuery.of(context).size.width,
+            height: 60,
             color: CustomColors.blue,
             child: Column(
               children: [
-                Divider(color: CustomColors.blueLight.withOpacity(0.4),height: 2,thickness: 1,indent: 20,endIndent: 20,),
+                Divider(
+                  color: CustomColors.blueLight.withOpacity(0.4),
+                  height: 2,
+                  thickness: 1,
+                  indent: 20,
+                  endIndent: 20,
+                ),
                 SizedBox(height: 10),
-                FadeIn(duration: Duration(milliseconds: 500),delay: Duration(milliseconds: 900),child: labelText(context, subtitle, Strings.font_semiBold, Dimens.fontSize19, TextAlign.center, Alignment.center, CustomColors.white)),
+                FadeIn(
+                    duration: Duration(milliseconds: 500),
+                    delay: Duration(milliseconds: 900),
+                    child: labelText(
+                        context,
+                        subtitle,
+                        Strings.font_semiBold,
+                        Dimens.fontSize19,
+                        TextAlign.center,
+                        Alignment.center,
+                        CustomColors.white)),
                 SizedBox(height: 10),
                 AnimatedContainer(
                   duration: Duration(milliseconds: 500),
-                  height: 14,width: MediaQuery.of(context).size.width,
+                  height: 14,
+                  width: MediaQuery.of(context).size.width,
                   decoration: BoxDecoration(
                       color: CustomColors.white,
-                      borderRadius: BorderRadius.only(topRight: Radius.circular(35),topLeft: Radius.circular(35))
-                  ),
+                      borderRadius: BorderRadius.only(
+                          topRight: Radius.circular(35),
+                          topLeft: Radius.circular(35))),
                 )
               ],
             ),
           ),
         ),
         Container(
-          height: 70, width: MediaQuery.of(context).size.width,
+          height: 70,
+          width: MediaQuery.of(context).size.width,
           padding: EdgeInsets.only(left: 12, right: 12, top: 20, bottom: 20),
-          decoration: BoxDecoration(
-              color: CustomColors.blue
-          ),
+          decoration: BoxDecoration(color: CustomColors.blue),
           child: Stack(
             children: [
               Center(
@@ -690,14 +797,15 @@ Widget appBarWithoutMenuSubtitle (BuildContext context,String title,String subti
                       style: TextStyle(
                           fontFamily: Strings.font_semiBold,
                           fontSize: Dimens.fontSize23,
-                          color: CustomColors.white
-                      ),
+                          color: CustomColors.white),
                     ),
                   ),
                 ),
               ),
               InkWell(
-                onTap: (){Navigator.pop(context);},
+                onTap: () {
+                  Navigator.pop(context);
+                },
                 child: Align(
                   alignment: Alignment.centerLeft,
                   child: ZoomIn(
@@ -706,7 +814,8 @@ Widget appBarWithoutMenuSubtitle (BuildContext context,String title,String subti
                     child: Image(
                       fit: BoxFit.cover,
                       image: AssetImage('assets/images/ic_back_blue.png'),
-                      height: 30, width: 30,
+                      height: 30,
+                      width: 30,
                     ),
                   ),
                 ),
@@ -720,7 +829,8 @@ Widget appBarWithoutMenuSubtitle (BuildContext context,String title,String subti
 }
 
 /*App bar without menu and subtitle with custom function*/
-Widget appBarWithoutMenuSubtitleCustomFunction (BuildContext context,String title,String subtitle,Function function) {
+Widget appBarWithoutMenuSubtitleCustomFunction(
+    BuildContext context, String title, String subtitle, Function function) {
   return FadeInDown(
     duration: Duration(milliseconds: 0),
     delay: Duration(milliseconds: 0),
@@ -731,32 +841,50 @@ Widget appBarWithoutMenuSubtitleCustomFunction (BuildContext context,String titl
           delay: Duration(milliseconds: 450),
           child: Container(
             margin: EdgeInsets.only(top: 70),
-            width: MediaQuery.of(context).size.width, height: 60,
+            width: MediaQuery.of(context).size.width,
+            height: 60,
             color: CustomColors.blue,
             child: Column(
               children: [
-                Divider(color: CustomColors.blueLight.withOpacity(0.4),height: 2,thickness: 1,indent: 20,endIndent: 20,),
+                Divider(
+                  color: CustomColors.blueLight.withOpacity(0.4),
+                  height: 2,
+                  thickness: 1,
+                  indent: 20,
+                  endIndent: 20,
+                ),
                 SizedBox(height: 10),
-                FadeIn(duration: Duration(milliseconds: 500),delay: Duration(milliseconds: 900),child: labelText(context, subtitle, Strings.font_semiBold, Dimens.fontSize19, TextAlign.center, Alignment.center, CustomColors.white)),
+                FadeIn(
+                    duration: Duration(milliseconds: 500),
+                    delay: Duration(milliseconds: 900),
+                    child: labelText(
+                        context,
+                        subtitle,
+                        Strings.font_semiBold,
+                        Dimens.fontSize19,
+                        TextAlign.center,
+                        Alignment.center,
+                        CustomColors.white)),
                 SizedBox(height: 10),
                 AnimatedContainer(
                   duration: Duration(milliseconds: 500),
-                  height: 14,width: MediaQuery.of(context).size.width,
+                  height: 14,
+                  width: MediaQuery.of(context).size.width,
                   decoration: BoxDecoration(
                       color: CustomColors.white,
-                      borderRadius: BorderRadius.only(topRight: Radius.circular(35),topLeft: Radius.circular(35))
-                  ),
+                      borderRadius: BorderRadius.only(
+                          topRight: Radius.circular(35),
+                          topLeft: Radius.circular(35))),
                 )
               ],
             ),
           ),
         ),
         Container(
-          height: 70, width: MediaQuery.of(context).size.width,
+          height: 70,
+          width: MediaQuery.of(context).size.width,
           padding: EdgeInsets.only(left: 12, right: 12, top: 20, bottom: 20),
-          decoration: BoxDecoration(
-              color: CustomColors.blue
-          ),
+          decoration: BoxDecoration(color: CustomColors.blue),
           child: Stack(
             children: [
               Center(
@@ -772,14 +900,15 @@ Widget appBarWithoutMenuSubtitleCustomFunction (BuildContext context,String titl
                       style: TextStyle(
                           fontFamily: Strings.font_semiBold,
                           fontSize: Dimens.fontSize23,
-                          color: CustomColors.white
-                      ),
+                          color: CustomColors.white),
                     ),
                   ),
                 ),
               ),
               InkWell(
-                onTap: (){function();},
+                onTap: () {
+                  function();
+                },
                 child: Align(
                   alignment: Alignment.centerLeft,
                   child: ZoomIn(
@@ -788,7 +917,8 @@ Widget appBarWithoutMenuSubtitleCustomFunction (BuildContext context,String titl
                     child: Image(
                       fit: BoxFit.cover,
                       image: AssetImage('assets/images/ic_back_blue.png'),
-                      height: 30, width: 30,
+                      height: 30,
+                      width: 30,
                     ),
                   ),
                 ),
@@ -802,7 +932,8 @@ Widget appBarWithoutMenuSubtitleCustomFunction (BuildContext context,String titl
 }
 
 /*App bar without menu and subtitle withoutCurve*/
-Widget appBarWithoutMenuSubtitleWithoutCurve (BuildContext context,String title,String subtitle) {
+Widget appBarWithoutMenuSubtitleWithoutCurve(
+    BuildContext context, String title, String subtitle) {
   return FadeInDown(
     duration: Duration(milliseconds: 0),
     delay: Duration(milliseconds: 0),
@@ -813,23 +944,39 @@ Widget appBarWithoutMenuSubtitleWithoutCurve (BuildContext context,String title,
           delay: Duration(milliseconds: 450),
           child: Container(
             margin: EdgeInsets.only(top: 70),
-            width: MediaQuery.of(context).size.width, height: 60,
+            width: MediaQuery.of(context).size.width,
+            height: 60,
             color: CustomColors.blue,
             child: Column(
               children: [
-                Divider(color: CustomColors.blueLight.withOpacity(0.4),height: 2,thickness: 1,indent: 20,endIndent: 20,),
+                Divider(
+                  color: CustomColors.blueLight.withOpacity(0.4),
+                  height: 2,
+                  thickness: 1,
+                  indent: 20,
+                  endIndent: 20,
+                ),
                 SizedBox(height: 10),
-                FadeIn(duration: Duration(milliseconds: 500),delay: Duration(milliseconds: 900),child: labelText(context, subtitle, Strings.font_semiBold, Dimens.fontSize19, TextAlign.center, Alignment.center, CustomColors.white)),
+                FadeIn(
+                    duration: Duration(milliseconds: 500),
+                    delay: Duration(milliseconds: 900),
+                    child: labelText(
+                        context,
+                        subtitle,
+                        Strings.font_semiBold,
+                        Dimens.fontSize19,
+                        TextAlign.center,
+                        Alignment.center,
+                        CustomColors.white)),
               ],
             ),
           ),
         ),
         Container(
-          height: 70, width: MediaQuery.of(context).size.width,
+          height: 70,
+          width: MediaQuery.of(context).size.width,
           padding: EdgeInsets.only(left: 12, right: 12, top: 20, bottom: 20),
-          decoration: BoxDecoration(
-              color: CustomColors.blue
-          ),
+          decoration: BoxDecoration(color: CustomColors.blue),
           child: Stack(
             children: [
               Center(
@@ -845,14 +992,15 @@ Widget appBarWithoutMenuSubtitleWithoutCurve (BuildContext context,String title,
                       style: TextStyle(
                           fontFamily: Strings.font_semiBold,
                           fontSize: Dimens.fontSize23,
-                          color: CustomColors.white
-                      ),
+                          color: CustomColors.white),
                     ),
                   ),
                 ),
               ),
               InkWell(
-                onTap: (){Navigator.pop(context);},
+                onTap: () {
+                  Navigator.pop(context);
+                },
                 child: Align(
                   alignment: Alignment.centerLeft,
                   child: ZoomIn(
@@ -861,7 +1009,8 @@ Widget appBarWithoutMenuSubtitleWithoutCurve (BuildContext context,String title,
                     child: Image(
                       fit: BoxFit.cover,
                       image: AssetImage('assets/images/ic_back_blue.png'),
-                      height: 30, width: 30,
+                      height: 30,
+                      width: 30,
                     ),
                   ),
                 ),
@@ -875,17 +1024,22 @@ Widget appBarWithoutMenuSubtitleWithoutCurve (BuildContext context,String title,
 }
 
 /*Item menu drawer*/
-Widget itemMenuDrawer (BuildContext context, DataItemMenu item, Function function) {
+Widget itemMenuDrawer(
+    BuildContext context, DataItemMenu item, Function function) {
   return InkWell(
-    onTap: (){function(item);},
+    onTap: () {
+      function(item);
+    },
     child: Container(
       margin: EdgeInsets.only(bottom: 7),
-      padding: EdgeInsets.only(left: 15, right:10, top: 7,bottom: 7),
+      padding: EdgeInsets.only(left: 15, right: 10, top: 7, bottom: 7),
       width: MediaQuery.of(context).size.width,
       decoration: BoxDecoration(
-        borderRadius: BorderRadius.only(topRight: Radius.circular(5), bottomRight: Radius.circular(5)),
-        color: item.idItem==singleton.idItemMenu?CustomColors.blueBackground.withOpacity(.1):CustomColors.white
-      ),
+          borderRadius: BorderRadius.only(
+              topRight: Radius.circular(5), bottomRight: Radius.circular(5)),
+          color: item.idItem == singleton.idItemMenu
+              ? CustomColors.blueBackground.withOpacity(.1)
+              : CustomColors.white),
       child: Row(
         mainAxisSize: MainAxisSize.max,
         children: [
@@ -898,7 +1052,8 @@ Widget itemMenuDrawer (BuildContext context, DataItemMenu item, Function functio
             contentLocation: ContentLocation.above,
             title: Text(
               item.msgTutorial!,
-              style: TextStyle(fontSize: Dimens.fontSize19,fontFamily: Strings.font_book),
+              style: TextStyle(
+                  fontSize: Dimens.fontSize19, fontFamily: Strings.font_book),
             ),
             pulseDuration: Duration(seconds: 1),
             enablePulsingAnimation: true,
@@ -907,29 +1062,29 @@ Widget itemMenuDrawer (BuildContext context, DataItemMenu item, Function functio
             tapTarget: Image(
               fit: BoxFit.cover,
               image: AssetImage(item.iconItem!),
-              height: 22, width: 22,
+              height: 22,
+              width: 22,
             ),
             child: Image(
               fit: BoxFit.cover,
               image: AssetImage(item.iconItem!),
-              height: 22, width: 22,
+              height: 22,
+              width: 22,
             ),
           ),
           SizedBox(width: 10),
           Expanded(
               child: Container(
-                child: Text(
-                  item.nameItem!,
-                  textAlign: TextAlign.start,
-                  maxLines: 1,
-                  style: TextStyle(
-                    fontFamily: Strings.font_medium,
-                    fontSize: Dimens.fontSize16,
-                    color: CustomColors.blackText
-                  ),
-                ),
-              )
-          )
+            child: Text(
+              item.nameItem!,
+              textAlign: TextAlign.start,
+              maxLines: 1,
+              style: TextStyle(
+                  fontFamily: Strings.font_medium,
+                  fontSize: Dimens.fontSize16,
+                  color: CustomColors.blackText),
+            ),
+          ))
         ],
       ),
     ),
@@ -945,56 +1100,51 @@ Widget listLoading(BuildContext context, int length, Widget item) {
       shrinkWrap: true,
       itemCount: length,
       scrollDirection: Axis.vertical,
-      itemBuilder: (BuildContext context, int index){
+      itemBuilder: (BuildContext context, int index) {
         return AnimationConfiguration.staggeredList(
             position: index,
             duration: Duration(milliseconds: 350),
             child: SlideAnimation(
               verticalOffset: 0.0,
               curve: Curves.decelerate,
-              child: FadeInAnimation(
-                  child: item
-              ),
-            )
-        );
+              child: FadeInAnimation(child: item),
+            ));
       },
     ),
   );
 }
 
 /*Skeleton loading gridview*/
-Widget gridViewLoading(BuildContext context, int length, double aspectRatio, Widget item) {
+Widget gridViewLoading(
+    BuildContext context, int length, double aspectRatio, Widget item) {
   return AnimationLimiter(
     child: GridView.builder(
       gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
           crossAxisCount: 2,
           crossAxisSpacing: 5,
           mainAxisSpacing: 5,
-          childAspectRatio: aspectRatio
-      ),
-      padding: EdgeInsets.only(left: 10,right: 10),
+          childAspectRatio: aspectRatio),
+      padding: EdgeInsets.only(left: 10, right: 10),
       physics: NeverScrollableScrollPhysics(),
       shrinkWrap: true,
       itemCount: length,
-      itemBuilder: (BuildContext context, int index){
+      itemBuilder: (BuildContext context, int index) {
         return AnimationConfiguration.staggeredList(
             position: index,
             duration: const Duration(milliseconds: 500),
             child: SlideAnimation(
               horizontalOffset: 25.0,
               curve: Curves.decelerate,
-              child: FadeInAnimation(
-                  child: item
-              ),
-            )
-        );
+              child: FadeInAnimation(child: item),
+            ));
       },
     ),
   );
 }
 
 /*Container view empty*/
-Widget containerEmpty(BuildContext context, String image, String title, String message) {
+Widget containerEmpty(
+    BuildContext context, String image, String title, String message) {
   return Container(
     color: CustomColors.transparent,
     padding: EdgeInsets.only(left: 30, right: 30, top: 10, bottom: 10),
@@ -1006,7 +1156,8 @@ Widget containerEmpty(BuildContext context, String image, String title, String m
           SizedBox(height: 20),
           Container(
             child: Image(
-              height: 160, width: 180,
+              height: 160,
+              width: 180,
               image: AssetImage(image),
               fit: BoxFit.fill,
             ),
@@ -1018,8 +1169,7 @@ Widget containerEmpty(BuildContext context, String image, String title, String m
             style: TextStyle(
                 fontFamily: Strings.font_bold,
                 fontSize: Dimens.fontSize20,
-                color: CustomColors.blue
-            ),
+                color: CustomColors.blue),
           ),
           SizedBox(height: 10),
           Text(
@@ -1028,8 +1178,7 @@ Widget containerEmpty(BuildContext context, String image, String title, String m
             style: TextStyle(
                 fontFamily: Strings.font_light,
                 fontSize: Dimens.fontSize17,
-                color: CustomColors.blackText
-            ),
+                color: CustomColors.blackText),
           ),
           SizedBox(height: 20),
         ],

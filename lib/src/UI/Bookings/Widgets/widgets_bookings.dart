@@ -9,6 +9,7 @@ import 'package:toc_toc/src/Models/data_duration_services_VO.dart';
 import 'package:toc_toc/src/Models/data_gifts.dart';
 import 'package:toc_toc/src/Models/data_range_time_service_VO.dart';
 import 'package:toc_toc/src/Models/data_service_date_different_hour.dart';
+import 'package:toc_toc/src/Providers/provider_bookings.dart';
 import 'package:toc_toc/src/UI/Widgets/widgets_custom.dart';
 import 'package:toc_toc/src/Utils/colors.dart';
 import 'package:toc_toc/src/Utils/dimens.dart';
@@ -772,7 +773,8 @@ Widget containerValuesService (BuildContext context, String? discount, String? c
                 ),
               ),
               Text(
-                Strings.signe_price+utils.formatMoney(utils.convertDoubleToInt(discount??'0')).trim(),
+                "-"+Strings.signe_price+utils.formatMoney(utils.convertDoubleToInt(discount??'0')).trim(),
+                    //(discount).toString(),
                 textAlign: TextAlign.end,
                 style: TextStyle(
                     fontFamily: Strings.font_book,
@@ -1076,7 +1078,7 @@ Widget itemOtherArea(BuildContext context,Area item,int? idArea, Function functi
           ),
         ),
         Container(
-          margin: EdgeInsets.only(top: 130),
+          margin: EdgeInsets.only(top: 180),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.center,
             children: [

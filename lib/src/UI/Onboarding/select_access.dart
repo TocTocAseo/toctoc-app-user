@@ -22,19 +22,19 @@ import 'package:toc_toc/src/Utils/validators.dart';
 class SelectAccessPage extends StatefulWidget {
   SelectAccess createState() => SelectAccess();
 }
+
 class SelectAccess extends State<SelectAccessPage> {
   final prefs = PreferencesUser();
   final GlobalKey<ScaffoldState> _scaffoldKey = new GlobalKey<ScaffoldState>();
   ProviderOnboarding? provider;
   final servicesOnboarding = new ServicesOnboarding();
   final FirebaseAuth _firebaseAuth = FirebaseAuth.instance;
- // late DataAuthGoogleVO dataAuthGoogle;
+  // late DataAuthGoogleVO dataAuthGoogle;
 
   @override
   void initState() {
-    provider = Provider.of<ProviderOnboarding>(this.context,listen: false);
-    WidgetsBinding.instance!.addPostFrameCallback((_) {
-    });
+    provider = Provider.of<ProviderOnboarding>(this.context, listen: false);
+    WidgetsBinding.instance!.addPostFrameCallback((_) {});
     super.initState();
   }
 
@@ -49,7 +49,7 @@ class SelectAccess extends State<SelectAccessPage> {
     return Scaffold(
       key: _scaffoldKey,
       body: Builder(
-        builder: (context){
+        builder: (context) {
           return _body(context);
         },
       ),
@@ -68,8 +68,7 @@ class SelectAccess extends State<SelectAccessPage> {
               height: MediaQuery.of(context).size.height,
               width: MediaQuery.of(context).size.width,
               fit: BoxFit.cover,
-              image: AssetImage('assets/images/img_background_login.jpg')
-          ),
+              image: AssetImage('assets/images/img_background_login.jpg')),
           /*Logo*/
           Align(
             alignment: Alignment.topCenter,
@@ -79,10 +78,10 @@ class SelectAccess extends State<SelectAccessPage> {
                 duration: Duration(milliseconds: 500),
                 delay: Duration(milliseconds: 100),
                 child: Image(
-                  height: 40, width: 160,
+                    height: 40,
+                    width: 160,
                     fit: BoxFit.fill,
-                    image: AssetImage('assets/images/img_logo_toctoc.png')
-                ),
+                    image: AssetImage('assets/images/img_logo_toctoc.png')),
               ),
             ),
           ),
@@ -93,18 +92,32 @@ class SelectAccess extends State<SelectAccessPage> {
             child: Align(
               alignment: Alignment.bottomCenter,
               child: Padding(
-                padding: EdgeInsets.only(left: 25, right: 25,),
+                padding: EdgeInsets.only(
+                  left: 25,
+                  right: 25,
+                ),
                 child: ClipRRect(
-                  borderRadius: BorderRadius.only(topLeft: Radius.circular(15), topRight: Radius.circular(15)),
+                  borderRadius: BorderRadius.only(
+                      topLeft: Radius.circular(15),
+                      topRight: Radius.circular(15)),
                   child: Container(
-                    height: MediaQuery.of(context).size.height*.60,
+                    height: MediaQuery.of(context).size.height * .60,
                     decoration: BoxDecoration(
-                        borderRadius: BorderRadius.only(topLeft: Radius.circular(15), topRight: Radius.circular(15))
-                    ),
-                    child: Container(decoration: BoxDecoration(
-                      color: CustomColors.white.withOpacity(.4),borderRadius: BorderRadius.only(topLeft: Radius.circular(15), topRight: Radius.circular(15)),
-                    ),child: BackdropFilter(filter: ImageFilter.blur(sigmaX:1, sigmaY: 1),
-                    child: SingleChildScrollView(physics:BouncingScrollPhysics(),child: _items()))),
+                        borderRadius: BorderRadius.only(
+                            topLeft: Radius.circular(15),
+                            topRight: Radius.circular(15))),
+                    child: Container(
+                        decoration: BoxDecoration(
+                          color: CustomColors.white.withOpacity(.4),
+                          borderRadius: BorderRadius.only(
+                              topLeft: Radius.circular(15),
+                              topRight: Radius.circular(15)),
+                        ),
+                        child: BackdropFilter(
+                            filter: ImageFilter.blur(sigmaX: 1, sigmaY: 1),
+                            child: SingleChildScrollView(
+                                physics: BouncingScrollPhysics(),
+                                child: _items()))),
                   ),
                 ),
               ),
@@ -130,45 +143,121 @@ class SelectAccess extends State<SelectAccessPage> {
               ),
             ),
             children: [
-            labelText(context, Strings.welcome, Strings.font_bold, Dimens.fontSize23, TextAlign.center, Alignment.center, CustomColors.blueDark),
-            labelText(context, Strings.want_enter, Strings.font_medium, Dimens.fontSize16, TextAlign.center, Alignment.center, CustomColors.blueDark),
-            SizedBox(height: 20),
-            Row(
-              children: [
-                Expanded(child: Padding(padding: EdgeInsets.only(left: 25,right: 25),child: btnCustom(context, _openLogin, Strings.email, CustomColors.blueDark, CustomColors.blueDark, CustomColors.white, Strings.font_medium, Dimens.fontSize17, TextAlign.center, 30, false))),
-              ],
-            ),
-            SizedBox(height: 15),
-            Row(
-              children: [
-                Expanded(child: Padding(padding: EdgeInsets.only(left: 25,right: 25), child: btnCustom(context, _openHome, Strings.explore, CustomColors.blue, CustomColors.blue, CustomColors.white, Strings.font_medium, Dimens.fontSize17, TextAlign.center, 30, false),)),
-              ],
-            ),
-            SizedBox(height: 15),
-            Row(
-              children: [
-                Expanded(child: Padding(padding: EdgeInsets.only(left: 25,right: 25),child: btnCustom(context, _openRegister, Strings.register, CustomColors.white, CustomColors.white, CustomColors.blue, Strings.font_medium, Dimens.fontSize17, TextAlign.center, 65, false))),
-              ],
-            ),
-            SizedBox(height: 25),
-            dividerBlack(context),
-            SizedBox(height: 25),
-            /*Buttons login social media*/
-            Container(
-              child: Row(
-                crossAxisAlignment: CrossAxisAlignment.center,
-                mainAxisAlignment: MainAxisAlignment.center,
+              labelText(
+                  context,
+                  Strings.welcome,
+                  Strings.font_bold,
+                  Dimens.fontSize23,
+                  TextAlign.center,
+                  Alignment.center,
+                  CustomColors.blueDark),
+              labelText(
+                  context,
+                  Strings.want_enter,
+                  Strings.font_medium,
+                  Dimens.fontSize16,
+                  TextAlign.center,
+                  Alignment.center,
+                  CustomColors.blueDark),
+              SizedBox(height: 20),
+              Row(
                 children: [
-                  btnCustomCircular(context, 'assets/images/ic_facebook.png', CustomColors.white, 45, _openLoginFacebook),
-                  SizedBox(width:30),
-                  Visibility(visible:utils.platformDevice(context)==Strings.platform_android?true:false,child: btnCustomCircular(context, 'assets/images/ic_google.png', CustomColors.white, 45, (){
-                    _openLoginGoogle();
-                  })),
-                  Visibility(visible:utils.platformDevice(context)==Strings.platform_android?false:true,child: btnCustomCircular(context, 'assets/images/ic_apple.png', CustomColors.white, 45, _openLoginApple
+                  Expanded(
+                      child: Padding(
+                          padding: EdgeInsets.only(left: 25, right: 25),
+                          child: btnCustom(
+                              context,
+                              _openLogin,
+                              Strings.email,
+                              CustomColors.blueDark,
+                              CustomColors.blueDark,
+                              CustomColors.white,
+                              Strings.font_medium,
+                              Dimens.fontSize17,
+                              TextAlign.center,
+                              30,
+                              false))),
+                ],
+              ),
+              SizedBox(height: 15),
+              Row(
+                children: [
+                  Expanded(
+                      child: Padding(
+                    padding: EdgeInsets.only(left: 25, right: 25),
+                    child: btnCustom(
+                        context,
+                        _openHome,
+                        Strings.explore,
+                        CustomColors.blue,
+                        CustomColors.blue,
+                        CustomColors.white,
+                        Strings.font_medium,
+                        Dimens.fontSize17,
+                        TextAlign.center,
+                        30,
+                        false),
                   )),
                 ],
               ),
-            ),
+              SizedBox(height: 15),
+              Row(
+                children: [
+                  Expanded(
+                      child: Padding(
+                          padding: EdgeInsets.only(left: 25, right: 25),
+                          child: btnCustom(
+                              context,
+                              _openRegister,
+                              Strings.register,
+                              CustomColors.white,
+                              CustomColors.white,
+                              CustomColors.blue,
+                              Strings.font_medium,
+                              Dimens.fontSize17,
+                              TextAlign.center,
+                              65,
+                              false))),
+                ],
+              ),
+              SizedBox(height: 25),
+              dividerBlack(context),
+              SizedBox(height: 25),
+              /*Buttons login social media*/
+              Container(
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.center,
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    btnCustomCircular(context, 'assets/images/ic_facebook.png',
+                        CustomColors.white, 45, _openLoginFacebook),
+                    SizedBox(width: 30),
+                    Visibility(
+                        visible: utils.platformDevice(context) ==
+                                Strings.platform_android
+                            ? true
+                            : false,
+                        child: btnCustomCircular(
+                            context,
+                            'assets/images/ic_google.png',
+                            CustomColors.white,
+                            45, () {
+                          _openLoginGoogle();
+                        })),
+                    Visibility(
+                        visible: utils.platformDevice(context) ==
+                                Strings.platform_android
+                            ? false
+                            : true,
+                        child: btnCustomCircular(
+                            context,
+                            'assets/images/ic_apple.png',
+                            CustomColors.white,
+                            45,
+                            _openLoginApple)),
+                  ],
+                ),
+              ),
             ],
           ),
         ),
@@ -184,39 +273,42 @@ class SelectAccess extends State<SelectAccessPage> {
   /*View home*/
   _openHome() {
     prefs.uidUser = "1";
-    if(prefs.viewWelcomeHome=="0"){
+    if (prefs.viewWelcomeHome == "0") {
       functions.openWelcomeHome(context);
-    }else{
+    } else {
       functions.openHomeSinceWelcome(context);
     }
   }
+
   /*View register*/
   _openRegister() {
     functions.openRegisterName(context);
   }
+
   /*View login apple*/
-  _openLoginApple() {
-  }
+  _openLoginApple() {}
 
   /*View login facebook*/
-  Future <UserCredential> _openLoginFacebook()async {
+  Future<UserCredential> _openLoginFacebook() async {
     final LoginResult loginResult = await FacebookAuth.instance.login();
 
-    final OAuthCredential facebookAuthCredential = FacebookAuthProvider.credential(loginResult.accessToken!.token);
+    final OAuthCredential facebookAuthCredential =
+        FacebookAuthProvider.credential(loginResult.accessToken!.token);
     return FirebaseAuth.instance.signInWithCredential(facebookAuthCredential);
   }
 
-  static GoogleSignIn _googleSignIn = GoogleSignIn (
-  scopes: [
-  'email',
-  ],
+  static GoogleSignIn _googleSignIn = GoogleSignIn(
+    scopes: [
+      'email',
+    ],
   );
   /*View login google*/
-  Future _openLoginGoogle() async{
+  Future _openLoginGoogle() async {
     _googleSignIn.signOut();
     final GoogleSignInAccount? googleUser = await (_googleSignIn.signIn());
     print(googleUser);
-    final GoogleSignInAuthentication googleAuth =await googleUser!.authentication;
+    final GoogleSignInAuthentication googleAuth =
+        await googleUser!.authentication;
     final AuthCredential credential = GoogleAuthProvider.credential(
       accessToken: googleAuth.accessToken,
       idToken: googleAuth.idToken,
@@ -225,20 +317,18 @@ class SelectAccess extends State<SelectAccessPage> {
     final user = (await _firebaseAuth.signInWithCredential(credential)).user;
     _validateEmail(user);
     return user;
-
   }
-
 
   /*Validate email*/
   _validateEmail(user) {
-      validators.connectionStatus(context, (){
-        _validatorEmail(user);
-      });
+    validators.connectionStatus(context, () {
+      _validatorEmail(user);
+    });
   }
 
   _validatorEmail(user) {
     FocusScope.of(context).requestFocus(new FocusNode());
-    validators.registerEmailUser(context, user.email, (){
+    validators.registerEmailUser(context, user.email, () {
       _eventValidateEmail(user);
     });
   }
@@ -258,7 +348,7 @@ class SelectAccess extends State<SelectAccessPage> {
   }
 
   _login() {
-      validators.connectionStatus(context, _validatorLogin);
+    validators.connectionStatus(context, _validatorLogin);
   }
 
   _validatorLogin(user) {
@@ -268,33 +358,33 @@ class SelectAccess extends State<SelectAccessPage> {
 
   /*Event for login user*/
   _eventLogin(user) async {
-    var request = await servicesOnboarding.login(context, user.email, '0', Strings.type_gm, _eventCloseDialog,_eventCloseDialog);
-    if(request){
+    var request = await servicesOnboarding.login(context, user.email, '0',
+        Strings.type_gm, _eventCloseDialog, _eventCloseDialog);
+    if (request) {
       Navigator.pop(context);
-      if(prefs.viewWelcomeHome=="0"){
+      if (prefs.viewWelcomeHome == "0") {
         functions.openWelcomeHome(context);
-      }else{
+      } else {
         functions.openHomeSinceWelcome(context);
       }
-    }else{
+    } else {
       Navigator.pop(context);
     }
   }
 
   /*Create register*/
   _createRegister(user) {
-      validators.connectionStatus(context, (){
-        _eventCreateRegister(user);
-      });
+    validators.connectionStatus(context, () {
+      _eventCreateRegister(user);
+    });
   }
 
   /*Event for create register*/
   _eventCreateRegister(user) async {
-    var request = await servicesOnboarding.register(context, user.displayName, user.email, '0',
-        '0', null, Strings.type_gm, _eventCloseDialog);
-    if(request){
+    var request = await servicesOnboarding.register(context, user.displayName,
+        user.email, '0', '0', null, Strings.type_gm, _eventCloseDialog);
+    if (request) {
       _login();
     }
   }
-
 }

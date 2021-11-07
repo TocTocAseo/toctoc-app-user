@@ -32,7 +32,8 @@ import 'package:http/http.dart' as http;
 class HomePage extends StatefulWidget {
   Home createState() => Home();
 }
-class Home extends State<HomePage>{
+
+class Home extends State<HomePage> {
   final prefs = PreferencesUser();
   final GlobalKey<ScaffoldState> _scaffoldKey = new GlobalKey<ScaffoldState>();
   late ProviderHome provider;
@@ -41,23 +42,25 @@ class Home extends State<HomePage>{
   ConnectionAdmin connectionStatus = ConnectionAdmin.getInstance();
   String idShowCoachMenu = 'keyMenu';
   String idShowCoachService = 'keyService';
-  RefreshController refreshController = RefreshController(initialRefresh: false);
+  RefreshController refreshController =
+      RefreshController(initialRefresh: false);
   var limit = 10;
 
   @override
   void initState() {
     connectionStatus.initialize('www.google.com');
-    provider = Provider.of<ProviderHome>(this.context,listen: false);
-    providerGlobal = Provider.of<ProviderGlobal>(this.context,listen: false);
-    WidgetsBinding.instance!.addPostFrameCallback((_) async{
-      provider.page=0;
-      provider.totalPage=0;
+    provider = Provider.of<ProviderHome>(this.context, listen: false);
+    providerGlobal = Provider.of<ProviderGlobal>(this.context, listen: false);
+    WidgetsBinding.instance!.addPostFrameCallback((_) async {
+      provider.page = 0;
+      provider.totalPage = 0;
       provider.loadingView = true;
       provider.viewEmpty = false;
       provider.serviceSelect = null;
       provider.services = [];
-      if(prefs.viewTutorialHome=='0'){
-        FeatureDiscovery.discoverFeatures(context,<String> [idShowCoachMenu,idShowCoachService]);
+      if (prefs.viewTutorialHome == '0') {
+        FeatureDiscovery.discoverFeatures(
+            context, <String>[idShowCoachMenu, idShowCoachService]);
         prefs.viewTutorialHome = '1';
       }
     });
@@ -76,7 +79,7 @@ class Home extends State<HomePage>{
     singleton.contextGlobal = context;
     provider = Provider.of<ProviderHome>(this.context);
     providerGlobal = Provider.of<ProviderGlobal>(this.context);
-    connectionStatus.connectionListen.listen((value){
+    connectionStatus.connectionListen.listen((value) {
       providerGlobal.hasConnection = value;
     });
     return WillPopScope(
@@ -89,7 +92,7 @@ class Home extends State<HomePage>{
             ),
             child: MenuDrawer()),
         body: Builder(
-          builder: (context){
+          builder: (context) {
             return _body(context);
           },
         ),
@@ -111,32 +114,41 @@ class Home extends State<HomePage>{
               color: CustomColors.grayLightBackground,
             ),
             /*Body form*/
-            provider.viewEmpty?
-            Center(
-                child: containerEmpty(context, 'assets/images/ic_empty_notifications.png', Strings.notifications_empty, Strings.services_empty_msg)
-            ):
-            Container(
-              margin: EdgeInsets.only(top: 70),
-              child: SmartRefresher(
-                enablePullDown: true,
-                enablePullUp: provider.services.length==((provider.page!)+1)*limit?true:false,
-                footer: ClassicFooter(
-                  loadingText: 'Cargando...',
-                  textStyle: TextStyle(fontFamily: Strings.font_book,fontSize: Dimens.fontSize17,color: CustomColors.blue),
-                ),
-                header: MaterialClassicHeader(
-                  color: CustomColors.white,
-                  backgroundColor: CustomColors.blue,
-                ),
-                physics: BouncingScrollPhysics(),
-                controller: refreshController,
-                onRefresh: _onRefresh,
-                onLoading: _onLoading,
-                child: SingleChildScrollView(
-                  child: _items(),
-                ),
-              ),
-            ),
+            provider.viewEmpty
+                ? Center(
+                    child: containerEmpty(
+                        context,
+                        'assets/images/ic_empty_notifications.png',
+                        Strings.notifications_empty,
+                        Strings.services_empty_msg))
+                : Container(
+                    margin: EdgeInsets.only(top: 70),
+                    child: SmartRefresher(
+                      enablePullDown: true,
+                      enablePullUp: provider.services.length ==
+                              ((provider.page!) + 1) * limit
+                          ? true
+                          : false,
+                      footer: ClassicFooter(
+                        loadingText: 'Cargando...',
+                        textStyle: TextStyle(
+                            fontFamily: Strings.font_book,
+                            fontSize: Dimens.fontSize17,
+                            color: CustomColors.blue),
+                      ),
+                      header: MaterialClassicHeader(
+                        color: CustomColors.white,
+                        backgroundColor: CustomColors.blue,
+                      ),
+                      physics: BouncingScrollPhysics(),
+                      controller: refreshController,
+                      onRefresh: _onRefresh,
+                      onLoading: _onLoading,
+                      child: SingleChildScrollView(
+                        child: _items(),
+                      ),
+                    ),
+                  ),
             /*No internet*/
             ContainerNoInternet(),
             /*Container for tutorial menu*/
@@ -146,40 +158,46 @@ class Home extends State<HomePage>{
                 children: [
                   SizedBox(height: 25),
                   Row(
-                      children: [
-                        SizedBox(width: 20),
-                        DescribedFeatureOverlay(
-                          featureId: idShowCoachMenu, // Unique id that identifies this overlay.
-                          targetColor: CustomColors.blue,
-                          textColor: CustomColors.white,
-                          backgroundColor: CustomColors.blackText,
-                          backgroundOpacity: 0.9,
-                          contentLocation: ContentLocation.below,
-                          title: Text(
-                            Strings.msg_tutorial_home_menu,
-                            style: TextStyle(fontSize: Dimens.fontSize19,fontFamily: Strings.font_book),
-                          ),
-                          pulseDuration: Duration(seconds: 1),
-                          enablePulsingAnimation: true,
-                          overflowMode: OverflowMode.extendBackground,
-                          openDuration: Duration(seconds: 1),
-                          tapTarget: Image(
-                            fit: BoxFit.cover,
-                            image: AssetImage('assets/images/ic_menu.png'),
-                            height: 30, width: 30,
-                          ),
-                          child: Container(
-                            height: 20,width: 20,
-                            decoration: BoxDecoration(color: CustomColors.transparent),
-                          ),
-                        )
-                      ],
+                    children: [
+                      SizedBox(width: 20),
+                      DescribedFeatureOverlay(
+                        featureId:
+                            idShowCoachMenu, // Unique id that identifies this overlay.
+                        targetColor: CustomColors.blue,
+                        textColor: CustomColors.white,
+                        backgroundColor: CustomColors.blackText,
+                        backgroundOpacity: 0.9,
+                        contentLocation: ContentLocation.below,
+                        title: Text(
+                          Strings.msg_tutorial_home_menu,
+                          style: TextStyle(
+                              fontSize: Dimens.fontSize19,
+                              fontFamily: Strings.font_book),
+                        ),
+                        pulseDuration: Duration(seconds: 1),
+                        enablePulsingAnimation: true,
+                        overflowMode: OverflowMode.extendBackground,
+                        openDuration: Duration(seconds: 1),
+                        tapTarget: Image(
+                          fit: BoxFit.cover,
+                          image: AssetImage('assets/images/ic_menu.png'),
+                          height: 30,
+                          width: 30,
+                        ),
+                        child: Container(
+                          height: 20,
+                          width: 20,
+                          decoration:
+                              BoxDecoration(color: CustomColors.transparent),
+                        ),
+                      )
+                    ],
                   ),
                 ],
               ),
             ),
             /*App Bar*/
-            appBar(context,Strings.schedule_service,openMenuDrawer),
+            appBar(context, Strings.schedule_service, openMenuDrawer),
           ],
         ),
       ),
@@ -194,7 +212,7 @@ class Home extends State<HomePage>{
         shrinkWrap: true,
         itemCount: provider.services.length,
         scrollDirection: Axis.vertical,
-        itemBuilder: (BuildContext context, int index){
+        itemBuilder: (BuildContext context, int index) {
           return AnimationConfiguration.staggeredList(
               position: index,
               delay: Duration(milliseconds: 250),
@@ -203,16 +221,16 @@ class Home extends State<HomePage>{
                 verticalOffset: 50.0,
                 curve: Curves.decelerate,
                 child: FadeInAnimation(
-                    child: itemHome(context, idShowCoachService, provider.services[index], _openService),
+                  child: itemHome(context, idShowCoachService,
+                      provider.services[index], _openService),
                 ),
-              )
-          );
+              ));
         },
       ),
     );
   }
 
-  _items(){
+  _items() {
     return Padding(
       padding: EdgeInsets.only(left: 20, right: 20, bottom: 20),
       child: Column(
@@ -230,9 +248,22 @@ class Home extends State<HomePage>{
           ),
           children: [
             SizedBox(height: 25),
-            FadeInDown(delay:Duration(milliseconds: 300),duration: Duration(milliseconds: 450),child: labelText(context, Strings.select_type_service, Strings.font_semiBold, Dimens.fontSize16, TextAlign.center, Alignment.topCenter, CustomColors.blackText)),
+            FadeInDown(
+                delay: Duration(milliseconds: 300),
+                duration: Duration(milliseconds: 450),
+                child: labelText(
+                    context,
+                    Strings.select_type_service,
+                    Strings.font_semiBold,
+                    Dimens.fontSize16,
+                    TextAlign.center,
+                    Alignment.topCenter,
+                    CustomColors.blackText)),
             SizedBox(height: 20),
-            provider.loadingView?listLoading(this.context, 10, itemLoadingServiceHome(this.context)):_listItems()
+            provider.loadingView
+                ? listLoading(
+                    this.context, 10, itemLoadingServiceHome(this.context))
+                : _listItems()
           ],
         ),
       ),
@@ -240,13 +271,19 @@ class Home extends State<HomePage>{
   }
 
   /*View menu drawer*/
-  openMenuDrawer(){_scaffoldKey.currentState!.openDrawer();}
+  openMenuDrawer() {
+    _scaffoldKey.currentState!.openDrawer();
+  }
 
   /*View service*/
   _openService(DataServicesInfoVO item) {
-    provider.serviceSelect = item;
-    functions.openBookingHome(context);
-   // functions.openProfessionals(context);
+    if(prefs.dataUser!="0"){
+      provider.serviceSelect = item;
+      functions.openBookingHome(context);
+    }else{
+      functions.openLogin(context);
+    }
+    // functions.openProfessionals(context);
   }
 
   _eventTimeOutServices() {
@@ -259,21 +296,24 @@ class Home extends State<HomePage>{
   }
 
   _eventServices() async {
-    var request = await (servicesBookings.services(this.context, limit, provider.page, _eventTimeOutServices));
-    if(request!.property!=null){
+    var request = await (servicesBookings.services(
+        this.context, limit, provider.page, _eventTimeOutServices));
+    if (request!.property != null) {
       await Future.delayed(Duration(milliseconds: 500));
-      for(var item in request.property!){provider.addService = item;}
-      provider.totalPage=request.totalPages;
+      for (var item in request.property!) {
+        provider.addService = item;
+      }
+      provider.totalPage = request.totalPages;
       provider.loadingView = false;
       provider.viewEmpty = false;
-    }else{
-      if(provider.services.length!=0){
+    } else {
+      if (provider.services.length != 0) {
         provider.viewEmpty = false;
         provider.loadingView = false;
-      }else{
+      } else {
         provider.viewEmpty = true;
         provider.loadingView = false;
-        provider.services=[];
+        provider.services = [];
       }
     }
   }
@@ -290,13 +330,13 @@ class Home extends State<HomePage>{
   }
 
   /*Refresh list loading*/
-  void _onLoading() async{
+  void _onLoading() async {
     await Future.delayed(Duration(milliseconds: 1000));
-    if(mounted)
-      if(provider.services.length == ((provider.page!)+1)*limit){
-        provider.page = (provider.page! )+ 1;
-        _services();
-        refreshController.loadComplete();
-      }
+    if (mounted) if (provider.services.length ==
+        ((provider.page!) + 1) * limit) {
+      provider.page = (provider.page!) + 1;
+      _services();
+      refreshController.loadComplete();
+    }
   }
 }
