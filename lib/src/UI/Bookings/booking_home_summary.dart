@@ -299,7 +299,7 @@ class BookingHomeSummary extends State<BookingHomeSummaryPage> {
         item.select = true;
         if(itemBenefit.giftProperties!.giftType=="discount"){
           provider.selectDiscount = item.giftProperties!.discountPercent;
-        }
+        }else{provider.selectDiscount= 0;}
         provider.gift = item;
       } else {
         item.select = false;

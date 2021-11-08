@@ -83,6 +83,8 @@ class RegisterVerificationCode extends State<RegisterVerificationCodePage> {
             ),
             /*Body form*/
             Center(child: SingleChildScrollView(child: _items())),
+            /*AppBar*/
+            Align(alignment: Alignment.topCenter, child: aapBarOnlyBack(context),)
           ],
         ),
       ),
@@ -136,7 +138,6 @@ class RegisterVerificationCode extends State<RegisterVerificationCodePage> {
         fieldsCount: 4,
         autofocus: true,
         inputFormatters: <TextInputFormatter>[
-          WhitelistingTextInputFormatter.digitsOnly,
         ],
         fieldsAlignment: MainAxisAlignment.center,
         onSubmit: (String pin) => print('object'),
@@ -164,17 +165,6 @@ class RegisterVerificationCode extends State<RegisterVerificationCodePage> {
       ),
     );
   }
-
-  /*Resend code*/
-  _eventSavePhone() async {
-    provider.loadingBtn = true;
-    var request = await servicesOnboarding.validatePhone(context, provider.phoneVerify, _eventCloseDialog);
-    if(request){
-      provider.loadingBtn = false;
-    }else{
-      provider.loadingBtn = false;
-    }
-  }
   /*Send verification code phone*/
   _sendVerificationCode() {
     if(!provider.loadingBtn){
@@ -200,7 +190,16 @@ class RegisterVerificationCode extends State<RegisterVerificationCodePage> {
       provider.loadingBtn = false;
     }
   }
-
+  /*Resend code*/
+  _eventSavePhone() async {
+    provider.loadingBtn = true;
+    var request = await servicesOnboarding.validatePhone(context, provider.phoneVerify, _eventCloseDialog);
+    if(request){
+      provider.loadingBtn = false;
+    }else{
+      provider.loadingBtn = false;
+    }
+  }
   /*View Welcome User*/
   _openWelcomeUser() async{
     await Future.delayed(Duration(milliseconds: 150));

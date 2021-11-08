@@ -191,7 +191,8 @@ class Strings {
   static const String comments_additional =       'Comentarios adicionales';
   static const String next_service =              'Siguiente servicio';
   static const String config_routine_all_days =   'Configurar esta rutina para el resto de días';
-
+  static const String select_routine_days =       'Seleccione si quiere la misma rutina en todos los dias seleccionados o una rutina diferente';
+  static const String count_meters =              'Por favor ingrese cuantos metros tiene su hogar';
   /*Professionals*/
   static const String select_professionals =      'Selecciona a tu profesional \ntoc toc';
   static const String search =                    'Buscar';

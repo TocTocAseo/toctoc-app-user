@@ -11,7 +11,6 @@ import 'package:toc_toc/src/Providers/provider_home.dart';
 import 'package:toc_toc/src/Services/services_bookings.dart';
 import 'package:toc_toc/src/UI/Bookings/Widgets/dialog_service_whatsapp.dart';
 import 'package:toc_toc/src/UI/Bookings/Widgets/widgets_bookings.dart';
-import 'package:toc_toc/src/UI/Home/home.dart';
 import 'package:toc_toc/src/UI/MyAddress/my_address.dart';
 import 'package:toc_toc/src/UI/Onboarding/Widgets/widgets_onboarding.dart';
 import 'package:toc_toc/src/UI/Widgets/dialog_default.dart';
@@ -187,7 +186,9 @@ class BookingHomeCustomService extends State<BookingHomeCustomServicePage> {
                                 ? Column(
                                     children: [
                                       _listPrimaryAreas(),
-                                      SizedBox(height: 20,),
+                                      SizedBox(
+                                        height: 20,
+                                      ),
                                       _sectionOtherActivities()
                                     ],
                                   )
@@ -234,7 +235,8 @@ class BookingHomeCustomService extends State<BookingHomeCustomServicePage> {
                                   CustomColors.blackText),
                               SizedBox(height: 5),
                               textFieldBooking(
-                                  context, textFieldCount(context)),
+                                  context,
+                                  textFieldCount(context, provider.countMeters)),
                             ],
                           ),
                         ),
@@ -325,8 +327,8 @@ class BookingHomeCustomService extends State<BookingHomeCustomServicePage> {
                         this.context, 4, 0.9, itemLoadingAreas(this.context))
                     : !provider.viewEmptySecondaryArea
                         ? Container(
-                          child: _listOtherAreas(),
-                            )
+                            child: _listOtherAreas(),
+                          )
                         : Container(),
                 SizedBox(
                   height: 20,
@@ -425,9 +427,12 @@ class BookingHomeCustomService extends State<BookingHomeCustomServicePage> {
   }
 
   /*Widget text field meters house*/
-  Widget textFieldCount(BuildContext context) {
+  Widget textFieldCount(BuildContext context, int countMeters) {
     return TextFormField(
       controller: _controllerCount,
+      onChanged: (countMeters) {
+       provider.countMeters = int.parse(countMeters) ;
+      },
       inputFormatters: <TextInputFormatter>[
         LengthLimitingTextInputFormatter(8),
       ],
@@ -601,7 +606,12 @@ class BookingHomeCustomService extends State<BookingHomeCustomServicePage> {
       //provider.addSummaryServices = DataSummaryServiceVO(id: provider.summaryServices.length+1,services: itemsService);
     }
     validators.continueCustomService(
-        context, provider.summaryService, _eventContinueCreateService);
+        context,
+        provider.summaryService,
+        provider.checkDifferentRoutineService,
+        provider.checkSameRoutineService,
+        provider.countMeters,
+        _eventContinueCreateService);
   }
 
   _eventTimeOutAreasService() {

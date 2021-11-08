@@ -1,10 +1,5 @@
-import 'dart:math';
-
 import 'package:flutter/material.dart';
-import 'package:table_calendar/table_calendar.dart';
 import 'package:toc_toc/src/Models/data_areas_service_VO.dart';
-import 'package:toc_toc/src/Models/data_benefits_VO.dart';
-import 'package:toc_toc/src/Models/data_dates.dart';
 import 'package:toc_toc/src/Models/data_duration_services_VO.dart';
 import 'package:toc_toc/src/Models/data_events_calendar.dart';
 import 'package:toc_toc/src/Models/data_gifts.dart';
@@ -28,7 +23,7 @@ class ProviderBookings with ChangeNotifier{
   List<ItemsGift>? _giftList =[];
   ItemsGift? _gift;
   DataRangeTimeServiceInfoVO? _rangeServiceSelect;
-  List<PropertyServiceArea> _Areas = [];
+  List<PropertyServiceArea> _areas = [];
   List<PropertyServiceArea> _primaryAreas = [];
   List<PropertyServiceArea> _secondaryAreas = [];
   Area? _areaSelect;
@@ -52,6 +47,16 @@ class ProviderBookings with ChangeNotifier{
   int _daysServiceDifferentHourCurrentIndex = 0;
   String _type = "diff";
   double? _selectDiscount =0;
+  int _countMeters =0;
+
+  int get countMeters{
+    return _countMeters;
+  }
+
+  set countMeters (int countMeters){
+    this._countMeters = countMeters;
+    notifyListeners();
+  }
 
   double? get selectDiscount {
     return _selectDiscount;
@@ -308,14 +313,14 @@ class ProviderBookings with ChangeNotifier{
   }
 
   List<PropertyServiceArea> get areas {
-    return _Areas;
+    return _areas;
   }
   set areas(List<PropertyServiceArea> areas) {
-    this._Areas=areas;
+    this._areas=areas;
     notifyListeners();
   }
   set addArea(PropertyServiceArea area) {
-    this._Areas.add(area);
+    this._areas.add(area);
     notifyListeners();
   }
 

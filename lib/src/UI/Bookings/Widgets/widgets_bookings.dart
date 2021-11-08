@@ -9,7 +9,6 @@ import 'package:toc_toc/src/Models/data_duration_services_VO.dart';
 import 'package:toc_toc/src/Models/data_gifts.dart';
 import 'package:toc_toc/src/Models/data_range_time_service_VO.dart';
 import 'package:toc_toc/src/Models/data_service_date_different_hour.dart';
-import 'package:toc_toc/src/Providers/provider_bookings.dart';
 import 'package:toc_toc/src/UI/Widgets/widgets_custom.dart';
 import 'package:toc_toc/src/Utils/colors.dart';
 import 'package:toc_toc/src/Utils/dimens.dart';
@@ -740,9 +739,12 @@ _calculateBenefit(ItemsGift item){
     case "discount":
       String text = "Descuento de "+(item.giftProperties?.discountPercent??0).toString()+"%";
       return text;
-    case "reforichment":
-      String text = (item.giftProperties?.hours??0).toString()+"horas extra";
+    case "reinforcement":
+      String text = "Refuerzo de "+(item.giftProperties?.hours??0).toString()+" horas ";
       return text;
+    default:{
+        return "";
+      }
   }
 }
 

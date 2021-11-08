@@ -296,7 +296,6 @@ class Profile extends State<ProfilePage>{
       controller: _controllerPhone,
       inputFormatters: <TextInputFormatter>[
         LengthLimitingTextInputFormatter(12),
-        WhitelistingTextInputFormatter.digitsOnly,
       ],
       decoration: InputDecoration(
           contentPadding: EdgeInsets.all(0),

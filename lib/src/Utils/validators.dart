@@ -1,6 +1,5 @@
 import 'package:another_flushbar/flushbar.dart';
 import 'package:flutter/material.dart';
-import 'package:toc_toc/src/Models/data_areas_service_VO.dart';
 import 'package:toc_toc/src/Models/data_cities_VO.dart';
 import 'package:toc_toc/src/Models/data_district_VO.dart';
 import 'package:toc_toc/src/Models/data_professionals_VO.dart';
@@ -201,15 +200,15 @@ class Validators {
       if(functions.flushStatus==FlushbarStatus.DISMISSED){functions.openSnackBarInfo(context, Strings.invalid_city, CustomColors.red, 'ic_sad.png');}
     } else if(typeVia==null||typeVia.typeViaName==''){
       if(functions.flushStatus==FlushbarStatus.DISMISSED){functions.openSnackBarInfo(context, Strings.invalid_type_via, CustomColors.red, 'ic_sad.png');}
-    } else if(addressNumberOne==null||addressNumberOne==''||addressNumberTwo==null||addressNumberTwo==''||addressNumberThree==null||addressNumberThree==''){
+    } else if(addressNumberOne==''||addressNumberTwo==''||addressNumberThree==''){
       if(functions.flushStatus==FlushbarStatus.DISMISSED){functions.openSnackBarInfo(context, Strings.invalid_address, CustomColors.red, 'ic_sad.png');}
     } else if(property==null||property.propertyName==''){
       if(functions.flushStatus==FlushbarStatus.DISMISSED){functions.openSnackBarInfo(context, Strings.invalid_property, CustomColors.red, 'ic_sad.png');}
-    } else if(nameAddress==null||nameAddress==''){
+    } else if(nameAddress==''){
       if(functions.flushStatus==FlushbarStatus.DISMISSED){functions.openSnackBarInfo(context, Strings.invalid_name_address, CustomColors.red, 'ic_sad.png');}
     } else if(district==null||district.name==''){
       if(functions.flushStatus==FlushbarStatus.DISMISSED){functions.openSnackBarInfo(context, Strings.invalid_located, CustomColors.red, 'ic_sad.png');}
-    } else if(neighborhoodAddress==null||neighborhoodAddress==''){
+    } else if(neighborhoodAddress==''){
       if(functions.flushStatus==FlushbarStatus.DISMISSED){functions.openSnackBarInfo(context, Strings.invalid_neighborhood, CustomColors.red, 'ic_sad.png');}
     } else if(typeProperty==null||typeProperty.typePropertyName==''){
       if(functions.flushStatus==FlushbarStatus.DISMISSED){functions.openSnackBarInfo(context, Strings.invalid_type_property, CustomColors.red, 'ic_sad.png');}
@@ -219,12 +218,18 @@ class Validators {
     }
   }
 
-  /*Continue custom service*/
-  continueCustomService(BuildContext context, DataSummaryServiceVO? services, Function function) {
+  /*Continue custom service and validate different routine or same routine in selected days*/
+  continueCustomService(BuildContext context, DataSummaryServiceVO? services,bool checkDifferentRoutine, bool checkSameRoutine, int count, Function function) {
     if(services==null||services.services!.length==0){
       if(functions.flushStatus==FlushbarStatus.DISMISSED){functions.openSnackBarInfo(context, Strings.no_select_area, CustomColors.red, 'ic_sad.png');}
     } else {
-      function();
+      if(checkSameRoutine ==false && checkDifferentRoutine == false){
+        functions.openSnackBarInfo(context, Strings.select_routine_days, CustomColors.red, 'ic_sad.png');
+      }else{
+        if(count == 0){
+          functions.openSnackBarInfo(context, Strings.count_meters, CustomColors.red, 'ic_sad.png');
+        }else{function();}
+      }
     }
   }
 

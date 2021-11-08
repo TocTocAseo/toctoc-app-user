@@ -117,7 +117,6 @@ class CodeVerificationPwd extends State<CodeVerificationPwdPage> {
         fieldsCount: 4,
         autofocus: true,
         inputFormatters: <TextInputFormatter>[
-          WhitelistingTextInputFormatter.digitsOnly,
         ],
         fieldsAlignment: MainAxisAlignment.center,
         onSubmit: (String pin) => print('object'),

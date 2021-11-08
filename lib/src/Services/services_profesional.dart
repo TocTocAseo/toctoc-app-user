@@ -1,13 +1,10 @@
 
 import 'dart:convert';
-import 'dart:io';
-
 import 'package:flutter/cupertino.dart';
 import 'package:toc_toc/src/Models/data_dates.dart';
 import 'package:toc_toc/src/Models/data_professionals_VO.dart';
 import 'package:toc_toc/src/Services/helper_services_professionals.dart';
 import 'package:toc_toc/src/Utils/api_constants.dart';
-import 'package:toc_toc/src/Utils/functions.dart';
 import 'package:toc_toc/src/Utils/preferences_user.dart';
 import 'package:http/http.dart' as http;
 

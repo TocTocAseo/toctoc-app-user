@@ -124,7 +124,6 @@ class RegisterPhone extends State<RegisterPhonePage> {
       controller: _controllerPhone,
       inputFormatters: <TextInputFormatter>[
         LengthLimitingTextInputFormatter(10),
-        WhitelistingTextInputFormatter.digitsOnly,
       ],
       decoration: InputDecoration(
           contentPadding: EdgeInsets.all(0),
@@ -169,13 +168,13 @@ class RegisterPhone extends State<RegisterPhonePage> {
     provider.loadingBtn = true;
     provider.loadingBtn = false;
     _openCreatePassword();
-    /*var request = await servicesOnboarding.validatePhone(context, _controllerPhone.text, _eventCloseDialog);
+    var request = await servicesOnboarding.validatePhone(context, _controllerPhone.text, _eventCloseDialog);
     if(request){
       provider.loadingBtn = false;
       _openCreatePassword();
     }else{
       provider.loadingBtn = false;
-    }*/
+    }
   }
 
   /*View Create Password*/
