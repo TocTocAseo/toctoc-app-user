@@ -4,7 +4,6 @@ import 'package:animate_do/animate_do.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_staggered_animations/flutter_staggered_animations.dart';
 import 'package:provider/provider.dart';
-import 'package:toc_toc/src/Models/data_user_VO.dart';
 import 'package:toc_toc/src/Providers/provider_onboarding.dart';
 import 'package:toc_toc/src/Services/services_onboarding.dart';
 import 'package:toc_toc/src/UI/Onboarding/Widgets/widgets_onboarding.dart';
@@ -266,7 +265,6 @@ class Login extends State<LoginPage> {
     provider.loadingBtn = true;
     var request = await servicesOnboarding.login(context, _controllerEmail.text, _controllerPassword.text, Strings.type_app, _eventCloseDialog,_openValidateCodePhone);
     if(request){
-
       provider.loadingBtn = false;
       if(prefs.viewWelcomeHome=="0"){
         functions.openWelcomeHome(context);

@@ -18,8 +18,15 @@ class ProviderOnboarding with ChangeNotifier{
   DataRegisterUserVO _dataUserRegister = DataRegisterUserVO();
   DataUserVO? _dataUserVO;
   String _phoneVerify = '';
+  String _code = '';
   String _nameUser = '';
 
+  String get code {
+    return _code;
+  }
+  set code (String code){
+    this._code = code;
+  }
   DataUserVO? get dataUserVO{
     return _dataUserVO;
   }

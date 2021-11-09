@@ -737,7 +737,7 @@ _calculateBenefit(ItemsGift item){
       String text = item.giftProperties?.machine?.name??"";
       return text;
     case "discount":
-      String text = "Descuento de "+(item.giftProperties?.discountPercent??0).toString()+"%";
+      String text = "Descuento de "+(((item.giftProperties?.discountPercent??0)*100)).toStringAsFixed(0)+"%";
       return text;
     case "reinforcement":
       String text = "Refuerzo de "+(item.giftProperties?.hours??0).toString()+" horas ";

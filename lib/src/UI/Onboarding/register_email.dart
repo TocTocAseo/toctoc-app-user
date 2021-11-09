@@ -157,20 +157,12 @@ class RegisterEmail extends State<RegisterEmailPage> {
     validators.registerEmailUser(context, _controllerEmail.text, _eventSaveEmail);
   }
 
-  _eventCloseDialog() {provider.loadingBtn = false;}
-
   /*Event for save email user*/
   _eventSaveEmail() async {
     provider.loadingBtn = true;
+    await Future.delayed(Duration(milliseconds: 500));
     provider.loadingBtn = false;
     _openRegisterPhone();
-    var request = await servicesOnboarding.validateEmail(context, _controllerEmail.text, Strings.type_app, _eventCloseDialog);
-    if(request){
-      provider.loadingBtn = false;
-      _openRegisterPhone();
-    }else{
-      provider.loadingBtn = false;
-    }
   }
 
   /*View Register phone*/

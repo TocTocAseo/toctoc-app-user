@@ -3,6 +3,7 @@ import 'package:toc_toc/src/Models/data_areas_service_VO.dart';
 import 'package:toc_toc/src/Models/data_duration_services_VO.dart';
 import 'package:toc_toc/src/Models/data_events_calendar.dart';
 import 'package:toc_toc/src/Models/data_gifts.dart';
+import 'package:toc_toc/src/Models/data_machines_VO.dart';
 import 'package:toc_toc/src/Models/data_range_time_service_VO.dart';
 import 'package:toc_toc/src/Models/data_service_date_different_hour.dart';
 import 'package:toc_toc/src/Models/data_summary_service_VO.dart';
@@ -26,6 +27,7 @@ class ProviderBookings with ChangeNotifier{
   List<PropertyServiceArea> _areas = [];
   List<PropertyServiceArea> _primaryAreas = [];
   List<PropertyServiceArea> _secondaryAreas = [];
+  List<DataMachinesInfoVO>? _machines =[];
   Area? _areaSelect;
   Area? _primaryAreaSelect;
   Area? _secondaryAreaSelect;
@@ -158,7 +160,6 @@ class ProviderBookings with ChangeNotifier{
     this._viewEmptySecondaryArea = viewEmptySecondaryArea;
     notifyListeners();
   }
-
   bool get loadingBtn {
     return _loadingBtn;
   }
@@ -338,7 +339,12 @@ class ProviderBookings with ChangeNotifier{
     this._secondaryAreas=secondaryAreas;
     notifyListeners();
   }
-
+  List<DataMachinesInfoVO>? get machines {
+    return _machines;
+  }
+  set machines (List<DataMachinesInfoVO>? machines){
+    this._machines = machines;
+  }
   Area? get areaSelect {
     return _areaSelect;
   }

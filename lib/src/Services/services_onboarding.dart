@@ -132,7 +132,7 @@ class ServicesOnboarding {
         functions.timeOut(context, false, function);
       });
       return helperProviderOnboarding.helperValidateEmail(context, response, typeAccount);
-    } on SocketException catch (_) {
+    } catch (_) {
       Navigator.pop(context);
       functions.openSnackBarInfo(context, Strings.error_generic, CustomColors.red, 'ic_sad.png');
       return false;
@@ -144,7 +144,8 @@ class ServicesOnboarding {
     functions.openLoading(context);
     Map jsonData = {
       "phoneNumber" : '+57'+phone,
-      "message":''
+      "message":'',
+      "tagbasura":''
     };
     var body = jsonEncode(jsonData);
     try {

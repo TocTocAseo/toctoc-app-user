@@ -46,15 +46,15 @@ class DataMachinesInfoVO {
   int? id;
   String? name;
   String? description;
-  String? aditionalText;
-  String? price;
+  String? additionalText;
+  int? price;
   String? photoUrl;
-  DataMachinesInfoVO({this.id, this.name, this.description, this.aditionalText, this.price, this.photoUrl});
+  DataMachinesInfoVO({this.id, this.name, this.description, this.additionalText, this.price, this.photoUrl});
   DataMachinesInfoVO.fromJson(Map<String, dynamic> json) {
     id = json['id'];
     name = json['name'];
     description = json['description'];
-    aditionalText = json['aditionalText'];
+    additionalText = json['aditionalText'];
     price = json['price'];
     photoUrl = json['photoUrl'];
   }
@@ -63,7 +63,7 @@ class DataMachinesInfoVO {
     data['id'] = this.id;
     data['name'] = this.name;
     data['description'] = this.description;
-    data['aditionalText'] = this.aditionalText;
+    data['aditionalText'] = this.additionalText;
     data['price'] = this.price;
     data['photoUrl'] = this.photoUrl;
     return data;

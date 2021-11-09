@@ -166,8 +166,6 @@ class RegisterPhone extends State<RegisterPhonePage> {
   /*Event for save phone user*/
   _eventSavePhone() async {
     provider.loadingBtn = true;
-    provider.loadingBtn = false;
-    _openCreatePassword();
     var request = await servicesOnboarding.validatePhone(context, _controllerPhone.text, _eventCloseDialog);
     if(request){
       provider.loadingBtn = false;
