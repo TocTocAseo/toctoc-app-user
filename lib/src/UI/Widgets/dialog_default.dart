@@ -33,7 +33,7 @@ dialogDefault(BuildContext context, String title, String? message, String txtBtn
                             padding: EdgeInsets.only(top: 25, bottom: 25, left: 30, right: 30),
                             decoration: BoxDecoration(
                               color: CustomColors.white,
-                              borderRadius: BorderRadius.all(Radius.circular(5)),
+                              borderRadius: BorderRadius.all(Radius.circular(10)),
                               border: Border.all(color: CustomColors.blue, width: 3)
                             ),
                             child: Center(
@@ -47,7 +47,8 @@ dialogDefault(BuildContext context, String title, String? message, String txtBtn
                                       title,
                                       textAlign: TextAlign.center,
                                       style: TextStyle(
-                                          fontFamily: Strings.font_semiBold,
+                                          fontFamily: Strings.font_bold,
+                                          fontWeight: FontWeight.bold,
                                           fontSize: Dimens.fontSize23,
                                           color: CustomColors.blackText
                                       ),

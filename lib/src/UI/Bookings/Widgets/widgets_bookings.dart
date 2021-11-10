@@ -7,8 +7,10 @@ import 'package:shimmer/shimmer.dart';
 import 'package:toc_toc/src/Models/data_areas_service_VO.dart';
 import 'package:toc_toc/src/Models/data_duration_services_VO.dart';
 import 'package:toc_toc/src/Models/data_gifts.dart';
+import 'package:toc_toc/src/Models/data_machines_VO.dart';
 import 'package:toc_toc/src/Models/data_range_time_service_VO.dart';
 import 'package:toc_toc/src/Models/data_service_date_different_hour.dart';
+import 'package:toc_toc/src/UI/Widgets/dialog_default.dart';
 import 'package:toc_toc/src/UI/Widgets/widgets_custom.dart';
 import 'package:toc_toc/src/Utils/colors.dart';
 import 'package:toc_toc/src/Utils/dimens.dart';
@@ -18,32 +20,44 @@ import 'package:toc_toc/src/Utils/utils.dart';
 import 'package:transparent_image/transparent_image.dart';
 
 /*Item selector type hour service*/
-Widget itemSelectorHour(BuildContext context, DataDurationServicesInfoVO item, Function function) {
+Widget itemSelectorHour(
+    BuildContext context, DataDurationServicesInfoVO item, Function function) {
   return btn.Bounce(
     duration: Duration(milliseconds: 160),
-    onPressed: (){function(item);},
+    onPressed: () {
+      function(item);
+    },
     child: Container(
       height: 50,
-      padding: EdgeInsets.only(top: 10,bottom: 10,left: 15,right: 15),
+      padding: EdgeInsets.only(top: 10, bottom: 10, left: 15, right: 15),
       decoration: BoxDecoration(
           borderRadius: BorderRadius.all(Radius.circular(5)),
-          border: Border.all(color: item.select!?CustomColors.blue:CustomColors.grayBorder,width: 1),
-          color: item.select!?CustomColors.blueLight:CustomColors.grayLightBackground
-      ),
+          border: Border.all(
+              color: item.select! ? CustomColors.blue : CustomColors.grayBorder,
+              width: 1),
+          color: item.select!
+              ? CustomColors.blueLight
+              : CustomColors.grayLightBackground),
       child: Row(
         children: [
-          Image(image: item.select!?AssetImage('assets/images/ic_check_select.png'):AssetImage('assets/images/ic_check_no_select.png'),width: 20,height: 20,fit: BoxFit.cover,),
+          Image(
+            image: item.select!
+                ? AssetImage('assets/images/ic_check_select.png')
+                : AssetImage('assets/images/ic_check_no_select.png'),
+            width: 20,
+            height: 20,
+            fit: BoxFit.cover,
+          ),
           SizedBox(width: 15),
           Expanded(
             child: Text(
-              item.serviceType?.name??"",
+              item.serviceType?.name ?? "",
               textAlign: TextAlign.start,
               maxLines: 1,
               style: TextStyle(
                   fontFamily: Strings.font_book,
                   fontSize: Dimens.fontSize17,
-                  color: CustomColors.blackText
-              ),
+                  color: CustomColors.blackText),
             ),
           )
         ],
@@ -53,13 +67,24 @@ Widget itemSelectorHour(BuildContext context, DataDurationServicesInfoVO item, F
 }
 
 /*Check same hour service*/
-Widget checkServiceSameHour(bool selectSameHour,Function function) {
+Widget checkServiceSameHour(bool selectSameHour, Function function) {
   return Container(
     child: Row(
       crossAxisAlignment: CrossAxisAlignment.start,
       mainAxisAlignment: MainAxisAlignment.start,
       children: [
-        InkWell(onTap:(){function();},child: Image(image: selectSameHour?AssetImage('assets/images/ic_checkbox_select.png'):AssetImage('assets/images/ic_checkbox_no_select.png'),width: 30,height: 30,fit: BoxFit.cover,)),
+        InkWell(
+            onTap: () {
+              function();
+            },
+            child: Image(
+              image: selectSameHour
+                  ? AssetImage('assets/images/ic_checkbox_select.png')
+                  : AssetImage('assets/images/ic_checkbox_no_select.png'),
+              width: 30,
+              height: 30,
+              fit: BoxFit.cover,
+            )),
         SizedBox(width: 5),
         Expanded(
           child: Text(
@@ -68,8 +93,7 @@ Widget checkServiceSameHour(bool selectSameHour,Function function) {
             style: TextStyle(
                 fontFamily: Strings.font_book,
                 fontSize: Dimens.fontSize16,
-                color: CustomColors.blackText
-            ),
+                color: CustomColors.blackText),
           ),
         )
       ],
@@ -78,13 +102,13 @@ Widget checkServiceSameHour(bool selectSameHour,Function function) {
 }
 
 /*Select range time*/
-Widget fieldSelectDropRangeTime (BuildContext context, Widget field) {
+Widget fieldSelectDropRangeTime(BuildContext context, Widget field) {
   return Container(
     width: MediaQuery.of(context).size.width,
     padding: EdgeInsets.only(left: 15, right: 5),
     decoration: BoxDecoration(
       color: CustomColors.blueLight.withOpacity(.8),
-      border: Border.all(color: CustomColors.blue.withOpacity(.8),width: 1),
+      border: Border.all(color: CustomColors.blue.withOpacity(.8), width: 1),
       borderRadius: BorderRadius.all(Radius.circular(6)),
     ),
     child: field,
@@ -92,33 +116,44 @@ Widget fieldSelectDropRangeTime (BuildContext context, Widget field) {
 }
 
 /*Item day with same hour*/
-Widget itemDayServiceSameHour(BuildContext context,String date,String hour,DataServiceDateDifferentHour item,DateTime? day, Function function) {
-  void _removeDate()async{
+Widget itemDayServiceSameHour(BuildContext context, String date, String hour,
+    DataServiceDateDifferentHour item, DateTime? day, Function function) {
+  void _removeDate() async {
     Navigator.pop(context);
     await Future.delayed(Duration(milliseconds: 650));
-    function(day,item);
+    function(day, item);
   }
-  void _cancelRemove(){
+
+  void _cancelRemove() {
     Navigator.pop(context);
   }
+
   return Column(
     children: [
       Row(
         crossAxisAlignment: CrossAxisAlignment.center,
         mainAxisAlignment: MainAxisAlignment.start,
         children: [
-          Container(alignment:Alignment.centerLeft,width: 4,height: 30,decoration: BoxDecoration(color: CustomColors.blue,borderRadius: BorderRadius.all(Radius.circular(20))),),
+          Container(
+            alignment: Alignment.centerLeft,
+            width: 4,
+            height: 30,
+            decoration: BoxDecoration(
+                color: CustomColors.blue,
+                borderRadius: BorderRadius.all(Radius.circular(20))),
+          ),
           Expanded(
             child: Stack(
               children: [
                 Container(
-                  margin: EdgeInsets.only(top: 5,right: 5),
-                  padding: EdgeInsets.only(left: 10,right: 10,top: 10,bottom: 10),
+                  margin: EdgeInsets.only(top: 5, right: 5),
+                  padding:
+                      EdgeInsets.only(left: 10, right: 10, top: 10, bottom: 10),
                   decoration: BoxDecoration(
-                    borderRadius: BorderRadius.all(Radius.circular(5)),
-                    border: Border.all(color: CustomColors.blue.withOpacity(.6),width: 1),
-                    color: CustomColors.blueLight.withOpacity(.6)
-                  ),
+                      borderRadius: BorderRadius.all(Radius.circular(5)),
+                      border: Border.all(
+                          color: CustomColors.blue.withOpacity(.6), width: 1),
+                      color: CustomColors.blueLight.withOpacity(.6)),
                   child: Row(
                     children: [
                       Expanded(
@@ -129,12 +164,15 @@ Widget itemDayServiceSameHour(BuildContext context,String date,String hour,DataS
                           style: TextStyle(
                               fontFamily: Strings.font_book,
                               fontSize: Dimens.fontSize15,
-                              color: CustomColors.blackText
-                          ),
+                              color: CustomColors.blackText),
                         ),
                       ),
                       SizedBox(width: 10),
-                      Container(width: 1,height: 30,color: CustomColors.grayBorder,),
+                      Container(
+                        width: 1,
+                        height: 30,
+                        color: CustomColors.grayBorder,
+                      ),
                       SizedBox(width: 10),
                       Expanded(
                         child: Text(
@@ -144,8 +182,7 @@ Widget itemDayServiceSameHour(BuildContext context,String date,String hour,DataS
                           style: TextStyle(
                               fontFamily: Strings.font_book,
                               fontSize: Dimens.fontSize15,
-                              color: CustomColors.blackText
-                          ),
+                              color: CustomColors.blackText),
                         ),
                       ),
                     ],
@@ -154,12 +191,14 @@ Widget itemDayServiceSameHour(BuildContext context,String date,String hour,DataS
                 Align(
                   alignment: Alignment.topRight,
                   child: InkWell(
-                    onTap: (){
-                      functions.openDialogDelete(context,_cancelRemove,_removeDate);
+                    onTap: () {
+                      functions.openDialogDelete(
+                          context, _cancelRemove, _removeDate);
                     },
                     child: Container(
                       child: Image(
-                        height: 20,width: 20,
+                        height: 20,
+                        width: 20,
                         fit: BoxFit.fill,
                         image: AssetImage('assets/images/ic_close_red.png'),
                       ),
@@ -171,39 +210,56 @@ Widget itemDayServiceSameHour(BuildContext context,String date,String hour,DataS
           ),
         ],
       ),
-      SizedBox(height: 10,),
+      SizedBox(
+        height: 10,
+      ),
     ],
   );
 }
 
 /*Item day with different hour*/
-Widget itemDayServiceDifferentHour(BuildContext context,DataServiceDateDifferentHour item,DateTime? day, Function function, Function functionAddHour) {
-  void _removeDate()async{
+Widget itemDayServiceDifferentHour(
+    BuildContext context,
+    DataServiceDateDifferentHour item,
+    DateTime? day,
+    Function function,
+    Function functionAddHour) {
+  void _removeDate() async {
     Navigator.pop(context);
     await Future.delayed(Duration(milliseconds: 650));
-    function(day,item);
+    function(day, item);
   }
-  void _cancelRemove(){
+
+  void _cancelRemove() {
     Navigator.pop(context);
   }
+
   return Column(
     children: [
       Row(
         crossAxisAlignment: CrossAxisAlignment.center,
         mainAxisAlignment: MainAxisAlignment.start,
         children: [
-          Container(alignment:Alignment.centerLeft,width: 4,height: 30,decoration: BoxDecoration(color: CustomColors.blue,borderRadius: BorderRadius.all(Radius.circular(20))),),
+          Container(
+            alignment: Alignment.centerLeft,
+            width: 4,
+            height: 30,
+            decoration: BoxDecoration(
+                color: CustomColors.blue,
+                borderRadius: BorderRadius.all(Radius.circular(20))),
+          ),
           Expanded(
             child: Stack(
               children: [
                 Container(
-                  margin: EdgeInsets.only(top: 5,right: 5),
-                  padding: EdgeInsets.only(left: 10,right: 10,top: 10,bottom: 10),
+                  margin: EdgeInsets.only(top: 5, right: 5),
+                  padding:
+                      EdgeInsets.only(left: 10, right: 10, top: 10, bottom: 10),
                   decoration: BoxDecoration(
                       borderRadius: BorderRadius.all(Radius.circular(5)),
-                      border: Border.all(color: CustomColors.blue.withOpacity(.6),width: 1),
-                      color: CustomColors.blueLight.withOpacity(.6)
-                  ),
+                      border: Border.all(
+                          color: CustomColors.blue.withOpacity(.6), width: 1),
+                      color: CustomColors.blueLight.withOpacity(.6)),
                   child: Row(
                     children: [
                       Expanded(
@@ -214,62 +270,69 @@ Widget itemDayServiceDifferentHour(BuildContext context,DataServiceDateDifferent
                           style: TextStyle(
                               fontFamily: Strings.font_book,
                               fontSize: Dimens.fontSize15,
-                              color: CustomColors.blackText
-                          ),
+                              color: CustomColors.blackText),
                         ),
                       ),
                       SizedBox(width: 10),
-                      Container(width: 1,height: 30,color: CustomColors.grayBorder,),
+                      Container(
+                        width: 1,
+                        height: 30,
+                        color: CustomColors.grayBorder,
+                      ),
                       SizedBox(width: 10),
-                      item.hour!.trim()!=''||item.hour!.trim().isNotEmpty?Expanded(
-                        child: Text(
-                          item.hour!,
-                          textAlign: TextAlign.center,
-                          maxLines: 1,
-                          style: TextStyle(
-                              fontFamily: Strings.font_book,
-                              fontSize: Dimens.fontSize15,
-                              color: CustomColors.blackText
-                          ),
-                        ),
-                      ):
-                      Expanded(
-                        child: InkWell(
-                          onTap: (){functionAddHour(item);},
-                          child: Container(
-                            margin: EdgeInsets.only(right: 10,left: 5),
-                            padding: EdgeInsets.only(left: 10,right: 10,top: 6,bottom: 6),
-                            decoration: BoxDecoration(
-                              color: CustomColors.white.withOpacity(.5),
-                              borderRadius: BorderRadius.all(Radius.circular(6)),
-                              border: Border.all(color: CustomColors.blue,width: 1)
-                            ),
-                            child: Text(
-                              Strings.add_hour,
-                              textAlign: TextAlign.center,
-                              maxLines: 1,
-                              style: TextStyle(
-                                  fontFamily: Strings.font_semiBold,
-                                  fontSize: Dimens.fontSize13,
-                                  color: CustomColors.blue
+                      item.hour!.trim() != '' || item.hour!.trim().isNotEmpty
+                          ? Expanded(
+                              child: Text(
+                                item.hour!,
+                                textAlign: TextAlign.center,
+                                maxLines: 1,
+                                style: TextStyle(
+                                    fontFamily: Strings.font_book,
+                                    fontSize: Dimens.fontSize15,
+                                    color: CustomColors.blackText),
+                              ),
+                            )
+                          : Expanded(
+                              child: InkWell(
+                                onTap: () {
+                                  functionAddHour(item);
+                                },
+                                child: Container(
+                                  margin: EdgeInsets.only(right: 10, left: 5),
+                                  padding: EdgeInsets.only(
+                                      left: 10, right: 10, top: 6, bottom: 6),
+                                  decoration: BoxDecoration(
+                                      color: CustomColors.white.withOpacity(.5),
+                                      borderRadius:
+                                          BorderRadius.all(Radius.circular(6)),
+                                      border: Border.all(
+                                          color: CustomColors.blue, width: 1)),
+                                  child: Text(
+                                    Strings.add_hour,
+                                    textAlign: TextAlign.center,
+                                    maxLines: 1,
+                                    style: TextStyle(
+                                        fontFamily: Strings.font_semiBold,
+                                        fontSize: Dimens.fontSize13,
+                                        color: CustomColors.blue),
+                                  ),
+                                ),
                               ),
                             ),
-                          ),
-                        ),
-                      )
-                      ,
                     ],
                   ),
                 ),
                 Align(
                   alignment: Alignment.topRight,
                   child: InkWell(
-                    onTap: (){
-                      functions.openDialogDelete(context,_cancelRemove,_removeDate);
+                    onTap: () {
+                      functions.openDialogDelete(
+                          context, _cancelRemove, _removeDate);
                     },
                     child: Container(
                       child: Image(
-                        height: 20,width: 20,
+                        height: 20,
+                        width: 20,
                         fit: BoxFit.fill,
                         image: AssetImage('assets/images/ic_close_red.png'),
                       ),
@@ -281,39 +344,57 @@ Widget itemDayServiceDifferentHour(BuildContext context,DataServiceDateDifferent
           ),
         ],
       ),
-      SizedBox(height: 10,),
+      SizedBox(
+        height: 10,
+      ),
     ],
   );
 }
 
 /*Item day summary booking*/
-Widget itemDayServiceSummaryBooking(BuildContext context,String date,String hour,DataServiceDateDifferentHour item,DateTime? day, Function function) {
-  void _removeDate()async{
+Widget itemDayServiceSummaryBooking(
+    BuildContext context,
+    String date,
+    String hour,
+    DataServiceDateDifferentHour item,
+    DateTime? day,
+    Function function) {
+  void _removeDate() async {
     Navigator.pop(context);
     await Future.delayed(Duration(milliseconds: 650));
-    function(day,item);
+    function(day, item);
   }
-  void _cancelRemove(){
+
+  void _cancelRemove() {
     Navigator.pop(context);
   }
+
   return Column(
     children: [
       Row(
         crossAxisAlignment: CrossAxisAlignment.center,
         mainAxisAlignment: MainAxisAlignment.start,
         children: [
-          Container(alignment:Alignment.centerLeft,width: 4,height: 30,decoration: BoxDecoration(color: CustomColors.blue,borderRadius: BorderRadius.all(Radius.circular(20))),),
+          Container(
+            alignment: Alignment.centerLeft,
+            width: 4,
+            height: 30,
+            decoration: BoxDecoration(
+                color: CustomColors.blue,
+                borderRadius: BorderRadius.all(Radius.circular(20))),
+          ),
           Expanded(
             child: Stack(
               children: [
                 Container(
-                  margin: EdgeInsets.only(top: 5,right: 5),
-                  padding: EdgeInsets.only(left: 10,right: 10,top: 10,bottom: 10),
+                  margin: EdgeInsets.only(top: 5, right: 5),
+                  padding:
+                      EdgeInsets.only(left: 10, right: 10, top: 10, bottom: 10),
                   decoration: BoxDecoration(
                       borderRadius: BorderRadius.all(Radius.circular(5)),
-                      border: Border.all(color: CustomColors.grayBorder,width: 1),
-                      color: CustomColors.white
-                  ),
+                      border:
+                          Border.all(color: CustomColors.grayBorder, width: 1),
+                      color: CustomColors.white),
                   child: Row(
                     children: [
                       Expanded(
@@ -324,12 +405,15 @@ Widget itemDayServiceSummaryBooking(BuildContext context,String date,String hour
                           style: TextStyle(
                               fontFamily: Strings.font_book,
                               fontSize: Dimens.fontSize15,
-                              color: CustomColors.blackText
-                          ),
+                              color: CustomColors.blackText),
                         ),
                       ),
                       SizedBox(width: 10),
-                      Container(width: 1,height: 30,color: CustomColors.grayBorder,),
+                      Container(
+                        width: 1,
+                        height: 30,
+                        color: CustomColors.grayBorder,
+                      ),
                       SizedBox(width: 10),
                       Expanded(
                         child: Text(
@@ -339,8 +423,7 @@ Widget itemDayServiceSummaryBooking(BuildContext context,String date,String hour
                           style: TextStyle(
                               fontFamily: Strings.font_book,
                               fontSize: Dimens.fontSize15,
-                              color: CustomColors.blackText
-                          ),
+                              color: CustomColors.blackText),
                         ),
                       ),
                     ],
@@ -349,12 +432,14 @@ Widget itemDayServiceSummaryBooking(BuildContext context,String date,String hour
                 Align(
                   alignment: Alignment.topRight,
                   child: InkWell(
-                    onTap: (){
-                      functions.openDialogDelete(context,_cancelRemove,_removeDate);
+                    onTap: () {
+                      functions.openDialogDelete(
+                          context, _cancelRemove, _removeDate);
                     },
                     child: Container(
                       child: Image(
-                        height: 20,width: 20,
+                        height: 20,
+                        width: 20,
                         fit: BoxFit.fill,
                         image: AssetImage('assets/images/ic_close_red.png'),
                       ),
@@ -366,70 +451,164 @@ Widget itemDayServiceSummaryBooking(BuildContext context,String date,String hour
           ),
         ],
       ),
-      SizedBox(height: 10,),
+      SizedBox(
+        height: 10,
+      ),
+    ],
+  );
+}
+
+/*Item day summary booking confirmation*/
+Widget itemDayServiceSummaryBookingConfirmation(
+    BuildContext context,
+    String date,
+    String hour,
+    DataServiceDateDifferentHour item,
+    DateTime? day) {
+  return Column(
+    children: [
+      Row(
+        crossAxisAlignment: CrossAxisAlignment.center,
+        mainAxisAlignment: MainAxisAlignment.start,
+        children: [
+          Container(
+            alignment: Alignment.centerLeft,
+            width: 4,
+            height: 30,
+            decoration: BoxDecoration(
+                color: CustomColors.blue,
+                borderRadius: BorderRadius.all(Radius.circular(20))),
+          ),
+          Expanded(
+            child: Stack(
+              children: [
+                Container(
+                  margin: EdgeInsets.only(top: 5, right: 5),
+                  padding:
+                      EdgeInsets.only(left: 10, right: 10, top: 10, bottom: 10),
+                  decoration: BoxDecoration(
+                      borderRadius: BorderRadius.all(Radius.circular(5)),
+                      border:
+                          Border.all(color: CustomColors.grayBorder, width: 1),
+                      color: CustomColors.white),
+                  child: Row(
+                    children: [
+                      Expanded(
+                        child: Text(
+                          date,
+                          textAlign: TextAlign.center,
+                          maxLines: 1,
+                          style: TextStyle(
+                              fontFamily: Strings.font_book,
+                              fontSize: Dimens.fontSize15,
+                              color: CustomColors.blackText),
+                        ),
+                      ),
+                      SizedBox(width: 10),
+                      Container(
+                        width: 1,
+                        height: 30,
+                        color: CustomColors.grayBorder,
+                      ),
+                      SizedBox(width: 10),
+                      Expanded(
+                        child: Text(
+                          hour,
+                          textAlign: TextAlign.center,
+                          maxLines: 1,
+                          style: TextStyle(
+                              fontFamily: Strings.font_book,
+                              fontSize: Dimens.fontSize15,
+                              color: CustomColors.blackText),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
     ],
   );
 }
 
 /*Item range hour*/
-Widget itemRangeHour(BuildContext context, DataRangeTimeServiceInfoVO item, Function function) {
+Widget itemRangeHour(
+    BuildContext context, DataRangeTimeServiceInfoVO item, Function function) {
   return Column(
     children: [
       InkWell(
-        onTap: (){function(item);},
+        onTap: () {
+          function(item);
+        },
         child: Container(
-          margin: EdgeInsets.only(top: 5,right: 5),
-          padding: EdgeInsets.only(left: 20,right: 20,top: 10,bottom: 10),
+          margin: EdgeInsets.only(top: 5, right: 5),
+          padding: EdgeInsets.only(left: 20, right: 20, top: 10, bottom: 10),
           decoration: BoxDecoration(
               borderRadius: BorderRadius.all(Radius.circular(5)),
-              border: Border.all(color: item.select?CustomColors.blue:CustomColors.grayBorder,width: 1),
-              color: item.select?CustomColors.blueLight:CustomColors.white.withOpacity(.6)
-          ),
+              border: Border.all(
+                  color:
+                      item.select ? CustomColors.blue : CustomColors.grayBorder,
+                  width: 1),
+              color: item.select
+                  ? CustomColors.blueLight
+                  : CustomColors.white.withOpacity(.6)),
           child: Row(
             children: [
               Container(
                 padding: EdgeInsets.all(6),
                 decoration: BoxDecoration(
-                  borderRadius: BorderRadius.all(Radius.circular(10)),
-                  color: item.select?CustomColors.blue.withOpacity(.3):CustomColors.grayBorder
-                ),
-                height: 30, width: 30,
+                    borderRadius: BorderRadius.all(Radius.circular(10)),
+                    color: item.select
+                        ? CustomColors.blue.withOpacity(.3)
+                        : CustomColors.grayBorder),
+                height: 30,
+                width: 30,
                 child: Image(
-                  height: 22,width: 22,
+                  height: 22,
+                  width: 22,
                   fit: BoxFit.contain,
-                  image: item.select?AssetImage('assets/images/ic_time_blue.png'):AssetImage('assets/images/ic_time_gray.png'),
+                  image: item.select
+                      ? AssetImage('assets/images/ic_time_blue.png')
+                      : AssetImage('assets/images/ic_time_gray.png'),
                 ),
               ),
               SizedBox(width: 15),
               Expanded(
                 child: Text(
-                  item.open!+' - '+item.close!,
+                  item.open! + ' - ' + item.close!,
                   textAlign: TextAlign.center,
                   maxLines: 1,
                   style: TextStyle(
                       fontFamily: Strings.font_book,
                       fontSize: Dimens.fontSize16,
-                      color: CustomColors.blackText
-                  ),
+                      color: CustomColors.blackText),
                 ),
               ),
               SizedBox(width: 15),
               Image(
-                height: 18,width: 18,
+                height: 18,
+                width: 18,
                 fit: BoxFit.fill,
-                image: item.select?AssetImage('assets/images/ic_check_select.png'):AssetImage('assets/images/ic_check_no_select.png'),
+                image: item.select
+                    ? AssetImage('assets/images/ic_check_select.png')
+                    : AssetImage('assets/images/ic_check_no_select.png'),
               ),
             ],
           ),
         ),
       ),
-      SizedBox(height: 10,),
+      SizedBox(
+        height: 10,
+      ),
     ],
   );
 }
 
 /*Item placeholder range time*/
-Widget itemLoadingRangeTime (BuildContext context) {
+Widget itemLoadingRangeTime(BuildContext context) {
   return Container(
     margin: EdgeInsets.only(bottom: 20),
     padding: EdgeInsets.only(top: 10, bottom: 10, left: 15, right: 15),
@@ -443,7 +622,7 @@ Widget itemLoadingRangeTime (BuildContext context) {
         Shimmer.fromColors(
           baseColor: CustomColors.grayBorder,
           highlightColor: CustomColors.grayBorder.withOpacity(.4),
-          period: Duration(milliseconds:900),
+          period: Duration(milliseconds: 900),
           child: Container(
             height: 40,
             width: 40,
@@ -460,7 +639,7 @@ Widget itemLoadingRangeTime (BuildContext context) {
               Shimmer.fromColors(
                 baseColor: CustomColors.grayBorder,
                 highlightColor: CustomColors.grayBorder.withOpacity(.4),
-                period: Duration(milliseconds:900),
+                period: Duration(milliseconds: 900),
                 child: Container(
                   height: 40,
                   decoration: BoxDecoration(
@@ -478,7 +657,7 @@ Widget itemLoadingRangeTime (BuildContext context) {
 }
 
 /*Item placeholder type services*/
-Widget itemLoadingTypeServices (BuildContext context) {
+Widget itemLoadingTypeServices(BuildContext context) {
   return Container(
     padding: EdgeInsets.only(top: 10, bottom: 10, left: 15, right: 15),
     decoration: BoxDecoration(
@@ -491,7 +670,7 @@ Widget itemLoadingTypeServices (BuildContext context) {
         Shimmer.fromColors(
           baseColor: CustomColors.grayBorder,
           highlightColor: CustomColors.grayBorder.withOpacity(.4),
-          period: Duration(milliseconds:900),
+          period: Duration(milliseconds: 900),
           child: Container(
             height: 30,
             width: 30,
@@ -506,7 +685,7 @@ Widget itemLoadingTypeServices (BuildContext context) {
           child: Shimmer.fromColors(
             baseColor: CustomColors.grayBorder,
             highlightColor: CustomColors.grayBorder.withOpacity(.4),
-            period: Duration(milliseconds:900),
+            period: Duration(milliseconds: 900),
             child: Container(
               height: 30,
               decoration: BoxDecoration(
@@ -522,7 +701,7 @@ Widget itemLoadingTypeServices (BuildContext context) {
 }
 
 /*Item placeholder areas*/
-Widget itemLoadingAreas (BuildContext context) {
+Widget itemLoadingAreas(BuildContext context) {
   return Container(
     padding: EdgeInsets.only(top: 5, bottom: 5, left: 5, right: 5),
     decoration: BoxDecoration(
@@ -534,7 +713,7 @@ Widget itemLoadingAreas (BuildContext context) {
         Shimmer.fromColors(
           baseColor: CustomColors.grayBorder,
           highlightColor: CustomColors.grayBorder.withOpacity(.4),
-          period: Duration(milliseconds:900),
+          period: Duration(milliseconds: 900),
           child: Container(
             height: 100,
             width: 100,
@@ -548,7 +727,7 @@ Widget itemLoadingAreas (BuildContext context) {
         Shimmer.fromColors(
           baseColor: CustomColors.grayBorder,
           highlightColor: CustomColors.grayBorder.withOpacity(.4),
-          period: Duration(milliseconds:900),
+          period: Duration(milliseconds: 900),
           child: Container(
             height: 25,
             width: 100,
@@ -564,7 +743,7 @@ Widget itemLoadingAreas (BuildContext context) {
 }
 
 /*Item placeholder areas custom*/
-Widget itemLoadingAreasCustom (BuildContext context) {
+Widget itemLoadingAreasCustom(BuildContext context) {
   return Container(
     margin: EdgeInsets.only(bottom: 10),
     padding: EdgeInsets.only(top: 10, bottom: 10, left: 10, right: 10),
@@ -578,7 +757,7 @@ Widget itemLoadingAreasCustom (BuildContext context) {
         Shimmer.fromColors(
           baseColor: CustomColors.grayBorder,
           highlightColor: CustomColors.grayBorder.withOpacity(.4),
-          period: Duration(milliseconds:900),
+          period: Duration(milliseconds: 900),
           child: Container(
             height: 60,
             width: 60,
@@ -595,7 +774,7 @@ Widget itemLoadingAreasCustom (BuildContext context) {
               Shimmer.fromColors(
                 baseColor: CustomColors.grayBorder,
                 highlightColor: CustomColors.grayBorder.withOpacity(.4),
-                period: Duration(milliseconds:900),
+                period: Duration(milliseconds: 900),
                 child: Container(
                   height: 60,
                   decoration: BoxDecoration(
@@ -613,13 +792,13 @@ Widget itemLoadingAreasCustom (BuildContext context) {
 }
 
 /*Container contact custom service*/
-Widget containerCustomService (BuildContext context,bool viewLoading, String? phone,Function function) {
+Widget containerCustomService(
+    BuildContext context, bool viewLoading, String? phone, Function function) {
   return Container(
-    padding: EdgeInsets.only(left: 20,right: 20,top: 15,bottom: 15),
+    padding: EdgeInsets.only(left: 20, right: 20, top: 15, bottom: 15),
     decoration: BoxDecoration(
-      color: CustomColors.grayLightBackground,
-      borderRadius: BorderRadius.all(Radius.circular(5))
-    ),
+        color: CustomColors.grayLightBackground,
+        borderRadius: BorderRadius.all(Radius.circular(5))),
     child: Column(
       children: [
         Text(
@@ -628,17 +807,20 @@ Widget containerCustomService (BuildContext context,bool viewLoading, String? ph
           style: TextStyle(
               fontFamily: Strings.font_book,
               fontSize: Dimens.fontSize16,
-              color: CustomColors.blackText
-          ),
+              color: CustomColors.blackText),
         ),
-        Divider(color: CustomColors.grayBorder,height: 20,),
+        Divider(
+          color: CustomColors.grayBorder,
+          height: 20,
+        ),
         Container(
           child: Row(
             crossAxisAlignment: CrossAxisAlignment.center,
             mainAxisAlignment: MainAxisAlignment.start,
             children: [
               Image(
-                height: 38,width: 38,
+                height: 38,
+                width: 38,
                 fit: BoxFit.cover,
                 image: AssetImage('assets/images/ic_whatsapp.png'),
               ),
@@ -653,24 +835,23 @@ Widget containerCustomService (BuildContext context,bool viewLoading, String? ph
                       style: TextStyle(
                           fontFamily: Strings.font_bold,
                           fontSize: Dimens.fontSize19,
-                          color: CustomColors.black
-                      ),
+                          color: CustomColors.black),
                     ),
-                    !viewLoading?Text(
-                      phone!,
-                      textAlign: TextAlign.start,
-                      style: TextStyle(
-                          fontFamily: Strings.font_medium,
-                          fontSize: Dimens.fontSize14,
-                          color: CustomColors.blackText
-                      ),
-                    ):
-                    Container(
-                      child: SpinKitThreeBounce(
-                        color: CustomColors.blueDark,
-                        size: 20,
-                      ),
-                    ),
+                    !viewLoading
+                        ? Text(
+                            phone!,
+                            textAlign: TextAlign.start,
+                            style: TextStyle(
+                                fontFamily: Strings.font_medium,
+                                fontSize: Dimens.fontSize14,
+                                color: CustomColors.blackText),
+                          )
+                        : Container(
+                            child: SpinKitThreeBounce(
+                              color: CustomColors.blueDark,
+                              size: 20,
+                            ),
+                          ),
                   ],
                 ),
               )
@@ -679,10 +860,21 @@ Widget containerCustomService (BuildContext context,bool viewLoading, String? ph
         ),
         SizedBox(height: 20),
         Container(
-          margin: EdgeInsets.only(left: 53,right: 25),
+          margin: EdgeInsets.only(left: 53, right: 25),
           child: Row(
             children: [
-              btnCustom(context, function, Strings.write_us, CustomColors.blueDark, CustomColors.blueDark, CustomColors.white, Strings.font_book, Dimens.fontSize14, TextAlign.center, 30, false)
+              btnCustom(
+                  context,
+                  function,
+                  Strings.write_us,
+                  CustomColors.blueDark,
+                  CustomColors.blueDark,
+                  CustomColors.white,
+                  Strings.font_book,
+                  Dimens.fontSize14,
+                  TextAlign.center,
+                  30,
+                  false)
             ],
           ),
         ),
@@ -691,76 +883,211 @@ Widget containerCustomService (BuildContext context,bool viewLoading, String? ph
   );
 }
 
-
 /*Item benefits*/
-Widget itemBenefits (BuildContext context, ItemsGift item, Function function) {
+Widget itemBenefits(BuildContext context, ItemsGift item, Function function) {
   return Column(
     children: [
       InkWell(
-        onTap: (){function(item);},
+        onTap: () {
+          function(item);
+        },
         child: Container(
-          child: Column(
-            children: [
-              Row(
-                crossAxisAlignment: CrossAxisAlignment.center,
-                mainAxisAlignment: MainAxisAlignment.start,
-                children: [
-                  Image(
-                    height: 20,width: 20,
-                    fit: BoxFit.cover,
-                    image: item.select!?AssetImage('assets/images/ic_star_select.png'):AssetImage('assets/images/ic_star_no_select.png'),
-                  ),
-                  SizedBox(width: 10),
-                  Text(
-                    _calculateBenefit(item),
-                    textAlign: TextAlign.start,
-                    style: TextStyle(
-                        fontFamily: Strings.font_book,
-                        fontSize: Dimens.fontSize16,
-                        color: CustomColors.blackText
-                    ),
-                  ),
-                ],
-              ),
-            ],
-          )
-        ),
+            child: Column(
+          children: [
+            Row(
+              crossAxisAlignment: CrossAxisAlignment.center,
+              mainAxisAlignment: MainAxisAlignment.start,
+              children: [
+                Image(
+                  height: 20,
+                  width: 20,
+                  fit: BoxFit.cover,
+                  image: item.select!
+                      ? AssetImage('assets/images/ic_star_select.png')
+                      : AssetImage('assets/images/ic_star_no_select.png'),
+                ),
+                SizedBox(width: 10),
+                Text(
+                  _calculateBenefit(item),
+                  textAlign: TextAlign.start,
+                  style: TextStyle(
+                      fontFamily: Strings.font_book,
+                      fontSize: Dimens.fontSize16,
+                      color: CustomColors.blackText),
+                ),
+              ],
+            ),
+          ],
+        )),
       ),
       SizedBox(height: 10)
     ],
   );
 }
+
 /*Calculate gift with discount, machine or reforichment*/
-_calculateBenefit(ItemsGift item){
-  switch(item.giftProperties!.giftType){
+_calculateBenefit(ItemsGift item) {
+  switch (item.giftProperties!.giftType) {
     case "machine":
-      String text = item.giftProperties?.machine?.name??"";
+      String text = item.giftProperties?.machine?.name ?? "";
       return text;
     case "discount":
-      String text = "Descuento de "+(((item.giftProperties?.discountPercent??0)*100)).toStringAsFixed(0)+"%";
+      String text = "Descuento de " +
+          (((item.giftProperties?.discountPercent ?? 0) * 100))
+              .toStringAsFixed(0) +
+          "%";
       return text;
     case "reinforcement":
-      String text = "Refuerzo de "+(item.giftProperties?.hours??0).toString()+" horas ";
+      String text = "Refuerzo de " +
+          (item.giftProperties?.hours ?? 0).toString() +
+          " horas ";
       return text;
-    default:{
+    default:
+      {
         return "";
       }
   }
 }
 
+/*Item Machine*/
+Widget itemMachine(BuildContext context, DataMachinesInfoVO? machine) {
+  return Container(
+    color: CustomColors.grayLightBackground.withOpacity(1),
+    padding: EdgeInsets.symmetric(vertical: 10),
+    child: Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      mainAxisAlignment: MainAxisAlignment.center,
+      children: [
+        /*Image*/
+        Column(
+          children: [
+            Container(
+              padding: EdgeInsets.symmetric(vertical: 5),
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  SizedBox(width: 10),
+                  ClipRRect(
+                    borderRadius: BorderRadius.all(Radius.circular(5)),
+                    child: FadeInImage.memoryNetwork(
+                      fit: BoxFit.fill,
+                      placeholder: kTransparentImage,
+                      image: machine?.photoUrl ??
+                          'https://picsum.photos/250?image=9',
+                      height: 100,
+                      width: 100,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ),
+        SizedBox(width: 10),
+        /*Price and button detail*/
+        Container(
+          padding: EdgeInsets.symmetric(vertical: 5),
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.start,
+            children: [
+              Text(
+                Strings.price,
+                style: TextStyle(
+                    fontFamily: Strings.font_bold,
+                    fontSize: Dimens.fontSize16,
+                    color: CustomColors.blueDark,
+                    fontWeight: FontWeight.bold),
+              ),
+              Text(
+                String.fromCharCodes(new Runes('\u0024')) +
+                    utils.formatMoney(machine!.price ?? 0).toString(),
+                style: TextStyle(
+                    fontFamily: Strings.font_bold,
+                    fontSize: Dimens.fontSize20,
+                    color: CustomColors.blue,
+                    fontWeight: FontWeight.bold),
+              ),
+              Container(
+                padding: EdgeInsets.only(top: 5, bottom: 5, left: 7, right: 2),
+                decoration: BoxDecoration(
+                    color: CustomColors.blue,
+                    borderRadius: BorderRadius.all(Radius.circular(5))),
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.center,
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Text(
+                      Strings.view_more,
+                      textAlign: TextAlign.start,
+                      maxLines: 1,
+                      style: TextStyle(
+                          fontFamily: Strings.font_book,
+                          fontSize: Dimens.fontSize14,
+                          color: CustomColors.white),
+                    ),
+                    SizedBox(width: 5),
+                    Image(
+                      image: AssetImage('assets/images/ic_arrow_next.png'),
+                      width: 20,
+                      height: 20,
+                      fit: BoxFit.cover,
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ),
+        ),
+        SizedBox(width: 40),
+        /*Add button*/
+        Column(
+          children: [
+            Container(
+              child: Row(
+                children: [
+                  Text(
+                    Strings.add,
+                    style: TextStyle(
+                        fontFamily: Strings.font_light,
+                        fontSize: Dimens.fontSize13,
+                        color: CustomColors.grayText),
+                  ),
+                  IconButton(
+                    padding: EdgeInsets.all(0.0),
+                    color: Colors.red,
+                    icon: Image.asset('assets/images/ic_add.png'),
+                    iconSize: 30,
+                    onPressed: () {
+                      dialogDefault(context, '', Strings.verification_machine, Strings.accept,
+                          (){});
+                    },
+                  )
+                ],
+              ),
+            )
+          ],
+        ),
+      ],
+    ),
+  );
+}
+
 /*Container values service*/
-Widget containerValuesService (BuildContext context, String? discount, String? costBasic, String? total, Function function) {
+Widget containerValuesService(BuildContext context, String? discount,
+    String? costBasic, String? total, Function function) {
   return Container(
     decoration: BoxDecoration(
-      borderRadius: BorderRadius.only(topLeft: Radius.circular(12),topRight: Radius.circular(12)),
-      color: CustomColors.blue
-    ),
+        borderRadius: BorderRadius.only(
+            topLeft: Radius.circular(12), topRight: Radius.circular(12)),
+        color: CustomColors.blue),
     child: Column(
       children: [
         SizedBox(height: 20),
         /*Discount*/
         Container(
-          padding: EdgeInsets.only(top: 10,bottom: 10,left: 30,right: 30),
+          padding: EdgeInsets.only(top: 10, bottom: 10, left: 30, right: 30),
           child: Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             crossAxisAlignment: CrossAxisAlignment.center,
@@ -771,25 +1098,27 @@ Widget containerValuesService (BuildContext context, String? discount, String? c
                 style: TextStyle(
                     fontFamily: Strings.font_bold,
                     fontSize: Dimens.fontSize16,
-                    color: CustomColors.white
-                ),
+                    color: CustomColors.white),
               ),
               Text(
-                "-"+Strings.signe_price+utils.formatMoney(utils.convertDoubleToInt(discount??'0')).trim(),
-                    //(discount).toString(),
+                "-" +
+                    Strings.signe_price +
+                    utils
+                        .formatMoney(utils.convertDoubleToInt(discount ?? '0'))
+                        .trim(),
+                //(discount).toString(),
                 textAlign: TextAlign.end,
                 style: TextStyle(
                     fontFamily: Strings.font_book,
                     fontSize: Dimens.fontSize16,
-                    color: CustomColors.white
-                ),
+                    color: CustomColors.white),
               ),
             ],
           ),
         ),
         /*Cost Basic*/
         Container(
-          padding: EdgeInsets.only(top: 10,bottom: 10,left: 30,right: 30),
+          padding: EdgeInsets.only(top: 10, bottom: 10, left: 30, right: 30),
           child: Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             crossAxisAlignment: CrossAxisAlignment.center,
@@ -800,24 +1129,25 @@ Widget containerValuesService (BuildContext context, String? discount, String? c
                 style: TextStyle(
                     fontFamily: Strings.font_bold,
                     fontSize: Dimens.fontSize16,
-                    color: CustomColors.white
-                ),
+                    color: CustomColors.white),
               ),
               Text(
-                Strings.signe_price+utils.formatMoney(utils.convertDoubleToInt(costBasic??'0')).trim(),
+                Strings.signe_price +
+                    utils
+                        .formatMoney(utils.convertDoubleToInt(costBasic ?? '0'))
+                        .trim(),
                 textAlign: TextAlign.end,
                 style: TextStyle(
                     fontFamily: Strings.font_book,
                     fontSize: Dimens.fontSize16,
-                    color: CustomColors.white
-                ),
+                    color: CustomColors.white),
               ),
             ],
           ),
         ),
         /*Cost Total*/
         Container(
-          padding: EdgeInsets.only(top: 10,bottom: 10,left: 30,right: 30),
+          padding: EdgeInsets.only(top: 10, bottom: 10, left: 30, right: 30),
           color: CustomColors.blueLightLabel,
           child: Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -829,27 +1159,40 @@ Widget containerValuesService (BuildContext context, String? discount, String? c
                 style: TextStyle(
                     fontFamily: Strings.font_bold,
                     fontSize: Dimens.fontSize23,
-                    color: CustomColors.white
-                ),
+                    color: CustomColors.white),
               ),
               Text(
-                Strings.signe_price+utils.formatMoney(utils.convertDoubleToInt(total??'0')).trim(),
+                Strings.signe_price +
+                    utils
+                        .formatMoney(utils.convertDoubleToInt(total ?? '0'))
+                        .trim(),
                 textAlign: TextAlign.end,
                 style: TextStyle(
                     fontFamily: Strings.font_bold,
                     fontSize: Dimens.fontSize23,
-                    color: CustomColors.white
-                ),
+                    color: CustomColors.white),
               ),
             ],
           ),
         ),
         SizedBox(height: 20),
         Container(
-          margin: EdgeInsets.only(left: 30,right: 30),
+          margin: EdgeInsets.only(left: 30, right: 30),
           child: Row(
             children: [
-              Expanded(child: btnCustom(context, function, Strings.continue_tour, CustomColors.blueLightButton, CustomColors.white, CustomColors.white, Strings.font_semiBold, Dimens.fontSize17, TextAlign.center, 20, false))
+              Expanded(
+                  child: btnCustom(
+                      context,
+                      function,
+                      Strings.continue_tour,
+                      CustomColors.blueLightButton,
+                      CustomColors.white,
+                      CustomColors.white,
+                      Strings.font_semiBold,
+                      Dimens.fontSize17,
+                      TextAlign.center,
+                      20,
+                      false))
             ],
           ),
         ),
@@ -860,20 +1203,26 @@ Widget containerValuesService (BuildContext context, String? discount, String? c
 }
 
 /*Item check same/different routine other services*/
-Widget itemCheckSameDifferentRoutine (BuildContext context, String name, bool state, Function function) {
+Widget itemCheckSameDifferentRoutine(
+    BuildContext context, String name, bool state, Function function) {
   return Column(
     children: [
       InkWell(
-        onTap: (){function();},
+        onTap: () {
+          function();
+        },
         child: Container(
           child: Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             mainAxisAlignment: MainAxisAlignment.start,
             children: [
               Image(
-                height: 25,width: 25,
+                height: 25,
+                width: 25,
                 fit: BoxFit.cover,
-                image: state?AssetImage('assets/images/ic_check.png'):AssetImage('assets/images/ic_unckeck.png'),
+                image: state
+                    ? AssetImage('assets/images/ic_check.png')
+                    : AssetImage('assets/images/ic_unckeck.png'),
               ),
               SizedBox(width: 5),
               Expanded(
@@ -883,8 +1232,7 @@ Widget itemCheckSameDifferentRoutine (BuildContext context, String name, bool st
                   style: TextStyle(
                       fontFamily: Strings.font_light,
                       fontSize: Dimens.fontSize16,
-                      color: CustomColors.blackText
-                  ),
+                      color: CustomColors.blackText),
                 ),
               ),
             ],
@@ -897,20 +1245,33 @@ Widget itemCheckSameDifferentRoutine (BuildContext context, String name, bool st
 }
 
 /*Item areas*/
-Widget itemArea(BuildContext context,Area item,int? idArea,Function functionLess,Function functionMore,Function function,Function functionSelect) {
+Widget itemArea(
+    BuildContext context,
+    Area item,
+    int? idArea,
+    Function functionLess,
+    Function functionMore,
+    Function function,
+    Function functionSelect) {
   return Container(
     child: Stack(
       children: [
         /*Image*/
         InkWell(
-          onTap: (){functionSelect(item,idArea);},
+          onTap: () {
+            functionSelect(item, idArea);
+          },
           child: Container(
-            height: 145, width: 145,
+            height: 145,
+            width: 145,
             decoration: BoxDecoration(
                 color: CustomColors.grayBackground,
-                border: Border.all(color: item.select!?CustomColors.blueLightLabel:CustomColors.grayBackground,width: 1),
-                borderRadius: BorderRadius.all(Radius.circular(5))
-            ),
+                border: Border.all(
+                    color: item.select!
+                        ? CustomColors.blueLightLabel
+                        : CustomColors.grayBackground,
+                    width: 1),
+                borderRadius: BorderRadius.all(Radius.circular(5))),
             child: Stack(
               children: [
                 Center(
@@ -926,14 +1287,16 @@ Widget itemArea(BuildContext context,Area item,int? idArea,Function functionLess
                   child: FadeInImage.memoryNetwork(
                     fit: BoxFit.fill,
                     placeholder: kTransparentImage,
-                    image: item.photoUrl??'assets/images/img_logo_toctoc.png',
-                    height: 145, width: 145,
+                    image: item.photoUrl ?? 'assets/images/img_logo_toctoc.png',
+                    height: 145,
+                    width: 145,
                   ),
                 ),
                 Visibility(
                   visible: item.select!,
                   child: Container(
-                    height: 145, width: 145,
+                    height: 145,
+                    width: 145,
                     decoration: BoxDecoration(
                       color: CustomColors.shadowGray,
                       borderRadius: BorderRadius.all(Radius.circular(5)),
@@ -953,13 +1316,15 @@ Widget itemArea(BuildContext context,Area item,int? idArea,Function functionLess
               Align(
                 alignment: Alignment.topCenter,
                 child: InkWell(
-                  onTap: (){  function(item);},
+                  onTap: () {
+                    function(item);
+                  },
                   child: Container(
-                    padding: EdgeInsets.only(top: 5,bottom: 5,left: 7,right: 2),
+                    padding:
+                        EdgeInsets.only(top: 5, bottom: 5, left: 7, right: 2),
                     decoration: BoxDecoration(
-                      color: CustomColors.blue,
-                      borderRadius: BorderRadius.all(Radius.circular(5))
-                    ),
+                        color: CustomColors.blue,
+                        borderRadius: BorderRadius.all(Radius.circular(5))),
                     child: Row(
                       crossAxisAlignment: CrossAxisAlignment.center,
                       mainAxisAlignment: MainAxisAlignment.center,
@@ -972,11 +1337,15 @@ Widget itemArea(BuildContext context,Area item,int? idArea,Function functionLess
                           style: TextStyle(
                               fontFamily: Strings.font_book,
                               fontSize: Dimens.fontSize14,
-                              color: CustomColors.white
-                          ),
+                              color: CustomColors.white),
                         ),
                         SizedBox(width: 5),
-                        Image(image: AssetImage('assets/images/ic_arrow_next.png'),width: 20,height: 20,fit: BoxFit.cover,),
+                        Image(
+                          image: AssetImage('assets/images/ic_arrow_next.png'),
+                          width: 20,
+                          height: 20,
+                          fit: BoxFit.cover,
+                        ),
                       ],
                     ),
                   ),
@@ -991,18 +1360,34 @@ Widget itemArea(BuildContext context,Area item,int? idArea,Function functionLess
                 style: TextStyle(
                     fontFamily: Strings.font_medium,
                     fontSize: Dimens.fontSize16,
-                    color: CustomColors.blackText
-                ),
+                    color: CustomColors.blackText),
               ),
-              Visibility(visible:item.quantity==0?false:true,child: Padding(padding: EdgeInsets.only(left: 15,right: 15),child: Divider(color: CustomColors.grayBorder,),)),
+              Visibility(
+                  visible: item.quantity == 0 ? false : true,
+                  child: Padding(
+                    padding: EdgeInsets.only(left: 15, right: 15),
+                    child: Divider(
+                      color: CustomColors.grayBorder,
+                    ),
+                  )),
               /*Count*/
               Visibility(
-                visible:item.quantity==0?false:true,
+                visible: item.quantity == 0 ? false : true,
                 child: Container(
-                  padding: EdgeInsets.only(left: 25,right: 25),
+                  padding: EdgeInsets.only(left: 25, right: 25),
                   child: Row(
                     children: [
-                      InkWell(onTap:(){functionLess(item,idArea);},child: Container(child: Image(image: AssetImage('assets/images/ic_less.png'),width: 20,height: 20,fit: BoxFit.cover,))),
+                      InkWell(
+                          onTap: () {
+                            functionLess(item, idArea);
+                          },
+                          child: Container(
+                              child: Image(
+                            image: AssetImage('assets/images/ic_less.png'),
+                            width: 20,
+                            height: 20,
+                            fit: BoxFit.cover,
+                          ))),
                       Expanded(
                         child: Text(
                           item.quantityUpdate.toString(),
@@ -1011,11 +1396,20 @@ Widget itemArea(BuildContext context,Area item,int? idArea,Function functionLess
                           style: TextStyle(
                               fontFamily: Strings.font_book,
                               fontSize: Dimens.fontSize15,
-                              color: CustomColors.blackText
-                          ),
+                              color: CustomColors.blackText),
                         ),
                       ),
-                      InkWell(onTap:(){functionMore(item,idArea);},child: Container(child: Image(image: AssetImage('assets/images/ic_more.png'),width: 20,height: 20,fit: BoxFit.cover,))),
+                      InkWell(
+                          onTap: () {
+                            functionMore(item, idArea);
+                          },
+                          child: Container(
+                              child: Image(
+                            image: AssetImage('assets/images/ic_more.png'),
+                            width: 20,
+                            height: 20,
+                            fit: BoxFit.cover,
+                          ))),
                     ],
                   ),
                 ),
@@ -1029,19 +1423,22 @@ Widget itemArea(BuildContext context,Area item,int? idArea,Function functionLess
 }
 
 /*Item other areas*/
-Widget itemOtherArea(BuildContext context,Area item,int? idArea, Function function, Function functionSelect) {
+Widget itemOtherArea(BuildContext context, Area item, int? idArea,
+    Function function, Function functionSelect) {
   return Container(
     child: Stack(
       children: [
         /*Image*/
         InkWell(
-          onTap: (){functionSelect(item,idArea);},
+          onTap: () {
+            functionSelect(item, idArea);
+          },
           child: Container(
-            height: 145, width: 145,
+            height: 145,
+            width: 145,
             decoration: BoxDecoration(
                 color: CustomColors.grayBackground,
-                borderRadius: BorderRadius.all(Radius.circular(5))
-            ),
+                borderRadius: BorderRadius.all(Radius.circular(5))),
             child: Stack(
               children: [
                 Center(
@@ -1061,14 +1458,16 @@ Widget itemOtherArea(BuildContext context,Area item,int? idArea, Function functi
                       fit: BoxFit.cover,
                       placeholder: '',
                       image: item.photoUrl!,
-                      height: 145, width: 145,
+                      height: 145,
+                      width: 145,
                     ),
                   ),
                 ),
                 Visibility(
                   visible: item.select!,
                   child: Container(
-                    height: 145, width: 145,
+                    height: 145,
+                    width: 145,
                     decoration: BoxDecoration(
                       color: CustomColors.shadowGray,
                       borderRadius: BorderRadius.all(Radius.circular(5)),
@@ -1088,15 +1487,15 @@ Widget itemOtherArea(BuildContext context,Area item,int? idArea, Function functi
               Align(
                 alignment: Alignment.topCenter,
                 child: InkWell(
-                  onTap: (){
+                  onTap: () {
                     function(item);
                   },
                   child: Container(
-                    padding: EdgeInsets.only(top: 5,bottom: 5,left: 5,right: 5),
+                    padding:
+                        EdgeInsets.only(top: 5, bottom: 5, left: 5, right: 5),
                     decoration: BoxDecoration(
                         color: CustomColors.blue,
-                        borderRadius: BorderRadius.all(Radius.circular(5))
-                    ),
+                        borderRadius: BorderRadius.all(Radius.circular(5))),
                     child: Row(
                       crossAxisAlignment: CrossAxisAlignment.center,
                       mainAxisAlignment: MainAxisAlignment.center,
@@ -1109,11 +1508,15 @@ Widget itemOtherArea(BuildContext context,Area item,int? idArea, Function functi
                           style: TextStyle(
                               fontFamily: Strings.font_book,
                               fontSize: Dimens.fontSize14,
-                              color: CustomColors.white
-                          ),
+                              color: CustomColors.white),
                         ),
                         SizedBox(width: 5),
-                        Image(image: AssetImage('assets/images/ic_arrow_next.png'),width: 20,height: 20,fit: BoxFit.cover,),
+                        Image(
+                          image: AssetImage('assets/images/ic_arrow_next.png'),
+                          width: 20,
+                          height: 20,
+                          fit: BoxFit.cover,
+                        ),
                       ],
                     ),
                   ),
@@ -1128,8 +1531,7 @@ Widget itemOtherArea(BuildContext context,Area item,int? idArea, Function functi
                 style: TextStyle(
                     fontFamily: Strings.font_medium,
                     fontSize: Dimens.fontSize16,
-                    color: CustomColors.blackText
-                ),
+                    color: CustomColors.blackText),
               ),
             ],
           ),
@@ -1140,7 +1542,7 @@ Widget itemOtherArea(BuildContext context,Area item,int? idArea, Function functi
 }
 
 /*TextField*/
-Widget textFieldBooking (BuildContext context, Widget textField) {
+Widget textFieldBooking(BuildContext context, Widget textField) {
   return Container(
     width: MediaQuery.of(context).size.width,
     decoration: BoxDecoration(
@@ -1160,7 +1562,7 @@ Widget textFieldBooking (BuildContext context, Widget textField) {
 }
 
 /*Item information detail area*/
-Widget itemInformationDetailArea (BuildContext context) {
+Widget itemInformationDetailArea(BuildContext context) {
   return Container(
     margin: EdgeInsets.only(bottom: 5),
     child: Row(
@@ -1168,7 +1570,10 @@ Widget itemInformationDetailArea (BuildContext context) {
       mainAxisAlignment: MainAxisAlignment.start,
       children: [
         Container(
-          width: 9,height: 9,decoration: BoxDecoration(shape: BoxShape.circle,color: CustomColors.blue),
+          width: 9,
+          height: 9,
+          decoration:
+              BoxDecoration(shape: BoxShape.circle, color: CustomColors.blue),
         ),
         SizedBox(width: 5),
         Expanded(
@@ -1178,8 +1583,7 @@ Widget itemInformationDetailArea (BuildContext context) {
             style: TextStyle(
                 fontFamily: Strings.font_medium,
                 fontSize: Dimens.fontSize16,
-                color: CustomColors.blackText
-            ),
+                color: CustomColors.blackText),
           ),
         ),
       ],
@@ -1188,7 +1592,7 @@ Widget itemInformationDetailArea (BuildContext context) {
 }
 
 /*Item area summary service*/
-Widget itemAreaSummaryService (BuildContext context,PropertyServiceArea item) {
+Widget itemAreaSummaryService(BuildContext context, PropertyServiceArea item) {
   return Container(
     child: Column(
       children: [
@@ -1198,8 +1602,11 @@ Widget itemAreaSummaryService (BuildContext context,PropertyServiceArea item) {
           mainAxisAlignment: MainAxisAlignment.start,
           children: [
             Container(
-              height: 60,width: 60,
-              decoration: BoxDecoration(borderRadius: BorderRadius.all(Radius.circular(5)),color: CustomColors.grayBackground),
+              height: 60,
+              width: 60,
+              decoration: BoxDecoration(
+                  borderRadius: BorderRadius.all(Radius.circular(5)),
+                  color: CustomColors.grayBackground),
               child: Stack(
                 children: [
                   Center(
@@ -1219,7 +1626,8 @@ Widget itemAreaSummaryService (BuildContext context,PropertyServiceArea item) {
                         fit: BoxFit.cover,
                         placeholder: '',
                         image: item.area!.photoUrl!,
-                        height: 60, width: 60,
+                        height: 60,
+                        width: 60,
                       ),
                     ),
                   ),
@@ -1237,26 +1645,24 @@ Widget itemAreaSummaryService (BuildContext context,PropertyServiceArea item) {
                     style: TextStyle(
                         fontFamily: Strings.font_book,
                         fontSize: Dimens.fontSize17,
-                        color: CustomColors.blackText
-                    ),
+                        color: CustomColors.blackText),
                   ),
                   Visibility(
-                    visible: item.area!.quantity==0?false:true,
+                    visible: item.area!.quantity == 0 ? false : true,
                     child: Container(
-                      padding: EdgeInsets.only(top: 3,bottom: 3,left: 8,right: 8),
+                      padding:
+                          EdgeInsets.only(top: 3, bottom: 3, left: 8, right: 8),
                       margin: EdgeInsets.only(top: 5),
                       decoration: BoxDecoration(
-                        color: CustomColors.blueLightLabel.withOpacity(.2),
-                        borderRadius: BorderRadius.all(Radius.circular(5))
-                      ),
+                          color: CustomColors.blueLightLabel.withOpacity(.2),
+                          borderRadius: BorderRadius.all(Radius.circular(5))),
                       child: Text(
                         item.area!.quantityUpdate.toString(),
                         textAlign: TextAlign.start,
                         style: TextStyle(
                             fontFamily: Strings.font_book,
                             fontSize: Dimens.fontSize15,
-                            color: CustomColors.blackText
-                        ),
+                            color: CustomColors.blackText),
                       ),
                     ),
                   ),
@@ -1266,7 +1672,10 @@ Widget itemAreaSummaryService (BuildContext context,PropertyServiceArea item) {
           ],
         ),
         SizedBox(height: 10),
-        Divider(color: CustomColors.grayBorder,height: 1,)
+        Divider(
+          color: CustomColors.grayBorder,
+          height: 1,
+        )
       ],
     ),
   );

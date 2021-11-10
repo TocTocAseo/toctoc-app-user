@@ -285,6 +285,7 @@ class BookingHomeSummary extends State<BookingHomeSummaryPage> {
       await Future.delayed(Duration(milliseconds: 300));
       Navigator.pop(context);
     }
+    _calculateCostService();
   }
 
   /*Write contact whatsapp*/
@@ -306,16 +307,16 @@ class BookingHomeSummary extends State<BookingHomeSummaryPage> {
       }
     }
     _calculateCostService();
-
   }
-
-
 
   /*Continue creation service*/
-  _continueCreateService() {
-    functions.openBookingHomeCustomService(context);
+   _continueCreateService() {
+     if(provider.gift !=null){
+       functions.openBookingHomeSummaryConfirmation(context);
+     }else{
+       functions.openSnackBarInfo(context, Strings.verification_benefit, CustomColors.red, 'ic_sad.png');
+     }
   }
-
   _eventTimeOutRangeTime() {
     _contactWhatsAppService();
   }

@@ -11,6 +11,7 @@ import 'package:toc_toc/src/UI/Bookings/booking_home_different_hour.dart';
 import 'package:toc_toc/src/UI/Bookings/booking_home_same_hour.dart';
 import 'package:toc_toc/src/UI/Bookings/booking_home_select_hour_day.dart';
 import 'package:toc_toc/src/UI/Bookings/booking_home_summary.dart';
+import 'package:toc_toc/src/UI/Bookings/booking_home_summary_confirmation.dart';
 import 'package:toc_toc/src/UI/HelpCenter/help_center.dart';
 import 'package:toc_toc/src/UI/HelpCenter/help_center_detail.dart';
 import 'package:toc_toc/src/UI/Home/home.dart';
@@ -314,6 +315,11 @@ class Functions {
         curve: Curves.decelerate, duration: Duration(milliseconds: 500), child: BookingHomeSummaryPage()));
   }
 
+  /*View Booking Home Summary Confirmation*/
+  openBookingHomeSummaryConfirmation(BuildContext context) {
+    Navigator.of(context).pushReplacement(PageTransition(type: PageTransitionType.bottomToTop,
+        curve: Curves.decelerate, duration: Duration(milliseconds: 500), child: BookingHomeSummaryConfirmationPage()));
+  }
   /*View Booking Home Custom Service*/
   openBookingHomeCustomService(BuildContext context) {
     Navigator.of(context).pushReplacement(PageTransition(type: PageTransitionType.bottomToTop,

@@ -175,7 +175,8 @@ _selectAddres(DataAddressInfoVO item) {
   }
 
   /*View menu drawer*/
-  openMenuDrawer(){_scaffoldKey.currentState!.openDrawer();}
+  openMenuDrawer(){
+    Navigator.pop(context);}
 
   /*Delete address*/
   _deleteAddress(DataAddressInfoVO item) {

@@ -94,7 +94,7 @@ class ProviderBookings with ChangeNotifier{
   }
 
   set gift (ItemsGift? gift){
-    _gift = _gift;
+    _gift = gift;
     notifyListeners();
   }
   int get page {
