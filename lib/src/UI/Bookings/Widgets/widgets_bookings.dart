@@ -1061,7 +1061,7 @@ Widget itemMachine(BuildContext context, DataMachinesInfoVO? machine) {
                     iconSize: 30,
                     onPressed: () {
                       dialogDefault(context, '', Strings.verification_machine, Strings.accept,
-                          (){});
+                          close(context));
                     },
                   )
                 ],
@@ -1073,7 +1073,9 @@ Widget itemMachine(BuildContext context, DataMachinesInfoVO? machine) {
     ),
   );
 }
-
+close(context){
+  Navigator.pop(context);
+}
 /*Container values service*/
 Widget containerValuesService(BuildContext context, String? discount,
     String? costBasic, String? total, Function function) {

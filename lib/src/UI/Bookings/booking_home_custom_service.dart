@@ -459,7 +459,8 @@ class BookingHomeCustomService extends State<BookingHomeCustomServicePage> {
 
   /*create Primary and Secondary Areas*/
   createAreas() {
-    print(provider.areas);
+    provider.secondaryAreas.clear();
+    provider.primaryAreas.clear();
 
     provider.areas.forEach((element) {
       print(element);
