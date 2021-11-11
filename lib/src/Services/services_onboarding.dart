@@ -170,8 +170,8 @@ class ServicesOnboarding {
         "fullname": fullName,
         "email": email,
         "phoneNumber": phone=='0'?'0':'+57'+phone!,
-        "password" : password=='0'?'0':mapEncrypt['encrypted'],
-        "iv" : password=='0'?'0':mapEncrypt['iv'],
+        "password" :mapEncrypt['encrypted'],
+        "iv" :mapEncrypt['iv'],
         "platform" : utils.platformDevice(context),
         "type" : typeAccount,
         "pushToken" : prefs.tokenPush,
@@ -194,7 +194,7 @@ class ServicesOnboarding {
     } on SocketException catch (_) {
       Navigator.pop(context);
       functions.openSnackBarInfo(context, Strings.error_generic, CustomColors.red, 'ic_sad.png');
-      return false;
+      return true;
     }
   }
 

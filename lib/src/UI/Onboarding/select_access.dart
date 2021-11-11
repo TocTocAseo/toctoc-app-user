@@ -316,7 +316,7 @@ class SelectAccess extends State<SelectAccessPage> {
 
     final user = (await _firebaseAuth.signInWithCredential(credential)).user;
     _validateEmail(user);
-    return user;
+
   }
 
   /*Validate email*/
@@ -333,18 +333,13 @@ class SelectAccess extends State<SelectAccessPage> {
     });
   }
 
-  _eventCloseDialog() {}
+  _eventCloseDialog() {
+  }
 
   /*Event for validate email*/
   _eventValidateEmail(user) async {
     functions.openLoadingAnimated(context);
     _createRegister(user);
-    /*var request = await servicesOnboarding.validateEmail(context, dataAuthGoogle.userEmail, Strings.type_gm, _eventCloseDialog);
-    if(request){
-      _createRegister();
-    }else{
-      _login();
-    }*/
   }
 
   _login() {
@@ -385,6 +380,7 @@ class SelectAccess extends State<SelectAccessPage> {
         user.email, '0', '0', null, Strings.type_gm, _eventCloseDialog);
     if (request) {
       _login();
+      return user;
     }
   }
 }

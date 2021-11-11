@@ -11,12 +11,14 @@ import 'package:toc_toc/src/Providers/provider_home.dart';
 import 'package:toc_toc/src/Services/services_bookings.dart';
 import 'package:toc_toc/src/UI/Bookings/Widgets/widgets_bookings.dart';
 import 'package:toc_toc/src/UI/Onboarding/Widgets/widgets_onboarding.dart';
+import 'package:toc_toc/src/UI/Widgets/dialog_default.dart';
 import 'package:toc_toc/src/UI/Widgets/widgets_custom.dart';
 import 'package:toc_toc/src/Utils/colors.dart';
 import 'package:toc_toc/src/Utils/dimens.dart';
 import 'package:toc_toc/src/Utils/preferences_user.dart';
 import 'package:toc_toc/src/Utils/strings.dart';
 import 'package:toc_toc/src/Utils/utils.dart';
+import 'package:transparent_image/transparent_image.dart';
 
 class BookingHomeCustomServiceDetailPage extends StatefulWidget {
   BookingHomeCustomServiceDetail createState() =>
@@ -328,7 +330,7 @@ class BookingHomeCustomServiceDetail
             Visibility(
                 visible: provider.addComment ? true : false,
                 child: Container(
-                  padding: EdgeInsets.symmetric(horizontal: 20),
+                    padding: EdgeInsets.symmetric(horizontal: 20),
                     child:
                         textFieldBooking(context, textFieldComment(context)))),
             SizedBox(height: provider.addComment ? 20 : 0),
@@ -396,11 +398,147 @@ class BookingHomeCustomServiceDetail
     );
   }
 
+  Widget itemMachine(BuildContext context, DataMachinesInfoVO? machine) {
+    return Container(
+      color: CustomColors.grayLightBackground.withOpacity(1),
+      padding: EdgeInsets.symmetric(vertical: 10),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          /*Image*/
+          Column(
+            children: [
+              Container(
+                padding: EdgeInsets.symmetric(vertical: 5),
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    SizedBox(width: 10),
+                    ClipRRect(
+                      borderRadius: BorderRadius.all(Radius.circular(5)),
+                      child: FadeInImage.memoryNetwork(
+                        fit: BoxFit.fill,
+                        placeholder: kTransparentImage,
+                        image: machine?.photoUrl ??
+                            'assets/images/img_logo_toctoc.png',
+                        imageErrorBuilder: (BuildContext context,
+                            Object exception, StackTrace? stackTrace) {
+                          return Image(
+                            width: (MediaQuery.of(context).size.width)*0.2,
+                            image:
+                                AssetImage('assets/images/img_logo_toctoc.png'),
+                          );
+                        },
+                        height: 100,
+                        width: 100,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ),
+          SizedBox(width: 10),
+          /*Price and button detail*/
+          Container(
+            padding: EdgeInsets.symmetric(vertical: 5),
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.start,
+              children: [
+                Text(
+                  Strings.price,
+                  style: TextStyle(
+                      fontFamily: Strings.font_bold,
+                      fontSize: Dimens.fontSize16,
+                      color: CustomColors.blueDark,
+                      fontWeight: FontWeight.bold),
+                ),
+                Text(
+                  String.fromCharCodes(new Runes('\u0024')) +
+                      utils.formatMoney(machine!.price ?? 0).toString(),
+                  style: TextStyle(
+                      fontFamily: Strings.font_bold,
+                      fontSize: Dimens.fontSize20,
+                      color: CustomColors.blue,
+                      fontWeight: FontWeight.bold),
+                ),
+                Container(
+                  padding:
+                      EdgeInsets.only(top: 5, bottom: 5, left: 7, right: 2),
+                  decoration: BoxDecoration(
+                      color: CustomColors.blue,
+                      borderRadius: BorderRadius.all(Radius.circular(5))),
+                  child: Row(
+                    crossAxisAlignment: CrossAxisAlignment.center,
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Text(
+                        Strings.view_more,
+                        textAlign: TextAlign.start,
+                        maxLines: 1,
+                        style: TextStyle(
+                            fontFamily: Strings.font_book,
+                            fontSize: Dimens.fontSize14,
+                            color: CustomColors.white),
+                      ),
+                      SizedBox(width: 5),
+                      Image(
+                        image: AssetImage('assets/images/ic_arrow_next.png'),
+                        width: 20,
+                        height: 20,
+                        fit: BoxFit.cover,
+                      ),
+                    ],
+                  ),
+                ),
+              ],
+            ),
+          ),
+          SizedBox(width: 40),
+          /*Add button*/
+          Column(
+            children: [
+              Container(
+                child: Row(
+                  children: [
+                    Text(
+                      Strings.add,
+                      style: TextStyle(
+                          fontFamily: Strings.font_light,
+                          fontSize: Dimens.fontSize13,
+                          color: CustomColors.grayText),
+                    ),
+                    IconButton(
+                      padding: EdgeInsets.all(0.0),
+                      color: Colors.red,
+                      icon: Image.asset('assets/images/ic_add.png'),
+                      iconSize: 30,
+                      onPressed: () {
+                        dialogDefault(context, '', Strings.verification_machine,
+                            Strings.accept, () {
+                          Navigator.pop(context);
+                        });
+                      },
+                    )
+                  ],
+                ),
+              )
+            ],
+          ),
+        ],
+      ),
+    );
+  }
+
   /*Init view*/
   _initView() async {
     await Future.delayed(Duration(milliseconds: 1500));
     provider.loadingView = false;
   }
+
   /*Function back view*/
   Future<bool> _backView() async {
     if (provider.summaryServices.length != 0) {

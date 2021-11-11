@@ -221,13 +221,13 @@ class Validators {
   /*Continue custom service and validate different routine or same routine in selected days*/
   continueCustomService(BuildContext context, DataSummaryServiceVO? services,bool checkDifferentRoutine, bool checkSameRoutine, int count, Function function) {
     if(services==null||services.services!.length==0){
-      if(functions.flushStatus==FlushbarStatus.DISMISSED){functions.openSnackBarInfo(context, Strings.no_select_area, CustomColors.red, 'ic_sad.png');}
+      if(functions.flushStatus==FlushbarStatus.DISMISSED){functions.openSnackBarInfo(context, Strings.warning_area_counter, CustomColors.yellow, 'ic_prevention.png');}
     } else {
       if(checkSameRoutine ==false && checkDifferentRoutine == false){
-        functions.openSnackBarInfo(context, Strings.select_routine_days, CustomColors.red, 'ic_sad.png');
+        functions.openSnackBarInfo(context, Strings.warning_area_counter, CustomColors.yellow, 'ic_prevention.png');
       }else{
         if(count == 0){
-          functions.openSnackBarInfo(context, Strings.count_meters, CustomColors.red, 'ic_sad.png');
+          functions.openSnackBarInfo(context, Strings.warning_area_counter, CustomColors.yellow, 'ic_prevention.png');
         }else{function();}
       }
     }
