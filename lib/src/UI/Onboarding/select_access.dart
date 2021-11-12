@@ -289,13 +289,7 @@ class SelectAccess extends State<SelectAccessPage> {
   _openLoginApple() {}
 
   /*View login facebook*/
-  Future<UserCredential> _openLoginFacebook() async {
-    final LoginResult loginResult = await FacebookAuth.instance.login();
-
-    final OAuthCredential facebookAuthCredential =
-        FacebookAuthProvider.credential(loginResult.accessToken!.token);
-    return FirebaseAuth.instance.signInWithCredential(facebookAuthCredential);
-  }
+  _openLoginFacebook() async { }
 
   static GoogleSignIn _googleSignIn = GoogleSignIn(
     scopes: [
@@ -308,47 +302,48 @@ class SelectAccess extends State<SelectAccessPage> {
     final GoogleSignInAccount? googleUser = await (_googleSignIn.signIn());
     print(googleUser);
     final GoogleSignInAuthentication googleAuth =
-        await googleUser!.authentication;
+    await googleUser!.authentication;
     final AuthCredential credential = GoogleAuthProvider.credential(
       accessToken: googleAuth.accessToken,
       idToken: googleAuth.idToken,
     );
 
     final user = (await _firebaseAuth.signInWithCredential(credential)).user;
-    _validateEmail(user);
+    _eventCreateRegister(user);
     return user;
   }
 
-  /*Validate email*/
-  _validateEmail(user) {
-    validators.connectionStatus(context, () {
-      _validatorEmail(user);
-    });
-  }
+  _eventCloseDialog() {
 
-  _validatorEmail(user) {
-    FocusScope.of(context).requestFocus(new FocusNode());
-    validators.registerEmailUser(context, user.email, () {
-      _eventValidateEmail(user);
-    });
   }
-
-  _eventCloseDialog() {}
 
   /*Event for validate email*/
   _eventValidateEmail(user) async {
     functions.openLoadingAnimated(context);
     _createRegister(user);
-    /*var request = await servicesOnboarding.validateEmail(context, dataAuthGoogle.userEmail, Strings.type_gm, _eventCloseDialog);
+    var request = await servicesOnboarding.validateEmail(context, user.email, Strings.type_gm, _eventCloseDialog);
     if(request){
-      _createRegister();
+      _createRegister(user);
     }else{
-      _login();
-    }*/
+      _login(user);
+    }
   }
 
-  _login() {
-    validators.connectionStatus(context, _validatorLogin);
+  _login(user)async {
+    var request = await servicesOnboarding.login(context, user.email, '0',
+        Strings.type_gm, _eventCloseDialog, _eventCloseDialog);
+    if (request) {
+      Navigator.pop(context);
+      if (prefs.viewWelcomeHome == "0") {
+        functions.openWelcomeHome(context);
+      } else {
+        functions.openHomeSinceWelcome(context);
+      }
+    } else {
+      Navigator.pop(context);
+    }
+
+    //validators.connectionStatus(context, _validatorLogin);
   }
 
   _validatorLogin(user) {
@@ -384,7 +379,16 @@ class SelectAccess extends State<SelectAccessPage> {
     var request = await servicesOnboarding.register(context, user.displayName,
         user.email, '0', '0', null, Strings.type_gm, _eventCloseDialog);
     if (request) {
-      _login();
+      var request = await servicesOnboarding.login(context, user.email, '0',
+          Strings.type_gm, (){Navigator.pop(context);}, (){Navigator.pop(context);});
+      if (request) {
+        if (prefs.viewWelcomeHome == "0") {
+          functions.openWelcomeHome(context);
+        } else {
+          functions.openHomeSinceWelcome(context);
+        }
+      } else {
+      }
     }
   }
 }

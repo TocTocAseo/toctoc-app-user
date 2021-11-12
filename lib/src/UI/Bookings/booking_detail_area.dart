@@ -4,6 +4,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_staggered_animations/flutter_staggered_animations.dart';
 import 'package:provider/provider.dart';
+import 'package:toc_toc/src/Models/data_areas_service_VO.dart';
 import 'package:toc_toc/src/Providers/provider_bookings.dart';
 import 'package:toc_toc/src/Providers/provider_home.dart';
 import 'package:toc_toc/src/UI/Bookings/Widgets/widgets_bookings.dart';
@@ -152,7 +153,7 @@ class BookingDetailArea extends State<BookingDetailAreaPage>{
 
   _bodyInfo() {
     return Container(
-      padding: EdgeInsets.only(top: 25, bottom: 25,left: 15,right: 15),
+      padding: EdgeInsets.only(top: 25, bottom: 25),
       decoration: BoxDecoration(
         borderRadius: BorderRadius.only(topLeft: Radius.circular(22), topRight: Radius.circular(22)),
         color: CustomColors.white
@@ -212,40 +213,41 @@ class BookingDetailArea extends State<BookingDetailAreaPage>{
           ),
           SizedBox(height: 20),
           /*Information*/
-          Container(
-            width: MediaQuery.of(context).size.width,
-            padding: EdgeInsets.only(left: 15,right: 15,top: 10,bottom: 10),
-            decoration: BoxDecoration(
-                borderRadius: BorderRadius.all(Radius.circular(5)),
-                color: CustomColors.grayLightBackground
-            ),
-            child: Text(
-              Strings.information,
-              textAlign: TextAlign.start,
-              maxLines: 1,
-              style: TextStyle(
-                  fontFamily: Strings.font_semiBold,
-                  fontSize: Dimens.fontSize17,
-                  color: CustomColors.black
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 15),
+            child: Container(
+              width: MediaQuery.of(context).size.width,
+              padding: EdgeInsets.only(left: 15,right: 15,top: 10,bottom: 10),
+              decoration: BoxDecoration(
+                  borderRadius: BorderRadius.all(Radius.circular(5)),
+                  color: CustomColors.grayLightBackground
+              ),
+              child: Text(
+                Strings.information,
+                textAlign: TextAlign.start,
+                maxLines: 1,
+                style: TextStyle(
+                    fontFamily: Strings.font_semiBold,
+                    fontSize: Dimens.fontSize17,
+                    color: CustomColors.black
+                ),
               ),
             ),
           ),
           SizedBox(height: 20),
-          _listItemInformation()
+         Scrollbar(child: _listItemInformation(provider.areaSelect))
         ],
       ),
     );
   }
 
-  _listItemInformation(){
-    return Padding(
-      padding: const EdgeInsets.only(left: 15,right: 15, bottom: 10),
-      child: AnimationLimiter(
+  _listItemInformation(Area? area){
+    return AnimationLimiter(
         child: ListView.builder(
           padding: EdgeInsets.all(0.0),
           physics: NeverScrollableScrollPhysics(),
           shrinkWrap: true,
-          itemCount: 20,
+          itemCount: area!.areaSections?.length??0,
           scrollDirection: Axis.vertical,
           itemBuilder: (BuildContext context, int index){
             return AnimationConfiguration.staggeredList(
@@ -256,13 +258,12 @@ class BookingDetailArea extends State<BookingDetailAreaPage>{
                   verticalOffset: 10.0,
                   curve: Curves.decelerate,
                   child: FadeInAnimation(
-                      child: itemInformationDetailArea(context)
+                        child: itemInformationDetailArea(context, area.areaSections![index]),
                   ),
                 )
             );
           },
         ),
-      ),
     );
   }
 

@@ -574,7 +574,7 @@ class BookingHomeCustomService extends State<BookingHomeCustomServicePage> {
     provider.primaryAreaSelect = itemArea;
     for (var item in provider.areas) {
       if (item.id == idItemArea) {
-        if (item.area!.quantityUpdate < item.area!.quantity!) {
+        if (item.area!.quantity! =="yes") {
           item.area!.quantityUpdate = item.area!.quantityUpdate + 1;
           provider.primaryAreaSelect = item.area;
         }

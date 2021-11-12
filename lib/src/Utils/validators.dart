@@ -210,8 +210,6 @@ class Validators {
       if(functions.flushStatus==FlushbarStatus.DISMISSED){functions.openSnackBarInfo(context, Strings.invalid_located, CustomColors.red, 'ic_sad.png');}
     } else if(neighborhoodAddress==''){
       if(functions.flushStatus==FlushbarStatus.DISMISSED){functions.openSnackBarInfo(context, Strings.invalid_neighborhood, CustomColors.red, 'ic_sad.png');}
-    } else if(typeProperty==null||typeProperty.typePropertyName==''){
-      if(functions.flushStatus==FlushbarStatus.DISMISSED){functions.openSnackBarInfo(context, Strings.invalid_type_property, CustomColors.red, 'ic_sad.png');}
     } else {
       FocusScope.of(context).requestFocus(new FocusNode());
       function();

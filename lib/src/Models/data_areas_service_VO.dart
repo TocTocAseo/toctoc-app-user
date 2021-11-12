@@ -114,46 +114,180 @@ class PropertyServiceArea {
 
 class Area {
   Area({
-      this.name, 
-      this.description, 
-      this.aditionalText, 
-      this.aditionalArea, 
-      this.photoUrl, 
-      this.icon, 
-      this.value, 
-      this.quantity,});
+    String? name,
+    String? description,
+    String? aditionalText,
+    String? aditionalArea,
+    String? photoUrl,
+    String? icon,
+    int? value,
+    String? quantity,
+    List<AreaSections>? areaSections,
+  }){
+    _name = name;
+    _description = description;
+    _aditionalText = aditionalText;
+    _aditionalArea = aditionalArea;
+    _photoUrl = photoUrl;
+    _icon = icon;
+    _value = value;
+    _quantity = quantity;
+    _areaSections = areaSections;
+  }
 
   Area.fromJson(dynamic json) {
-    name = json['name'];
-    description = json['description'];
-    aditionalText = json['aditionalText'];
-    aditionalArea = json['aditionalArea'];
-    photoUrl = json['photoUrl'];
-    icon = json['icon'];
-    value = json['value'];
-    quantity = json['quantity'];
+    _name = json['name'];
+    _description = json['description'];
+    _aditionalText = json['aditionalText'];
+    _aditionalArea = json['aditionalArea'];
+    _photoUrl = json['photoUrl'];
+    _icon = json['icon'];
+    _value = json['value'];
+    _quantity = json['quantity'];
+    if (json['areaSections'] != null) {
+      _areaSections = [];
+      json['areaSections'].forEach((v) {
+        _areaSections?.add(AreaSections.fromJson(v));
+      });
+    }
   }
-  String? name;
-  String? description;
-  String? aditionalText;
-  String? aditionalArea;
-  String? photoUrl;
-  String? icon;
-  int? value;
-  int? quantity;
+  String? _name;
+  String? _description;
+  String? _aditionalText;
+  String? _aditionalArea;
+  String? _photoUrl;
+  String? _icon;
+  int? _value;
+  String? _quantity;
+  List<AreaSections>? _areaSections;
   int quantityUpdate = 1;
   bool? select = false;
 
+  String? get name => _name;
+  String? get description => _description;
+  String? get aditionalText => _aditionalText;
+  String? get aditionalArea => _aditionalArea;
+  String? get photoUrl => _photoUrl;
+  String? get icon => _icon;
+  int? get value => _value;
+  String? get quantity => _quantity;
+  List<AreaSections>? get areaSections => _areaSections;
+
   Map<String, dynamic> toJson() {
     final map = <String, dynamic>{};
-    map['name'] = name;
-    map['description'] = description;
-    map['aditionalText'] = aditionalText;
-    map['aditionalArea'] = aditionalArea;
-    map['photoUrl'] = photoUrl;
-    map['icon'] = icon;
-    map['value'] = value;
-    map['quantity'] = quantity;
+    map['name'] = _name;
+    map['description'] = _description;
+    map['aditionalText'] = _aditionalText;
+    map['aditionalArea'] = _aditionalArea;
+    map['photoUrl'] = _photoUrl;
+    map['icon'] = _icon;
+    map['value'] = _value;
+    map['quantity'] = _quantity;
+    if (_areaSections != null) {
+      map['areaSections'] = _areaSections?.map((v) => v.toJson()).toList();
+    }
+    return map;
+  }
+
+}
+
+class AreaSections {
+  AreaSections({
+    int? id,
+    String? name,
+    List<AreaSectionDescription>? areaSectionDescription,}){
+    _id = id;
+    _name = name;
+    _areaSectionDescription = areaSectionDescription;
+  }
+
+  AreaSections.fromJson(dynamic json) {
+    _id = json['id'];
+    _name = json['name'];
+    if (json['areaSectionDescription'] != null) {
+      _areaSectionDescription = [];
+      json['areaSectionDescription'].forEach((v) {
+        _areaSectionDescription?.add(AreaSectionDescription.fromJson(v));
+      });
+    }
+  }
+  int? _id;
+  String? _name;
+  List<AreaSectionDescription>? _areaSectionDescription;
+
+  int? get id => _id;
+  String? get name => _name;
+  List<AreaSectionDescription>? get areaSectionDescription => _areaSectionDescription;
+
+  Map<String, dynamic> toJson() {
+    final map = <String, dynamic>{};
+    map['id'] = _id;
+    map['name'] = _name;
+    if (_areaSectionDescription != null) {
+      map['areaSectionDescription'] = _areaSectionDescription?.map((v) => v.toJson()).toList();
+    }
+    return map;
+  }
+
+}
+
+/// id : 3
+/// item : {"id":332,"text":"Habitación principal"}
+
+class AreaSectionDescription {
+  AreaSectionDescription({
+    int? id,
+    Item? item,}){
+    _id = id;
+    _item = item;
+  }
+
+  AreaSectionDescription.fromJson(dynamic json) {
+    _id = json['id'];
+    _item = json['item'] != null ? Item.fromJson(json['item']) : null;
+  }
+  int? _id;
+  Item? _item;
+
+  int? get id => _id;
+  Item? get item => _item;
+
+  Map<String, dynamic> toJson() {
+    final map = <String, dynamic>{};
+    map['id'] = _id;
+    if (_item != null) {
+      map['item'] = _item?.toJson();
+    }
+    return map;
+  }
+
+}
+
+/// id : 332
+/// text : "Habitación principal"
+
+class Item {
+  Item({
+    int? id,
+    String? text,}){
+    _id = id;
+    _text = text;
+  }
+
+  Item.fromJson(dynamic json) {
+    _id = json['id'];
+    _text = json['text'];
+  }
+  int? _id;
+  String? _text;
+
+  int? get id => _id;
+  String? get text => _text;
+
+  Map<String, dynamic> toJson() {
+    final map = <String, dynamic>{};
+    map['id'] = _id;
+    map['text'] = _text;
     return map;
   }
 

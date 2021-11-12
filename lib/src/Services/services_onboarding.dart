@@ -34,8 +34,8 @@ class ServicesOnboarding {
     var mapEncrypt = utils.encryptPwdIv(password);
     Map jsonData = {
       "email" : email,
-      "password" : password=='0'?'0':mapEncrypt['encrypted'],
-      "iv" : password=='0'?'0':mapEncrypt['iv'],
+      "password" : mapEncrypt['encrypted'],
+      "iv" : mapEncrypt['iv'],
       "platform" : utils.platformDevice(context),
       "type" : typeAccount,
       "pushToken" : prefs.tokenPush,
@@ -49,7 +49,6 @@ class ServicesOnboarding {
       });
       return helperProviderOnboarding.helperLogin(context, response, functionVerifyAccount);
     } on SocketException catch (_) {
-      Navigator.pop(context);
       functions.openSnackBarInfo(context, Strings.error_generic, CustomColors.red, 'ic_sad.png');
       return false;
     }
@@ -167,15 +166,15 @@ class ServicesOnboarding {
     var mapEncrypt = utils.encryptPwdIv(password);
     try {
       Map<String, String> params = {
-        "fullname": fullName,
         "email": email,
-        "phoneNumber": phone=='0'?'0':'+57'+phone!,
-        "password" : password=='0'?'0':mapEncrypt['encrypted'],
-        "iv" : password=='0'?'0':mapEncrypt['iv'],
-        "platform" : utils.platformDevice(context),
-        "type" : typeAccount,
+        "password" :mapEncrypt['encrypted'],
+        "iv" : mapEncrypt['iv'],
         "pushToken" : prefs.tokenPush,
+        "platform" : utils.platformDevice(context),
         "version" : singleton.versionApp!,
+        "type" : typeAccount,
+        "fullname": fullName,
+        "phoneNumber": phone=='0'?'0':'+57'+phone!,
       };
       var request = http.MultipartRequest("POST", Uri.parse(ApiConstants.apiRegister));
       request.headers.addAll(apiConstants.getHeaderAccessToken(prefs.accessToken.toString()) as Map<String, String>);

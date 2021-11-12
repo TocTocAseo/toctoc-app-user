@@ -37,12 +37,10 @@ class HelperServicesOnboarding {
     var decodeJSON = jsonDecode(response.body);
     ResponseLogin data = ResponseLogin.fromJson(decodeJSON);
     if (data.code.toString() == "100") {
-      Navigator.pop(context);
       DataUserVO dataUser = DataUserVO(
           user: data.data!.user,
           authToken: data.data!.authToken
       );
-
       prefs.dataUser = jsonEncode(dataUser);
       prefs.uidUser = data.data!.user!.id!;
       prefs.authToken = data.data!.authToken!;
@@ -50,13 +48,11 @@ class HelperServicesOnboarding {
       providerOnboarding.dataUserVO = holi;
       return true;
     } else if(data.code.toString() == "102"){
-      Navigator.pop(context);
       functions.openSnackBarInfo(context, data.message!, CustomColors.red, 'ic_sad.png');
       await Future.delayed(Duration(milliseconds: 2700));
       functionVerifyAccount(data.data!.user!.phoneNumber,data.data!.user!.fullname);
       return false;
     }else {
-      Navigator.pop(context);
       functions.openSnackBarInfo(context, data.message!, CustomColors.red, 'ic_sad.png');
       return false;
     }

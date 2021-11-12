@@ -3,6 +3,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bounce/flutter_bounce.dart' as btn;
 import 'package:flutter_spinkit/flutter_spinkit.dart';
+import 'package:flutter_staggered_animations/flutter_staggered_animations.dart';
 import 'package:shimmer/shimmer.dart';
 import 'package:toc_toc/src/Models/data_areas_service_VO.dart';
 import 'package:toc_toc/src/Models/data_duration_services_VO.dart';
@@ -1060,8 +1061,8 @@ Widget itemMachine(BuildContext context, DataMachinesInfoVO? machine) {
                     icon: Image.asset('assets/images/ic_add.png'),
                     iconSize: 30,
                     onPressed: () {
-                      dialogDefault(context, '', Strings.verification_machine, Strings.accept,
-                          close(context));
+                      dialogDefault(context, '', Strings.verification_machine,
+                          Strings.accept, close(context));
                     },
                   )
                 ],
@@ -1073,9 +1074,11 @@ Widget itemMachine(BuildContext context, DataMachinesInfoVO? machine) {
     ),
   );
 }
-close(context){
+
+close(context) {
   Navigator.pop(context);
 }
+
 /*Container values service*/
 Widget containerValuesService(BuildContext context, String? discount,
     String? costBasic, String? total, Function function) {
@@ -1365,7 +1368,7 @@ Widget itemArea(
                     color: CustomColors.blackText),
               ),
               Visibility(
-                  visible: item.quantity == 0 ? false : true,
+                  visible: item.quantityUpdate == 0 ? false : true,
                   child: Padding(
                     padding: EdgeInsets.only(left: 15, right: 15),
                     child: Divider(
@@ -1374,7 +1377,7 @@ Widget itemArea(
                   )),
               /*Count*/
               Visibility(
-                visible: item.quantity == 0 ? false : true,
+                visible: item.quantityUpdate == 0 ? false : true,
                 child: Container(
                   padding: EdgeInsets.only(left: 25, right: 25),
                   child: Row(
@@ -1564,34 +1567,86 @@ Widget textFieldBooking(BuildContext context, Widget textField) {
 }
 
 /*Item information detail area*/
-Widget itemInformationDetailArea(BuildContext context) {
-  return Container(
-    margin: EdgeInsets.only(bottom: 5),
+Widget itemInformationDetailArea(BuildContext context, AreaSections? area) {
+  return Column(
+    crossAxisAlignment: CrossAxisAlignment.start,
+    children: [
+          Container(
+          width: MediaQuery.of(context).size.width,
+          color: CustomColors.lightBackgroundBlue,
+          child: Padding(
+            padding: const EdgeInsets.symmetric(vertical: 10,horizontal: 25),
+            child: Text(area?.name??"", style: TextStyle(
+                fontFamily: Strings.font_semiBold,
+                fontSize: Dimens.fontSize19,
+                color: CustomColors.black
+            ),),
+          ),
+        ),
+
+      Container(
+        margin: EdgeInsets.only(bottom: 5),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.center,
+          mainAxisAlignment: MainAxisAlignment.start,
+          children: [
+            Padding(
+              padding: const EdgeInsets.only(left: 0, right: 0, top: 0),
+              child: AnimationLimiter(
+                child: ListView.builder(
+                  padding: EdgeInsets.all(0.0),
+                  shrinkWrap: true,
+                  itemCount: area?.areaSectionDescription?.length??0,
+                  scrollDirection: Axis.vertical,
+                  itemBuilder: (BuildContext context, int index) {
+                    return AnimationConfiguration.staggeredList(
+                      position: index,
+                      delay: Duration(milliseconds: 250),
+                      duration: Duration(milliseconds: 700),
+                      child: SlideAnimation(
+                        verticalOffset: 50.0,
+                        curve: Curves.decelerate,
+                        child: FadeInAnimation(
+                          child: areaSection(context, area!.areaSectionDescription![index]),
+                        ),
+                      ),
+                    );
+                  },
+                ),
+              ),
+            )
+          ],
+        ),
+      ),
+    ],
+  );
+}
+
+/*AreaSection*/
+areaSection(BuildContext context, AreaSectionDescription areaSections) {
+  return  Padding(
+    padding: const EdgeInsets.symmetric(vertical: 5, horizontal: 25),
     child: Row(
-      crossAxisAlignment: CrossAxisAlignment.center,
-      mainAxisAlignment: MainAxisAlignment.start,
       children: [
         Container(
           width: 9,
           height: 9,
           decoration:
-              BoxDecoration(shape: BoxShape.circle, color: CustomColors.blue),
+          BoxDecoration(shape: BoxShape.circle, color: CustomColors.blue),
         ),
-        SizedBox(width: 5),
-        Expanded(
-          child: Text(
-            'Preparación de bebidas calientes',
-            textAlign: TextAlign.start,
-            style: TextStyle(
-                fontFamily: Strings.font_medium,
-                fontSize: Dimens.fontSize16,
-                color: CustomColors.blackText),
-          ),
-        ),
+        SizedBox(width: 8),
+        Text(areaSections.item?.text??"",
+        style: TextStyle(
+            fontFamily: Strings.font_medium,
+            fontSize: Dimens.fontSize16,
+            color: CustomColors.black
+        ),)
       ],
     ),
   );
 }
+
+
 
 /*Item area summary service*/
 Widget itemAreaSummaryService(BuildContext context, PropertyServiceArea item) {
@@ -1650,7 +1705,7 @@ Widget itemAreaSummaryService(BuildContext context, PropertyServiceArea item) {
                         color: CustomColors.blackText),
                   ),
                   Visibility(
-                    visible: item.area!.quantity == 0 ? false : true,
+                    visible: item.area!.quantityUpdate == 0 ? false : true,
                     child: Container(
                       padding:
                           EdgeInsets.only(top: 3, bottom: 3, left: 8, right: 8),
