@@ -471,17 +471,6 @@ class BookingHome extends State<BookingHomePage> {
         });
   }
 
-  /*Expanded calendar*/
-  /* _calendarExpanded(){
-      if(provider.calendarController.calendarFormat==CalendarFormat.month){
-        provider.updateFormatCalendar=CalendarFormat.week;
-        viewCalendarComplete = false;
-      }else{
-        provider.updateFormatCalendar=CalendarFormat.month;
-        viewCalendarComplete = true;
-      }
-    }*/
-
   /*Init view*/
   _initCreateService() async {
     await Future.delayed(Duration(milliseconds: 200));

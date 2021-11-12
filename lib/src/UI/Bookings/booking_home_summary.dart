@@ -46,6 +46,8 @@ class BookingHomeSummary extends State<BookingHomeSummaryPage> {
       provider.daysService.sort((dayA, dayB) => dayA!.compareTo(dayB!));
       provider.whatsAppContact = '';
       provider.loadingView = true;
+      provider.gift = null;
+      provider.selectDiscount = null ;
       _initDays();
       _calculateCostService();
       _contactWhatsAppService();
@@ -244,7 +246,7 @@ class BookingHomeSummary extends State<BookingHomeSummaryPage> {
                   curve: Curves.decelerate,
                   child: FadeInAnimation(
                       child: itemBenefits(
-                          context, provider.giftList![index], _selectBenefit)),
+                          context, provider.giftList![index],_selectBenefit)),
                 ));
           },
         ),

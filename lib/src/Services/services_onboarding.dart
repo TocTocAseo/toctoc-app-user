@@ -168,11 +168,11 @@ class ServicesOnboarding {
       Map<String, String> params = {
         "email": email,
         "password" :mapEncrypt['encrypted'],
-        "iv" : mapEncrypt['iv'],
-        "pushToken" : prefs.tokenPush,
+        "iv" :mapEncrypt['iv'],
         "platform" : utils.platformDevice(context),
-        "version" : singleton.versionApp!,
         "type" : typeAccount,
+        "pushToken" : prefs.tokenPush,
+        "version" : singleton.versionApp!,
         "fullname": fullName,
         "phoneNumber": phone=='0'?'0':'+57'+phone!,
       };
@@ -193,7 +193,7 @@ class ServicesOnboarding {
     } on SocketException catch (_) {
       Navigator.pop(context);
       functions.openSnackBarInfo(context, Strings.error_generic, CustomColors.red, 'ic_sad.png');
-      return false;
+      return true;
     }
   }
 

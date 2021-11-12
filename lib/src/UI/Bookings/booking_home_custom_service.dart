@@ -236,7 +236,8 @@ class BookingHomeCustomService extends State<BookingHomeCustomServicePage> {
                               SizedBox(height: 5),
                               textFieldBooking(
                                   context,
-                                  textFieldCount(context, provider.countMeters)),
+                                  textFieldCount(
+                                      context, provider.countMeters)),
                             ],
                           ),
                         ),
@@ -431,7 +432,7 @@ class BookingHomeCustomService extends State<BookingHomeCustomServicePage> {
     return TextFormField(
       controller: _controllerCount,
       onChanged: (countMeters) {
-       provider.countMeters = int.parse(countMeters) ;
+        provider.countMeters = int.parse(countMeters);
       },
       inputFormatters: <TextInputFormatter>[
         LengthLimitingTextInputFormatter(8),
@@ -459,9 +460,6 @@ class BookingHomeCustomService extends State<BookingHomeCustomServicePage> {
 
   /*create Primary and Secondary Areas*/
   createAreas() {
-    provider.secondaryAreas.clear();
-    provider.primaryAreas.clear();
-
     provider.areas.forEach((element) {
       print(element);
       if (element.area!.aditionalArea == "no") {
@@ -501,14 +499,18 @@ class BookingHomeCustomService extends State<BookingHomeCustomServicePage> {
 
   /*Continue creation service*/
   _continueCreateService() {
-    _summaryService();
+      _summaryService();
   }
 
   _eventContinueCreateService() async {
     provider.loadingBtn = true;
     await Future.delayed(Duration(milliseconds: 1500));
     provider.loadingBtn = false;
-    functions.openBookingHomeCustomServiceDetail(context, _updateView);
+    if(provider.checkDifferentRoutineService){
+      functions.openBookingHomeCustomServiceDetail(context, _updateView);
+    }else{
+      functions.openBookingHomeCustomServiceConfirmation(context);
+    }
   }
 
   /*Close dialog*/
@@ -584,7 +586,6 @@ class BookingHomeCustomService extends State<BookingHomeCustomServicePage> {
 
   /*Summary service*/
   _summaryService() {
-    //provider.summaryServices = List<DataSummaryServiceVO>();
     List<PropertyServiceArea> areasSelected = [];
     for (var item in provider.areas) {
       if (item.area!.select!) {
@@ -616,7 +617,7 @@ class BookingHomeCustomService extends State<BookingHomeCustomServicePage> {
   }
 
   _eventTimeOutAreasService() {
-    _areasService();
+      _areasService();
   }
 
   _updateView() async {
@@ -625,6 +626,8 @@ class BookingHomeCustomService extends State<BookingHomeCustomServicePage> {
     provider.viewEmptyPrimaryArea = false;
     provider.primaryAreaSelect = null;
     provider.areas = [];
+    provider.primaryAreas =[];
+    provider.secondaryAreas =[];
     if (provider.daysServiceDifferentHour.length - 1 ==
         provider.daysServiceDifferentHourCurrentIndex) {
       Navigator.push(
@@ -646,11 +649,15 @@ class BookingHomeCustomService extends State<BookingHomeCustomServicePage> {
   }
 
   _eventAreasService() async {
-    var request = await (servicesBookings.areasService(
-        context,
-        provider.typesServiceSelect?.serviceType?.id.toString() ?? "1",
-        providerHome.serviceSelect?.id.toString() ?? "1",
-        _eventTimeOutAreasService));
+    provider.areas.clear();
+    provider.primaryAreas.clear();
+    provider.secondaryAreas.clear();
+    print(provider.areas);
+      var request = await (servicesBookings.areasService(
+          context,
+          provider.typesServiceSelect?.serviceType?.id.toString() ?? "1",
+          providerHome.serviceSelect?.id.toString() ?? "1",
+          _eventTimeOutAreasService));
     if (request!.items != null) {
       /*Primary Areas*/
       if (request.items![0].propertyServiceArea != null) {
@@ -664,8 +671,11 @@ class BookingHomeCustomService extends State<BookingHomeCustomServicePage> {
         provider.loadingViewPrimaryArea = false;
         provider.viewEmptyPrimaryArea = true;
         provider.areas = [];
+        provider.primaryAreas = [];
+        provider.secondaryAreas =[];
       }
     }
+
     createAreas();
   }
 }

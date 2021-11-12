@@ -24,7 +24,8 @@ class CustomColors {
   static final grayLightBackground =      const Color(0xFFF9F9FB);
   static final grayBorder =               const Color(0xFFEAEAEA);
   static final grayText =                 const Color(0xFF707070);
-  static final lightpurple =              const Color (0xFFDA1F5C);
+  static final lightpurple =              const Color(0xFFDA1F5C);
+  static final yellow =                   const Color(0xFFFFCE00);
 
   /*Shadow*/
   static final shadowGray =               const Color(0x26000000);

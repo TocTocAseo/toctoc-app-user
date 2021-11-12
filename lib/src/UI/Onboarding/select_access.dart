@@ -311,6 +311,7 @@ class SelectAccess extends State<SelectAccessPage> {
     final user = (await _firebaseAuth.signInWithCredential(credential)).user;
     _eventCreateRegister(user);
     return user;
+
   }
 
   _eventCloseDialog() {

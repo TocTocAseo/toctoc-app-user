@@ -62,7 +62,6 @@ class Strings {
   static const String invalid_neighborhood =      'Por favor escribe el nombre del barrio.';
   static const String invalid_type_property =     'Por favor selecciona si es bloque o interior.';
   static const String invalid_indicators =        'Por favor escribe las indicaciones para tu dirección.';
-  static const String no_select_area =            'Selecciona al menos un área.';
   static const String no_select_professional =    'Selecciona un profesional para tu servicio.';
 
   /*Onboarding*/
@@ -191,12 +190,11 @@ class Strings {
   static const String comments_additional =       'Comentarios adicionales';
   static const String next_service =              'Siguiente servicio';
   static const String config_routine_all_days =   'Configurar esta rutina para el resto de días';
-  static const String select_routine_days =       'Seleccione si quiere la misma rutina en todos los dias seleccionados o una rutina diferente';
-  static const String count_meters =              'Por favor ingrese cuantos metros tiene su hogar';
   static const String add =                       'Añadir';
   static const String price =                     'Valor';
   static const String verification_machine =      '¡Estaremos contactándote para agendar tu servicio de máquina a vapor!';
-  static const String verification_benefit =      'Debes seleccionar un beneficio';
+  static const String verification_benefit =      'Por favor seleccione un obsequio para poder continuar';
+  static const String warning_area_counter =      'Por favor llena todos los datos';
   /*Professionals*/
   static const String select_professionals =      'Selecciona a tu profesional \ntoc toc';
   static const String search =                    'Buscar';

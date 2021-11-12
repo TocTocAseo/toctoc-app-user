@@ -26,7 +26,6 @@ class _Utils {
     };
     return jsonEncrypted;
   }
-
   /*Platform device*/
   String platformDevice(material.BuildContext context) {
     var platform = '';

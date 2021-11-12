@@ -6,6 +6,7 @@ import 'package:toc_toc/src/UI/Bookings/Widgets/dialog_delete.dart';
 import 'package:toc_toc/src/UI/Bookings/booking_detail_area.dart';
 import 'package:toc_toc/src/UI/Bookings/booking_home.dart';
 import 'package:toc_toc/src/UI/Bookings/booking_home_custom_service.dart';
+import 'package:toc_toc/src/UI/Bookings/booking_home_custom_service_confirmation.dart';
 import 'package:toc_toc/src/UI/Bookings/booking_home_custom_service_detail.dart';
 import 'package:toc_toc/src/UI/Bookings/booking_home_different_hour.dart';
 import 'package:toc_toc/src/UI/Bookings/booking_home_same_hour.dart';
@@ -336,6 +337,12 @@ class Functions {
         }
       }
     });
+  }
+
+  /*View Booking Home Custom Service Detail*/
+  openBookingHomeCustomServiceConfirmation(BuildContext context) {
+    Navigator.of(context).push(PageTransition(type: PageTransitionType.fade,
+        curve: Curves.decelerate, duration: Duration(milliseconds: 500), child: BookingHomeCustomServiceConfirmationPage()));
   }
 
   /*View Booking Detail Area*/

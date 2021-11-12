@@ -1075,7 +1075,8 @@ Widget itemMachine(BuildContext context, DataMachinesInfoVO? machine) {
   );
 }
 
-close(context) {
+
+close(context){
   Navigator.pop(context);
 }
 
@@ -1279,14 +1280,6 @@ Widget itemArea(
                 borderRadius: BorderRadius.all(Radius.circular(5))),
             child: Stack(
               children: [
-                Center(
-                  child: Image(
-                    image: AssetImage('assets/images/img_logo_toctoc.png'),
-                    fit: BoxFit.contain,
-                    height: 80,
-                    width: 80,
-                  ),
-                ),
                 ClipRRect(
                   borderRadius: BorderRadius.all(Radius.circular(5)),
                   child: FadeInImage.memoryNetwork(
