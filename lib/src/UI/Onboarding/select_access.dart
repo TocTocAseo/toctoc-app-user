@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'dart:ui';
 
 import 'package:animate_do/animate_do.dart';
@@ -29,13 +30,17 @@ class SelectAccess extends State<SelectAccessPage> {
   ProviderOnboarding? provider;
   final servicesOnboarding = new ServicesOnboarding();
   final FirebaseAuth _firebaseAuth = FirebaseAuth.instance;
-  // late DataAuthGoogleVO dataAuthGoogle;
+  // late DataAuthGoogleVO dataAuthFacebook;
+  Map<String, dynamic>? _userData;
+  AccessToken? _accessToken;
+  bool _checking = true;
 
   @override
   void initState() {
     provider = Provider.of<ProviderOnboarding>(this.context, listen: false);
     WidgetsBinding.instance!.addPostFrameCallback((_) {});
     super.initState();
+    _checkIfIsLogged();
   }
 
   @override
@@ -288,8 +293,54 @@ class SelectAccess extends State<SelectAccessPage> {
   /*View login apple*/
   _openLoginApple() {}
 
+  String prettyPrint(Map json) {
+    JsonEncoder encoder = new JsonEncoder.withIndent('  ');
+    String pretty = encoder.convert(json);
+    return pretty;
+  }
+  //check if the user is logged in
+  Future<void> _checkIfIsLogged() async {
+    final accessToken = await FacebookAuth.instance.accessToken;
+    setState(() {
+      _checking = false;
+    });
+    if (accessToken != null) {
+      print("is Logged:::: ${prettyPrint(accessToken.toJson())}");
+      // now you can call to  FacebookAuth.instance.getUserData();
+      final userData = await FacebookAuth.instance.getUserData();
+      // final userData = await FacebookAuth.instance.getUserData(fields: "email,birthday,friends,gender,link");
+      _accessToken = accessToken;
+      setState(() {
+        _userData = userData;
+      });
+    }
+  }
+  //print Facebook credentials
+  void _printCredentials() {
+    print(
+      prettyPrint(_accessToken!.toJson()),
+    );
+  }
   /*View login facebook*/
-  _openLoginFacebook() async { }
+  Future<void>_openLoginFacebook() async {
+    final LoginResult result = await FacebookAuth.instance.login();
+    if (result.status == LoginStatus.success) {
+      _accessToken = result.accessToken;
+      _printCredentials();
+      // get the user data
+      // by default we get the userId, email,name and picture
+      final userData = await FacebookAuth.instance.getUserData();
+      // final userData = await FacebookAuth.instance.getUserData(fields: "email,birthday,friends,gender,link");
+      _userData = userData;
+      print(_userData);
+    } else {
+      print(result.status);
+      print(result.message);
+    }
+    setState(() {
+      _checking = false;
+    });
+  }
 
   static GoogleSignIn _googleSignIn = GoogleSignIn(
     scopes: [
@@ -300,7 +351,6 @@ class SelectAccess extends State<SelectAccessPage> {
   Future _openLoginGoogle() async {
     _googleSignIn.signOut();
     final GoogleSignInAccount? googleUser = await (_googleSignIn.signIn());
-    print(googleUser);
     final GoogleSignInAuthentication googleAuth =
     await googleUser!.authentication;
     final AuthCredential credential = GoogleAuthProvider.credential(

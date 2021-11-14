@@ -951,7 +951,7 @@ _calculateBenefit(ItemsGift item) {
 }
 
 /*Item Machine*/
-Widget itemMachine(BuildContext context, DataMachinesInfoVO? machine) {
+Widget itemMachine(BuildContext context, DataMachinesInfoVO? machine, bool addMachine) {
   return Container(
     color: CustomColors.grayLightBackground.withOpacity(1),
     padding: EdgeInsets.symmetric(vertical: 10),
@@ -1061,8 +1061,9 @@ Widget itemMachine(BuildContext context, DataMachinesInfoVO? machine) {
                     icon: Image.asset('assets/images/ic_add.png'),
                     iconSize: 30,
                     onPressed: () {
+                      addMachine = true;
                       dialogDefault(context, '', Strings.verification_machine,
-                          Strings.accept, close(context));
+                          Strings.accept,(){Navigator.pop(context);});
                     },
                   )
                 ],
@@ -1075,10 +1076,6 @@ Widget itemMachine(BuildContext context, DataMachinesInfoVO? machine) {
   );
 }
 
-
-close(context){
-  Navigator.pop(context);
-}
 
 /*Container values service*/
 Widget containerValuesService(BuildContext context, String? discount,
@@ -1638,7 +1635,74 @@ areaSection(BuildContext context, AreaSectionDescription areaSections) {
     ),
   );
 }
-
+/*Item area summary service*/
+Widget itemMachineSummaryService(BuildContext context, DataMachinesInfoVO item) {
+  return Padding(
+    padding: const EdgeInsets.symmetric(horizontal: 15),
+    child: Container(
+      child: Column(
+        children: [
+          SizedBox(height: 10),
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.center,
+            mainAxisAlignment: MainAxisAlignment.start,
+            children: [
+              Container(
+                height: 60,
+                width: 60,
+                decoration: BoxDecoration(
+                    borderRadius: BorderRadius.all(Radius.circular(5)),
+                    color: CustomColors.grayBackground),
+                child: Stack(
+                  children: [
+                    Center(
+                      child: Image(
+                        image: AssetImage('assets/images/img_logo_toctoc.png'),
+                        fit: BoxFit.contain,
+                        height: 60,
+                        width: 60,
+                      ),
+                    ),
+                    FadeIn(
+                      duration: Duration(milliseconds: 550),
+                      delay: Duration(milliseconds: 300),
+                      child: ClipRRect(
+                        borderRadius: BorderRadius.all(Radius.circular(5)),
+                        child: FadeInImage.assetNetwork(
+                          fit: BoxFit.cover,
+                          placeholder: '',
+                          image: item.photoUrl??"",
+                          height: 60,
+                          width: 60,
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              SizedBox(width: 15),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      item.name!,
+                      textAlign: TextAlign.start,
+                      style: TextStyle(
+                          fontFamily: Strings.font_book,
+                          fontSize: Dimens.fontSize17,
+                          color: CustomColors.blackText),
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          )
+        ],
+      ),
+    ),
+  );
+}
 
 
 /*Item area summary service*/

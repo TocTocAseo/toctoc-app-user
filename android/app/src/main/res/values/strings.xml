@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <string name="app_name">toc toc</string>
+
+    <string name="facebook_app_id">577951346769218</string>
+
+    <string name="fb_login_protocol_scheme">fb577951346769218</string>
+
+</resources>

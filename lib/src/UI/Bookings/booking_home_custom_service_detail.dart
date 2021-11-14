@@ -390,8 +390,7 @@ class BookingHomeCustomServiceDetail
                     verticalOffset: 50.0,
                     curve: Curves.decelerate,
                     child: FadeInAnimation(
-                        child:
-                            itemMachine(context, provider.machines![index]))));
+                        child: itemMachine(context, provider.machines![index]))));
           },
         ),
       ),
@@ -517,6 +516,7 @@ class BookingHomeCustomServiceDetail
                       icon: Image.asset('assets/images/ic_add.png'),
                       iconSize: 30,
                       onPressed: () {
+                        provider.addMachine = true;
                         dialogDefault(context, '', Strings.verification_machine,
                             Strings.accept, () {
                           Navigator.pop(context);
