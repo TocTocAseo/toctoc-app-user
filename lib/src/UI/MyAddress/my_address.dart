@@ -115,7 +115,7 @@ class MyAddress extends State<MyAddressPage>{
             /*Footer option*/
             Align(alignment:Alignment.bottomCenter,child: _footer(),),
             /*App Bar*/
-            appBar(context,Strings.my_address,openMenuDrawer),
+            appBarWithoutMenu(context, Strings.my_address)
           ],
         ),
       ),
@@ -173,10 +173,6 @@ _selectAddres(DataAddressInfoVO item) {
       ),
     );
   }
-
-  /*View menu drawer*/
-  openMenuDrawer(){
-    Navigator.pop(context);}
 
   /*Delete address*/
   _deleteAddress(DataAddressInfoVO item) {

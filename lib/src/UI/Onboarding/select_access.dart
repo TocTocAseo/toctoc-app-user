@@ -1,3 +1,4 @@
+
 import 'dart:convert';
 import 'dart:ui';
 
@@ -6,7 +7,8 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_staggered_animations/flutter_staggered_animations.dart';
 import 'package:google_sign_in/google_sign_in.dart';
-import 'package:flutter_facebook_auth/flutter_facebook_auth.dart';
+import 'package:http/http.dart' as http;
+import 'package:flutter_login_facebook/flutter_login_facebook.dart';
 import 'package:provider/provider.dart';
 import 'package:toc_toc/src/Providers/provider_onboarding.dart';
 import 'package:toc_toc/src/Services/services_onboarding.dart';
@@ -30,17 +32,13 @@ class SelectAccess extends State<SelectAccessPage> {
   ProviderOnboarding? provider;
   final servicesOnboarding = new ServicesOnboarding();
   final FirebaseAuth _firebaseAuth = FirebaseAuth.instance;
-  // late DataAuthGoogleVO dataAuthFacebook;
-  Map<String, dynamic>? _userData;
-  AccessToken? _accessToken;
-  bool _checking = true;
+  var fbLogin = FacebookLogin();
 
   @override
   void initState() {
     provider = Provider.of<ProviderOnboarding>(this.context, listen: false);
     WidgetsBinding.instance!.addPostFrameCallback((_) {});
     super.initState();
-    _checkIfIsLogged();
   }
 
   @override
@@ -293,53 +291,42 @@ class SelectAccess extends State<SelectAccessPage> {
   /*View login apple*/
   _openLoginApple() {}
 
-  String prettyPrint(Map json) {
-    JsonEncoder encoder = new JsonEncoder.withIndent('  ');
-    String pretty = encoder.convert(json);
-    return pretty;
-  }
-  //check if the user is logged in
-  Future<void> _checkIfIsLogged() async {
-    final accessToken = await FacebookAuth.instance.accessToken;
-    setState(() {
-      _checking = false;
-    });
-    if (accessToken != null) {
-      print("is Logged:::: ${prettyPrint(accessToken.toJson())}");
-      // now you can call to  FacebookAuth.instance.getUserData();
-      final userData = await FacebookAuth.instance.getUserData();
-      // final userData = await FacebookAuth.instance.getUserData(fields: "email,birthday,friends,gender,link");
-      _accessToken = accessToken;
-      setState(() {
-        _userData = userData;
-      });
-    }
-  }
-  //print Facebook credentials
-  void _printCredentials() {
-    print(
-      prettyPrint(_accessToken!.toJson()),
-    );
-  }
+
   /*View login facebook*/
-  Future<void>_openLoginFacebook() async {
-    final LoginResult result = await FacebookAuth.instance.login();
-    if (result.status == LoginStatus.success) {
-      _accessToken = result.accessToken;
-      _printCredentials();
-      // get the user data
-      // by default we get the userId, email,name and picture
-      final userData = await FacebookAuth.instance.getUserData();
-      // final userData = await FacebookAuth.instance.getUserData(fields: "email,birthday,friends,gender,link");
-      _userData = userData;
-      print(_userData);
-    } else {
-      print(result.status);
-      print(result.message);
+  void _openLoginFacebook() async {
+
+    final res = await fbLogin.logIn(permissions: [
+      FacebookPermission.publicProfile,
+      FacebookPermission.email,
+    ]);
+    signOutFb();
+    switch (res.status) {
+      case FacebookLoginStatus.success:
+        final FacebookAccessToken accessToken = res.accessToken!;
+        getUserInfoFB(context, accessToken.token);
+        break;
+      case FacebookLoginStatus.cancel:
+        break;
+      case FacebookLoginStatus.error:
+        print('Error while log in: ${res.error}');
+        break;
     }
-    setState(() {
-      _checking = false;
-    });
+  }
+
+  void signOutFb() async{
+    await fbLogin.logOut();
+  }
+
+  void getUserInfoFB(BuildContext context, String token) async{
+    final response = await http.get(Uri.parse('https://graph.facebook.com/v2.12/me?fields=name,first_name,last_name,email,picture,gender,birthday&access_token=$token'));
+    final profile = json.decode(response.body);
+/*    if(profile['email'] != null && profile['name'] != null){
+      servicesOnboarding.register(context,profile['name'],
+          profile['email'], '0', '0', null, Strings.type_fb, _eventCloseDialog);
+
+    }else{
+      functions.openSnackBarInfo(context, Strings.error_generic, CustomColors.red, 'ic_sad.png');
+    }*/
   }
 
   static GoogleSignIn _googleSignIn = GoogleSignIn(

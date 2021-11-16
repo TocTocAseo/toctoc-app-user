@@ -230,8 +230,8 @@ class SetAddress extends State<SetAddressPage> with SingleTickerProviderStateMix
     if(request){
       provider.loadingBtn = false;
       Future.delayed(const Duration(milliseconds: 500),(){
-        functions.openProfessionals(context);
-        //functions.openMyAddress(singleton.contextGlobal!);
+        //functions.openProfessionals(context);
+        functions.openMyAddress(singleton.contextGlobal!);
       });
     }else{
       provider.loadingBtn = false;

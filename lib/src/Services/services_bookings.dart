@@ -9,6 +9,7 @@ import 'package:toc_toc/src/Models/data_machines_VO.dart';
 import 'package:toc_toc/src/Models/data_range_time_service_VO.dart';
 import 'package:toc_toc/src/Models/data_services_VO.dart';
 import 'package:toc_toc/src/Models/data_whatsapp_contact_VO.dart';
+import 'package:toc_toc/src/Models/holidays.dart';
 import 'package:toc_toc/src/Services/helper_services_bookings.dart';
 import 'package:toc_toc/src/Utils/api_constants.dart';
 import 'package:toc_toc/src/Utils/functions.dart';
@@ -72,6 +73,20 @@ class ServicesBookings {
       return DataRangeTimeServiceVO();
     }
   }
+  /*Holidays service*/
+  Future<List<HolidaysItems>?>holidays(BuildContext context)async{
+    try{
+      var response = await http.get(Uri.parse(ApiConstants.holidays),
+          headers: apiConstants.getHeaderAuthToken(prefs.authToken.toString()) as Map<String, String>?).timeout(const Duration(seconds: ApiConstants.timeOut)).catchError((value) {
+        //functions.timeOut(context, true, function);
+      });
+      return helperProviderBookings.helperHolidaysService(context, response);
+    }catch(_){
+      print(_);
+      return null;
+    }
+  }
+
 
   /*Machine service*/
   Future<List<DataMachinesInfoVO>?>machineService(BuildContext context)async{
@@ -115,7 +130,7 @@ class ServicesBookings {
   }
 
   /*Areas service*/
-  Future<Data?> areasService(BuildContext context, String serviceTypeId, String propertyId, Function function) async {
+  Future<DataAreas?> areasService(BuildContext context, String serviceTypeId, String propertyId, Function function) async {
     try {
       var response = await http.get(Uri.parse(ApiConstants.apiAreasService+serviceTypeId+'/'+propertyId),
           headers: apiConstants.getHeaderAuthToken(prefs.authToken.toString()) as Map<String, String>?).timeout(const Duration(seconds: ApiConstants.timeOut)).catchError((value){
@@ -123,7 +138,7 @@ class ServicesBookings {
       });
       return helperProviderBookings.helperAreasService(context, response);
     } on SocketException catch (_) {
-      return Data();
+      return DataAreas();
     }
   }
 

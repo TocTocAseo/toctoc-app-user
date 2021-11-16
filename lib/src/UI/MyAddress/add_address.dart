@@ -573,11 +573,11 @@ class AddAddress extends State<AddAddressPage>{
           fillColor: CustomColors.transparent,
           border: InputBorder.none,
           filled: true,
-          hintText: '',
+          hintText: 'Ejm: Papá, Mamá, Novi@, otros…',
           hintStyle: TextStyle(
               fontFamily: Strings.font_light,
               fontSize: Dimens.fontSize17,
-              color: CustomColors.grayText
+              color: CustomColors.grayText.withOpacity(0.21)
           )
       ),
       style: TextStyle(
@@ -647,11 +647,11 @@ class AddAddress extends State<AddAddressPage>{
           fillColor: CustomColors.transparent,
           border: InputBorder.none,
           filled: true,
-          hintText: '',
+          hintText: 'Seleccionar barrio',
           hintStyle: TextStyle(
               fontFamily: Strings.font_light,
               fontSize: Dimens.fontSize17,
-              color: CustomColors.grayText
+              color: CustomColors.grayText.withOpacity(0.21)
           )
       ),
       style: TextStyle(
@@ -676,11 +676,11 @@ class AddAddress extends State<AddAddressPage>{
           fillColor: CustomColors.transparent,
           border: InputBorder.none,
           filled: true,
-          hintText: '',
+          hintText: 'Ejemplo: Edificio Blanco al lado del super mercado Carulla',
           hintStyle: TextStyle(
               fontFamily: Strings.font_light,
               fontSize: Dimens.fontSize17,
-              color: CustomColors.grayText
+              color: CustomColors.grayText.withOpacity(0.21)
           )
       ),
       style: TextStyle(

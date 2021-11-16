@@ -9,12 +9,12 @@ class ResponseAreasService {
     code = json['code'];
     message = json['message'];
     status = json['status'];
-    data = json['data'] != null ? Data.fromJson(json['data']) : null;
+    data = json['data'] != null ? DataAreas.fromJson(json['data']) : null;
   }
   int? code;
   String? message;
   bool? status;
-  Data? data;
+  DataAreas? data;
 
   Map<String, dynamic> toJson() {
     final map = <String, dynamic>{};
@@ -29,12 +29,12 @@ class ResponseAreasService {
 
 }
 
-class Data {
-  Data({
+class DataAreas {
+  DataAreas({
       this.totalItems, 
       this.items,});
 
-  Data.fromJson(dynamic json) {
+  DataAreas.fromJson(dynamic json) {
     totalItems = json['totalItems'];
     if (json['items'] != null) {
       items = [];

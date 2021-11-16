@@ -1,5 +1,5 @@
 class DataTypesPropertyVO {
   int? typePropertyId;
-  String? typePropertyName;
+  String? typePropertyName = "";
   DataTypesPropertyVO({this.typePropertyId,this.typePropertyName});
 }

@@ -8,6 +8,7 @@ import 'package:toc_toc/src/Models/data_machines_VO.dart';
 import 'package:toc_toc/src/Models/data_range_time_service_VO.dart';
 import 'package:toc_toc/src/Models/data_services_VO.dart';
 import 'package:toc_toc/src/Models/data_whatsapp_contact_VO.dart';
+import 'package:toc_toc/src/Models/holidays.dart';
 import 'package:toc_toc/src/Utils/preferences_user.dart';
 
 class HelperServicesBookings {
@@ -45,7 +46,23 @@ class HelperServicesBookings {
       return DataDurationServicesVO();
     }
   }
+  /*Holidays services*/
+  Future<List<HolidaysItems>?> helperHolidaysService(
+      BuildContext context, dynamic response) async {
+    var decodeJSON = jsonDecode(response.body);
+    Holidays data = Holidays.fromJson(decodeJSON);
+    if (data.code.toString() == "100") {
+      if (data.data!.items!.isEmpty) {
+        print(data.data!.items);
+      } else {
+        return data.data!.items;
+      }
+    } else {
+      print(data.code);
+    }
+  }
 
+  /*Machine  Services*/
   Future<List<DataMachinesInfoVO>?> helperMachineService(
       BuildContext context, dynamic response) async {
     var decodeJSON = jsonDecode(response.body);
@@ -111,18 +128,18 @@ class HelperServicesBookings {
   }
 
   /*Areas service*/
-  Future<Data?> helperAreasService(
+  Future<DataAreas?> helperAreasService(
       BuildContext context, dynamic response) async {
     var decodeJSON = jsonDecode(response.body);
     ResponseAreasService data = ResponseAreasService.fromJson(decodeJSON);
     if (data.code.toString() == "100") {
       if (data.data!.items!.isEmpty) {
-        return Data();
+        return DataAreas();
       } else {
         return data.data;
       }
     } else {
-      return Data();
+      return DataAreas();
     }
   }
 }

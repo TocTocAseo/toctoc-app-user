@@ -50,7 +50,7 @@ class BookingHomeCustomService extends State<BookingHomeCustomServicePage> {
       provider.secondaryAreaSelect = null;
       provider.summaryService = null;
       provider.summaryServices = [];
-      _initCustomService();
+      _areasService();
     });
     super.initState();
   }
@@ -300,6 +300,7 @@ class BookingHomeCustomService extends State<BookingHomeCustomServicePage> {
                       provider.loadingViewSecondaryArea = true;
                       await Future.delayed(Duration(milliseconds: 900));
                       provider.loadingViewSecondaryArea = false;
+                      _initCustomService();
                     }
                   },
                   child: Container(
@@ -424,7 +425,6 @@ class BookingHomeCustomService extends State<BookingHomeCustomServicePage> {
     await Future.delayed(Duration(milliseconds: 200));
     dialogDefault(context, '', Strings.change_protocol_priori, Strings.accept,
         _closeDialog);
-    _areasService();
   }
 
   /*Widget text field meters house*/

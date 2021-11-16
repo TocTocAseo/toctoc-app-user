@@ -1367,7 +1367,8 @@ Widget itemArea(
                   )),
               /*Count*/
               Visibility(
-                visible: item.quantityUpdate == 0 ? false : true,
+                visible: item.quantity =="yes",
+                //visible: item.quantityUpdate == 0 ? false : true,
                 child: Container(
                   padding: EdgeInsets.only(left: 25, right: 25),
                   child: Row(
