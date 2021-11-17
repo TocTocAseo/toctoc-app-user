@@ -3,6 +3,7 @@ import 'package:toc_toc/src/Models/data_areas_service_VO.dart';
 import 'package:toc_toc/src/Models/data_duration_services_VO.dart';
 import 'package:toc_toc/src/Models/data_events_calendar.dart';
 import 'package:toc_toc/src/Models/data_gifts.dart';
+import 'package:toc_toc/src/Models/data_holidays.dart';
 import 'package:toc_toc/src/Models/data_machines_VO.dart';
 import 'package:toc_toc/src/Models/data_range_time_service_VO.dart';
 import 'package:toc_toc/src/Models/data_service_date_different_hour.dart';
@@ -23,6 +24,8 @@ class ProviderBookings with ChangeNotifier{
   List<DataRangeTimeServiceInfoVO> _rangesServices = [];
   List<ItemsGift>? _giftList =[];
   ItemsGift? _gift;
+  List<HolidaysItems>? _holidayList =[];
+  HolidaysItems? _holiday;
   DataRangeTimeServiceInfoVO? _rangeServiceSelect;
   List<PropertyServiceArea> _areas = [];
   List<PropertyServiceArea> _primaryAreas = [];
@@ -105,6 +108,24 @@ class ProviderBookings with ChangeNotifier{
 
   set gift (ItemsGift? gift){
     _gift = gift;
+    notifyListeners();
+  }
+
+  List<HolidaysItems>? get holidayList {
+    return _holidayList;
+  }
+
+  set holidayList (List<HolidaysItems>? holidayList){
+    _holidayList = holidayList;
+    notifyListeners();
+  }
+
+  HolidaysItems? get holiday{
+    return _holiday;
+  }
+
+  set holiday (HolidaysItems? holiday){
+    _holiday = holiday;
     notifyListeners();
   }
   int get page {

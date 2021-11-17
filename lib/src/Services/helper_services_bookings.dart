@@ -8,7 +8,7 @@ import 'package:toc_toc/src/Models/data_machines_VO.dart';
 import 'package:toc_toc/src/Models/data_range_time_service_VO.dart';
 import 'package:toc_toc/src/Models/data_services_VO.dart';
 import 'package:toc_toc/src/Models/data_whatsapp_contact_VO.dart';
-import 'package:toc_toc/src/Models/holidays.dart';
+import 'package:toc_toc/src/Models/data_holidays.dart';
 import 'package:toc_toc/src/Utils/preferences_user.dart';
 
 class HelperServicesBookings {

@@ -1,9 +1,14 @@
+import 'dart:convert';
 import 'dart:ui';
 
 import 'package:animate_do/animate_do.dart';
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_login_facebook/flutter_login_facebook.dart';
 import 'package:flutter_staggered_animations/flutter_staggered_animations.dart';
+import 'package:google_sign_in/google_sign_in.dart';
 import 'package:provider/provider.dart';
+import 'package:http/http.dart' as http;
 import 'package:toc_toc/src/Providers/provider_onboarding.dart';
 import 'package:toc_toc/src/Services/services_onboarding.dart';
 import 'package:toc_toc/src/UI/Onboarding/Widgets/widgets_onboarding.dart';
@@ -30,6 +35,9 @@ class Login extends State<LoginPage> {
   var _passwordFocus = FocusNode();
   late ProviderOnboarding provider;
   final servicesOnboarding = new ServicesOnboarding();
+  //Auth facebook y google
+  final FirebaseAuth _firebaseAuth = FirebaseAuth.instance;
+  var fbLogin = FacebookLogin();
 
   @override
   void initState() {
@@ -289,7 +297,86 @@ class Login extends State<LoginPage> {
     await Future.delayed(Duration(milliseconds: 150));
     functions.openVerificationCodePhone(context);
   }
-  _openLoginFacebook(){}
-  _openLoginGoogle(){}
+  void _openLoginFacebook() async {
+    final res = await fbLogin.logIn(permissions: [
+      FacebookPermission.publicProfile,
+      FacebookPermission.email,
+    ]);
+    signOutFb();
+    switch (res.status) {
+      case FacebookLoginStatus.success:
+        final FacebookAccessToken accessToken = res.accessToken!;
+        getUserInfoFB(context, accessToken.token);
+        break;
+      case FacebookLoginStatus.cancel:
+        break;
+      case FacebookLoginStatus.error:
+        print('Error while log in: ${res.error}');
+        break;
+    }
+  }
+  void signOutFb() async{
+    await fbLogin.logOut();
+  }
+
+  void getUserInfoFB(BuildContext context, String token) async{
+    final response = await http.get(Uri.parse('https://graph.facebook.com/v2.12/me?fields=name,first_name,last_name,email,picture,gender,birthday&access_token=$token'));
+    final profile = json.decode(response.body);
+    if(profile['email'] != null && profile['name'] != null){
+      var request = await servicesOnboarding.validateEmail(context,profile['email'],
+          Strings.type_fb, _eventCloseDialog);
+      if (request) {
+        var request = await servicesOnboarding.login(context, profile['email'], '0',
+            Strings.type_fb, (){Navigator.pop(context);}, (){Navigator.pop(context);});
+        if (request) {
+          if (prefs.viewWelcomeHome == "0") {
+            functions.openWelcomeHome(context);
+          } else {
+            functions.openHomeSinceWelcome(context);
+          }
+        } else {
+        }
+      }
+      // _eventCreateRegisterFacebook(profile);
+
+    }else{
+      functions.openSnackBarInfo(context, Strings.error_generic, CustomColors.red, 'ic_sad.png');
+    }
+  }
+  static GoogleSignIn _googleSignIn = GoogleSignIn(
+    scopes: [
+      'email',
+    ],
+  );
+  Future _openLoginGoogle() async {
+    _googleSignIn.signOut();
+    final GoogleSignInAccount? googleUser = await (_googleSignIn.signIn());
+    final GoogleSignInAuthentication googleAuth =
+    await googleUser!.authentication;
+    final AuthCredential credential = GoogleAuthProvider.credential(
+      accessToken: googleAuth.accessToken,
+      idToken: googleAuth.idToken,
+    );
+
+    final user = (await _firebaseAuth.signInWithCredential(credential)).user;
+    _eventCreateGoogleLogin(user);
+    return user;
+  }
+  _eventCreateGoogleLogin(user)async {
+    var request = await servicesOnboarding.validateEmail(context,
+        user.email,Strings.type_gm, _eventCloseDialog);
+    if (request) {
+      var request = await servicesOnboarding.login(context, user.email, '0',
+          Strings.type_gm, (){Navigator.pop(context);}, (){Navigator.pop(context);});
+      if (request) {
+        if (prefs.viewWelcomeHome == "0") {
+          functions.openWelcomeHome(context);
+        } else {
+          functions.openHomeSinceWelcome(context);
+        }
+      } else {
+      }
+    }
+  }
   _openLoginApple(){}
 }

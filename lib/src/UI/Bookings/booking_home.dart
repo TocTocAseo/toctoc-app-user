@@ -6,6 +6,7 @@ import 'package:provider/provider.dart';
 import 'package:table_calendar/table_calendar.dart';
 import 'package:toc_toc/src/Models/data_dates.dart';
 import 'package:toc_toc/src/Models/data_duration_services_VO.dart';
+import 'package:toc_toc/src/Models/data_holidays.dart';
 import 'package:toc_toc/src/Providers/provider_bookings.dart';
 import 'package:toc_toc/src/Providers/provider_home.dart';
 import 'package:toc_toc/src/Services/services_bookings.dart';
@@ -54,7 +55,9 @@ class BookingHome extends State<BookingHomePage> {
   void initState() {
     provider = Provider.of<ProviderBookings>(this.context, listen: false);
     providerHome = Provider.of<ProviderHome>(this.context, listen: false);
-    WidgetsBinding.instance!.addPostFrameCallback((_) {
+    WidgetsBinding.instance!.addPostFrameCallback((_) async{
+      List<HolidaysItems>? holidayList = await servicesBookings.holidays(context);
+      provider.holidayList = holidayList;
       provider.selectedDays = {};
       provider.daysService = [];
       provider.loadingView = true;
@@ -165,7 +168,7 @@ class BookingHome extends State<BookingHomePage> {
                       Alignment.center,
                       CustomColors.white),
                   SizedBox(height: 5),
-                  _calendar(context)
+                  _calendar(context, provider.holidayList)
                 ],
               ),
             ),
@@ -214,7 +217,6 @@ class BookingHome extends State<BookingHomePage> {
                             topLeft: Radius.circular(21),
                             topRight: Radius.circular(21))),
                     child: InkWell(
-                      //onTap: (){_calendarExpanded();},
                       child: FadeIn(
                         duration: Duration(milliseconds: 500),
                         delay: Duration(milliseconds: 900),
@@ -361,15 +363,21 @@ class BookingHome extends State<BookingHomePage> {
     );
   }
   /*Calendar select date service*/
-   _calendar(context) {
+   _calendar(context, List<HolidaysItems>? days) {
     return Container(
       child: Container(
         child: StatefulBuilder(
           builder: (context, setAnotherState) {
             return TableCalendar(
-              //events: provider.selectedDays,
-             //eventLoader: _getEventsForDay,
-              firstDay: DateTime.now(),
+           /*  calendarBuilders: CalendarBuilders(
+                disabledBuilder: (context, day, _){
+                  days!.forEach((element) {
+                    DateTime date = DateTime.parse(element.holiday??"");
+                  });
+                }
+
+              ),*/
+            firstDay: DateTime.now(),
               lastDay: DateTime.utc(2080, 3, 14),
               focusedDay: selectedDayTemp,
               rangeStartDay: DateTime.now(),

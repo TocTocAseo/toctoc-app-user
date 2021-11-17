@@ -22,10 +22,12 @@ class CustomColors {
   static final red =                      const Color(0xFFFF5151);
   static final green =                    const Color(0xFF14C436);
   static final blackText =                const Color(0xFF2B2B2B);
+  static final darkGray =                 const Color(0xFF767676);
   static final grayBackground =           const Color(0xFFF8F8F8);
   static final grayLightBackground =      const Color(0xFFF9F9FB);
   static final grayBorder =               const Color(0xFFEAEAEA);
   static final grayText =                 const Color(0xFF707070);
+  static final titleGray =                const Color(0xFF484848);
   static final lightpurple =              const Color(0xFFDA1F5C);
   static final yellow =                   const Color(0xFFFFCE00);
 

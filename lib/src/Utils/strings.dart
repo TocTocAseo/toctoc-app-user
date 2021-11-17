@@ -223,6 +223,7 @@ class Strings {
   static const String notifications_empty_msg =   'No has recibido ninguna notificación';
 
   /*My Address*/
+  static const String put_on =                    'Agregar';
   static const String my_address_empty =          'Está muy vacío';
   static const String my_address_empty_msg =      'No has guardado aún ninguna dirección';
   static const String add_location =              'Agregar ubicación';
@@ -237,7 +238,9 @@ class Strings {
   static const String indications =               'Indicaciones';
   static const String select =                    'Seleccionar';
   static const String your_location =             'Tu ubicación';
-  static const String delete_address =               '¿Desea eliminar está dirección?';
+  static const String delete_address =            '¿Desea eliminar está dirección?';
+  static const String diff_city_message =         'Estamos trabajando para llegar a esta zona. Por el momento no tenemos cobertura.';
+  static const String sorry =                     '¡Lo sentimos!';
 
   /*Help Center*/
   static const String theme_tendency =            'Temas de tendencia';

@@ -193,7 +193,7 @@ class Validators {
 
   /*Validator register address*/
   registerAddress(BuildContext context, DataStatesInfoVO? state, DataCitiesInfoVO? city, DataTypesViaVO? typeVia, String addressNumberOne, String addressNumberTwo, String addressNumberThree, DataPropertyVO? property,
-      String nameAddress, DataDistrictInfoVO? district, String neighborhoodAddress, DataTypesPropertyVO? typeProperty , Function function) {
+      String nameAddress, DataDistrictInfoVO? district, String neighborhoodAddress, DataTypesPropertyVO? typeProperty, Function function) {
     if(state==null||state.name==''){
       if(functions.flushStatus==FlushbarStatus.DISMISSED){functions.openSnackBarInfo(context, Strings.invalid_state, CustomColors.red, 'ic_sad.png');}
     } else if(city==null||city.name==''){

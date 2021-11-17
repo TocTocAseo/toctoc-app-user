@@ -16,6 +16,7 @@ import 'package:toc_toc/src/Utils/functions.dart';
 import 'package:toc_toc/src/Utils/preferences_user.dart';
 import 'package:toc_toc/src/Utils/strings.dart';
 import 'package:toc_toc/src/Utils/validators.dart';
+import 'package:diacritic/diacritic.dart';
 
 class SetAddressPage extends StatefulWidget {
   SetAddress createState() => SetAddress();
@@ -23,6 +24,7 @@ class SetAddressPage extends StatefulWidget {
 class SetAddress extends State<SetAddressPage> with SingleTickerProviderStateMixin{
   final prefs = PreferencesUser();
   final GlobalKey<ScaffoldState> _scaffoldKey = new GlobalKey<ScaffoldState>();
+  String? tempCity ="";
   late ProviderMyAddress provider;
   final servicesAddress = new ServicesAddress();
   AnimationController? _controllerAnimation;
@@ -198,6 +200,7 @@ class SetAddress extends State<SetAddressPage> with SingleTickerProviderStateMix
       String? locationAddress = '';
       var addresses = await GeocodingPlatform.instance.placemarkFromCoordinates(provider.latAddress,provider.lonAddress);
       var result = addresses.first;
+      tempCity = result.administrativeArea;
       locationAddress = result.street;
       var pos = locationAddress!.indexOf(',');
       locationAddress = locationAddress.substring(0, pos)+','+result.locality!;
@@ -223,19 +226,41 @@ class SetAddress extends State<SetAddressPage> with SingleTickerProviderStateMix
     }
   }
 
+
+  compareCountry()async{
+    String?  temp = removeDiacritics(tempCity??"");
+    if(temp == provider.citySelect?.name){
+      var request = await servicesAddress.addAddress(context, provider.newAddress!, provider.latAddress.toString(), provider.lonAddress.toString(), _eventCloseDialog);
+      if(request){
+        provider.loadingBtn = false;
+        Future.delayed(const Duration(milliseconds: 500),(){
+          //functions.openProfessionals(context);
+          functions.openMyAddress(singleton.contextGlobal!);
+        });
+      }else{
+        provider.loadingBtn = false;
+      }
+    }else {
+      provider.loadingBtn = false;
+        functions.openDialogDifferentCity(context,_cancelRemove,_confirmRemove);
+
+    }
+  }
+  /*Cancel delete item*/
+  _cancelRemove() {
+    Navigator.pop(context);
+  }
+
+  /*Confirm delete item*/
+  _confirmRemove() async{
+    Navigator.pop(context);
+    await Future.delayed(Duration(milliseconds: 650));
+    functions.openAddAddress(context);
+  }
   /*Event for add address*/
   _eventAddAddress() async {
     provider.loadingBtn = true;
-    var request = await servicesAddress.addAddress(context, provider.newAddress!, provider.latAddress.toString(), provider.lonAddress.toString(), _eventCloseDialog);
-    if(request){
-      provider.loadingBtn = false;
-      Future.delayed(const Duration(milliseconds: 500),(){
-        //functions.openProfessionals(context);
-        functions.openMyAddress(singleton.contextGlobal!);
-      });
-    }else{
-      provider.loadingBtn = false;
-    }
+    compareCountry();
   }
 
 }

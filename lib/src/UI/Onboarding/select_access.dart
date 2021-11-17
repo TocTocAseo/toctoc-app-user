@@ -320,15 +320,27 @@ class SelectAccess extends State<SelectAccessPage> {
   void getUserInfoFB(BuildContext context, String token) async{
     final response = await http.get(Uri.parse('https://graph.facebook.com/v2.12/me?fields=name,first_name,last_name,email,picture,gender,birthday&access_token=$token'));
     final profile = json.decode(response.body);
-/*    if(profile['email'] != null && profile['name'] != null){
-      servicesOnboarding.register(context,profile['name'],
+    if(profile['email'] != null && profile['name'] != null){
+      var request = await servicesOnboarding.register(context,profile['name'],
           profile['email'], '0', '0', null, Strings.type_fb, _eventCloseDialog);
+      if (request) {
+        var request = await servicesOnboarding.login(context, profile['email'], '0',
+            Strings.type_fb, (){Navigator.pop(context);}, (){Navigator.pop(context);});
+        if (request) {
+          if (prefs.viewWelcomeHome == "0") {
+            functions.openWelcomeHome(context);
+          } else {
+            functions.openHomeSinceWelcome(context);
+          }
+        } else {
+        }
+      }
+   // _eventCreateRegisterFacebook(profile);
 
     }else{
       functions.openSnackBarInfo(context, Strings.error_generic, CustomColors.red, 'ic_sad.png');
-    }*/
+    }
   }
-
   static GoogleSignIn _googleSignIn = GoogleSignIn(
     scopes: [
       'email',
@@ -414,9 +426,23 @@ class SelectAccess extends State<SelectAccessPage> {
 
   /*Event for create register*/
   _eventCreateRegister(user) async {
-    var request = await servicesOnboarding.register(context, user.displayName,
-        user.email, '0', '0', null, Strings.type_gm, _eventCloseDialog);
-    if (request) {
+    var request = await servicesOnboarding.validateEmail(context,
+        user.email, Strings.type_gm, _eventCloseDialog);
+    if (!request) {
+      var req= await servicesOnboarding.register(context, user.displayName,
+          user.email, '0', '0', null, Strings.type_gm, _eventCloseDialog);
+      if(req){
+        var request = await servicesOnboarding.login(context, user.email, '0',
+            Strings.type_gm, (){Navigator.pop(context);}, (){Navigator.pop(context);});
+        if (request) {
+          if (prefs.viewWelcomeHome == "0") {
+            functions.openWelcomeHome(context);
+          } else {
+            functions.openHomeSinceWelcome(context);
+          }
+        }
+      }
+    }else{
       var request = await servicesOnboarding.login(context, user.email, '0',
           Strings.type_gm, (){Navigator.pop(context);}, (){Navigator.pop(context);});
       if (request) {
@@ -425,7 +451,6 @@ class SelectAccess extends State<SelectAccessPage> {
         } else {
           functions.openHomeSinceWelcome(context);
         }
-      } else {
       }
     }
   }

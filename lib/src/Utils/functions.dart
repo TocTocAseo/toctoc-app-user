@@ -18,6 +18,7 @@ import 'package:toc_toc/src/UI/HelpCenter/help_center_detail.dart';
 import 'package:toc_toc/src/UI/Home/home.dart';
 import 'package:toc_toc/src/UI/Home/welcome_home.dart';
 import 'package:toc_toc/src/UI/Know/know_want.dart';
+import 'package:toc_toc/src/UI/MyAddress/Widgets/dialog_different_city.dart';
 import 'package:toc_toc/src/UI/MyAddress/add_address.dart';
 import 'package:toc_toc/src/UI/MyAddress/my_address.dart';
 import 'package:toc_toc/src/UI/MyAddress/set_address.dart';
@@ -419,7 +420,10 @@ class Functions {
   openDialogDeleteAddress(BuildContext context,Function functionLeft,Function functionRight) {
     dialogDelete(context, Strings.delete_address, Strings.no, Strings.yes,functionLeft,functionRight);
   }
-
+/*View dialog delete address*/
+  openDialogDifferentCity(BuildContext context,Function functionLeft,Function functionRight) {
+    dialogDifferentCity(context, Strings.diff_city_message, Strings.sorry,Strings.put_on,functionLeft,functionRight);
+  }
   /*View Help Center*/
   openHelpCenter(BuildContext context) {
     Navigator.of(context).pushReplacement(PageTransition(type: PageTransitionType.bottomToTop,

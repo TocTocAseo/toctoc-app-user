@@ -789,7 +789,7 @@ class AddAddress extends State<AddAddressPage>{
       typeHouse: provider.propertySelect!.propertyName,
       name: _controllerAddressName.text,
       neighborhood: _controllerAddressNeighborhood.text,
-      numberInterior: provider.typePropertySelect!.typePropertyName,
+      numberInterior: provider.typePropertySelect?.typePropertyName??"",
       indication: _controllerAddressIndicators.text
     );
     await Future.delayed(Duration(milliseconds: 1500));
