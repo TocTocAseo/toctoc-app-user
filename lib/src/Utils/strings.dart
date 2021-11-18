@@ -210,6 +210,10 @@ class Strings {
   static const String change_professional =       'Cambiar profesional';
   static const String professionals_empty_msg =   'No hay ninguna profesional disponible en el horario seleccionado.';
 
+  /*Servicios adicionales*/
+  static const String additional_service =        'Servicio adicional';
+  static const String description =               'Descripción';
+  static const String value_machine =             'Valor de la Máquina de vapor \$ ';
   /*Profile*/
   static const String update_data =               'Actualiza tus datos';
   static const String save =                      'Guardar';
@@ -241,6 +245,7 @@ class Strings {
   static const String delete_address =            '¿Desea eliminar está dirección?';
   static const String diff_city_message =         'Estamos trabajando para llegar a esta zona. Por el momento no tenemos cobertura.';
   static const String sorry =                     '¡Lo sentimos!';
+  static const String change_direction =          '¡Puedes elegir otra dirección!';
 
   /*Help Center*/
   static const String theme_tendency =            'Temas de tendencia';

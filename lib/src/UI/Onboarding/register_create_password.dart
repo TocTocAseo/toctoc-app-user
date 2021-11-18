@@ -221,8 +221,14 @@ class RegisterCreatePassword extends State<RegisterCreatePasswordPage> {
     var request = await servicesOnboarding.register(context, provider.dataUserRegister.fullName!, provider.dataUserRegister.email!, provider.dataUserRegister.phone,
         _controllerPassword.text, provider.dataUserRegister.photo, Strings.type_app, _eventCloseDialog);
     if(request){
-      provider.loadingBtn = false;
-      _openValidateCodePhone();
+      var req = await servicesOnboarding.validatePhone(context, provider.dataUserRegister.phone!, _eventCloseDialog);
+      if(req){
+        provider.loadingBtn = false;
+        _openValidateCodePhone();
+      }else{
+        provider.loadingBtn = false;
+      }
+
     }else{
       provider.loadingBtn = false;
     }

@@ -68,7 +68,6 @@ class Professionals extends State<ProfessionalsPage> {
   _services() {
     validators.connectionStatus(context, _eventService);
   }
-
   _eventService() async {
     print(providerDate.type);
     List<DataDates> listDates = [];
@@ -92,7 +91,6 @@ class Professionals extends State<ProfessionalsPage> {
         providerDate.type,
         listDates,
         providerOnboarding.dataUserVO?.user?.fullname ?? "");
-    print(request);
     if (request != null) {
       provider.professionals = request;
       provider.viewEmpty = false;
@@ -395,8 +393,8 @@ class Professionals extends State<ProfessionalsPage> {
     //}
   }
 
-  /*Select professional*/
-  /* _selectProfessional(DataServiceProfessionalInfoVO itemProfessional) {
+ /* Select professional
+   _selectProfessional(DataServiceProfessionalInfoVO itemProfessional) {
     for(var item in provider.professionals){
       if(item.id==itemProfessional.id){
         item.select = !item.select!;

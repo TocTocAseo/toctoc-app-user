@@ -478,7 +478,8 @@ class _BookingHomeCustomServiceConfirmationPageState
                                         child: itemMachine(
                                             context,
                                             provider.machines![index],
-                                            provider.addMachine))));
+                            (){             provider.addMachine = true;
+                            }))));
                           },
                         ),
                       ),

@@ -15,6 +15,7 @@ import 'package:toc_toc/src/UI/Widgets/dialog_default.dart';
 import 'package:toc_toc/src/UI/Widgets/widgets_custom.dart';
 import 'package:toc_toc/src/Utils/colors.dart';
 import 'package:toc_toc/src/Utils/dimens.dart';
+import 'package:toc_toc/src/Utils/functions.dart';
 import 'package:toc_toc/src/Utils/preferences_user.dart';
 import 'package:toc_toc/src/Utils/strings.dart';
 import 'package:toc_toc/src/Utils/utils.dart';
@@ -34,6 +35,7 @@ class BookingHomeCustomServiceDetail
   var _controllerComment = TextEditingController();
   var _commentFocus = FocusNode();
   final servicesBookings = new ServicesBookings();
+  var hasData;
 
   @override
   void initState() {
@@ -258,7 +260,6 @@ class BookingHomeCustomServiceDetail
   }
 
   _footer() {
-    var hasData;
     if (provider.machines != null) {
       hasData = true;
     }
@@ -463,34 +464,39 @@ class BookingHomeCustomServiceDetail
                       color: CustomColors.blue,
                       fontWeight: FontWeight.bold),
                 ),
-                Container(
-                  padding:
-                      EdgeInsets.only(top: 5, bottom: 5, left: 7, right: 2),
-                  decoration: BoxDecoration(
-                      color: CustomColors.blue,
-                      borderRadius: BorderRadius.all(Radius.circular(5))),
-                  child: Row(
-                    crossAxisAlignment: CrossAxisAlignment.center,
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Text(
-                        Strings.view_more,
-                        textAlign: TextAlign.start,
-                        maxLines: 1,
-                        style: TextStyle(
-                            fontFamily: Strings.font_book,
-                            fontSize: Dimens.fontSize14,
-                            color: CustomColors.white),
-                      ),
-                      SizedBox(width: 5),
-                      Image(
-                        image: AssetImage('assets/images/ic_arrow_next.png'),
-                        width: 20,
-                        height: 20,
-                        fit: BoxFit.cover,
-                      ),
-                    ],
+                InkWell(
+                  onTap: (){
+                    functions.openBookingDetailSpecificService(context);
+                  },
+                  child: Container(
+                    padding:
+                        EdgeInsets.only(top: 5, bottom: 5, left: 7, right: 2),
+                    decoration: BoxDecoration(
+                        color: CustomColors.blue,
+                        borderRadius: BorderRadius.all(Radius.circular(5))),
+                    child: Row(
+                      crossAxisAlignment: CrossAxisAlignment.center,
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Text(
+                          Strings.view_more,
+                          textAlign: TextAlign.start,
+                          maxLines: 1,
+                          style: TextStyle(
+                              fontFamily: Strings.font_book,
+                              fontSize: Dimens.fontSize14,
+                              color: CustomColors.white),
+                        ),
+                        SizedBox(width: 5),
+                        Image(
+                          image: AssetImage('assets/images/ic_arrow_next.png'),
+                          width: 20,
+                          height: 20,
+                          fit: BoxFit.cover,
+                        ),
+                      ],
+                    ),
                   ),
                 ),
               ],
@@ -516,7 +522,6 @@ class BookingHomeCustomServiceDetail
                       icon: Image.asset('assets/images/ic_add.png'),
                       iconSize: 30,
                       onPressed: () {
-                        provider.addMachine = true;
                         dialogDefault(context, '', Strings.verification_machine,
                             Strings.accept, () {
                           Navigator.pop(context);

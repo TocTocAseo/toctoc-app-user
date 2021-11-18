@@ -11,7 +11,8 @@ class CustomColors {
   static final blueBackgroundLight =      const Color(0xFF45CAE1);
   static final blueLightButton =          const Color(0xFF40C5DE);
   static final blueLightLabel =           const Color(0xFF43C9E2);
-  static final darkBlueSelected=          const Color(0xFF2392A6);
+  static final darkBlueSelected =         const Color(0xFF2392A6);
+  static final aquamarine =               const Color(0xFF1697AF);
   static final lightBackgroundBlue =      const Color(0xFFE9F8FB);
   static final blueLight =                const Color(0xFFDDF4F8);
   static final blueLightTwo =             const Color(0xFFF1FAFC);

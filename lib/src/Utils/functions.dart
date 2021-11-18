@@ -4,6 +4,7 @@ import 'package:flutter_styled_toast/flutter_styled_toast.dart';
 import 'package:page_transition/page_transition.dart';
 import 'package:toc_toc/src/UI/Bookings/Widgets/dialog_delete.dart';
 import 'package:toc_toc/src/UI/Bookings/booking_detail_area.dart';
+import 'package:toc_toc/src/UI/Bookings/booking_detail_specific_service.dart';
 import 'package:toc_toc/src/UI/Bookings/booking_home.dart';
 import 'package:toc_toc/src/UI/Bookings/booking_home_custom_service.dart';
 import 'package:toc_toc/src/UI/Bookings/booking_home_custom_service_confirmation.dart';
@@ -351,7 +352,11 @@ class Functions {
     Navigator.of(context).push(PageTransition(type: PageTransitionType.bottomToTop,
         curve: Curves.decelerate, duration: Duration(milliseconds: 500), child: BookingDetailAreaPage()));
   }
-
+  /*View Booking Detail Area*/
+  openBookingDetailSpecificService(BuildContext context) {
+    Navigator.of(context).push(PageTransition(type: PageTransitionType.bottomToTop,
+        curve: Curves.decelerate, duration: Duration(milliseconds: 500), child: BookingDetailSpecificDetailPage()));
+  }
   /*View professionals*/
   openProfessionals(BuildContext context) {
     Navigator.of(context).push(PageTransition(type: PageTransitionType.bottomToTop,
