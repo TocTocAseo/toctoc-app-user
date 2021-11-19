@@ -2,6 +2,7 @@ import 'package:another_flushbar/flushbar.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_styled_toast/flutter_styled_toast.dart';
 import 'package:page_transition/page_transition.dart';
+import 'package:toc_toc/src/Models/data_professionals_VO.dart';
 import 'package:toc_toc/src/UI/Bookings/Widgets/dialog_delete.dart';
 import 'package:toc_toc/src/UI/Bookings/booking_detail_area.dart';
 import 'package:toc_toc/src/UI/Bookings/booking_detail_specific_service.dart';
@@ -33,6 +34,7 @@ import 'package:toc_toc/src/UI/Onboarding/register_create_password.dart';
 import 'package:toc_toc/src/UI/Onboarding/register_email.dart';
 import 'package:toc_toc/src/UI/Onboarding/register_name.dart';
 import 'package:toc_toc/src/UI/Onboarding/register_phone.dart';
+import 'package:toc_toc/src/UI/Onboarding/register_phone_social_media.dart';
 import 'package:toc_toc/src/UI/Onboarding/register_verification_code.dart';
 import 'package:toc_toc/src/UI/Onboarding/restore_password.dart';
 import 'package:toc_toc/src/UI/Onboarding/select_access.dart';
@@ -251,6 +253,11 @@ class Functions {
   openRegisterPhone(BuildContext context) {
     Navigator.of(context).push(PageTransition(type: PageTransitionType.leftToRight,
         curve: Curves.decelerate, duration: Duration(milliseconds: 500), child: RegisterPhonePage()));
+  }
+  /*View Register Phone*/
+  openRegisterPhoneSocialMedia(BuildContext context) {
+    Navigator.of(context).push(PageTransition(type: PageTransitionType.leftToRight,
+        curve: Curves.decelerate, duration: Duration(milliseconds: 500), child: RegisterPhoneSocialMediaPage()));
   }
 
   /*View Verification Code Phone*/

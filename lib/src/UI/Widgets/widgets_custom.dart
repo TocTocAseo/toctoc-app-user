@@ -65,7 +65,55 @@ Widget btnCustom(
     ),
   );
 }
-
+Widget btnCustomProfessional(
+    BuildContext context,
+    Function function,
+    String text,
+    Color colorBtn,
+    Color colorBorder,
+    Color colorText,
+    String fontFamily,
+    double fontSize,
+    TextAlign textAlign,
+    double marginHorizontal,
+    bool loading) {
+  return Material(
+    color: colorBtn,
+    borderRadius: BorderRadius.all(Radius.circular(5)),
+    child: InkWell(
+      onTap: () {
+        function();
+      },
+      splashColor: CustomColors.shadowGray,
+      borderRadius: BorderRadius.all(Radius.circular(5)),
+      child: Container(
+        alignment: Alignment.center,
+        height: 53,
+        padding: EdgeInsets.only(
+            left: marginHorizontal,
+            right: marginHorizontal,),
+        decoration: BoxDecoration(
+            color: CustomColors.transparent,
+            border: Border.all(color: colorBorder, width: 1),
+            borderRadius: BorderRadius.all(Radius.circular(5))),
+        child: loading
+            ? SpinKitThreeBounce(
+          color: colorText,
+          size: 20.0,
+        )
+            : Text(
+          text,
+          textAlign: textAlign,
+          maxLines: 2,
+          style: TextStyle(
+              fontFamily: fontFamily,
+              fontSize: fontSize,
+              color: colorText),
+        ),
+      ),
+    ),
+  );
+}
 Widget btnCustomCircular(BuildContext context, String icon, Color color,
     double size, Function function) {
   return animBtn.Bounce(

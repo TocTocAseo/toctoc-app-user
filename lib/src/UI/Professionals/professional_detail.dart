@@ -10,12 +10,18 @@ import 'package:toc_toc/src/UI/Widgets/menu_drawer.dart';
 import 'package:toc_toc/src/UI/Widgets/widgets_custom.dart';
 import 'package:toc_toc/src/Utils/colors.dart';
 import 'package:toc_toc/src/Utils/dimens.dart';
+import 'package:toc_toc/src/Utils/functions.dart';
 import 'package:toc_toc/src/Utils/preferences_user.dart';
 import 'package:toc_toc/src/Utils/strings.dart';
 
 class ProfessionalDetailPage extends StatefulWidget {
   ProfessionalDetail createState() => ProfessionalDetail();
+  /*Function(DataServiceProfessionalInfoVO) onSelectProfessional;
+  ProfessionalDetailPage({required this.onSelectProfessional});*/
 }
+
+
+
 class ProfessionalDetail extends State<ProfessionalDetailPage>{
   final prefs = PreferencesUser();
   final GlobalKey<ScaffoldState> _scaffoldKey = new GlobalKey<ScaffoldState>();
@@ -172,7 +178,7 @@ class ProfessionalDetail extends State<ProfessionalDetailPage>{
                   child: labelText(context,provider.professionalSelect?.skill??"Organizada y Responsable", Strings.font_book, Dimens.fontSize15, TextAlign.justify, Alignment.center, CustomColors.blackText),
                 ),
                 SizedBox(height: 30),
-                FadeInUpBig(duration:Duration(milliseconds: 500),delay:Duration(milliseconds: 620),child: btnCustom(context, _continueService, Strings.select, CustomColors.blue, CustomColors.blue, CustomColors.white, Strings.font_semiBold, Dimens.fontSize17, TextAlign.center, 50, false)),
+                FadeInUpBig(duration:Duration(milliseconds: 500),delay:Duration(milliseconds: 620),child: btnCustom(context, _onSelectProfessional, Strings.select, CustomColors.blue, CustomColors.blue, CustomColors.white, Strings.font_semiBold, Dimens.fontSize17, TextAlign.center, 50, false)),
                 SizedBox(height: 20),
               ],
             ),
@@ -181,9 +187,8 @@ class ProfessionalDetail extends State<ProfessionalDetailPage>{
       ),
     );
   }
-
-  /*Continue service*/
-  _continueService() {
+/*Select professional*/
+  _onSelectProfessional(){
+    functions.openProfessionals(context);
   }
-
 }

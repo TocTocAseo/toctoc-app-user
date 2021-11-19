@@ -9,6 +9,7 @@ import 'package:flutter_staggered_animations/flutter_staggered_animations.dart';
 import 'package:google_sign_in/google_sign_in.dart';
 import 'package:provider/provider.dart';
 import 'package:http/http.dart' as http;
+import 'package:toc_toc/src/Models/data_user_VO.dart';
 import 'package:toc_toc/src/Providers/provider_onboarding.dart';
 import 'package:toc_toc/src/Services/services_onboarding.dart';
 import 'package:toc_toc/src/UI/Onboarding/Widgets/widgets_onboarding.dart';
@@ -271,17 +272,24 @@ class Login extends State<LoginPage> {
   /*Event for login user*/
   _eventLogin() async {
     provider.loadingBtn = true;
-    var request = await servicesOnboarding.login(context, _controllerEmail.text, _controllerPassword.text, Strings.type_app, _eventCloseDialog,_openValidateCodePhone);
-    if(request){
-      provider.loadingBtn = false;
-      if(prefs.viewWelcomeHome=="0"){
-        functions.openWelcomeHome(context);
-      }else{
-        functions.openHomeSinceWelcome(context);
-      }
-    }else{
-      provider.loadingBtn = false;
-    }
+    var req = await servicesOnboarding.validateEmail(context,
+        _controllerEmail.text, Strings.type_app,_eventCloseDialog);
+   if(req){
+     var request = await servicesOnboarding.login(context, _controllerEmail.text, _controllerPassword.text, Strings.type_app, _eventCloseDialog,_openValidateCodePhone);
+     if(request){
+       provider.loadingBtn = false;
+       if(prefs.viewWelcomeHome=="0"){
+         functions.openWelcomeHome(context);
+       }else{
+         functions.openHomeSinceWelcome(context);
+       }
+     }else{
+       provider.loadingBtn = false;
+     }
+   }else{
+     functions.openSnackBarInfo(context, "El usuario  no ha sido encontrado", CustomColors.red, 'ic_sad.png');
+     provider.loadingBtn = false;
+   }
   }
 
   /*View register*/
@@ -327,13 +335,18 @@ class Login extends State<LoginPage> {
           Strings.type_fb, _eventCloseDialog);
       if (request) {
         var request = await servicesOnboarding.login(context, profile['email'], '0',
-            Strings.type_fb, (){Navigator.pop(context);}, (){Navigator.pop(context);});
+            Strings.type_fb, (){Navigator.pop(context);}, (){   Navigator.pop(context);});
         if (request) {
           if (prefs.viewWelcomeHome == "0") {
             functions.openWelcomeHome(context);
           } else {
             functions.openHomeSinceWelcome(context);
           }
+          /*DataUserVO userInfo = DataUserVO.fromJson(json.decode(prefs.dataUser));
+          if(userInfo.user?.phoneNumber == "0"){
+            functions.openRegisterPhoneSocialMedia(context);
+          }else{
+          }*/
         } else {
         }
       }

@@ -7,6 +7,7 @@ class Dimens {
   static const double fontSize23 = 23;
   static const double fontSize20 = 20;
   static const double fontSize19 = 19;
+  static const double fontSize18 = 18;
   static const double fontSize17 = 17;
   static const double fontSize16 = 16;
   static const double fontSize15 = 15;

@@ -8,22 +8,28 @@ import 'package:toc_toc/src/Utils/dimens.dart';
 import 'package:toc_toc/src/Utils/strings.dart';
 
 /*Items professionals*/
-Widget itemProfessional (BuildContext context, DataServiceProfessionalInfoVO? item, Function function
-    //Function functionSelect
-    ) {
+Widget itemProfessional(
+    BuildContext context,
+    bool selectPro,
+    DataServiceProfessionalInfoVO? item,
+    Function function,
+    Function functionSelect) {
   return Column(
     children: [
       btn.Bounce(
         duration: Duration(milliseconds: 50),
-       onPressed: (){},
-       // onPressed: (){functionSelect(item);},
+         onPressed: (){functionSelect(item);},
         child: Container(
-          padding: EdgeInsets.only(left: 12,right: 12,top: 15,bottom: 10),
+          padding: EdgeInsets.only(left: 12, right: 12, top: 15, bottom: 10),
           decoration: BoxDecoration(
               borderRadius: BorderRadius.all(Radius.circular(5)),
-             /* color: item.select!?CustomColors.blueBackgroundLight.withOpacity(.1):CustomColors.white,
-              border: Border.all(color: item.select!?CustomColors.blue:CustomColors.grayBorder)*/
-          ),
+              color: selectPro
+                  ? CustomColors.blueBackgroundLight.withOpacity(.1)
+                  : CustomColors.white,
+              border: Border.all(
+                  color: selectPro
+                      ? CustomColors.blue
+                      : CustomColors.grayBorder)),
           child: Row(
             crossAxisAlignment: CrossAxisAlignment.center,
             children: [
@@ -32,13 +38,17 @@ Widget itemProfessional (BuildContext context, DataServiceProfessionalInfoVO? it
                 delay: Duration(milliseconds: 150),
                 duration: Duration(milliseconds: 500),
                 child: Container(
-                  height: 60,width: 60,
-                  decoration: BoxDecoration(shape: BoxShape.circle,color: CustomColors.grayBackground),
+                  height: 60,
+                  width: 60,
+                  decoration: BoxDecoration(
+                      shape: BoxShape.circle,
+                      color: CustomColors.grayBackground),
                   child: Stack(
                     children: [
                       Center(
                         child: Image(
-                          image: AssetImage('assets/images/img_logo_toctoc.png'),
+                          image:
+                              AssetImage('assets/images/img_logo_toctoc.png'),
                           fit: BoxFit.contain,
                           height: 40,
                           width: 40,
@@ -52,8 +62,10 @@ Widget itemProfessional (BuildContext context, DataServiceProfessionalInfoVO? it
                           child: FadeInImage.assetNetwork(
                             fit: BoxFit.cover,
                             placeholder: 'assets/images/ic_photo_user.png',
-                            image: item?.photoUrl??"assets/images/ic_photo_user.png",
-                            height: 60, width: 60,
+                            image: item?.photoUrl ??
+                                "assets/images/ic_photo_user.png",
+                            height: 60,
+                            width: 60,
                           ),
                         ),
                       ),
@@ -72,35 +84,37 @@ Widget itemProfessional (BuildContext context, DataServiceProfessionalInfoVO? it
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          item?.fullname??"Marta Rojas",
+                          item?.fullname ?? "Marta Rojas",
                           textAlign: TextAlign.start,
                           maxLines: 2,
                           style: TextStyle(
                               fontFamily: Strings.font_semiBold,
                               fontSize: Dimens.fontSize19,
-                              color: CustomColors.blackText
-                          ),
+                              color: CustomColors.blackText),
                         ),
                         Text(
-                          item?.occupation??"Empleada",
+                          item?.occupation ?? "Empleada",
                           textAlign: TextAlign.start,
                           maxLines: 2,
                           style: TextStyle(
                               fontFamily: Strings.font_book,
                               fontSize: Dimens.fontSize14,
-                              color: CustomColors.blackText
-                          ),
+                              color: CustomColors.blackText),
                         ),
                         SizedBox(height: 10),
                         InkWell(
-                          onTap: (){function(item);},
+                          onTap: () {
+                            function(item);
+                          },
                           child: Container(
-                            padding: EdgeInsets.only(left: 8,right: 8,top: 3,bottom: 3),
+                            padding: EdgeInsets.only(
+                                left: 8, right: 8, top: 3, bottom: 3),
                             decoration: BoxDecoration(
                                 color: CustomColors.white,
-                                border: Border.all(color: CustomColors.blue,width: 1),
-                                borderRadius: BorderRadius.all(Radius.circular(5))
-                            ),
+                                border: Border.all(
+                                    color: CustomColors.blue, width: 1),
+                                borderRadius:
+                                    BorderRadius.all(Radius.circular(5))),
                             child: Text(
                               Strings.view_more,
                               textAlign: TextAlign.center,
@@ -108,8 +122,7 @@ Widget itemProfessional (BuildContext context, DataServiceProfessionalInfoVO? it
                               style: TextStyle(
                                   fontFamily: Strings.font_medium,
                                   fontSize: Dimens.fontSize14,
-                                  color: CustomColors.blue
-                              ),
+                                  color: CustomColors.blue),
                             ),
                           ),
                         )
@@ -119,7 +132,14 @@ Widget itemProfessional (BuildContext context, DataServiceProfessionalInfoVO? it
                 ),
               ),
               SizedBox(width: 15),
-             // Image(image: item.select!?AssetImage('assets/images/ic_check_select.png'):AssetImage('assets/images/ic_check_no_select.png'),width: 18,height: 18,fit: BoxFit.cover,),
+              Image(
+                image: selectPro
+                    ? AssetImage('assets/images/ic_check_select.png')
+                    : AssetImage('assets/images/ic_check_no_select.png'),
+                width: 18,
+                height: 18,
+                fit: BoxFit.cover,
+              ),
             ],
           ),
         ),
@@ -130,7 +150,7 @@ Widget itemProfessional (BuildContext context, DataServiceProfessionalInfoVO? it
 }
 
 /*Item placeholder professionals*/
-Widget itemLoadingProfessionals (BuildContext context) {
+Widget itemLoadingProfessionals(BuildContext context) {
   return Container(
     margin: EdgeInsets.only(bottom: 10),
     padding: EdgeInsets.only(top: 10, bottom: 10, left: 10, right: 10),
@@ -144,7 +164,7 @@ Widget itemLoadingProfessionals (BuildContext context) {
         Shimmer.fromColors(
           baseColor: CustomColors.grayBorder,
           highlightColor: CustomColors.grayBorder.withOpacity(.4),
-          period: Duration(milliseconds:900),
+          period: Duration(milliseconds: 900),
           child: Container(
             height: 60,
             width: 60,
@@ -161,7 +181,7 @@ Widget itemLoadingProfessionals (BuildContext context) {
               Shimmer.fromColors(
                 baseColor: CustomColors.grayBorder,
                 highlightColor: CustomColors.grayBorder.withOpacity(.4),
-                period: Duration(milliseconds:900),
+                period: Duration(milliseconds: 900),
                 child: Container(
                   height: 60,
                   decoration: BoxDecoration(
@@ -179,12 +199,14 @@ Widget itemLoadingProfessionals (BuildContext context) {
 }
 
 /*Header Professional Detail*/
-Widget headerProfessionalDetail (BuildContext context,String title, String photoProfessional) {
+Widget headerProfessionalDetail(
+    BuildContext context, String title, String photoProfessional) {
   return FadeInDown(
     duration: Duration(milliseconds: 0),
     delay: Duration(milliseconds: 0),
     child: Container(
-      height: 200, width: MediaQuery.of(context).size.width,
+      height: 200,
+      width: MediaQuery.of(context).size.width,
       color: CustomColors.transparent,
       child: Stack(
         children: [
@@ -194,25 +216,33 @@ Widget headerProfessionalDetail (BuildContext context,String title, String photo
             child: Align(
               alignment: Alignment.topCenter,
               child: Container(
-                  height: 140,width: MediaQuery.of(context).size.width,
-                  decoration: BoxDecoration(color: CustomColors.blue),
-                ),
+                height: 140,
+                width: MediaQuery.of(context).size.width,
+                decoration: BoxDecoration(color: CustomColors.blue),
+              ),
             ),
           ),
           Align(
             alignment: Alignment.bottomCenter,
             child: Container(
               margin: EdgeInsets.only(bottom: 60),
-              height: 60,width: 120,
-              decoration: BoxDecoration(color: CustomColors.blueLight.withOpacity(.5), borderRadius: BorderRadius.only(topLeft: Radius.circular(60),topRight: Radius.circular(60))),
+              height: 60,
+              width: 120,
+              decoration: BoxDecoration(
+                  color: CustomColors.blueLight.withOpacity(.5),
+                  borderRadius: BorderRadius.only(
+                      topLeft: Radius.circular(60),
+                      topRight: Radius.circular(60))),
             ),
           ),
           Align(
             alignment: Alignment.bottomCenter,
             child: Container(
               margin: EdgeInsets.only(bottom: 10),
-              height: 100,width: 100,
-              decoration: BoxDecoration(shape: BoxShape.circle,color: CustomColors.grayBackground),
+              height: 100,
+              width: 100,
+              decoration: BoxDecoration(
+                  shape: BoxShape.circle, color: CustomColors.grayBackground),
               child: Stack(
                 children: [
                   Center(
@@ -232,7 +262,8 @@ Widget headerProfessionalDetail (BuildContext context,String title, String photo
                         fit: BoxFit.cover,
                         placeholder: '',
                         image: photoProfessional,
-                        height: 100, width: 100,
+                        height: 100,
+                        width: 100,
                       ),
                     ),
                   ),
@@ -254,22 +285,24 @@ Widget headerProfessionalDetail (BuildContext context,String title, String photo
                   style: TextStyle(
                       fontFamily: Strings.font_semiBold,
                       fontSize: Dimens.fontSize23,
-                      color: CustomColors.white
-                  ),
+                      color: CustomColors.white),
                 ),
               ),
             ),
           ),
           InkWell(
-            onTap: (){ Navigator.pop(context);},
+            onTap: () {
+              Navigator.pop(context);
+            },
             child: Align(
               alignment: Alignment.topLeft,
               child: Padding(
-                padding: const EdgeInsets.only(top: 15,left: 15),
+                padding: const EdgeInsets.only(top: 15, left: 15),
                 child: Image(
                   fit: BoxFit.cover,
                   image: AssetImage('assets/images/ic_back_blue.png'),
-                  height: 30, width: 30,
+                  height: 30,
+                  width: 30,
                 ),
               ),
             ),

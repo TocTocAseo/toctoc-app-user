@@ -57,10 +57,8 @@ class Professionals extends State<ProfessionalsPage> {
       provider.loadingView = true;
       provider.viewEmpty = true;
       provider.loadingBtn = false;
-      provider.professionalSelect = null;
       provider.professionals = [];
       _services();
-
     });
     super.initState();
   }
@@ -68,6 +66,7 @@ class Professionals extends State<ProfessionalsPage> {
   _services() {
     validators.connectionStatus(context, _eventService);
   }
+
   _eventService() async {
     print(providerDate.type);
     List<DataDates> listDates = [];
@@ -84,13 +83,13 @@ class Professionals extends State<ProfessionalsPage> {
           endtHour: int.parse(endtHour));
       listDates.add(data);
     });
-    // ProviderOnboarding es temporal, se debe colocar el nombre del profesional a buscar
-    List<DataServiceProfessionalInfoVO>? request = await servicesProfessionals.services(
-        context,
-        providerAddress.citySelect?.id ?? 0,
-        providerDate.type,
-        listDates,
-        providerOnboarding.dataUserVO?.user?.fullname ?? "");
+    List<DataServiceProfessionalInfoVO>? request =
+        await servicesProfessionals.services(
+            context,
+            providerAddress.citySelect?.id ?? 0,
+            providerDate.type,
+            listDates,
+            "");
     if (request != null) {
       provider.professionals = request;
       provider.viewEmpty = false;
@@ -173,7 +172,9 @@ class Professionals extends State<ProfessionalsPage> {
                         child: Padding(
                           padding: const EdgeInsets.only(left: 10, right: 10),
                           child: provider.loadingView
-                              ? listLoading(this.context, provider.professionals.length,
+                              ? listLoading(
+                                  this.context,
+                                  provider.professionals.length,
                                   itemLoadingProfessionals(this.context))
                               : _listItems(),
                         ),
@@ -215,10 +216,12 @@ class Professionals extends State<ProfessionalsPage> {
                 verticalOffset: 50.0,
                 curve: Curves.decelerate,
                 child: FadeInAnimation(
-                  child: itemProfessional(context,
-                      provider.professionals[index], _openDetailProfessional
-                      //_selectProfessional
-                      ),
+                  child: itemProfessional(
+                      context,
+                      (provider.professionals[index]?.id??"")==(provider.professionalSelect?.id??""),
+                      provider.professionals[index],
+                      _openDetailProfessional,
+                      _selectProfessional),
                 ),
               ));
         },
@@ -376,7 +379,6 @@ class Professionals extends State<ProfessionalsPage> {
     provider.professionalSelect = null;
     provider.viewEmpty = false;
     provider.loadingView = true;
-    //provider.page = 0;
     provider.professionals = [];
     _services();
     refreshController.refreshCompleted();
@@ -393,22 +395,10 @@ class Professionals extends State<ProfessionalsPage> {
     //}
   }
 
- /* Select professional
-   _selectProfessional(DataServiceProfessionalInfoVO itemProfessional) {
-    for(var item in provider.professionals){
-      if(item.id==itemProfessional.id){
-        item.select = !item.select!;
-        item.select = !item.select!;
-        if(item.select!){
-          provider.professionalSelect = item;
-        }else{
-          provider.professionalSelect = null;
-        }
-      }else{
-        item.select = false;
-      }
-    }
-  }*/
+  /*Select professional*/
+  _selectProfessional(DataServiceProfessionalInfoVO? itemProfessional) {
+    provider.professionalSelect = itemProfessional;
+  }
 
   /*Next passed*/
   _continueService() {

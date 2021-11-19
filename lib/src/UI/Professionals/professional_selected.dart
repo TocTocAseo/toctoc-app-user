@@ -41,8 +41,8 @@ class ProfessionalSelected extends State<ProfessionalSelectedPage>{
     return WillPopScope(
       onWillPop: (){
         Navigator.of(context).pop({'update' : true});
-        return;
-      } as Future<bool> Function()?,
+        return Future<bool>.value(true);
+      },
       child: Scaffold(
         key: _scaffoldKey,
         drawer: Theme(
@@ -178,7 +178,7 @@ class ProfessionalSelected extends State<ProfessionalSelectedPage>{
                   SizedBox(width: 15),
                   Expanded(
                       child:  Text(
-                        "provider.professionalSelect!.name!",
+                        provider.professionalSelect?.fullname??"Marta Rojas",
                         textAlign: TextAlign.start,
                         maxLines: 2,
                         style: TextStyle(
@@ -202,10 +202,10 @@ class ProfessionalSelected extends State<ProfessionalSelectedPage>{
       child: Row(
         children: [
           /*Btn accept*/
-          Expanded(child: FadeInLeftBig(duration:Duration(milliseconds: 500),delay:Duration(milliseconds: 620),child: btnCustom(context, _continueService, Strings.accept, CustomColors.blueDark, CustomColors.blueDark, CustomColors.white, Strings.font_semiBold, Dimens.fontSize17, TextAlign.center, 15, false))),
+          Expanded(child: FadeInLeftBig(duration:Duration(milliseconds: 500),delay:Duration(milliseconds: 620),child: btnCustomProfessional(context, _continueService, Strings.accept, CustomColors.blueDark, CustomColors.blueDark, CustomColors.white, Strings.font_semiBold, Dimens.fontSize18, TextAlign.center, 15, false))),
           SizedBox(width: 10),
           /*Btn change professional*/
-          Expanded(child: FadeInRightBig(duration:Duration(milliseconds: 500),delay:Duration(milliseconds: 620),child: btnCustom(context, _backService, Strings.change_professional, CustomColors.blue, CustomColors.blue, CustomColors.white, Strings.font_semiBold, Dimens.fontSize17, TextAlign.center, 20, false))),
+          Expanded(child: FadeInRightBig(duration:Duration(milliseconds: 500),delay:Duration(milliseconds: 620),child: btnCustomProfessional(context, _backService, "Cambiar el profesional", CustomColors.blue, CustomColors.blue, CustomColors.white, Strings.font_semiBold, Dimens.fontSize18, TextAlign.center, 20, false))),
         ],
       ),
     );

@@ -390,7 +390,8 @@ class SelectAccess extends State<SelectAccessPage> {
         functions.openHomeSinceWelcome(context);
       }
     } else {
-      Navigator.pop(context);
+      functions.openLogin(context);
+
     }
 
     //validators.connectionStatus(context, _validatorLogin);
