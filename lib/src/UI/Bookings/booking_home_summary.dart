@@ -101,7 +101,7 @@ class BookingHomeSummary extends State<BookingHomeSummaryPage> {
               child: SnackBarInternet(),
             ),
             /*App Bar*/
-            appBarWithoutMenuSubtitle(context, Strings.house,
+            appBarWithoutMenuSubtitle(context, providerHome.serviceSelect?.name??"",
                 provider.typesServiceSelect?.serviceType?.name ?? ""),
           ],
         ),

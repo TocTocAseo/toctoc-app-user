@@ -951,7 +951,8 @@ _calculateBenefit(ItemsGift item) {
 }
 
 /*Item Machine*/
-Widget itemMachine(BuildContext context, DataMachinesInfoVO? machine, Function onOk) {
+Widget itemMachine(
+    BuildContext context, DataMachinesInfoVO? machine, Function onOk) {
   return Container(
     color: CustomColors.grayLightBackground.withOpacity(1),
     padding: EdgeInsets.symmetric(vertical: 10),
@@ -1010,11 +1011,12 @@ Widget itemMachine(BuildContext context, DataMachinesInfoVO? machine, Function o
                     fontWeight: FontWeight.bold),
               ),
               InkWell(
-                onTap: (){
+                onTap: () {
                   functions.openBookingDetailSpecificService(context);
                 },
                 child: Container(
-                  padding: EdgeInsets.only(top: 5, bottom: 5, left: 7, right: 2),
+                  padding:
+                      EdgeInsets.only(top: 5, bottom: 5, left: 7, right: 2),
                   decoration: BoxDecoration(
                       color: CustomColors.blue,
                       borderRadius: BorderRadius.all(Radius.circular(5))),
@@ -1067,10 +1069,11 @@ Widget itemMachine(BuildContext context, DataMachinesInfoVO? machine, Function o
                     iconSize: 30,
                     onPressed: () {
                       dialogDefault(context, '', Strings.verification_machine,
-                          Strings.accept,(){
+                          Strings.accept, () {
                         onOk();
-                        Navigator.pop(context);});
-                      },
+                        Navigator.pop(context);
+                      });
+                    },
                   )
                 ],
               ),
@@ -1081,7 +1084,6 @@ Widget itemMachine(BuildContext context, DataMachinesInfoVO? machine, Function o
     ),
   );
 }
-
 
 /*Container values service*/
 Widget containerValuesService(BuildContext context, String? discount,
@@ -1373,8 +1375,7 @@ Widget itemArea(
                   )),
               /*Count*/
               Visibility(
-                visible: item.quantity =="yes",
-                //visible: item.quantityUpdate == 0 ? false : true,
+                visible: item.quantity == "yes",
                 child: Container(
                   padding: EdgeInsets.only(left: 25, right: 25),
                   child: Row(
@@ -1415,10 +1416,27 @@ Widget itemArea(
                     ],
                   ),
                 ),
-              )
+              ),
+              SizedBox(height:5 ),
+              Container(
+                  decoration: BoxDecoration(
+                      border: Border.all(color: CustomColors.borderBlue),
+                      color: CustomColors.blueLight,
+                      borderRadius: BorderRadius.all(Radius.circular(5))),
+                  child: Padding(
+                    padding:
+                    const EdgeInsets.symmetric(horizontal: 15, vertical: 5),
+                    child: Text(
+                      item.hours.toString() + " horas",
+                      style: TextStyle(
+                          fontFamily: Strings.font_book,
+                          fontSize: Dimens.fontSize16,
+                          color: CustomColors.blackText),
+                    ),
+                  ))
             ],
           ),
-        )
+        ),
       ],
     ),
   );
@@ -1568,19 +1586,20 @@ Widget itemInformationDetailArea(BuildContext context, AreaSections? area) {
   return Column(
     crossAxisAlignment: CrossAxisAlignment.start,
     children: [
-          Container(
-          width: MediaQuery.of(context).size.width,
-          color: CustomColors.lightBackgroundBlue,
-          child: Padding(
-            padding: const EdgeInsets.symmetric(vertical: 10,horizontal: 25),
-            child: Text(area?.name??"", style: TextStyle(
+      Container(
+        width: MediaQuery.of(context).size.width,
+        color: CustomColors.lightBackgroundBlue,
+        child: Padding(
+          padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 25),
+          child: Text(
+            area?.name ?? "",
+            style: TextStyle(
                 fontFamily: Strings.font_semiBold,
                 fontSize: Dimens.fontSize19,
-                color: CustomColors.black
-            ),),
+                color: CustomColors.black),
           ),
         ),
-
+      ),
       Container(
         margin: EdgeInsets.only(bottom: 5),
         child: Column(
@@ -1593,7 +1612,7 @@ Widget itemInformationDetailArea(BuildContext context, AreaSections? area) {
                 child: ListView.builder(
                   padding: EdgeInsets.all(0.0),
                   shrinkWrap: true,
-                  itemCount: area?.areaSectionDescription?.length??0,
+                  itemCount: area?.areaSectionDescription?.length ?? 0,
                   scrollDirection: Axis.vertical,
                   itemBuilder: (BuildContext context, int index) {
                     return AnimationConfiguration.staggeredList(
@@ -1604,7 +1623,8 @@ Widget itemInformationDetailArea(BuildContext context, AreaSections? area) {
                         verticalOffset: 50.0,
                         curve: Curves.decelerate,
                         child: FadeInAnimation(
-                          child: areaSection(context, area!.areaSectionDescription![index]),
+                          child: areaSection(
+                              context, area!.areaSectionDescription![index]),
                         ),
                       ),
                     );
@@ -1621,7 +1641,7 @@ Widget itemInformationDetailArea(BuildContext context, AreaSections? area) {
 
 /*AreaSection*/
 areaSection(BuildContext context, AreaSectionDescription areaSections) {
-  return  Padding(
+  return Padding(
     padding: const EdgeInsets.symmetric(vertical: 5, horizontal: 25),
     child: Row(
       children: [
@@ -1629,21 +1649,24 @@ areaSection(BuildContext context, AreaSectionDescription areaSections) {
           width: 9,
           height: 9,
           decoration:
-          BoxDecoration(shape: BoxShape.circle, color: CustomColors.blue),
+              BoxDecoration(shape: BoxShape.circle, color: CustomColors.blue),
         ),
         SizedBox(width: 8),
-        Text(areaSections.item?.text??"",
-        style: TextStyle(
-            fontFamily: Strings.font_medium,
-            fontSize: Dimens.fontSize16,
-            color: CustomColors.black
-        ),)
+        Text(
+          areaSections.item?.text ?? "",
+          style: TextStyle(
+              fontFamily: Strings.font_medium,
+              fontSize: Dimens.fontSize16,
+              color: CustomColors.black),
+        )
       ],
     ),
   );
 }
+
 /*Item area summary service*/
-Widget itemMachineSummaryService(BuildContext context, DataMachinesInfoVO item) {
+Widget itemMachineSummaryService(
+    BuildContext context, DataMachinesInfoVO item) {
   return Padding(
     padding: const EdgeInsets.symmetric(horizontal: 15),
     child: Container(
@@ -1678,7 +1701,7 @@ Widget itemMachineSummaryService(BuildContext context, DataMachinesInfoVO item) 
                         child: FadeInImage.assetNetwork(
                           fit: BoxFit.cover,
                           placeholder: '',
-                          image: item.photoUrl??"",
+                          image: item.photoUrl ?? "",
                           height: 60,
                           width: 60,
                         ),
@@ -1710,7 +1733,6 @@ Widget itemMachineSummaryService(BuildContext context, DataMachinesInfoVO item) 
     ),
   );
 }
-
 
 /*Item area summary service*/
 Widget itemAreaSummaryService(BuildContext context, PropertyServiceArea item) {

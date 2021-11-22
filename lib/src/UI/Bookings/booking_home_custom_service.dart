@@ -185,11 +185,11 @@ class BookingHomeCustomService extends State<BookingHomeCustomServicePage> {
                             : !provider.viewEmptyPrimaryArea
                                 ? Column(
                                     children: [
-                                      _listPrimaryAreas(),
+                                      _listAreas(),
                                       SizedBox(
                                         height: 20,
                                       ),
-                                      _sectionOtherActivities()
+                                     // _sectionOtherActivities()
                                     ],
                                   )
                                 : Container(),
@@ -320,7 +320,7 @@ class BookingHomeCustomService extends State<BookingHomeCustomServicePage> {
           SizedBox(
             height: 20,
           ),
-          Visibility(
+        /*  Visibility(
             visible: provider.addOtherActivities,
             child: Column(
               children: [
@@ -340,13 +340,13 @@ class BookingHomeCustomService extends State<BookingHomeCustomServicePage> {
                 )
               ],
             ),
-          )
+          )*/
         ],
       ),
     );
   }
 
-  _listPrimaryAreas() {
+  _listAreas() {
     return Padding(
       padding: const EdgeInsets.only(left: 0, right: 0, top: 0),
       child: AnimationLimiter(
@@ -355,11 +355,11 @@ class BookingHomeCustomService extends State<BookingHomeCustomServicePage> {
               crossAxisCount: 2,
               crossAxisSpacing: 10,
               mainAxisSpacing: 10,
-              childAspectRatio: 0.65),
+              childAspectRatio: 0.55),
           padding: EdgeInsets.all(0.0),
           physics: NeverScrollableScrollPhysics(),
           shrinkWrap: true,
-          itemCount: provider.primaryAreas.length,
+          itemCount: provider.areas.length,
           itemBuilder: (BuildContext context, int index) {
             return AnimationConfiguration.staggeredList(
                 position: index,
@@ -370,8 +370,8 @@ class BookingHomeCustomService extends State<BookingHomeCustomServicePage> {
                   child: FadeInAnimation(
                       child: itemArea(
                           context,
-                          provider.primaryAreas[index].area!,
-                          provider.primaryAreas[index].id,
+                          provider.areas[index].area!,
+                          provider.areas[index].id,
                           _lessQuantity,
                           _moreQuantity,
                           _openDetailAreaPrimary,
@@ -383,7 +383,7 @@ class BookingHomeCustomService extends State<BookingHomeCustomServicePage> {
     );
   }
 
-  _listOtherAreas() {
+/*  _listOtherAreas() {
     return Padding(
       padding: const EdgeInsets.only(left: 0, right: 0, top: 0),
       child: AnimationLimiter(
@@ -392,7 +392,8 @@ class BookingHomeCustomService extends State<BookingHomeCustomServicePage> {
               crossAxisCount: 2,
               crossAxisSpacing: 10,
               mainAxisSpacing: 10,
-              childAspectRatio: 0.65),
+            childAspectRatio: 0.65
+          ),
           padding: EdgeInsets.all(0.0),
           physics: NeverScrollableScrollPhysics(),
           shrinkWrap: true,
@@ -418,7 +419,7 @@ class BookingHomeCustomService extends State<BookingHomeCustomServicePage> {
         ),
       ),
     );
-  }
+  }*/
 
   /*Init view*/
   _initCustomService() async {
@@ -432,6 +433,9 @@ class BookingHomeCustomService extends State<BookingHomeCustomServicePage> {
     return TextFormField(
       controller: _controllerCount,
       onChanged: (countMeters) {
+        if(countMeters ==""){
+          provider.countMeters =0;
+        }
         provider.countMeters = int.parse(countMeters);
       },
       inputFormatters: <TextInputFormatter>[
@@ -533,10 +537,10 @@ class BookingHomeCustomService extends State<BookingHomeCustomServicePage> {
 
   /*Select Area Primary*/
   _selectAreaPrimary(Area item, int idItemArea) {
-    for (var item in provider.primaryAreas) {
+    for (var item in provider.areas) {
       if (item.id == idItemArea) {
         item.area!.select = !item.area!.select!;
-        provider.primaryAreaSelect = item.area;
+        provider.areaSelect = item.area;
       }
     }
   }
@@ -676,6 +680,6 @@ class BookingHomeCustomService extends State<BookingHomeCustomServicePage> {
       }
     }
 
-    createAreas();
+    //createAreas();
   }
 }

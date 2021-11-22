@@ -122,6 +122,7 @@ class Area {
     String? icon,
     int? value,
     String? quantity,
+    int? hours,
     List<AreaSections>? areaSections,
   }){
     _name = name;
@@ -132,6 +133,7 @@ class Area {
     _icon = icon;
     _value = value;
     _quantity = quantity;
+    _hours = hours;
     _areaSections = areaSections;
   }
 
@@ -144,6 +146,7 @@ class Area {
     _icon = json['icon'];
     _value = json['value'];
     _quantity = json['quantity'];
+    _hours = json['hours'];
     if (json['areaSections'] != null) {
       _areaSections = [];
       json['areaSections'].forEach((v) {
@@ -159,6 +162,7 @@ class Area {
   String? _icon;
   int? _value;
   String? _quantity;
+  int? _hours;
   List<AreaSections>? _areaSections;
   int quantityUpdate = 1;
   bool? select = false;
@@ -171,6 +175,7 @@ class Area {
   String? get icon => _icon;
   int? get value => _value;
   String? get quantity => _quantity;
+  int? get hours => _hours;
   List<AreaSections>? get areaSections => _areaSections;
 
   Map<String, dynamic> toJson() {
@@ -183,6 +188,7 @@ class Area {
     map['icon'] = _icon;
     map['value'] = _value;
     map['quantity'] = _quantity;
+    map['hours'] = _hours;
     if (_areaSections != null) {
       map['areaSections'] = _areaSections?.map((v) => v.toJson()).toList();
     }

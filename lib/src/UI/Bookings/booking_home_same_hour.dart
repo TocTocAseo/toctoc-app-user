@@ -5,6 +5,7 @@ import 'package:flutter_staggered_animations/flutter_staggered_animations.dart';
 import 'package:provider/provider.dart';
 import 'package:toc_toc/src/Models/data_service_date_different_hour.dart';
 import 'package:toc_toc/src/Providers/provider_bookings.dart';
+import 'package:toc_toc/src/Providers/provider_home.dart';
 import 'package:toc_toc/src/Services/services_bookings.dart';
 import 'package:toc_toc/src/UI/Bookings/Widgets/widgets_bookings.dart';
 import 'package:toc_toc/src/UI/Onboarding/Widgets/widgets_onboarding.dart';
@@ -25,11 +26,13 @@ class BookingHomeSameHour extends State<BookingHomeSameHourPage> {
   final prefs = PreferencesUser();
   final GlobalKey<ScaffoldState> _scaffoldKey = new GlobalKey<ScaffoldState>();
   late ProviderBookings provider;
+  late ProviderHome  providerHome;
   final servicesBookings = new ServicesBookings();
 
   @override
   void initState() {
     provider = Provider.of<ProviderBookings>(this.context, listen: false);
+    providerHome = Provider.of<ProviderHome>(this.context, listen: false);
     WidgetsBinding.instance!.addPostFrameCallback((_) {
       provider.daysService = [];
       provider.selectedDays!.entries
@@ -49,6 +52,7 @@ class BookingHomeSameHour extends State<BookingHomeSameHourPage> {
   @override
   Widget build(BuildContext context) {
     provider = Provider.of<ProviderBookings>(this.context);
+    providerHome = Provider.of<ProviderHome>(this.context);
     return Scaffold(
       key: _scaffoldKey,
       body: Builder(
@@ -87,7 +91,7 @@ class BookingHomeSameHour extends State<BookingHomeSameHourPage> {
               child: SnackBarInternet(),
             ),
             /*App Bar*/
-            appBarWithoutMenuSubtitle(context, Strings.house,
+            appBarWithoutMenuSubtitle(context, providerHome.serviceSelect?.name??"",
                 provider.typesServiceSelect?.serviceType?.name ?? ''),
           ],
         ),

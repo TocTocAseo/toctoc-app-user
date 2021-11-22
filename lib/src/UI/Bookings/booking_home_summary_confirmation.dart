@@ -4,6 +4,7 @@ import 'package:flutter_staggered_animations/flutter_staggered_animations.dart';
 import 'package:provider/provider.dart';
 import 'package:toc_toc/src/Models/data_value_service_VO.dart';
 import 'package:toc_toc/src/Providers/provider_bookings.dart';
+import 'package:toc_toc/src/Providers/provider_home.dart';
 import 'package:toc_toc/src/UI/Bookings/Widgets/widgets_bookings.dart';
 import 'package:toc_toc/src/UI/MyAddress/Widgets/widgets_my_address.dart';
 import 'package:toc_toc/src/UI/Widgets/snack_bar_internet.dart';
@@ -23,10 +24,12 @@ class _BookingHomeSummaryConfirmationPageState
     extends State<BookingHomeSummaryConfirmationPage> {
   final GlobalKey<ScaffoldState> _scaffoldKey = new GlobalKey<ScaffoldState>();
   late ProviderBookings provider;
+  late ProviderHome providerHome;
 
   @override
   void initState() {
     provider = Provider.of<ProviderBookings>(this.context, listen: false);
+    providerHome = Provider.of<ProviderHome>(this.context, listen: false);
     WidgetsBinding.instance!.addPostFrameCallback((_) async {
       provider.daysService = [];
       provider.selectedDays!.entries
@@ -45,6 +48,7 @@ class _BookingHomeSummaryConfirmationPageState
   @override
   Widget build(BuildContext context) {
     provider = Provider.of<ProviderBookings>(this.context);
+    providerHome = Provider.of<ProviderHome>(this.context);
     return Scaffold(
       key: _scaffoldKey,
       body: Builder(
@@ -83,7 +87,7 @@ class _BookingHomeSummaryConfirmationPageState
             child: SnackBarInternet(),
           ),
           /*App Bar*/
-          appBarWithoutMenuSubtitle(context, Strings.house,
+          appBarWithoutMenuSubtitle(context, providerHome.serviceSelect?.name??"",
               provider.typesServiceSelect?.serviceType?.name ?? ""),
         ],
       ),
