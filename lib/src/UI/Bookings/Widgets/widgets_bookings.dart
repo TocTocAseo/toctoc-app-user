@@ -1213,6 +1213,132 @@ Widget containerValuesService(BuildContext context, String? discount,
   );
 }
 
+/*Container values of specific service*/
+Widget containerValuesSpecificService(BuildContext context,double percent, String? discount,
+    String? costBasic, String? total, Function function) {
+  return Container(
+    decoration: BoxDecoration(
+        borderRadius: BorderRadius.only(
+            topLeft: Radius.circular(12), topRight: Radius.circular(12)),
+        color: CustomColors.blue),
+    child: Column(
+      children: [
+        SizedBox(height: 20),
+        /*Cost Basic*/
+        Container(
+          padding: EdgeInsets.only(top: 10, bottom: 10, left: 30, right: 30),
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            crossAxisAlignment: CrossAxisAlignment.center,
+            children: [
+              Text(
+                Strings.cost_basic,
+                textAlign: TextAlign.start,
+                style: TextStyle(
+                    fontFamily: Strings.font_bold,
+                    fontSize: Dimens.fontSize16,
+                    color: CustomColors.white),
+              ),
+              Text(
+                Strings.signe_price +
+                    utils
+                        .formatMoney(utils.convertDoubleToInt(costBasic ?? '0'))
+                        .trim(),
+                textAlign: TextAlign.end,
+                style: TextStyle(
+                    fontFamily: Strings.font_book,
+                    fontSize: Dimens.fontSize16,
+                    color: CustomColors.white),
+              ),
+            ],
+          ),
+        ), /*Discount*/
+        Container(
+          padding: EdgeInsets.only(top: 10, bottom: 10, left: 30, right: 30),
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            crossAxisAlignment: CrossAxisAlignment.center,
+            children: [
+              Text(
+                Strings.discount + " "+percent.toStringAsFixed(0)+"%",
+                textAlign: TextAlign.start,
+                style: TextStyle(
+                    fontFamily: Strings.font_bold,
+                    fontSize: Dimens.fontSize16,
+                    color: CustomColors.white),
+              ),
+              Text(
+                "-" +
+                    Strings.signe_price +
+                    utils
+                        .formatMoney(utils.convertDoubleToInt(discount ?? '0'))
+                        .trim(),
+                textAlign: TextAlign.end,
+                style: TextStyle(
+                    fontFamily: Strings.font_book,
+                    fontSize: Dimens.fontSize16,
+                    color: CustomColors.white),
+              ),
+            ],
+          ),
+        ),
+        /*Cost Total*/
+        Container(
+          padding: EdgeInsets.only(top: 10, bottom: 10, left: 30, right: 30),
+          color: CustomColors.blueLightLabel,
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            crossAxisAlignment: CrossAxisAlignment.center,
+            children: [
+              Text(
+                Strings.total,
+                textAlign: TextAlign.start,
+                style: TextStyle(
+                    fontFamily: Strings.font_bold,
+                    fontSize: Dimens.fontSize23,
+                    color: CustomColors.white),
+              ),
+              Text(
+                Strings.signe_price +
+                    utils
+                        .formatMoney(utils.convertDoubleToInt(total ?? '0'))
+                        .trim(),
+                textAlign: TextAlign.end,
+                style: TextStyle(
+                    fontFamily: Strings.font_bold,
+                    fontSize: Dimens.fontSize23,
+                    color: CustomColors.white),
+              ),
+            ],
+          ),
+        ),
+        SizedBox(height: 20),
+        Container(
+          margin: EdgeInsets.only(left: 30, right: 30),
+          child: Row(
+            children: [
+              Expanded(
+                  child: btnCustom(
+                      context,
+                      function,
+                      Strings.continue_tour,
+                      CustomColors.blueLightButton,
+                      CustomColors.white,
+                      CustomColors.white,
+                      Strings.font_semiBold,
+                      Dimens.fontSize17,
+                      TextAlign.center,
+                      20,
+                      false))
+            ],
+          ),
+        ),
+        SizedBox(height: 20),
+      ],
+    ),
+  );
+}
+
 /*Item check same/different routine other services*/
 Widget itemCheckSameDifferentRoutine(
     BuildContext context, String name, bool state, Function function) {

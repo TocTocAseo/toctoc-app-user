@@ -169,7 +169,7 @@ class Strings {
   static const String select_extra_benefits =     'Selecciona un (1) beneficio';
   static const String discount =                  'Descuento';
   static const String cost_basic =                'Costo básico';
-  static const String total =                     'Descuento';
+  static const String total =                     'Total';
   static const String brilliant =                 '¡Genial!';
   static const String custom_your_service =       'Personaliza tu servicio';
   static const String addSteamMachine =           '¿Deseas agregar máquina a vapor?';
@@ -196,9 +196,12 @@ class Strings {
   static const String verification_benefit =      'Por favor seleccione un obsequio para poder continuar';
   static const String warning_area_counter =      'Por favor llena todos los datos';
   static const String tip =                       'Propina';
+  static const String warning_limit_hours =       'Las horas seleccionadas superan las horas del servicio';
 
   /*Specific service*/
   static const String des_specific_service =     'Limpieza profunda, donde un grupo de profesionales llegan a tu hogar para realizar un servicio de manera más ágil y al detalle.';
+  static const String warning_specific_serv =     'Por favor selecciona al menos un area';
+
   /*Professionals*/
   static const String select_professionals =      'Selecciona a tu profesional \ntoc toc';
   static const String search =                    'Buscar';

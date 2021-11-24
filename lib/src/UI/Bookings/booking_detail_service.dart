@@ -1,11 +1,15 @@
 import 'package:animate_do/animate_do.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_staggered_animations/flutter_staggered_animations.dart';
 import 'package:provider/provider.dart';
+import 'package:toc_toc/src/Models/data_areas_service_VO.dart';
 import 'package:toc_toc/src/Providers/provider_bookings.dart';
 import 'package:toc_toc/src/UI/Widgets/snack_bar_internet.dart';
+import 'package:toc_toc/src/UI/Widgets/widgets_custom.dart';
 import 'package:toc_toc/src/Utils/colors.dart';
 import 'package:toc_toc/src/Utils/dimens.dart';
+import 'package:toc_toc/src/Utils/functions.dart';
 import 'package:toc_toc/src/Utils/preferences_user.dart';
 import 'package:toc_toc/src/Utils/strings.dart';
 import 'package:toc_toc/src/Utils/utils.dart';
@@ -93,7 +97,7 @@ class _BookingDetailSpecificServiceState
                     child: Image(
                       height: 40,
                       width: 40,
-                      color: CustomColors.blueDark,
+                      color: CustomColors.white,
                       fit: BoxFit.cover,
                       image: AssetImage('assets/images/ic_back.png'),
                     )),
@@ -153,10 +157,11 @@ class _BookingDetailSpecificServiceState
               child: Row(
                 children: [
                   FadeInImage.assetNetwork(
-                    width: 30,
+                      width: 30,
                       height: 30,
                       placeholder: "assets/images/ic_limpieza.png",
-                      image: providerBookings.areaSelect?.icon??"assets/images/ic_limpieza.png"),
+                      image: providerBookings.areaSelect?.icon ??
+                          "assets/images/ic_limpieza.png"),
                   SizedBox(width: 12),
                   Column(
                     mainAxisAlignment: MainAxisAlignment.start,
@@ -192,10 +197,9 @@ class _BookingDetailSpecificServiceState
                 width: MediaQuery.of(context).size.width,
                 padding: EdgeInsets.symmetric(vertical: 10, horizontal: 5),
                 decoration: BoxDecoration(
-                  color: CustomColors.grayLightBackground,
-                  borderRadius: BorderRadius.circular(10),
-                    border: Border.all(color: CustomColors.grayText)
-                ),
+                    color: CustomColors.grayLightBackground,
+                    borderRadius: BorderRadius.circular(10),
+                    border: Border.all(color: CustomColors.grayText)),
                 child: Column(
                   children: [
                     Row(
@@ -203,7 +207,8 @@ class _BookingDetailSpecificServiceState
                         Padding(
                           padding: const EdgeInsets.all(2.0),
                           child: Image(
-                            height: 25, width: 25,
+                            height: 25,
+                            width: 25,
                             color: CustomColors.blue,
                             fit: BoxFit.cover,
                             image: AssetImage('assets/images/ic_price.png'),
@@ -221,7 +226,9 @@ class _BookingDetailSpecificServiceState
                                   color: CustomColors.black),
                             ),
                             Text(
-                              "\$ "+ utils.formatMoney(providerBookings.areaSelect?.value??0),
+                              "\$ " +
+                                  utils.formatMoney(
+                                      providerBookings.areaSelect?.value ?? 0),
                               style: TextStyle(
                                   fontFamily: Strings.font_bold,
                                   fontSize: Dimens.fontSize19,
@@ -237,7 +244,8 @@ class _BookingDetailSpecificServiceState
                         Padding(
                           padding: const EdgeInsets.all(2.0),
                           child: Image(
-                            height: 25, width: 25,
+                            height: 25,
+                            width: 25,
                             color: CustomColors.blue,
                             fit: BoxFit.cover,
                             image: AssetImage('assets/images/ic_time.png'),
@@ -255,7 +263,9 @@ class _BookingDetailSpecificServiceState
                                   color: CustomColors.black),
                             ),
                             Text(
-                              (providerBookings.areaSelect?.hours??0).toString() +" horas",
+                              (providerBookings.areaSelect?.hours ?? 0)
+                                      .toString() +
+                                  " horas",
                               style: TextStyle(
                                   fontFamily: Strings.font_bold,
                                   fontSize: Dimens.fontSize19,
@@ -276,8 +286,8 @@ class _BookingDetailSpecificServiceState
                 width: MediaQuery.of(context).size.width,
                 padding: EdgeInsets.symmetric(vertical: 10, horizontal: 5),
                 decoration: BoxDecoration(
-                    color: CustomColors.grayLightBackground,
-                    borderRadius: BorderRadius.circular(10),
+                  color: CustomColors.grayLightBackground,
+                  borderRadius: BorderRadius.circular(10),
                 ),
                 child: Text(
                   Strings.description,
@@ -301,9 +311,110 @@ class _BookingDetailSpecificServiceState
                         color: CustomColors.black),
                   ),
                 )),
+            Container(
+              margin: EdgeInsets.only(bottom: 5),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.center,
+                mainAxisAlignment: MainAxisAlignment.start,
+                children: [
+                  Padding(
+                    padding: const EdgeInsets.only(left: 0, right: 0, top: 0),
+                    child: AnimationLimiter(
+                        child: ListView.builder(
+                      padding: EdgeInsets.all(0.0),
+                      shrinkWrap: true,
+                      itemCount: providerBookings.areaSelect?.areaSections?[0]
+                              .areaSectionDescription?.length ??
+                          0,
+                      scrollDirection: Axis.vertical,
+                      itemBuilder: (BuildContext context, int index) {
+                        return AnimationConfiguration.staggeredList(
+                            position: index,
+                            delay: Duration(milliseconds: 250),
+                            duration: Duration(milliseconds: 700),
+                            child: SlideAnimation(
+                                verticalOffset: 50.0,
+                                curve: Curves.decelerate,
+                                child: FadeInAnimation(
+                                    child: areaSectionDescription(
+                                        context,
+                                        providerBookings
+                                            .areaSelect!
+                                            .areaSections![0]
+                                            .areaSectionDescription![index]))));
+                      },
+                    )),
+                  )
+                ],
+              ),
+            ),
+            SizedBox(height: 10),
+            Divider(
+              color: CustomColors.grayText.withOpacity(0.14),
+              height: 3,
+            ),
+            SizedBox(height: 10),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.start,
+              children: [
+                SizedBox(
+                  width: 25,
+                ),
+                Text(
+                  "* " + providerBookings.areaSelect!.aditionalText!,
+                  textAlign: TextAlign.start,
+                  style: TextStyle(
+                      fontFamily: Strings.font_medium,
+                      fontSize: Dimens.fontSize16,
+                      color: CustomColors.aquamarine),
+                ),
+              ],
+            ),
+            SizedBox(height: 15),
+            btnCustom(context, () {
+              functions.openBookingHomeCustomServiceSpecific(context);
+            },
+                Strings.add,
+                CustomColors.blueDark,
+                CustomColors.blueDark,
+                CustomColors.white,
+                Strings.font_semiBold,
+                Dimens.fontSize19,
+                TextAlign.center,
+                80,
+                false)
           ],
         ),
       ),
     );
   }
+}
+
+areaSectionDescription(
+    BuildContext context, AreaSectionDescription areaSectionDescription) {
+  return Padding(
+    padding: const EdgeInsets.symmetric(vertical: 5, horizontal: 25),
+    child: Row(
+      children: [
+        Container(
+          width: 9,
+          height: 9,
+          decoration:
+              BoxDecoration(shape: BoxShape.circle, color: CustomColors.blue),
+        ),
+        SizedBox(width: 8),
+        Container(
+          width: MediaQuery.of(context).size.width * 0.8,
+          child: Text(
+            areaSectionDescription.item?.text ?? "",
+            maxLines: 3,
+            style: TextStyle(
+                fontFamily: Strings.font_medium,
+                fontSize: Dimens.fontSize16,
+                color: CustomColors.black),
+          ),
+        )
+      ],
+    ),
+  );
 }

@@ -262,7 +262,7 @@ class _BookingHomeSummaryConfirmationPageState
   }
  _continueCreateService() {
     if(providerHome.serviceSelect!.name== "Servicios especificos"){
-      functions.openBookingHomeCustomServiceSpecificService(context);
+      functions.openBookingHomeCustomServiceSpecific(context);
     }else{
       functions.openBookingHomeCustomService(context);
     }

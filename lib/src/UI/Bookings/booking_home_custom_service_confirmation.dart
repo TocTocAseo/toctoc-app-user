@@ -315,10 +315,10 @@ class _BookingHomeCustomServiceConfirmationPageState
                                 color: CustomColors.fontDarkBlueText),
                           ),
                           /*Add tip value*/
-                         Container(
-                             height: 35,
-                             width: MediaQuery.of(context).size.width*0.4,
-                             child: textFieldTips(context, provider.tip )),
+                          Container(
+                              height: 35,
+                              width: MediaQuery.of(context).size.width * 0.4,
+                              child: textFieldTips(context, provider.tip)),
                         ],
                       ),
                     ),
@@ -327,12 +327,17 @@ class _BookingHomeCustomServiceConfirmationPageState
                   FadeInUp(
                       delay: Duration(milliseconds: 450),
                       duration: Duration(milliseconds: 550),
-                      child: containerValuesService(
+                      child: containerValuesSpecificService(
                           context,
+                          (provider.gift?.giftProperties?.discountPercent ??
+                                  0) *
+                              100,
                           provider.valueService?.discount,
                           provider.valueService?.costBasic,
-                          provider.valueService?.costTotal,
-                              (){functions.openMyAddress(context);}))
+                          _priceTotal(provider),
+                          () {
+                        functions.openMyAddress(context);
+                      }))
                 ],
               ),
             ),
@@ -340,6 +345,15 @@ class _BookingHomeCustomServiceConfirmationPageState
         ),
       ),
     );
+  }
+
+  _priceTotal(ProviderBookings provider) {
+    if (provider.addMachine) {
+      return ((double.parse(provider.valueService?.costTotal ?? "0")) +
+          (provider.machines?[0].price ?? 0)).toString();
+    } else {
+      return provider.valueService?.costTotal ?? 0;
+    }
   }
 
   /*Widget text field tip*/
@@ -353,7 +367,7 @@ class _BookingHomeCustomServiceConfirmationPageState
         LengthLimitingTextInputFormatter(8),
       ],
       decoration: InputDecoration(
-          contentPadding: EdgeInsets.symmetric( horizontal: 5, vertical: 0),
+          contentPadding: EdgeInsets.symmetric(horizontal: 5, vertical: 0),
           fillColor: CustomColors.white,
           border: InputBorder.none,
           filled: true,
@@ -372,7 +386,6 @@ class _BookingHomeCustomServiceConfirmationPageState
       focusNode: _tipFocus,
     );
   }
-
 
   /*Widget text field comment*/
   Widget textFieldComment(BuildContext context) {
@@ -476,10 +489,10 @@ class _BookingHomeCustomServiceConfirmationPageState
                                     curve: Curves.decelerate,
                                     child: FadeInAnimation(
                                         child: itemMachine(
-                                            context,
-                                            provider.machines![index],
-                            (){             provider.addMachine = true;
-                            }))));
+                                            context, provider.machines![index],
+                                            () {
+                                      provider.addMachine = true;
+                                    }))));
                           },
                         ),
                       ),

@@ -369,14 +369,6 @@ class BookingHome extends State<BookingHomePage> {
         child: StatefulBuilder(
           builder: (context, setAnotherState) {
             return TableCalendar(
-           /*  calendarBuilders: CalendarBuilders(
-                disabledBuilder: (context, day, _){
-                  days!.forEach((element) {
-                    DateTime date = DateTime.parse(element.holiday??"");
-                  });
-                }
-
-              ),*/
             firstDay: DateTime.now(),
               lastDay: DateTime.utc(2080, 3, 14),
               focusedDay: selectedDayTemp,
@@ -643,10 +635,4 @@ class BookingHome extends State<BookingHomePage> {
       provider.rangesServices = [];
     }
   }
-
- /* List<Event> _getEventsForDay(DateTime day) {
-    // Implementation example
-    _events(DataDates(date:day));
-    return _events(DataDates(date:day)) ?? [];
-  }*/
 }

@@ -74,16 +74,19 @@ class DataDurationServicesInfoVO {
 class DataServiceList {
   int? id;
   String? name;
+  int? hours;
 
-  DataServiceList ({this.id, this.name});
+  DataServiceList ({this.id, this.name, this.hours});
   DataServiceList.fromJson(Map <String, dynamic> json){
     id = json['id'];
     name = json['name'];
+    hours = json['hours'];
   }
   Map<String, dynamic> toJson(){
     final Map<String, dynamic> data = new Map<String, dynamic>();
     data['id'] = this.id;
     data['name'] = this.name;
+    data['hours'] = hours;
     return data;
   }
 }

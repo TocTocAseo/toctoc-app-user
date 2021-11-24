@@ -21,11 +21,11 @@ import 'package:toc_toc/src/Utils/strings.dart';
 import 'package:toc_toc/src/Utils/utils.dart';
 import 'package:toc_toc/src/Utils/validators.dart';
 
-class BookingHomeCustomSpecificServiceServicePage extends StatefulWidget {
-  BookingHomeCustomSpecificServiceService createState() => BookingHomeCustomSpecificServiceService();
+class BookingHomeCustomSpecificServicePage extends StatefulWidget {
+  BookingHomeCustomSpecificService createState() => BookingHomeCustomSpecificService();
 }
 
-class BookingHomeCustomSpecificServiceService extends State<BookingHomeCustomSpecificServiceServicePage> {
+class BookingHomeCustomSpecificService extends State<BookingHomeCustomSpecificServicePage> {
   final prefs = PreferencesUser();
   final GlobalKey<ScaffoldState> _scaffoldKey = new GlobalKey<ScaffoldState>();
   late ProviderBookings provider;
@@ -361,12 +361,9 @@ class BookingHomeCustomSpecificServiceService extends State<BookingHomeCustomSpe
           id: provider.summaryServices.length + 1, services: itemsService);
 
     }
-    validators.continueCustomService(
+    validators.continueCustomSpecificService(
         context,
         provider.summaryService,
-        provider.checkDifferentRoutineService,
-        provider.checkSameRoutineService,
-        provider.countMeters,
         _eventContinueCreateService);
   }
 

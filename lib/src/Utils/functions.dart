@@ -338,9 +338,9 @@ class Functions {
         curve: Curves.decelerate, duration: Duration(milliseconds: 500), child: BookingHomeCustomServicePage()));
   }
   /*View Booking Home Custom Service*/
-  openBookingHomeCustomServiceSpecificService(BuildContext context) {
+  openBookingHomeCustomServiceSpecific(BuildContext context) {
     Navigator.of(context).pushReplacement(PageTransition(type: PageTransitionType.bottomToTop,
-        curve: Curves.decelerate, duration: Duration(milliseconds: 500), child: BookingHomeCustomSpecificServiceServicePage()));
+        curve: Curves.decelerate, duration: Duration(milliseconds: 500), child: BookingHomeCustomSpecificServicePage()));
   }
 
   /*View Booking Home Custom Service Detail*/
