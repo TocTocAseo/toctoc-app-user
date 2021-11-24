@@ -466,7 +466,7 @@ class BookingHomeCustomServiceDetail
                 ),
                 InkWell(
                   onTap: (){
-                    functions.openBookingDetailSpecificService(context);
+                    functions.openBookingDetailSpecificMachine(context);
                   },
                   child: Container(
                     padding:

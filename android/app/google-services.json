@@ -1,49 +1,33 @@
 {
   "project_info": {
-    "project_number": "537208417945",
-    "project_id": "toctocprueba-e5861",
-    "storage_bucket": "toctocprueba-e5861.appspot.com"
+    "project_number": "272991988981",
+    "project_id": "toctoc-328921",
+    "storage_bucket": "toctoc-328921.appspot.com"
   },
   "client": [
     {
       "client_info": {
-        "mobilesdk_app_id": "1:537208417945:android:54b4cbf224c0baf06d5208",
+        "mobilesdk_app_id": "1:272991988981:android:1d8afec92a79f89674e9bc",
         "android_client_info": {
           "package_name": "com.kubo.toctoc"
         }
       },
       "oauth_client": [
         {
-          "client_id": "537208417945-114c71vn9i9smdhvi73u8i0c3f8e1o6g.apps.googleusercontent.com",
-          "client_type": 1,
-          "android_info": {
-            "package_name": "com.kubo.toctoc",
-            "certificate_hash": "7f8fbd0d14629dfd4d62d5e9a3ade32fe991e4ab"
-          }
-        },
-        {
-          "client_id": "537208417945-d7vk711vur4et3tkro5jl4mgid0s0vj4.apps.googleusercontent.com",
-          "client_type": 1,
-          "android_info": {
-            "package_name": "com.kubo.toctoc",
-            "certificate_hash": "d6356e9d2dbe8015cab7b762af2e77878d8384bc"
-          }
-        },
-        {
-          "client_id": "537208417945-9lv76ahu74bvea0uchk9i7opub8r7co6.apps.googleusercontent.com",
+          "client_id": "272991988981-sjcjmm0ltnmc9ov90okdh90cruno7fls.apps.googleusercontent.com",
           "client_type": 3
         }
       ],
       "api_key": [
         {
-          "current_key": "AIzaSyC1fBgv5L6ctyv9Q-oDyoBbbNsN1dMP7SE"
+          "current_key": "AIzaSyBlXMt2IgM6BmJOO1mtJVycc7FYyYfbMnY"
         }
       ],
       "services": {
         "appinvite_service": {
           "other_platform_oauth_client": [
             {
-              "client_id": "537208417945-9lv76ahu74bvea0uchk9i7opub8r7co6.apps.googleusercontent.com",
+              "client_id": "272991988981-sjcjmm0ltnmc9ov90okdh90cruno7fls.apps.googleusercontent.com",
               "client_type": 3
             }
           ]

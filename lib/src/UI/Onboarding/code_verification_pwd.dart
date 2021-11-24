@@ -17,6 +17,7 @@ import 'package:toc_toc/src/Utils/validators.dart';
 class CodeVerificationPwdPage extends StatefulWidget {
   CodeVerificationPwd createState() => CodeVerificationPwd();
 }
+
 class CodeVerificationPwd extends State<CodeVerificationPwdPage> {
   final prefs = PreferencesUser();
   final GlobalKey<ScaffoldState> _scaffoldKey = new GlobalKey<ScaffoldState>();
@@ -27,7 +28,7 @@ class CodeVerificationPwd extends State<CodeVerificationPwdPage> {
 
   @override
   void initState() {
-    provider = Provider.of<ProviderOnboarding>(this.context,listen: false);
+    provider = Provider.of<ProviderOnboarding>(this.context, listen: false);
     WidgetsBinding.instance!.addPostFrameCallback((_) {
       provider.loadingBtn = false;
     });
@@ -46,7 +47,7 @@ class CodeVerificationPwd extends State<CodeVerificationPwdPage> {
     return Scaffold(
       key: _scaffoldKey,
       body: Builder(
-        builder: (context){
+        builder: (context) {
           return _body(context);
         },
       ),
@@ -67,7 +68,9 @@ class CodeVerificationPwd extends State<CodeVerificationPwdPage> {
               color: CustomColors.blue,
             ),
             /*Header*/
-            SingleChildScrollView(child: bodyFormRecovery(context,_items(),provider.loadingBtn)),
+            SingleChildScrollView(
+                child:
+                    bodyFormRecovery(context, _items(), provider.loadingBtn)),
           ],
         ),
       ),
@@ -87,20 +90,58 @@ class CodeVerificationPwd extends State<CodeVerificationPwdPage> {
             ),
           ),
           children: [
-            labelText(context, Strings.recovery_pwd, Strings.font_semiBold, Dimens.fontSize23, TextAlign.center, Alignment.center, CustomColors.white),
+            labelText(
+                context,
+                Strings.recovery_pwd,
+                Strings.font_semiBold,
+                Dimens.fontSize23,
+                TextAlign.center,
+                Alignment.center,
+                CustomColors.white),
             SizedBox(height: 15),
             Padding(
               padding: const EdgeInsets.only(left: 15, right: 15),
-              child: labelText(context, Strings.message_code_email, Strings.font_medium, Dimens.fontSize16, TextAlign.center, Alignment.center, CustomColors.white),
+              child: labelText(
+                  context,
+                  Strings.message_code_email,
+                  Strings.font_medium,
+                  Dimens.fontSize16,
+                  TextAlign.center,
+                  Alignment.center,
+                  CustomColors.white),
             ),
             SizedBox(height: 35),
-            Padding(padding: const EdgeInsets.only(left: 10, right: 10),child: textFieldCode(context)),
+            Padding(
+                padding: const EdgeInsets.only(left: 10, right: 10),
+                child: textFieldCode(context)),
             SizedBox(height: 35),
+            labelTextOnTapUnderLine(
+                context,
+                Strings.resend_code,
+                Strings.font_medium,
+                Dimens.fontSize15,
+                TextAlign.center,
+                Alignment.bottomCenter,
+                CustomColors.blackText,
+                _eventSavePhone),
+            SizedBox(height: 30),
             Padding(
               padding: const EdgeInsets.only(left: 15, right: 15),
               child: Row(
                 children: [
-                  Expanded(child: btnCustom(context, _sendCodeVerification, Strings.verify, CustomColors.blueDark, CustomColors.blueDark, CustomColors.white, Strings.font_semiBold, Dimens.fontSize19, TextAlign.center, 20, provider.loadingBtn)),
+                  Expanded(
+                      child: btnCustom(
+                          context,
+                          _sendCodeVerification,
+                          Strings.verify,
+                          CustomColors.blueDark,
+                          CustomColors.blueDark,
+                          CustomColors.white,
+                          Strings.font_semiBold,
+                          Dimens.fontSize19,
+                          TextAlign.center,
+                          20,
+                          provider.loadingBtn)),
                 ],
               ),
             ),
@@ -110,14 +151,17 @@ class CodeVerificationPwd extends State<CodeVerificationPwdPage> {
     );
   }
 
+  /*Resend code*/
+  _eventSavePhone() async {
+    functions.openRecoveryPwd(context);
+  }
   /*Widget text fields code*/
-  Widget textFieldCode (BuildContext context) {
+  Widget textFieldCode(BuildContext context) {
     return Container(
       child: PinPut(
         fieldsCount: 4,
         autofocus: true,
-        inputFormatters: <TextInputFormatter>[
-        ],
+        inputFormatters: <TextInputFormatter>[],
         fieldsAlignment: MainAxisAlignment.center,
         onSubmit: (String pin) => print('object'),
         focusNode: _codeFocus,
@@ -125,8 +169,7 @@ class CodeVerificationPwd extends State<CodeVerificationPwdPage> {
         textStyle: TextStyle(
             fontSize: Dimens.fontSize35,
             fontFamily: Strings.font_book,
-            color: CustomColors.white
-        ),
+            color: CustomColors.white),
         eachFieldPadding: EdgeInsets.all(10),
         eachFieldMargin: EdgeInsets.all(7),
         eachFieldHeight: 60,
@@ -147,26 +190,30 @@ class CodeVerificationPwd extends State<CodeVerificationPwdPage> {
 
   /*Send code verification*/
   _sendCodeVerification() {
-    if(!provider.loadingBtn){
+    if (!provider.loadingBtn) {
       validators.connectionStatus(context, _validatorCodeVerification);
     }
   }
 
   _validatorCodeVerification() {
     FocusScope.of(context).requestFocus(new FocusNode());
-    validators.verifyCode(context, _codeController.text, _eventVerificationCode);
+    validators.verifyCode(
+        context, _codeController.text, _eventVerificationCode);
   }
 
-  _eventCloseDialog() {provider.loadingBtn = false;}
+  _eventCloseDialog() {
+    provider.loadingBtn = false;
+  }
 
   /*Event for verify code*/
   _eventVerificationCode() async {
     provider.loadingBtn = true;
-    var request = await servicesOnboarding.verifyCode(context, provider.emailRecovery, _codeController.text, _eventCloseDialog);
-    if(request){
+    var request = await servicesOnboarding.verifyCode(context,
+        provider.emailRecovery, _codeController.text, _eventCloseDialog);
+    if (request) {
       provider.loadingBtn = false;
       _openRestorePassword();
-    }else{
+    } else {
       provider.loadingBtn = false;
     }
   }
@@ -175,5 +222,4 @@ class CodeVerificationPwd extends State<CodeVerificationPwdPage> {
   _openRestorePassword() {
     functions.openRestorePwd(context);
   }
-
 }

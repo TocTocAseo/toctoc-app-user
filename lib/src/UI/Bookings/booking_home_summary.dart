@@ -37,7 +37,10 @@ class BookingHomeSummary extends State<BookingHomeSummaryPage> {
     provider = Provider.of<ProviderBookings>(this.context, listen: false);
     providerHome = Provider.of<ProviderHome>(this.context, listen: false);
     WidgetsBinding.instance!.addPostFrameCallback((_) async {
-      List<ItemsGift>? list = await servicesBookings.giftService(context, provider.selectedDays!.length.toString(), (providerHome.serviceSelect?.id??0).toString());
+      List<ItemsGift>? list = await servicesBookings.giftService(
+          context,
+          provider.selectedDays!.length.toString(),
+          (providerHome.serviceSelect?.id ?? 0).toString());
       provider.giftList = list;
       provider.daysService = [];
       provider.selectedDays!.entries
@@ -47,7 +50,7 @@ class BookingHomeSummary extends State<BookingHomeSummaryPage> {
       provider.whatsAppContact = '';
       provider.loadingView = true;
       provider.gift = null;
-      provider.selectDiscount = null ;
+      provider.selectDiscount = null;
       _initDays();
       _calculateCostService();
       _contactWhatsAppService();
@@ -101,7 +104,9 @@ class BookingHomeSummary extends State<BookingHomeSummaryPage> {
               child: SnackBarInternet(),
             ),
             /*App Bar*/
-            appBarWithoutMenuSubtitle(context, providerHome.serviceSelect?.name??"",
+            appBarWithoutMenuSubtitle(
+                context,
+                providerHome.serviceSelect?.name ?? "",
                 provider.typesServiceSelect?.serviceType?.name ?? ""),
           ],
         ),
@@ -234,7 +239,7 @@ class BookingHomeSummary extends State<BookingHomeSummaryPage> {
           padding: EdgeInsets.all(0.0),
           physics: NeverScrollableScrollPhysics(),
           shrinkWrap: true,
-          itemCount: provider.giftList?.length??0,
+          itemCount: provider.giftList?.length ?? 0,
           scrollDirection: Axis.vertical,
           itemBuilder: (BuildContext context, int index) {
             return AnimationConfiguration.staggeredList(
@@ -246,7 +251,7 @@ class BookingHomeSummary extends State<BookingHomeSummaryPage> {
                   curve: Curves.decelerate,
                   child: FadeInAnimation(
                       child: itemBenefits(
-                          context, provider.giftList![index],_selectBenefit)),
+                          context, provider.giftList![index], _selectBenefit)),
                 ));
           },
         ),
@@ -270,10 +275,10 @@ class BookingHomeSummary extends State<BookingHomeSummaryPage> {
   _calculateCostService() {
     double costBasic = double.parse(provider.typesServiceSelect!.price!) *
         provider.daysService.length;
-    double discount = provider.selectDiscount??0;
-    double costTotal = costBasic - ((discount)*costBasic);
+    double discount = provider.selectDiscount ?? 0;
+    double costTotal = costBasic - ((discount) * costBasic);
     provider.valueService = DataValueServiceVO(
-        discount: (discount*costBasic).toString(),
+        discount: (discount * costBasic).toString(),
         costBasic: costBasic.toString(),
         costTotal: costTotal.toString());
   }
@@ -297,12 +302,14 @@ class BookingHomeSummary extends State<BookingHomeSummaryPage> {
 
   /*Select benefit*/
   _selectBenefit(ItemsGift? itemBenefit) async {
-    for (var item in provider.giftList??[]) {
+    for (var item in provider.giftList ?? []) {
       if (item.id == itemBenefit!.id) {
         item.select = true;
-        if(itemBenefit.giftProperties!.giftType=="discount"){
+        if (itemBenefit.giftProperties!.giftType == "discount") {
           provider.selectDiscount = item.giftProperties!.discountPercent;
-        }else{provider.selectDiscount= 0;}
+        } else {
+          provider.selectDiscount = 0;
+        }
         provider.gift = item;
       } else {
         item.select = false;
@@ -312,13 +319,15 @@ class BookingHomeSummary extends State<BookingHomeSummaryPage> {
   }
 
   /*Continue creation service*/
-   _continueCreateService() {
-     if(provider.gift !=null){
-       functions.openBookingHomeSummaryConfirmation(context);
-     }else{
-       functions.openSnackBarInfo(context, Strings.verification_benefit, CustomColors.red, 'ic_sad.png');
-     }
+  _continueCreateService() {
+    if (provider.gift != null) {
+      functions.openBookingHomeSummaryConfirmation(context);
+    } else {
+      functions.openSnackBarInfo(context, Strings.verification_benefit,
+          CustomColors.red, 'ic_sad.png');
+    }
   }
+
   _eventTimeOutRangeTime() {
     _contactWhatsAppService();
   }

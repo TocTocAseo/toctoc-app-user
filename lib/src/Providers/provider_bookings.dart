@@ -383,8 +383,7 @@ class ProviderBookings with ChangeNotifier{
     this._areaSelect = areaSelect;
     notifyListeners();
   }
-
-  Area? get primaryAreaSelect {
+   Area? get primaryAreaSelect {
     return _primaryAreaSelect;
   }
   set primaryAreaSelect(Area? primaryAreaSelect) {

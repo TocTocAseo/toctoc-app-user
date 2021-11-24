@@ -11,14 +11,14 @@ import 'package:toc_toc/src/Utils/preferences_user.dart';
 import 'package:toc_toc/src/Utils/strings.dart';
 import 'package:toc_toc/src/Utils/utils.dart';
 
-class BookingDetailSpecificDetailPage extends StatefulWidget {
+class BookingMachineDetailPage extends StatefulWidget {
   @override
-  BookingDetailSpecificDetailPageState createState() =>
-      BookingDetailSpecificDetailPageState();
+  BookingMachineDetailPageState createState() =>
+      BookingMachineDetailPageState();
 }
 
-class BookingDetailSpecificDetailPageState
-    extends State<BookingDetailSpecificDetailPage> {
+class BookingMachineDetailPageState
+    extends State<BookingMachineDetailPage> {
   final prefs = PreferencesUser();
   final GlobalKey<ScaffoldState> _scaffoldKey = new GlobalKey<ScaffoldState>();
   late ProviderBookings provider;

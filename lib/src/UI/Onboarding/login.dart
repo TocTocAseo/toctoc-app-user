@@ -336,6 +336,7 @@ class Login extends State<LoginPage> {
       if (request) {
         var request = await servicesOnboarding.login(context, profile['email'], '0',
             Strings.type_fb, (){Navigator.pop(context);}, (){   Navigator.pop(context);});
+            provider.loadingBtn = false;
         if (request) {
           if (prefs.viewWelcomeHome == "0") {
             functions.openWelcomeHome(context);
@@ -348,8 +349,9 @@ class Login extends State<LoginPage> {
           }else{
           }*/
         } else {
+          provider.loadingBtn = false;
         }
-      }
+      }else{provider.loadingBtn = false;}
       // _eventCreateRegisterFacebook(profile);
 
     }else{
@@ -388,6 +390,7 @@ class Login extends State<LoginPage> {
           functions.openHomeSinceWelcome(context);
         }
       } else {
+        provider.loadingBtn = false;
       }
     }
   }

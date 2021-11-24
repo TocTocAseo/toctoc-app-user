@@ -270,11 +270,11 @@ class Professionals extends State<ProfessionalsPage> {
             /*Btn select automatic*/
             Row(
               children: [
-                //_selectAutomaticProfessional
                 Expanded(
                     child: btnCustom(
                         context,
-                        _eventService,
+                        _selectAutomaticProfessional,
+                        //_eventService,
                         Strings.select_automatic,
                         CustomColors.blue,
                         CustomColors.blue,
@@ -416,8 +416,8 @@ class Professionals extends State<ProfessionalsPage> {
     Random random = new Random();
     int randomNumber = random.nextInt(provider.professionals.length);
     provider.professionalSelect = provider.professionals[randomNumber];
-    validators.selectProfessional(
-        context, provider.professionalSelect, _eventContinueService);
+    /*validators.selectProfessional(
+        context, provider.professionalSelect, _eventContinueService);*/
   }
 
   /*Search professional*/

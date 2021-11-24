@@ -50,7 +50,7 @@ class HelperServicesOnboarding {
     } else if(data.code.toString() == "102"){
       functions.openSnackBarInfo(context, data.message!, CustomColors.red, 'ic_sad.png');
       await Future.delayed(Duration(milliseconds: 2700));
-      functionVerifyAccount(data.data!.user!.phoneNumber,data.data!.user!.fullname);
+    //  functionVerifyAccount(data.data!.user!.phoneNumber,data.data!.user!.fullname);
       return false;
     }else {
       functions.openSnackBarInfo(context, data.message!, CustomColors.red, 'ic_sad.png');

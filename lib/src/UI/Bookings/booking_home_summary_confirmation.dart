@@ -261,7 +261,11 @@ class _BookingHomeSummaryConfirmationPageState
     utils.openWhatsAppMessage(provider.whatsAppContact!);
   }
  _continueCreateService() {
-    functions.openBookingHomeCustomService(context);
+    if(providerHome.serviceSelect!.name== "Servicios especificos"){
+      functions.openBookingHomeCustomServiceSpecificService(context);
+    }else{
+      functions.openBookingHomeCustomService(context);
+    }
   }
 }
 

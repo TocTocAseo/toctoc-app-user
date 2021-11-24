@@ -1012,7 +1012,7 @@ Widget itemMachine(
               ),
               InkWell(
                 onTap: () {
-                  functions.openBookingDetailSpecificService(context);
+                  functions.openBookingDetailSpecificMachine(context);
                 },
                 child: Container(
                   padding:
@@ -1255,6 +1255,198 @@ Widget itemCheckSameDifferentRoutine(
   );
 }
 
+/*Item Specific area*/
+Widget itemSpecificArea(BuildContext context, Area item,int? idArea,
+    Function function, Function functionSelect) {
+  return Container(
+      decoration: BoxDecoration(
+          color: CustomColors.grayLightBackground,
+          borderRadius: BorderRadius.only(
+            bottomLeft: Radius.circular(10),
+            bottomRight: Radius.circular(10),
+          )
+      ),
+      child: Stack(
+    children: [
+      InkWell(
+        onTap: () {
+          functionSelect(item, idArea);
+        },
+        child: Container(
+          height: 150,
+          width: 154,
+          decoration: BoxDecoration(
+              color: CustomColors.grayBackground,
+              border: Border.all(
+                  color: item.select!
+                      ? CustomColors.blueLightLabel
+                      : CustomColors.grayBackground,
+                  width: 1),
+              borderRadius: BorderRadius.all(Radius.circular(5))),
+          child: Stack(
+            children: [
+              ClipRRect(
+                borderRadius: BorderRadius.all(Radius.circular(5)),
+                child: FadeInImage.memoryNetwork(
+                  fit: BoxFit.fill,
+                  placeholder: kTransparentImage,
+                  image: item.photoUrl ?? 'assets/images/img_logo_toctoc.png',
+                  height: 150,
+                  width: 154,
+                ),
+              ),
+              Visibility(
+                visible: item.select!,
+                child: Container(
+                  height: 150,
+                  width: 154,
+                  decoration: BoxDecoration(
+                    color: CustomColors.shadowGray,
+                    borderRadius: BorderRadius.all(Radius.circular(5)),
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+      Container(
+        margin: EdgeInsets.only(top: 130),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.center,
+          children: [
+            /*Btn view more*/
+            Align(
+              alignment: Alignment.topCenter,
+              child: InkWell(
+                onTap: () {
+                  function(item);
+                },
+                child: Container(
+                  padding:
+                      EdgeInsets.only(top: 5, bottom: 5, left: 7, right: 2),
+                  decoration: BoxDecoration(
+                      color: CustomColors.blue,
+                      borderRadius: BorderRadius.all(Radius.circular(5))),
+                  child: Row(
+                    crossAxisAlignment: CrossAxisAlignment.center,
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Text(
+                        Strings.view_more,
+                        textAlign: TextAlign.start,
+                        maxLines: 1,
+                        style: TextStyle(
+                            fontFamily: Strings.font_book,
+                            fontSize: Dimens.fontSize14,
+                            color: CustomColors.white),
+                      ),
+                      SizedBox(width: 5),
+                      Image(
+                        image: AssetImage('assets/images/ic_arrow_next.png'),
+                        width: 20,
+                        height: 20,
+                        fit: BoxFit.cover,
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+            SizedBox(height: 5),
+            Text(
+              item.name!,
+              textAlign: TextAlign.center,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: TextStyle(
+                  fontFamily: Strings.font_medium,
+                  fontSize: Dimens.fontSize16,
+                  color: CustomColors.blackText),
+            ),
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 0),
+              child: Column(
+                children: [
+                  Divider(
+                    color: CustomColors.gray,
+                  ),
+                  SizedBox(height: 3),
+                  Row(
+                    children: [
+                      SizedBox(width: 35),
+                      Text(
+                        "valor",
+                        style: TextStyle(
+                            fontFamily: Strings.font_medium,
+                            fontSize: Dimens.fontSize10,
+                            color: CustomColors.blackText),
+                      )
+                    ],
+                  ),
+                  Row(
+                    children: [
+                      SizedBox(width: 20),
+                      Container(
+                        width: 5,
+                        height: 5,
+                        decoration:
+                        BoxDecoration(shape: BoxShape.circle, color: CustomColors.blue),
+                      ),
+                      SizedBox(width: 8),
+                      Text(
+                        "\$ "+utils.formatMoney(item.value??0),
+                        style: TextStyle(
+                            fontFamily: Strings.font_bold,
+                            fontSize: Dimens.fontSize16,
+                            color: CustomColors.blue),
+                      )
+                    ],
+                  ),
+                  /*Tiempo*/
+                  SizedBox(height: 3),
+                  Row(
+                    children: [
+                      SizedBox(width: 35),
+                      Text(
+                        "Tiempo",
+                        style: TextStyle(
+                            fontFamily: Strings.font_medium,
+                            fontSize: Dimens.fontSize10,
+                            color: CustomColors.blackText),
+                      )
+                    ],
+                  ),
+                  Row(
+                    children: [
+                      SizedBox(width: 20),
+                      Container(
+                        width: 5,
+                        height: 5,
+                        decoration:
+                        BoxDecoration(shape: BoxShape.circle, color: CustomColors.blue),
+                      ),
+                      SizedBox(width: 8),
+                      Text(
+                        item.hours.toString() + " horas",
+                        style: TextStyle(
+                            fontFamily: Strings.font_medium,
+                            fontSize: Dimens.fontSize16,
+                            color: CustomColors.black),
+                      )
+                    ],
+                  )
+                ],
+              ),
+            ),
+          ],
+        ),
+      )
+    ],
+  ));
+}
+
 /*Item areas*/
 Widget itemArea(
     BuildContext context,
@@ -1417,7 +1609,7 @@ Widget itemArea(
                   ),
                 ),
               ),
-              SizedBox(height:5 ),
+              SizedBox(height: 5),
               Container(
                   decoration: BoxDecoration(
                       border: Border.all(color: CustomColors.borderBlue),
@@ -1425,7 +1617,7 @@ Widget itemArea(
                       borderRadius: BorderRadius.all(Radius.circular(5))),
                   child: Padding(
                     padding:
-                    const EdgeInsets.symmetric(horizontal: 15, vertical: 5),
+                        const EdgeInsets.symmetric(horizontal: 15, vertical: 5),
                     child: Text(
                       item.hours.toString() + " horas",
                       style: TextStyle(
@@ -1652,12 +1844,16 @@ areaSection(BuildContext context, AreaSectionDescription areaSections) {
               BoxDecoration(shape: BoxShape.circle, color: CustomColors.blue),
         ),
         SizedBox(width: 8),
-        Text(
-          areaSections.item?.text ?? "",
-          style: TextStyle(
-              fontFamily: Strings.font_medium,
-              fontSize: Dimens.fontSize16,
-              color: CustomColors.black),
+        Container(
+          width: MediaQuery.of(context).size.width * 0.8,
+          child: Text(
+            areaSections.item?.text ?? "",
+            maxLines: 3,
+            style: TextStyle(
+                fontFamily: Strings.font_medium,
+                fontSize: Dimens.fontSize16,
+                color: CustomColors.black),
+          ),
         )
       ],
     ),

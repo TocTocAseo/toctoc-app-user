@@ -5,11 +5,13 @@ import 'package:page_transition/page_transition.dart';
 import 'package:toc_toc/src/Models/data_professionals_VO.dart';
 import 'package:toc_toc/src/UI/Bookings/Widgets/dialog_delete.dart';
 import 'package:toc_toc/src/UI/Bookings/booking_detail_area.dart';
+import 'package:toc_toc/src/UI/Bookings/booking_detail_service.dart';
 import 'package:toc_toc/src/UI/Bookings/booking_detail_specific_service.dart';
 import 'package:toc_toc/src/UI/Bookings/booking_home.dart';
 import 'package:toc_toc/src/UI/Bookings/booking_home_custom_service.dart';
 import 'package:toc_toc/src/UI/Bookings/booking_home_custom_service_confirmation.dart';
 import 'package:toc_toc/src/UI/Bookings/booking_home_custom_service_detail.dart';
+import 'package:toc_toc/src/UI/Bookings/booking_home_custom_service_specific.dart';
 import 'package:toc_toc/src/UI/Bookings/booking_home_different_hour.dart';
 import 'package:toc_toc/src/UI/Bookings/booking_home_same_hour.dart';
 import 'package:toc_toc/src/UI/Bookings/booking_home_select_hour_day.dart';
@@ -335,6 +337,11 @@ class Functions {
     Navigator.of(context).pushReplacement(PageTransition(type: PageTransitionType.bottomToTop,
         curve: Curves.decelerate, duration: Duration(milliseconds: 500), child: BookingHomeCustomServicePage()));
   }
+  /*View Booking Home Custom Service*/
+  openBookingHomeCustomServiceSpecificService(BuildContext context) {
+    Navigator.of(context).pushReplacement(PageTransition(type: PageTransitionType.bottomToTop,
+        curve: Curves.decelerate, duration: Duration(milliseconds: 500), child: BookingHomeCustomSpecificServiceServicePage()));
+  }
 
   /*View Booking Home Custom Service Detail*/
   openBookingHomeCustomServiceDetail(BuildContext context, Function function) {
@@ -359,11 +366,19 @@ class Functions {
     Navigator.of(context).push(PageTransition(type: PageTransitionType.bottomToTop,
         curve: Curves.decelerate, duration: Duration(milliseconds: 500), child: BookingDetailAreaPage()));
   }
+
   /*View Booking Detail Area*/
   openBookingDetailSpecificService(BuildContext context) {
     Navigator.of(context).push(PageTransition(type: PageTransitionType.bottomToTop,
-        curve: Curves.decelerate, duration: Duration(milliseconds: 500), child: BookingDetailSpecificDetailPage()));
+        curve: Curves.decelerate, duration: Duration(milliseconds: 500), child: BookingDetailSpecificService()));
   }
+
+  /*View Booking Detail Area*/
+  openBookingDetailSpecificMachine(BuildContext context) {
+    Navigator.of(context).push(PageTransition(type: PageTransitionType.bottomToTop,
+        curve: Curves.decelerate, duration: Duration(milliseconds: 500), child: BookingMachineDetailPage()));
+  }
+
   /*View professionals*/
   openProfessionals(BuildContext context) {
     Navigator.of(context).push(PageTransition(type: PageTransitionType.bottomToTop,

@@ -196,6 +196,9 @@ class Strings {
   static const String verification_benefit =      'Por favor seleccione un obsequio para poder continuar';
   static const String warning_area_counter =      'Por favor llena todos los datos';
   static const String tip =                       'Propina';
+
+  /*Specific service*/
+  static const String des_specific_service =     'Limpieza profunda, donde un grupo de profesionales llegan a tu hogar para realizar un servicio de manera más ágil y al detalle.';
   /*Professionals*/
   static const String select_professionals =      'Selecciona a tu profesional \ntoc toc';
   static const String search =                    'Buscar';
