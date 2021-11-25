@@ -303,18 +303,18 @@ Widget itemDayServiceDifferentHour(
                                   padding: EdgeInsets.only(
                                       left: 10, right: 10, top: 6, bottom: 6),
                                   decoration: BoxDecoration(
-                                      color: CustomColors.white.withOpacity(.5),
+                                      color: CustomColors.blueLight.withOpacity(.2),
                                       borderRadius:
                                           BorderRadius.all(Radius.circular(6)),
                                       border: Border.all(
-                                          color: CustomColors.blue, width: 1)),
+                                          color: CustomColors.blueLight.withOpacity(.2), width: 1)),
                                   child: Text(
                                     Strings.add_hour,
                                     textAlign: TextAlign.center,
                                     maxLines: 1,
                                     style: TextStyle(
                                         fontFamily: Strings.font_semiBold,
-                                        fontSize: Dimens.fontSize13,
+                                        fontSize: Dimens.fontSize17,
                                         color: CustomColors.blue),
                                   ),
                                 ),
@@ -332,8 +332,8 @@ Widget itemDayServiceDifferentHour(
                     },
                     child: Container(
                       child: Image(
-                        height: 20,
-                        width: 20,
+                        height: 25,
+                        width: 25,
                         fit: BoxFit.fill,
                         image: AssetImage('assets/images/ic_close_red.png'),
                       ),
@@ -1429,6 +1429,11 @@ Widget itemSpecificArea(BuildContext context, Area item,int? idArea,
                   decoration: BoxDecoration(
                     color: CustomColors.shadowGray,
                     borderRadius: BorderRadius.all(Radius.circular(5)),
+                  ),
+                  child: Image(
+                    height: 20,
+                    width: 40,
+                    image: AssetImage('assets/images/ic_white_check.png')
                   ),
                 ),
               ),

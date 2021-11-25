@@ -28,7 +28,7 @@ class Strings {
   static const String yes =                       'Si';
   static const String error_generic =             'Hubo un error.';
   static const String no_internet =               'Algo salió mal, revisa tu conexión a internet.';
-  static const String error_internet =            'No hay conexión a internet. Por favor conectate a una red wifi o móvil.';
+  static const String error_internet =            'No hay conexión a internet. Por favor conéctate a una red wifi o móvil.';
   static const String internet =                  'Conectado nuevamente.';
   static const String ooh =                       '¡Ooh!';
   static const String no_internet_message =       'Por favor verifica tu conexión a internet.';
@@ -39,8 +39,8 @@ class Strings {
   static const String invalid_code =              'Por favor escribe un código válido.';
   static const String empty_pwd_new =             'Por favor escribe tu nueva contraseña.';
   static const String empty_pwd_repeat =          'Por favor escribe nuevamente tu contraseña.';
-  static const String min_length_pwd =            'Tu contraseña debe tener 6 o más caracteres.';
-  static const String pwd_invalid =               'Tu contraseña debe contener una letra mayúscula, una letra minúscula, un número, un caracter especial y 8 caracteres como mínimo.';
+  static const String min_length_pwd =            'Tu contraseña debe tener 6 o más carácteres.';
+  static const String pwd_invalid =               'Tu contraseña debe contener una letra mayúscula, una letra minúscula, un número, un carácter especial y 8 carácteres como mínimo.';
   static const String incorrect_pwd =             'Por favor verifica que sean iguales las contraseñas.';
   static const String empty_name =                'Por favor escribe tu nombre y apellido.';
   static const String empty_phone =               'Por favor escribe tu número de celular.';
@@ -105,7 +105,7 @@ class Strings {
   static const String terms_polity_privacy =      'Acepta los ';
   static const String terms_polity_privacy_2 =    'términos y condiciones y políticas de privacidad';
   static const String message_welcome =           '¡Te damos la bienvenida!';
-  static const String msg_verification_user =     'Empieza a disfrutar de todos nuestros servicios y calidad con tan solo un clic.';
+  static const String msg_verification_user =     'Empieza a disfrutar de todos nuestros servicios y calidad con tan solo un click.';
   static const String log_in =                    'Iniciar sesión';
   static const String edit_photo =                'Editar foto';
   static const String request_service =           'SOLICITA TU SERVICIO DE LIMPIEZA';
@@ -123,7 +123,7 @@ class Strings {
   static const String brigade_message =           'Para los que quieren un servicio profundo y rápido';
   static const String punctual_services =         'Servicios puntuales';
   static const String punctual_services_message = 'Para lo que quieren un servicio de limpieza y desinfección express';
-  static const String my_profile =                'Mi perfil';
+  static const String my_profile =                'Mi perfíl';
   static const String home =                      'Home';
   static const String notifications =             'Notificaciones';
   static const String my_reserves =               'Mis reservas';
@@ -142,7 +142,7 @@ class Strings {
   static const String msg_tutorial_menu_address = 'Aquí podrás ver tu dirección y si deseas, podrás añadir más.';
   static const String msg_tutorial_menu_help =    'Aquí, podemos ayudarte a resolver las preguntas y problemas en la aplicación o tus servicios.';
   static const String msg_tutorial_menu_know =    '¡Queremos conocerte! Este módulo es para que nos compartas tus gustos y preferencias y poderte conocer mucho mejor.';
-  static const String msg_tutorial_menu_logout =  'Al dar clic aquí podrás salir de la aplicación.';
+  static const String msg_tutorial_menu_logout =  'Al dar click aquí podrás salir de la aplicación.';
 
   /*Booking Home*/
   static const String select_days_service =       'Escoge los días en los que deseas tu servicio.';
@@ -200,13 +200,13 @@ class Strings {
 
   /*Specific service*/
   static const String des_specific_service =     'Limpieza profunda, donde un grupo de profesionales llegan a tu hogar para realizar un servicio de manera más ágil y al detalle.';
-  static const String warning_specific_serv =     'Por favor selecciona al menos un area';
+  static const String warning_specific_serv =     'Por favor selecciona al menos un área';
 
   /*Professionals*/
   static const String select_professionals =      'Selecciona a tu profesional \ntoc toc';
   static const String search =                    'Buscar';
   static const String next =                      'Siguiente';
-  static const String select_automatic =          'Seleccionar automaticamente';
+  static const String select_automatic =          'Seleccionar automáticamente';
   static const String reference =                 'Referencia: ';
   static const String experience_professional =   '¡Tu experiencia toc toc está más cerca!';
   static const String professional_select =       'La profesional que elegiste es:';
@@ -260,7 +260,7 @@ class Strings {
   static const String have_a_pet =                '¿Tienes mascota?';
   static const String happy_birthday =            '¿Cuál es el día de tu cumpleaños?';
   static const String communication_channel =     '¿Por cuál canal te gustaría que te enviáramos comunicación de toc toc?';
-  static const String how_find =                  '¿Porque medio te enteraste de nosotros?';
+  static const String how_find =                  '¿Por qué medio te enteraste de nosotros?';
 
   /*LogOut*/
   static const String log_out_message =           '¿Está seguro que deseas cerrar sesión?';

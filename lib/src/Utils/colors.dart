@@ -35,7 +35,7 @@ class CustomColors {
   static final yellow =                   const Color(0xFFFFCE00);
 
   /*Shadow*/
-  static final shadowGray =               const Color(0x26000000);
+  static final shadowGray =               const Color(0x40000000);
 
   /*Gradient*/
   static List<Color> gradientWhite =      [const Color(0x00FFFFFF),

@@ -112,6 +112,12 @@ class RegisterCreatePassword extends State<RegisterCreatePasswordPage> {
             headerRegister(context),
             SizedBox(height: 60),
             textFieldPasswordOnboarding(context, textFieldPassword(context), provider.viewPwd, _showPwd),
+            SizedBox(height: 5),
+            Text("*Tu contraseña debe tener 8 carácteres, una mayúscula, una minúscula y un número", style: TextStyle(
+                fontFamily:Strings.font_book,
+                fontSize: Dimens.fontSize10,
+                color: CustomColors.blue
+            ),),
             SizedBox(height: 30),
             textFieldPasswordOnboarding(context, textFieldPasswordConfirm(context), provider.viewPwdConfirm, _showPwdConfirm),
             SizedBox(height: 15),

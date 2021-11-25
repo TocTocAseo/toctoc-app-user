@@ -103,7 +103,7 @@ class BookingHomeCustomService extends State<BookingHomeCustomServicePage> {
             appBarWithoutMenuSubtitle(
                 context,
                 Strings.custom_your_service,
-                utils.formatDate(provider
+               "Día: "+ utils.formatDate(provider
                     .daysServiceDifferentHour[
                         provider.daysServiceDifferentHourCurrentIndex]
                     .date
@@ -539,22 +539,18 @@ class BookingHomeCustomService extends State<BookingHomeCustomServicePage> {
   /*Select Area Primary*/
   _selectAreaPrimary(Area item, int idItemArea) {
     for (var item in provider.areas) {
-      if ((provider.typesServiceSelect?.serviceType?.hours ?? 0) >= sum) {
+      if ((provider.typesServiceSelect?.serviceType?.hours ?? 0)  >= sum) {
         if (item.id == idItemArea) {
           item.area!.select = !item.area!.select!;
           provider.areaSelect = item.area;
           if (item.area?.select ?? false) {
             sum += provider.areaSelect?.hours ?? 0;
-            provider.loadingBtn = false;
           } else {
             sum -= provider.areaSelect?.hours ?? 0;
-            provider.loadingBtn = false;
           }
         }
       } else {
         functions.openSnackBarInfo(context, Strings.warning_limit_hours, CustomColors.red, 'ic_sad.png');
-        item.area!.select = false;
-        provider.loadingBtn = true;
       }
     }
   }

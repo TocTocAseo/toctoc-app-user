@@ -89,7 +89,7 @@ class Professionals extends State<ProfessionalsPage> {
             providerAddress.citySelect?.id ?? 0,
             providerDate.type,
             listDates,
-            "");
+            _controllerSearch.text);
     if (request != null) {
       provider.professionals = request;
       provider.viewEmpty = false;
@@ -416,8 +416,6 @@ class Professionals extends State<ProfessionalsPage> {
     Random random = new Random();
     int randomNumber = random.nextInt(provider.professionals.length);
     provider.professionalSelect = provider.professionals[randomNumber];
-    /*validators.selectProfessional(
-        context, provider.professionalSelect, _eventContinueService);*/
   }
 
   /*Search professional*/
@@ -431,6 +429,7 @@ class Professionals extends State<ProfessionalsPage> {
         }
       }
       provider.professionals = professionalsTemp;
+      print(provider.professionals);
     }
   }
 }
