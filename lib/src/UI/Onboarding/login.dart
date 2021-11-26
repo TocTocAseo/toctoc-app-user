@@ -334,10 +334,10 @@ class Login extends State<LoginPage> {
       var request = await servicesOnboarding.validateEmail(context,profile['email'],
           Strings.type_fb, _eventCloseDialog);
       if (request) {
-        var request = await servicesOnboarding.login(context, profile['email'], '0',
+        var req = await servicesOnboarding.login(context, profile['email'], '0',
             Strings.type_fb, (){Navigator.pop(context);}, (){   Navigator.pop(context);});
             provider.loadingBtn = false;
-        if (request) {
+        if (req) {
           if (prefs.viewWelcomeHome == "0") {
             functions.openWelcomeHome(context);
           } else {

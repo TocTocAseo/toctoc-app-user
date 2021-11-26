@@ -321,7 +321,12 @@ class BookingHomeSummary extends State<BookingHomeSummaryPage> {
   /*Continue creation service*/
   _continueCreateService() {
     if (provider.gift != null) {
-      functions.openBookingHomeSummaryConfirmation(context);
+      if(providerHome.serviceSelect!.name== "Servicios especificos"){
+        functions.openBookingHomeCustomServiceSpecific(context);
+      }else{
+        functions.openBookingHomeCustomService(context);
+      }
+     // functions.openBookingHomeSummaryConfirmation(context);
     } else {
       functions.openSnackBarInfo(context, Strings.verification_benefit,
           CustomColors.red, 'ic_sad.png');

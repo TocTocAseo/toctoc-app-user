@@ -539,7 +539,7 @@ class BookingHomeCustomService extends State<BookingHomeCustomServicePage> {
   /*Select Area Primary*/
   _selectAreaPrimary(Area item, int idItemArea) {
     for (var item in provider.areas) {
-      if ((provider.typesServiceSelect?.serviceType?.hours ?? 0)  >= sum) {
+      if ((provider.typesServiceSelect?.serviceType?.hours ?? 0)  <= sum) {
         if (item.id == idItemArea) {
           item.area!.select = !item.area!.select!;
           provider.areaSelect = item.area;
