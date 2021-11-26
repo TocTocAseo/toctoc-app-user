@@ -115,12 +115,23 @@ class MyAddress extends State<MyAddressPage>{
             /*Footer option*/
             Align(alignment:Alignment.bottomCenter,child: _footer(),),
             /*App Bar*/
-            appBarWithoutMenu(context, Strings.my_address)
+            Builder(builder: (context){
+              if(Navigator.canPop(context)){
+                return appBarWithoutMenu(context, Strings.my_address);
+              }else{
+                return appBar(context, Strings.my_address, openMenuDrawer);
+              }
+            },)
           ],
         ),
       ),
     );
   }
+  /*View menu drawer*/
+  openMenuDrawer() {
+    _scaffoldKey.currentState!.openDrawer();
+  }
+
 
   _listAddress() {
     return Padding(

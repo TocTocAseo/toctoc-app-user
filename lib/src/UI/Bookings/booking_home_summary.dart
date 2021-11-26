@@ -66,6 +66,7 @@ class BookingHomeSummary extends State<BookingHomeSummaryPage> {
   @override
   Widget build(BuildContext context) {
     provider = Provider.of<ProviderBookings>(this.context);
+    providerHome = Provider.of<ProviderHome>(this.context);
     return Scaffold(
       key: _scaffoldKey,
       body: Builder(

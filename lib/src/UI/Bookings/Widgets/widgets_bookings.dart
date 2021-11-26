@@ -1096,37 +1096,6 @@ Widget containerValuesService(BuildContext context, String? discount,
     child: Column(
       children: [
         SizedBox(height: 20),
-        /*Discount*/
-        Container(
-          padding: EdgeInsets.only(top: 10, bottom: 10, left: 30, right: 30),
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            crossAxisAlignment: CrossAxisAlignment.center,
-            children: [
-              Text(
-                Strings.discount,
-                textAlign: TextAlign.start,
-                style: TextStyle(
-                    fontFamily: Strings.font_bold,
-                    fontSize: Dimens.fontSize16,
-                    color: CustomColors.white),
-              ),
-              Text(
-                "-" +
-                    Strings.signe_price +
-                    utils
-                        .formatMoney(utils.convertDoubleToInt(discount ?? '0'))
-                        .trim(),
-                //(discount).toString(),
-                textAlign: TextAlign.end,
-                style: TextStyle(
-                    fontFamily: Strings.font_book,
-                    fontSize: Dimens.fontSize16,
-                    color: CustomColors.white),
-              ),
-            ],
-          ),
-        ),
         /*Cost Basic*/
         Container(
           padding: EdgeInsets.only(top: 10, bottom: 10, left: 30, right: 30),
@@ -1147,6 +1116,39 @@ Widget containerValuesService(BuildContext context, String? discount,
                     utils
                         .formatMoney(utils.convertDoubleToInt(costBasic ?? '0'))
                         .trim(),
+                textAlign: TextAlign.end,
+                style: TextStyle(
+                    fontFamily: Strings.font_book,
+                    fontSize: Dimens.fontSize16,
+                    color: CustomColors.white),
+              ),
+            ],
+          ),
+        ),
+        /*Discount*/
+        Container(
+          padding: EdgeInsets.only(top: 10, bottom: 10, left: 30, right: 30),
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            crossAxisAlignment: CrossAxisAlignment.center,
+            children: [
+              Text(
+                Strings.discount,
+                textAlign: TextAlign.start,
+                style: TextStyle(
+                    fontFamily: Strings.font_bold,
+                    fontSize: Dimens.fontSize16,
+                    color: CustomColors.white),
+              ),
+              Text(
+                ( discount =="0.0")?
+                Strings.signe_price +
+                    utils
+                        .formatMoney(utils.convertDoubleToInt(discount ?? '0'))
+                        .trim():("-"+Strings.signe_price +
+                    utils
+                        .formatMoney(utils.convertDoubleToInt(discount ?? '0'))
+                        .trim()),
                 textAlign: TextAlign.end,
                 style: TextStyle(
                     fontFamily: Strings.font_book,
@@ -1627,6 +1629,11 @@ Widget itemArea(
                       color: CustomColors.shadowGray,
                       borderRadius: BorderRadius.all(Radius.circular(5)),
                     ),
+                    child: Image(
+                        height: 20,
+                        width: 40,
+                        image: AssetImage('assets/images/ic_white_check.png')
+                    ),
                   ),
                 ),
               ],
@@ -1697,8 +1704,8 @@ Widget itemArea(
                     ),
                   )),
               /*Count*/
-              Visibility(
-                visible: item.quantity == "yes",
+              Opacity(
+                opacity: item.quantity == "yes"?1.0 :0.0,
                 child: Container(
                   padding: EdgeInsets.only(left: 25, right: 25),
                   child: Row(

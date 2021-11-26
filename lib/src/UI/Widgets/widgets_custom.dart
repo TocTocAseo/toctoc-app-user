@@ -4,7 +4,9 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_spinkit/flutter_spinkit.dart';
 import 'package:flutter_staggered_animations/flutter_staggered_animations.dart';
+import 'package:page_transition/page_transition.dart';
 import 'package:toc_toc/src/Models/data_item_menu.dart';
+import 'package:toc_toc/src/UI/Home/home.dart';
 import 'package:toc_toc/src/UI/Onboarding/Widgets/widgets_onboarding.dart';
 import 'package:toc_toc/src/Utils/colors.dart';
 import 'package:flutter_bounce/flutter_bounce.dart' as animBtn;
@@ -494,7 +496,7 @@ Widget appBarWithoutMenu(BuildContext context, String title) {
           ),
           InkWell(
             onTap: () {
-              Navigator.pop(context);
+               Navigator.pop(context);
             },
             child: Align(
               alignment: Alignment.centerLeft,

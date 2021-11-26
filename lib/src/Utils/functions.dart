@@ -323,23 +323,27 @@ class Functions {
 
   /*View Booking Home Summary*/
   openBookingHomeSummary(BuildContext context) {
-    Navigator.of(context).pushReplacement(PageTransition(type: PageTransitionType.bottomToTop,
+    // cambie pushReplacement por push
+    Navigator.of(context).push(PageTransition(type: PageTransitionType.bottomToTop,
         curve: Curves.decelerate, duration: Duration(milliseconds: 500), child: BookingHomeSummaryPage()));
   }
 
   /*View Booking Home Summary Confirmation*/
   openBookingHomeSummaryConfirmation(BuildContext context) {
-    Navigator.of(context).pushReplacement(PageTransition(type: PageTransitionType.bottomToTop,
+    // cambie pushReplacement por push
+    Navigator.of(context).push(PageTransition(type: PageTransitionType.bottomToTop,
         curve: Curves.decelerate, duration: Duration(milliseconds: 500), child: BookingHomeSummaryConfirmationPage()));
   }
   /*View Booking Home Custom Service*/
   openBookingHomeCustomService(BuildContext context) {
-    Navigator.of(context).pushReplacement(PageTransition(type: PageTransitionType.bottomToTop,
+    // cambie pushReplacement por push
+    Navigator.of(context).push(PageTransition(type: PageTransitionType.bottomToTop,
         curve: Curves.decelerate, duration: Duration(milliseconds: 500), child: BookingHomeCustomServicePage()));
   }
   /*View Booking Home Custom Service*/
   openBookingHomeCustomServiceSpecific(BuildContext context) {
-    Navigator.of(context).pushReplacement(PageTransition(type: PageTransitionType.bottomToTop,
+    // cambie pushReplacement por push
+    Navigator.of(context).push(PageTransition(type: PageTransitionType.bottomToTop,
         curve: Curves.decelerate, duration: Duration(milliseconds: 500), child: BookingHomeCustomSpecificServicePage()));
   }
 

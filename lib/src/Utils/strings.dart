@@ -103,7 +103,7 @@ class Strings {
   static const String resend_code =               'Volver a enviar código';
   static const String repeat_pwd =                'Repetir contraseña';
   static const String terms_polity_privacy =      'Acepta los ';
-  static const String terms_polity_privacy_2 =    'términos y condiciones y políticas de privacidad';
+  static const String terms_polity_privacy_2 =    'términos, condiciones y privacidad';
   static const String message_welcome =           '¡Te damos la bienvenida!';
   static const String msg_verification_user =     'Empieza a disfrutar de todos nuestros servicios y calidad con tan solo un click.';
   static const String log_in =                    'Iniciar sesión';

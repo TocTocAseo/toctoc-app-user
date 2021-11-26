@@ -35,7 +35,10 @@ class BookingHomeCustomService extends State<BookingHomeCustomServicePage> {
   var _controllerCount = TextEditingController();
   var _countFocus = FocusNode();
   final servicesBookings = new ServicesBookings();
+  // the sum of selected areas
   int sum = 0;
+  //if we have more hours selected than hours allowed
+  bool selAreas = false;
 
   @override
   void initState() {
@@ -103,11 +106,12 @@ class BookingHomeCustomService extends State<BookingHomeCustomServicePage> {
             appBarWithoutMenuSubtitle(
                 context,
                 Strings.custom_your_service,
-               "Día: "+ utils.formatDate(provider
-                    .daysServiceDifferentHour[
-                        provider.daysServiceDifferentHourCurrentIndex]
-                    .date
-                    .toString())),
+                "Día: " +
+                    utils.formatDate(provider
+                        .daysServiceDifferentHour[
+                            provider.daysServiceDifferentHourCurrentIndex]
+                        .date
+                        .toString())),
           ],
         ),
       ),
@@ -376,7 +380,7 @@ class BookingHomeCustomService extends State<BookingHomeCustomServicePage> {
                           _lessQuantity,
                           _moreQuantity,
                           _openDetailAreaPrimary,
-                          _selectAreaPrimary)),
+                          _selectArea)),
                 ));
           },
         ),
@@ -537,18 +541,20 @@ class BookingHomeCustomService extends State<BookingHomeCustomServicePage> {
   }
 
   /*Select Area Primary*/
-  _selectAreaPrimary(Area item, int idItemArea) {
+  _selectArea(Area item, int idItemArea) {
     for (var item in provider.areas) {
-      if ((provider.typesServiceSelect?.serviceType?.hours ?? 0)  <= sum) {
+      if ((provider.typesServiceSelect?.serviceType?.hours ?? 0)  >= sum) {
         if (item.id == idItemArea) {
           item.area!.select = !item.area!.select!;
           provider.areaSelect = item.area;
           if (item.area?.select ?? false) {
             sum += provider.areaSelect?.hours ?? 0;
+            print(sum);
           } else {
             sum -= provider.areaSelect?.hours ?? 0;
+            print(sum);
           }
-        }
+        }else{}
       } else {
         functions.openSnackBarInfo(context, Strings.warning_limit_hours, CustomColors.red, 'ic_sad.png');
       }
@@ -574,12 +580,25 @@ class BookingHomeCustomService extends State<BookingHomeCustomServicePage> {
 
   /*Less quantity of area*/
   _lessQuantity(Area itemArea, int idItemArea) {
-    provider.primaryAreaSelect = itemArea;
+    provider.areaSelect = itemArea;
     for (var item in provider.areas) {
       if (item.id == idItemArea) {
         if (item.area!.quantityUpdate > 1) {
-          item.area!.quantityUpdate = item.area!.quantityUpdate - 1;
-          provider.primaryAreaSelect = item.area;
+          if (provider.areaSelect!.select == true) {
+            item.area!.quantityUpdate = item.area!.quantityUpdate - 1;
+            provider.areaSelect = item.area;
+            var tem = sum + (provider.areaSelect?.hours ?? 0);
+            if (tem >= 0) {
+              sum -= (provider.areaSelect?.hours ?? 0);
+              print(sum);
+            } else {
+              functions.openSnackBarInfo(
+                  context,
+                  "menos " + Strings.warning_limit_hours,
+                  CustomColors.red,
+                  'ic_sad.png');
+            }
+          }
         }
       }
     }
@@ -587,12 +606,25 @@ class BookingHomeCustomService extends State<BookingHomeCustomServicePage> {
 
   /*More quantity of area*/
   _moreQuantity(Area itemArea, int idItemArea) {
-    provider.primaryAreaSelect = itemArea;
+    provider.areaSelect = itemArea;
     for (var item in provider.areas) {
       if (item.id == idItemArea) {
         if (item.area!.quantity! == "yes") {
-          item.area!.quantityUpdate = item.area!.quantityUpdate + 1;
-          provider.primaryAreaSelect = item.area;
+          if (provider.areaSelect!.select == true) {
+            item.area!.quantityUpdate = item.area!.quantityUpdate + 1;
+            provider.areaSelect = item.area;
+            var tem = sum + (provider.areaSelect?.hours ?? 0);
+            if (tem <= (provider.typesServiceSelect?.serviceType?.hours ?? 0)) {
+              sum += (provider.areaSelect?.hours ?? 0);
+              print(sum);
+            } else {
+              functions.openSnackBarInfo(
+                  context,
+                  "mas " + Strings.warning_limit_hours,
+                  CustomColors.red,
+                  'ic_sad.png');
+            }
+          }
         }
       }
     }
@@ -621,13 +653,18 @@ class BookingHomeCustomService extends State<BookingHomeCustomServicePage> {
           id: provider.summaryServices.length + 1, services: itemsService);
       //provider.addSummaryServices = DataSummaryServiceVO(id: provider.summaryServices.length+1,services: itemsService);
     }
-    validators.continueCustomService(
-        context,
-        provider.summaryService,
-        provider.checkDifferentRoutineService,
-        provider.checkSameRoutineService,
-        provider.countMeters,
-        _eventContinueCreateService);
+    if (selAreas) {
+      validators.continueCustomService(
+          context,
+          provider.summaryService,
+          provider.checkDifferentRoutineService,
+          provider.checkSameRoutineService,
+          provider.countMeters,
+          _eventContinueCreateService);
+    } else {
+      functions.openSnackBarInfo(context, Strings.warning_area_counter,
+          CustomColors.yellow, 'ic_prevention.png');
+    }
   }
 
   _eventTimeOutAreasService() {

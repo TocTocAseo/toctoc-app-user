@@ -17,6 +17,7 @@ import 'package:toc_toc/src/UI/Widgets/snack_bar_internet.dart';
 import 'package:toc_toc/src/UI/Widgets/widgets_custom.dart';
 import 'package:toc_toc/src/Utils/colors.dart';
 import 'package:toc_toc/src/Utils/dimens.dart';
+import 'package:toc_toc/src/Utils/events.dart';
 import 'package:toc_toc/src/Utils/functions.dart';
 import 'package:toc_toc/src/Utils/preferences_user.dart';
 import 'package:toc_toc/src/Utils/strings.dart';
@@ -28,6 +29,7 @@ class BookingHomePage extends StatefulWidget {
 }
 
 class BookingHome extends State<BookingHomePage> {
+  //late final ValueNotifier<List<Event>> _selectedEvents;
   final prefs = PreferencesUser();
   final GlobalKey<ScaffoldState> _scaffoldKey = new GlobalKey<ScaffoldState>();
   late ProviderBookings provider;
@@ -38,21 +40,15 @@ class BookingHome extends State<BookingHomePage> {
   bool viewCalendarComplete = false;
   bool closeView = false;
   var limit = 10;
-  List<String> rangeTimes4Hours = [
-    '07:00 am - 11:00 am',
-    '12:00 am - 03:00 pm',
-    '04:00 pm - 08:00 pm'
-  ];
-  List<String> rangeTimes8Hours = [
-    '07:00 am - 03:00 pm',
-    '09:00 am - 05:00 pm'
-  ];
+  //event selected day
+  //DateTime? _selectedDay;
   //Calendar
   CalendarFormat _calendarFormat = CalendarFormat.month;
 
 
   @override
   void initState() {
+    //_selectedEvents = ValueNotifier(_getEventsForDay(_selectedDay!));
     provider = Provider.of<ProviderBookings>(this.context, listen: false);
     providerHome = Provider.of<ProviderHome>(this.context, listen: false);
     WidgetsBinding.instance!.addPostFrameCallback((_) async{
@@ -76,6 +72,12 @@ class BookingHome extends State<BookingHomePage> {
   void dispose() {
     super.dispose();
   }
+/*
+  List<Event> _getEventsForDay(DateTime day) {
+    return kEvents[day] ?? [];
+  }
+*/
+
 
   @override
   Widget build(BuildContext context) {
