@@ -2,6 +2,7 @@ import 'package:animate_do/animate_do.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_staggered_animations/flutter_staggered_animations.dart';
+import 'package:intl/intl.dart';
 import 'package:provider/provider.dart';
 import 'package:table_calendar/table_calendar.dart';
 import 'package:toc_toc/src/Models/data_dates.dart';
@@ -29,7 +30,6 @@ class BookingHomePage extends StatefulWidget {
 }
 
 class BookingHome extends State<BookingHomePage> {
-  //late final ValueNotifier<List<Event>> _selectedEvents;
   final prefs = PreferencesUser();
   final GlobalKey<ScaffoldState> _scaffoldKey = new GlobalKey<ScaffoldState>();
   late ProviderBookings provider;
@@ -40,15 +40,12 @@ class BookingHome extends State<BookingHomePage> {
   bool viewCalendarComplete = false;
   bool closeView = false;
   var limit = 10;
-  //event selected day
-  //DateTime? _selectedDay;
   //Calendar
   CalendarFormat _calendarFormat = CalendarFormat.month;
 
 
   @override
   void initState() {
-    //_selectedEvents = ValueNotifier(_getEventsForDay(_selectedDay!));
     provider = Provider.of<ProviderBookings>(this.context, listen: false);
     providerHome = Provider.of<ProviderHome>(this.context, listen: false);
     WidgetsBinding.instance!.addPostFrameCallback((_) async{
@@ -72,11 +69,6 @@ class BookingHome extends State<BookingHomePage> {
   void dispose() {
     super.dispose();
   }
-/*
-  List<Event> _getEventsForDay(DateTime day) {
-    return kEvents[day] ?? [];
-  }
-*/
 
 
   @override
@@ -170,7 +162,7 @@ class BookingHome extends State<BookingHomePage> {
                       Alignment.center,
                       CustomColors.white),
                   SizedBox(height: 5),
-                  _calendar(context, provider.holidayList)
+                  _calendar(context)
                 ],
               ),
             ),
@@ -364,14 +356,29 @@ class BookingHome extends State<BookingHomePage> {
       ),
     );
   }
+
+  List<Event> _getEventsForDay(DateTime day, List<HolidaysItems>? holyList) {
+    for(var holy in holyList??[] ){
+      if(DateFormat("yyyy-MM-dd").format(day) == holy.holiday){
+        return [Event(holy.holiday)] ;
+      }
+    }
+    return [];
+  }
+
   /*Calendar select date service*/
-   _calendar(context, List<HolidaysItems>? days) {
+   _calendar(context) {
     return Container(
       child: Container(
         child: StatefulBuilder(
           builder: (context, setAnotherState) {
             return TableCalendar(
-            firstDay: DateTime.now(),
+
+              eventLoader: (day) {
+                return _getEventsForDay(day, provider.holidayList);
+              },
+            //  firstDay: DateTime(2021,11,10),
+              firstDay: DateTime.now(),
               lastDay: DateTime.utc(2080, 3, 14),
               focusedDay: selectedDayTemp,
               rangeStartDay: DateTime.now(),

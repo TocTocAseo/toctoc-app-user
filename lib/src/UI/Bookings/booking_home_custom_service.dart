@@ -543,7 +543,7 @@ class BookingHomeCustomService extends State<BookingHomeCustomServicePage> {
   /*Select Area Primary*/
   _selectArea(Area item, int idItemArea) {
     for (var item in provider.areas) {
-      if ((provider.typesServiceSelect?.serviceType?.hours ?? 0)  >= sum) {
+      if ((provider.typesServiceSelect?.serviceType?.hours ?? 0) >= sum) {
         if (item.id == idItemArea) {
           item.area!.select = !item.area!.select!;
           provider.areaSelect = item.area;
@@ -554,9 +554,10 @@ class BookingHomeCustomService extends State<BookingHomeCustomServicePage> {
             sum -= provider.areaSelect?.hours ?? 0;
             print(sum);
           }
-        }else{}
+        } else {}
       } else {
-        functions.openSnackBarInfo(context, Strings.warning_limit_hours, CustomColors.red, 'ic_sad.png');
+        functions.openSnackBarInfo(context, Strings.warning_limit_hours,
+            CustomColors.red, 'ic_sad.png');
       }
     }
   }
