@@ -1,4 +1,5 @@
 import 'package:toc_toc/src/Utils/preferences_user.dart';
+import 'package:toc_toc/src/Utils/strings.dart';
 
 final prefs =                       PreferencesUser();
 final String accessToken =          prefs.accessToken.toString();
@@ -46,7 +47,7 @@ class ApiConstants {
   static const String apiSearchProfessional =     urlBase + 'service/search-professional';
   static const String apiGift =                   urlBase + 'service/gifts';
   static const String apiGetMachines =            urlBase + 'service/service-machines';
-
+  static const String apiCreateOrder =            urlBase + 'service//create-order';
 }
 
 final apiConstants = ApiConstants();

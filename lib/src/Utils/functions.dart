@@ -431,7 +431,7 @@ class Functions {
 
   /*View My Address*/
   openMyAddress(BuildContext context) {
-    Navigator.of(context).pushReplacement(PageTransition(type: PageTransitionType.bottomToTop,
+    Navigator.of(context).push(PageTransition(type: PageTransitionType.bottomToTop,
         curve: Curves.decelerate, duration: Duration(milliseconds: 500), child: MyAddressPage()));
   }
 

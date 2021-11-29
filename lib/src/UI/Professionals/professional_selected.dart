@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_staggered_animations/flutter_staggered_animations.dart';
 import 'package:provider/provider.dart';
 import 'package:toc_toc/src/Providers/provider_professionals.dart';
+import 'package:toc_toc/src/Services/services_create_order.dart';
 import 'package:toc_toc/src/UI/Onboarding/Widgets/widgets_onboarding.dart';
 import 'package:toc_toc/src/UI/Widgets/menu_drawer.dart';
 import 'package:toc_toc/src/UI/Widgets/widgets_custom.dart';
@@ -15,14 +16,16 @@ import 'package:toc_toc/src/Utils/strings.dart';
 class ProfessionalSelectedPage extends StatefulWidget {
   ProfessionalSelected createState() => ProfessionalSelected();
 }
-class ProfessionalSelected extends State<ProfessionalSelectedPage>{
+
+class ProfessionalSelected extends State<ProfessionalSelectedPage> {
   final prefs = PreferencesUser();
   final GlobalKey<ScaffoldState> _scaffoldKey = new GlobalKey<ScaffoldState>();
   late ProviderProfessionals provider;
+  final servicesCreateOrder = ServicesCreateOrder();
 
   @override
   void initState() {
-    provider = Provider.of<ProviderProfessionals>(this.context,listen: false);
+    provider = Provider.of<ProviderProfessionals>(this.context, listen: false);
     WidgetsBinding.instance!.addPostFrameCallback((_) {
       provider.loadingBtn = false;
     });
@@ -39,8 +42,8 @@ class ProfessionalSelected extends State<ProfessionalSelectedPage>{
     singleton.contextGlobal = context;
     provider = Provider.of<ProviderProfessionals>(this.context);
     return WillPopScope(
-      onWillPop: (){
-        Navigator.of(context).pop({'update' : true});
+      onWillPop: () {
+        Navigator.of(context).pop({'update': true});
         return Future<bool>.value(true);
       },
       child: Scaffold(
@@ -51,7 +54,7 @@ class ProfessionalSelected extends State<ProfessionalSelectedPage>{
             ),
             child: MenuDrawer()),
         body: Builder(
-          builder: (context){
+          builder: (context) {
             return _body(context);
           },
         ),
@@ -81,14 +84,14 @@ class ProfessionalSelected extends State<ProfessionalSelectedPage>{
               ),
             ),
             /*App Bar*/
-            appBarWithoutMenuDoubleLine(context,Strings.select_professionals),
+            appBarWithoutMenuDoubleLine(context, Strings.select_professionals),
           ],
         ),
       ),
     );
   }
 
-  _items(){
+  _items() {
     return Padding(
       padding: EdgeInsets.only(left: 25, right: 25, top: 30),
       child: Column(
@@ -116,24 +119,49 @@ class ProfessionalSelected extends State<ProfessionalSelectedPage>{
 
   _bodyInfo() {
     return Container(
-      padding: EdgeInsets.only(top: 15,bottom: 25,left: 20,right: 20),
+      padding: EdgeInsets.only(top: 15, bottom: 25, left: 20, right: 20),
       decoration: BoxDecoration(
-        color: CustomColors.white,
-        borderRadius: BorderRadius.all(Radius.circular(5)),
-        border: Border.all(color: CustomColors.grayBorder, width: 1)
-      ),
+          color: CustomColors.white,
+          borderRadius: BorderRadius.all(Radius.circular(5)),
+          border: Border.all(color: CustomColors.grayBorder, width: 1)),
       child: FadeIn(
         duration: Duration(milliseconds: 700),
         delay: Duration(milliseconds: 500),
         child: Column(
           children: [
-            labelText(context, Strings.reference+'001', Strings.font_bold, Dimens.fontSize19, TextAlign.end, Alignment.topRight, CustomColors.blackText),
+            labelText(
+                context,
+                Strings.reference + '001',
+                Strings.font_bold,
+                Dimens.fontSize19,
+                TextAlign.end,
+                Alignment.topRight,
+                CustomColors.blackText),
             SizedBox(height: 25),
-            Image(image: AssetImage('assets/images/img_logo_toctoc.png'),fit: BoxFit.cover,height: 30,width: 130,),
+            Image(
+              image: AssetImage('assets/images/img_logo_toctoc.png'),
+              fit: BoxFit.cover,
+              height: 30,
+              width: 130,
+            ),
             SizedBox(height: 40),
-            labelText(context, Strings.experience_professional, Strings.font_bold, Dimens.fontSize20, TextAlign.center, Alignment.center, CustomColors.blackText),
+            labelText(
+                context,
+                Strings.experience_professional,
+                Strings.font_bold,
+                Dimens.fontSize20,
+                TextAlign.center,
+                Alignment.center,
+                CustomColors.blackText),
             SizedBox(height: 25),
-            labelText(context, Strings.professional_select, Strings.font_bold, Dimens.fontSize20, TextAlign.center, Alignment.center, CustomColors.blackText),
+            labelText(
+                context,
+                Strings.professional_select,
+                Strings.font_bold,
+                Dimens.fontSize20,
+                TextAlign.center,
+                Alignment.center,
+                CustomColors.blackText),
             SizedBox(height: 15),
             Container(
               child: Row(
@@ -146,13 +174,17 @@ class ProfessionalSelected extends State<ProfessionalSelectedPage>{
                     delay: Duration(milliseconds: 150),
                     duration: Duration(milliseconds: 500),
                     child: Container(
-                      height: 60,width: 60,
-                      decoration: BoxDecoration(shape: BoxShape.circle,color: CustomColors.grayBackground),
+                      height: 60,
+                      width: 60,
+                      decoration: BoxDecoration(
+                          shape: BoxShape.circle,
+                          color: CustomColors.grayBackground),
                       child: Stack(
                         children: [
                           Center(
                             child: Image(
-                              image: AssetImage('assets/images/img_logo_toctoc.png'),
+                              image: AssetImage(
+                                  'assets/images/img_logo_toctoc.png'),
                               fit: BoxFit.contain,
                               height: 40,
                               width: 40,
@@ -162,12 +194,14 @@ class ProfessionalSelected extends State<ProfessionalSelectedPage>{
                             duration: Duration(milliseconds: 550),
                             delay: Duration(milliseconds: 300),
                             child: ClipRRect(
-                              borderRadius: BorderRadius.all(Radius.circular(60)),
+                              borderRadius:
+                                  BorderRadius.all(Radius.circular(60)),
                               child: FadeInImage.assetNetwork(
                                 fit: BoxFit.cover,
                                 placeholder: '',
                                 image: provider.professionalSelect!.photoUrl!,
-                                height: 60, width: 60,
+                                height: 60,
+                                width: 60,
                               ),
                             ),
                           ),
@@ -177,16 +211,15 @@ class ProfessionalSelected extends State<ProfessionalSelectedPage>{
                   ),
                   SizedBox(width: 15),
                   Expanded(
-                      child:  Text(
-                        provider.professionalSelect?.fullname??"Marta Rojas",
-                        textAlign: TextAlign.start,
-                        maxLines: 2,
-                        style: TextStyle(
-                            fontFamily: Strings.font_bold,
-                            fontSize: Dimens.fontSize20,
-                            color: CustomColors.blue
-                        ),
-                      ),
+                    child: Text(
+                      provider.professionalSelect?.fullname ?? "Marta Rojas",
+                      textAlign: TextAlign.start,
+                      maxLines: 2,
+                      style: TextStyle(
+                          fontFamily: Strings.font_bold,
+                          fontSize: Dimens.fontSize20,
+                          color: CustomColors.blue),
+                    ),
                   )
                 ],
               ),
@@ -202,22 +235,54 @@ class ProfessionalSelected extends State<ProfessionalSelectedPage>{
       child: Row(
         children: [
           /*Btn accept*/
-          Expanded(child: FadeInLeftBig(duration:Duration(milliseconds: 500),delay:Duration(milliseconds: 620),child: btnCustomProfessional(context, _continueService, Strings.accept, CustomColors.blueDark, CustomColors.blueDark, CustomColors.white, Strings.font_semiBold, Dimens.fontSize18, TextAlign.center, 15, false))),
+          Expanded(
+              child: FadeInLeftBig(
+                  duration: Duration(milliseconds: 500),
+                  delay: Duration(milliseconds: 620),
+                  child: btnCustomProfessional(
+                      context,
+                      _continueService,
+                      Strings.accept,
+                      CustomColors.blueDark,
+                      CustomColors.blueDark,
+                      CustomColors.white,
+                      Strings.font_semiBold,
+                      Dimens.fontSize18,
+                      TextAlign.center,
+                      15,
+                      false))),
           SizedBox(width: 10),
           /*Btn change professional*/
-          Expanded(child: FadeInRightBig(duration:Duration(milliseconds: 500),delay:Duration(milliseconds: 620),child: btnCustomProfessional(context, _backService, "Cambiar el profesional", CustomColors.blue, CustomColors.blue, CustomColors.white, Strings.font_semiBold, Dimens.fontSize18, TextAlign.center, 20, false))),
+          Expanded(
+              child: FadeInRightBig(
+                  duration: Duration(milliseconds: 500),
+                  delay: Duration(milliseconds: 620),
+                  child: btnCustomProfessional(
+                      context,
+                      _backService,
+                      "Cambiar el profesional",
+                      CustomColors.blue,
+                      CustomColors.blue,
+                      CustomColors.white,
+                      Strings.font_semiBold,
+                      Dimens.fontSize18,
+                      TextAlign.center,
+                      20,
+                      false))),
         ],
       ),
     );
   }
 
   /*Continue service*/
-  _continueService() {
+  _continueService()async {
+   /*  int request = await servicesCreateOrder.serviceCreateOrder(context,
+      provider.professionalSelect.id, addressId, propertyServiceTypeId, comments, machineId,
+      dates, couponId, total, tip, discount, couponValue, meters, gift, type)*/
   }
 
   /*Back service*/
   _backService() {
-    Navigator.of(context).pop({'update' : true});
+    Navigator.of(context).pop({'update': true});
   }
-
 }
