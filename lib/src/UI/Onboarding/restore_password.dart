@@ -94,6 +94,12 @@ class RestorePassword extends State<RestorePasswordPage> {
             SizedBox(height: 35),
             Padding(padding:EdgeInsets.only(left: 10),child: labelText(context, Strings.password, Strings.font_book, Dimens.fontSize14, TextAlign.start, Alignment.centerLeft, CustomColors.white)),
             Padding(padding:EdgeInsets.only(left: 10,right: 10),child: textFieldPwd(context, CustomColors.white.withOpacity(.5), CustomColors.white, CustomColors.white, 'assets/images/ic_pwd_white.png', provider.viewPwd, textFieldPassword(context), _showPwd)),
+            SizedBox(height: 5),
+            Text("*Tu contraseña debe tener 8 carácteres, una mayúscula, una minúscula y un número", style: TextStyle(
+                fontFamily:Strings.font_book,
+                fontSize: Dimens.fontSize10,
+                color: CustomColors.white
+            ),),
             SizedBox(height: 20),
             Padding(padding:EdgeInsets.only(left: 10),child: labelText(context, Strings.confirm_password, Strings.font_book, Dimens.fontSize14, TextAlign.start, Alignment.centerLeft, CustomColors.white)),
             Padding(padding:EdgeInsets.only(left: 10,right: 10),child: textFieldPwd(context, CustomColors.white.withOpacity(.5), CustomColors.white, CustomColors.white, 'assets/images/ic_pwd_white.png', provider.viewPwdConfirm, textFieldPasswordConfirm(context), _showPwdConfirm)),

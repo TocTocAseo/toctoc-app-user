@@ -407,6 +407,7 @@ class BookingHomeCustomSpecificService extends State<BookingHomeCustomSpecificSe
         providerHome.serviceSelect?.id.toString() ?? "1",
         _eventTimeOutAreasService));
     if (request!.items != null) {
+      provider.serviceTypeId = request.items?[0].id??0;
       if (request.items![0].propertyServiceArea != null) {
         await Future.delayed(Duration(milliseconds: 500));
         for (var item in request.items![0].propertyServiceArea!) {

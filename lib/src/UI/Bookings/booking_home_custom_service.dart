@@ -37,8 +37,6 @@ class BookingHomeCustomService extends State<BookingHomeCustomServicePage> {
   final servicesBookings = new ServicesBookings();
   // the sum of selected areas
   int sum = 0;
-  //if we have more hours selected than hours allowed
-  bool selAreas = false;
 
   @override
   void initState() {
@@ -654,7 +652,6 @@ class BookingHomeCustomService extends State<BookingHomeCustomServicePage> {
           id: provider.summaryServices.length + 1, services: itemsService);
       //provider.addSummaryServices = DataSummaryServiceVO(id: provider.summaryServices.length+1,services: itemsService);
     }
-    if (selAreas) {
       validators.continueCustomService(
           context,
           provider.summaryService,
@@ -662,10 +659,7 @@ class BookingHomeCustomService extends State<BookingHomeCustomServicePage> {
           provider.checkSameRoutineService,
           provider.countMeters,
           _eventContinueCreateService);
-    } else {
-      functions.openSnackBarInfo(context, Strings.warning_area_counter,
-          CustomColors.yellow, 'ic_prevention.png');
-    }
+
   }
 
   _eventTimeOutAreasService() {
@@ -711,6 +705,7 @@ class BookingHomeCustomService extends State<BookingHomeCustomServicePage> {
         providerHome.serviceSelect?.id.toString() ?? "1",
         _eventTimeOutAreasService));
     if (request!.items != null) {
+      provider.serviceTypeId = request.items?[0].id??0;
       /*Primary Areas*/
       if (request.items![0].propertyServiceArea != null) {
         await Future.delayed(Duration(milliseconds: 500));

@@ -336,6 +336,7 @@ class _BookingHomeCustomServiceConfirmationPageState
                           provider.valueService?.costBasic,
                           _priceTotal(provider),
                           () {
+                            provider.comments = _controllerComment.text;
                         functions.openMyAddress(context);
                       }))
                 ],

@@ -51,10 +51,12 @@ class ProviderBookings with ChangeNotifier{
   bool _addMachine = false;
   bool _loadingBtn = false;
   int _daysServiceDifferentHourCurrentIndex = 0;
+  String _comments = "";
   String _type = "diff";
   double? _selectDiscount =0;
   int _countMeters =0;
   int _tip =0;
+  int _serviceTypeId =0;
 
   int get countMeters{
     return _countMeters;
@@ -62,6 +64,14 @@ class ProviderBookings with ChangeNotifier{
 
   set countMeters (int countMeters){
     this._countMeters = countMeters;
+    notifyListeners();
+  }
+  int get serviceTypeId{
+    return _serviceTypeId;
+  }
+
+  set serviceTypeId (int serviceTypeId){
+    this._serviceTypeId = serviceTypeId;
     notifyListeners();
   }
   int get tip{
@@ -78,6 +88,13 @@ class ProviderBookings with ChangeNotifier{
   }
   set selectDiscount (double? selectDiscount){
     this._selectDiscount = selectDiscount;
+    notifyListeners();
+  }
+  String get comments{
+    return _comments;
+  }
+  set comments (String comments){
+    this._comments = comments;
     notifyListeners();
   }
 
@@ -383,6 +400,7 @@ class ProviderBookings with ChangeNotifier{
     this._areaSelect = areaSelect;
     notifyListeners();
   }
+
    Area? get primaryAreaSelect {
     return _primaryAreaSelect;
   }

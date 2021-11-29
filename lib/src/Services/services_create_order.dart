@@ -15,20 +15,20 @@ class ServicesCreateOrder {
   /*Create order service*/
   Future<int?> serviceCreateOrder(
     BuildContext context,
-    String? professionalId,
-    int? addressId,
-    int? propertyServiceTypeId,
-    String? comments,
-    int? machineId,
+    String professionalId,
+    int addressId,
+    int propertyServiceTypeId,
+    String comments,
+    int machineId,
     List<DataDatesCreateOrder> dates,
-    int? couponId,
+    int couponId,
     int? total,
-    int? tip,
-    int? discount,
-    int? couponValue,
-    int? meters,
+    int tip,
+    int discount,
+    int couponValue,
+    int meters,
     List<GiftCreateOrder> gift,
-    String? type
+    String type
   ) async {
     Map jsonData = {
       "professional": professionalId,

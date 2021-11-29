@@ -55,14 +55,16 @@ class DataServicesInfoVO {
   String? description;
   String? photoUrl;
   bool? hasMachine;
+  String? type;
   DataOptionServicesInfoVO? options;
-  DataServicesInfoVO({this.id, this.name, this.description, this.photoUrl, this.hasMachine, this.options});
+  DataServicesInfoVO({this.id, this.name, this.description, this.photoUrl, this.hasMachine, this.type, this.options});
   DataServicesInfoVO.fromJson(Map<String, dynamic> json) {
     id = json['id'];
     name = json['name'];
     description = json['description'];
     photoUrl = json['photoUrl'];
     hasMachine = json['hasMachine'];
+    type = json['type'];
     options = json['options'] != null ? new DataOptionServicesInfoVO.fromJson(json['options']) : null;
   }
 
@@ -73,6 +75,7 @@ class DataServicesInfoVO {
     data['description'] = this.description;
     data['photoUrl'] = this.photoUrl;
     data['hasMachine'] = this.hasMachine;
+    data['type'] = this.type;
     if (this.options != null) {
       data['options'] = this.options!.toJson();
     }

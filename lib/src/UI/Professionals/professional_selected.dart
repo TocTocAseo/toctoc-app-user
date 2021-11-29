@@ -3,6 +3,11 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_staggered_animations/flutter_staggered_animations.dart';
 import 'package:provider/provider.dart';
+import 'package:toc_toc/src/Models/data_dates_create_order.dart';
+import 'package:toc_toc/src/Providers/provider_bookings.dart';
+import 'package:toc_toc/src/Providers/provider_create_order.dart';
+import 'package:toc_toc/src/Providers/provider_home.dart';
+import 'package:toc_toc/src/Providers/provider_my_address.dart';
 import 'package:toc_toc/src/Providers/provider_professionals.dart';
 import 'package:toc_toc/src/Services/services_create_order.dart';
 import 'package:toc_toc/src/UI/Onboarding/Widgets/widgets_onboarding.dart';
@@ -10,6 +15,7 @@ import 'package:toc_toc/src/UI/Widgets/menu_drawer.dart';
 import 'package:toc_toc/src/UI/Widgets/widgets_custom.dart';
 import 'package:toc_toc/src/Utils/colors.dart';
 import 'package:toc_toc/src/Utils/dimens.dart';
+import 'package:toc_toc/src/Utils/functions.dart';
 import 'package:toc_toc/src/Utils/preferences_user.dart';
 import 'package:toc_toc/src/Utils/strings.dart';
 
@@ -21,11 +27,21 @@ class ProfessionalSelected extends State<ProfessionalSelectedPage> {
   final prefs = PreferencesUser();
   final GlobalKey<ScaffoldState> _scaffoldKey = new GlobalKey<ScaffoldState>();
   late ProviderProfessionals provider;
+  late ProviderMyAddress providerAddress;
+  late ProviderBookings providerBookings;
+  late ProviderHome providerHome;
+  late ProviderCreateOrder providerCreateOrder;
   final servicesCreateOrder = ServicesCreateOrder();
 
   @override
   void initState() {
     provider = Provider.of<ProviderProfessionals>(this.context, listen: false);
+    providerAddress =
+        Provider.of<ProviderMyAddress>(this.context, listen: false);
+    providerBookings =
+        Provider.of<ProviderBookings>(this.context, listen: false);
+    providerHome = Provider.of<ProviderHome>(this.context, listen: false);
+    providerCreateOrder = Provider.of<ProviderCreateOrder>(this.context, listen: false);
     WidgetsBinding.instance!.addPostFrameCallback((_) {
       provider.loadingBtn = false;
     });
@@ -41,6 +57,10 @@ class ProfessionalSelected extends State<ProfessionalSelectedPage> {
   Widget build(BuildContext context) {
     singleton.contextGlobal = context;
     provider = Provider.of<ProviderProfessionals>(this.context);
+    providerAddress = Provider.of<ProviderMyAddress>(this.context);
+    providerBookings = Provider.of<ProviderBookings>(this.context);
+    providerHome = Provider.of<ProviderHome>(this.context);
+    providerCreateOrder = Provider.of<ProviderCreateOrder>(this.context);
     return WillPopScope(
       onWillPop: () {
         Navigator.of(context).pop({'update': true});
@@ -274,11 +294,87 @@ class ProfessionalSelected extends State<ProfessionalSelectedPage> {
     );
   }
 
+  //Show type of service gang, general or specific
+  String typeService() {
+    switch (providerHome.serviceSelect?.type ?? "") {
+      case "puntuales":
+        return Strings.specific;
+      case "general":
+        return Strings.general;
+      case "brigada":
+        return Strings.gang;
+      default:
+        return Strings.general;
+    }
+  }
+
   /*Continue service*/
-  _continueService()async {
-   /*  int request = await servicesCreateOrder.serviceCreateOrder(context,
-      provider.professionalSelect.id, addressId, propertyServiceTypeId, comments, machineId,
-      dates, couponId, total, tip, discount, couponValue, meters, gift, type)*/
+  _continueService() async {
+    //Added machine id
+    var machineId;
+    if (providerBookings.addMachine) {
+      machineId = providerBookings.machines?[0].id;
+    } else {
+      machineId = 0;
+    }
+    //Added list gifts
+    List<GiftCreateOrder>? giftList = [];
+    if (providerBookings.gift?.select ?? false) {
+      GiftCreateOrder data =
+          GiftCreateOrder(id: providerBookings.gift?.id ?? 0);
+      giftList.add(data);
+    }
+    //List of areas
+    List<AreasCreateOrder> areas = [];
+    providerBookings.summaryService!.services!.last.areas!.forEach((value) {
+      AreasCreateOrder data = AreasCreateOrder(
+        id: value.id.toString(),
+        quantity: value.area?.quantityUpdate
+      );
+      areas.add(data);
+    });
+    //Create list of dates
+    List<DataDatesCreateOrder> dates =[];
+    providerBookings.daysServiceDifferentHour.forEach((element) {
+      var tempArryHour = element.hour?.split("-");
+      var startHourtemp = tempArryHour![0].split(":");
+      var startHour = startHourtemp[0];
+      var endtHourTemp = tempArryHour[1].split(":");
+      var endtHour = endtHourTemp[0];
+
+      DataDatesCreateOrder dat = DataDatesCreateOrder(
+          date: element.date,
+          totalperday:
+              int.parse(providerBookings.typesServiceSelect?.price ?? "0"),
+          startHour: int.parse(startHour),
+          endtHour: int.parse(endtHour),
+          activities: [],
+          areas: areas
+      );
+      dates.add(dat);
+    });
+    int? request = await servicesCreateOrder.serviceCreateOrder(
+        context,
+        provider.professionalSelect!.id!,
+        providerAddress.addressSelect!.id!,
+        providerBookings.serviceTypeId,
+        providerBookings.comments,
+        machineId,
+        dates,
+        1,
+        double.parse(providerBookings.valueService?.costTotal ?? "0").toInt(),
+        providerBookings.tip,
+        double.parse(providerBookings.valueService?.discount ?? "0").toInt(),
+        10000,
+        providerBookings.countMeters,
+        giftList,
+        typeService());
+    if (request != 0) {
+      providerCreateOrder.createOrderId = request??0;
+    } else {
+      functions.openSnackBarInfo(
+          context, Strings.error_create_order, CustomColors.red, 'ic_sad.png');
+    }
   }
 
   /*Back service*/

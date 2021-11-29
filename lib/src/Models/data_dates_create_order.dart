@@ -6,7 +6,7 @@ class DataDatesCreateOrder {
   int startHour = 0;
   int endtHour = 0;
   List<Activities>? activities;
-  List<Areas>? areas;
+  List<AreasCreateOrder>? areas;
 
   DataDatesCreateOrder(
       {required this.date,
@@ -34,7 +34,7 @@ class DataDatesCreateOrder {
     } else {
       if (json['areas'] != null) {
         areas = [];
-        json['areas'].forEach((v) { areas!.add(new Areas.fromJson(v)); });
+        json['areas'].forEach((v) { areas!.add(new AreasCreateOrder.fromJson(v)); });
       }
     }
   }
@@ -54,11 +54,11 @@ class DataDatesCreateOrder {
   }
 }
 
-class Areas {
+class AreasCreateOrder {
   String? id;
   int? quantity;
-  Areas({this.id, this.quantity});
-  Areas.fromJson(Map<String, dynamic> json) {
+  AreasCreateOrder({this.id, this.quantity});
+  AreasCreateOrder.fromJson(Map<String, dynamic> json) {
     id = json['id'];
     quantity = json['quantity'];
   }
@@ -81,7 +81,29 @@ class Activities {
     return data;
   }
 }
+class ListGiftCreateOrder{
+  List<GiftCreateOrder>? giftCreateOrder;
 
+  ListGiftCreateOrder({required this.giftCreateOrder});
+
+  ListGiftCreateOrder.fromJson(Map<String, dynamic> json) {
+
+    if (json['giftCreateOrder'].toString().isEmpty) {
+    } else {
+      if (json['giftCreateOrder'] != null) {
+        giftCreateOrder = [];
+        json['activities'].forEach((v) { giftCreateOrder!.add(new GiftCreateOrder.fromJson(v)); });
+      }
+    }
+  }
+  Map<String, dynamic> toJson() {
+    final Map<String, dynamic> data = new Map<String, dynamic>();
+    if (this.giftCreateOrder != null) {
+      data['giftCreateOrder'] = this.giftCreateOrder!.map((v) => v.toJson()).toList();
+    }
+    return data;
+  }
+}
 class GiftCreateOrder {
   GiftCreateOrder({
     this.id,

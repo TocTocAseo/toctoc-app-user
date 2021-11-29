@@ -20,6 +20,11 @@ class Strings {
   static const String platform_android =          'user_android';
   static const String platform_ios =              'user_ios';
 
+  /*Type service*/
+  static const String specific =              'specific';
+  static const String general =               'general';
+  static const String gang =                  'gang';
+
   /*Alerts*/
   static const String exit_app =                  'Presiona nuevamente para salir.';
   static const String accept =                    'Aceptar';
@@ -256,6 +261,8 @@ class Strings {
   /*Help Center*/
   static const String theme_tendency =            'Temas de tendencia';
 
+  /*Create order*/
+  static const String error_create_order =        'Tu orden no se ha podido crear correctamente';
   /*Know Want*/
   static const String have_a_pet =                '¿Tienes mascota?';
   static const String happy_birthday =            '¿Cuál es el día de tu cumpleaños?';

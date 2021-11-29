@@ -377,8 +377,8 @@ class BookingHome extends State<BookingHomePage> {
               eventLoader: (day) {
                 return _getEventsForDay(day, provider.holidayList);
               },
-            //  firstDay: DateTime(2021,11,10),
-              firstDay: DateTime.now(),
+            // firstDay: DateTime(2021,11,10),
+             firstDay: DateTime.now(),
               lastDay: DateTime.utc(2080, 3, 14),
               focusedDay: selectedDayTemp,
               rangeStartDay: DateTime.now(),
