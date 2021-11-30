@@ -47,7 +47,7 @@ class ApiConstants {
   static const String apiSearchProfessional =     urlBase + 'service/search-professional';
   static const String apiGift =                   urlBase + 'service/gifts';
   static const String apiGetMachines =            urlBase + 'service/service-machines';
-  static const String apiCreateOrder =            urlBase + 'service//create-order';
+  static const String apiCreateOrder =            urlBase + 'service/create-order';
 }
 
 final apiConstants = ApiConstants();
