@@ -114,6 +114,7 @@ class PropertyServiceArea {
 
 class Area {
   Area({
+    int? id,
     String? name,
     String? description,
     String? aditionalText,
@@ -125,6 +126,7 @@ class Area {
     int? hours,
     List<AreaSections>? areaSections,
   }){
+    _id = id;
     _name = name;
     _description = description;
     _aditionalText = aditionalText;
@@ -138,6 +140,7 @@ class Area {
   }
 
   Area.fromJson(dynamic json) {
+    _id = json ['id'];
     _name = json['name'];
     _description = json['description'];
     _aditionalText = json['aditionalText'];
@@ -154,6 +157,7 @@ class Area {
       });
     }
   }
+  int? _id;
   String? _name;
   String? _description;
   String? _aditionalText;
@@ -167,6 +171,7 @@ class Area {
   int quantityUpdate = 1;
   bool? select = false;
 
+  int? get id => _id;
   String? get name => _name;
   String? get description => _description;
   String? get aditionalText => _aditionalText;
@@ -180,6 +185,7 @@ class Area {
 
   Map<String, dynamic> toJson() {
     final map = <String, dynamic>{};
+    map['id'] = _id;
     map['name'] = _name;
     map['description'] = _description;
     map['aditionalText'] = _aditionalText;

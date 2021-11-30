@@ -321,14 +321,14 @@ class ProfessionalSelected extends State<ProfessionalSelectedPage> {
     List<GiftCreateOrder>? giftList = [];
     if (providerBookings.gift?.select ?? false) {
       GiftCreateOrder data =
-          GiftCreateOrder(id: providerBookings.gift?.id ?? 0);
+          GiftCreateOrder(gift: providerBookings.gift?.id ?? 0);
       giftList.add(data);
     }
     //List of areas
     List<AreasCreateOrder> areas = [];
     providerBookings.summaryService!.services!.last.areas!.forEach((value) {
       AreasCreateOrder data = AreasCreateOrder(
-        id: value.id.toString(),
+        area: value.area?.id.toString(),
         quantity: value.area?.quantityUpdate
       );
       areas.add(data);
@@ -340,14 +340,14 @@ class ProfessionalSelected extends State<ProfessionalSelectedPage> {
       var startHourtemp = tempArryHour![0].split(":");
       var startHour = startHourtemp[0];
       var endtHourTemp = tempArryHour[1].split(":");
-      var endtHour = endtHourTemp[0];
+      var endHour = endtHourTemp[0];
 
       DataDatesCreateOrder dat = DataDatesCreateOrder(
           date: element.date,
           totalperday:
               int.parse(providerBookings.typesServiceSelect?.price ?? "0"),
           startHour: int.parse(startHour),
-          endtHour: int.parse(endtHour),
+          endHour: int.parse(endHour),
           activities: [],
           areas: areas
       );
@@ -371,6 +371,8 @@ class ProfessionalSelected extends State<ProfessionalSelectedPage> {
         typeService());
     if (request != 0) {
       providerCreateOrder.createOrderId = request??0;
+      functions.openSnackBarInfo(
+          context, "Tu orden ha sido creada con exito", CustomColors.green, 'ic_happy.png');
     } else {
       functions.openSnackBarInfo(
           context, Strings.error_create_order, CustomColors.red, 'ic_sad.png');

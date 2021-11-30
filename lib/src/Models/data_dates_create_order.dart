@@ -3,8 +3,8 @@ import 'package:intl/intl.dart';
 class DataDatesCreateOrder {
   late DateTime date;
   int totalperday = 0;
-  int startHour = 0;
-  int endtHour = 0;
+  int startHour = 0 ;
+  int endHour = 0;
   List<Activities>? activities;
   List<AreasCreateOrder>? areas;
 
@@ -12,7 +12,7 @@ class DataDatesCreateOrder {
       {required this.date,
       this.totalperday = 0,
       this.startHour = 0,
-      this.endtHour = 0,
+      this.endHour= 0,
       this.activities,
       this.areas});
 
@@ -20,7 +20,7 @@ class DataDatesCreateOrder {
     date = DateTime.parse(json['date']);
     totalperday = json['totalperday'];
     startHour = json['startHour'];
-    endtHour = json['endHour'];
+    endHour = json['endHour'];
     //Activity
     if (json['activities'].toString().isEmpty) {
     } else {
@@ -43,7 +43,7 @@ class DataDatesCreateOrder {
     data['date'] = DateFormat("yyyy-MM-dd").format(this.date);
     data['totalperday'] = this.totalperday;
     data['startHour'] = this.startHour;
-    data['endHour'] = this.endtHour;
+    data['endHour'] = this.endHour;
     if (this.activities != null) {
       data['activities'] = this.activities!.map((v) => v.toJson()).toList();
     }
@@ -55,29 +55,29 @@ class DataDatesCreateOrder {
 }
 
 class AreasCreateOrder {
-  String? id;
+  String? area;
   int? quantity;
-  AreasCreateOrder({this.id, this.quantity});
+  AreasCreateOrder({this.area, this.quantity});
   AreasCreateOrder.fromJson(Map<String, dynamic> json) {
-    id = json['id'];
+    area = json['area'];
     quantity = json['quantity'];
   }
   Map<String, dynamic> toJson() {
     final Map<String, dynamic> data = new Map<String, dynamic>();
-    data['id'] = this.id;
+    data['area'] = this.area;
     data['quantity'] = this.quantity;
     return data;
   }
 }
 class Activities {
-  String? id;
-  Activities({this.id});
+  String? activity;
+  Activities({this.activity});
   Activities.fromJson(Map<String, dynamic> json) {
-    id = json['id'];
+    activity = json['activity'];
   }
   Map<String, dynamic> toJson() {
     final Map<String, dynamic> data = new Map<String, dynamic>();
-    data['id'] = this.id;
+    data['activity'] = this.activity;
     return data;
   }
 }
@@ -106,17 +106,17 @@ class ListGiftCreateOrder{
 }
 class GiftCreateOrder {
   GiftCreateOrder({
-    this.id,
+    this.gift,
   });
 
   GiftCreateOrder.fromJson(dynamic json) {
-    id = json['id'];
+    gift = json['gift'];
   }
-  int? id;
+  int? gift;
 
   Map<String, dynamic> toJson() {
     final map = <String, dynamic>{};
-    map['id'] = id;
+    map['gift'] = gift;
     return map;
   }
 }

@@ -296,6 +296,20 @@ class BookingHome extends State<BookingHomePage> {
                           children: [
                             checkServiceSameHour(provider.selectSameHour,
                                 _selectSameHourService),
+                            SizedBox(height: 20),
+                            Row(
+                              children: [
+                                SizedBox(width: 7),
+                                Container(
+                                  width: 9,
+                                  height: 9,
+                                  decoration:
+                                  BoxDecoration(shape: BoxShape.circle, color: CustomColors.black),
+                                ),
+                                SizedBox(width: 10),
+                                Text("Selección de días festivos")
+                              ],
+                            ),
                             SizedBox(height: 30),
                           ],
                         ),
@@ -377,7 +391,7 @@ class BookingHome extends State<BookingHomePage> {
               eventLoader: (day) {
                 return _getEventsForDay(day, provider.holidayList);
               },
-            // firstDay: DateTime(2021,11,10),
+              //firstDay: DateTime(2021,11,10),
              firstDay: DateTime.now(),
               lastDay: DateTime.utc(2080, 3, 14),
               focusedDay: selectedDayTemp,
@@ -390,8 +404,18 @@ class BookingHome extends State<BookingHomePage> {
                 } else { return false;}
               },
               onDaySelected: (daySelected, dayFocus){
-                selectedDayTemp = daySelected;
-                _onDaySelected(DataDates(date:daySelected),dayFocus);
+                 bool holy = false;
+                provider.holidayList!.forEach((element) {
+                  if(element.holiday == DateFormat('yyyy-MM-dd').format(daySelected)){
+                   holy = true;
+                    return;
+                  }
+                });
+                if(!holy){
+                  selectedDayTemp = daySelected;
+                  _onDaySelected(DataDates(date:daySelected),dayFocus);
+                  print(provider.selectedDays);
+                }
               },
               calendarFormat: _calendarFormat,
               startingDayOfWeek: StartingDayOfWeek.sunday,

@@ -31,44 +31,28 @@ class ServicesCreateOrder {
     String type
   ) async {
     Map jsonData = {
-   /*   "professional": professionalId,
+      "professional": professionalId,
       "address": addressId,
       "propertyServiceType": propertyServiceTypeId,
       "comments": comments,
       "machine": machineId,
-      "dates": dates.toString(),
+      "dates": jsonEncode(dates),
       "coupon": couponId,
       "total": total,
       "tip": tip,
       "discount": discount,
       "couponValue": couponValue,
       "meters": meters,
-      "gifts": gift.toString(),
-      "type": type*/
-      "professional": "022cb434-93c6-4e04-aff7-a5e341c20562",
-      "address": 5,
-      "propertyServiceType": 1089,
-      "comments": "Orden de prueba",
-      "machine": 10,
-      "dates": "[{\"date\":\"2021-10-21\",\"totalperday\":\"5000\",\"startHour\":\"8\",\"endHour\":\"12\",\"activities\":[{\"activity\":\"8\"},{\"activity\":\"9\"}],\"areas\":[{\"area\":\"108\",\"quantity\":\"0\"},{\"area\":\"108\",\"quantity\":\"1\"}]},{\"date\":\"2021-10-21\",\"totalperday\":\"5000\",\"startHour\":\"8\",\"endHour\":\"12\",\"activities\":[{\"activity\":\"8\"},{\"activity\":\"9\"}],\"areas\":[{\"area\":\"108\",\"quantity\":\"0\"},{\"area\":\"108\",\"quantity\":\"1\"}]}]",
-      "coupon": 1,
-      "total": 100000,
-      "tip": 5000,
-      "discount": 0,
-      "couponValue": 10000,
-      "meters": 100,
-      "gifts": "[{\"gift\":\"1\"},{\"gift\":\"2\"}]",
-      "type": "general"
+      "gifts": jsonEncode(gift),
+      "type": type
     };
     var body = jsonEncode(jsonData);
     try {
-      var response = await http
-          .post(Uri.parse(ApiConstants.apiCreateOrder),
-              headers:
-                  apiConstants.getHeaderAuthToken(prefs.authToken.toString())
+      var response = await http.post(Uri.parse(ApiConstants.apiCreateOrder), headers: apiConstants.getHeaderAuthToken(prefs.authToken.toString())
                       as Map<String, String>?,
               body: body)
           .timeout(const Duration(seconds: ApiConstants.timeOut));
+
       return helperServicesCreateOrder.helperCreateOrder(context, response);
     } catch (_) {
       print(_);

@@ -540,8 +540,29 @@ class BookingHomeCustomService extends State<BookingHomeCustomServicePage> {
 
   /*Select Area Primary*/
   _selectArea(Area item, int idItemArea) {
+    int temp = 0;
     for (var item in provider.areas) {
-      if ((provider.typesServiceSelect?.serviceType?.hours ?? 0) >= sum) {
+
+        if (item.id == idItemArea) {
+          sum += (item.area?.hours??0);
+          if((provider.typesServiceSelect?.serviceType?.hours ?? 0) >= sum){
+            item.area!.select = !item.area!.select!;
+            provider.areaSelect = item.area;
+            if (item.area?.select ?? false) {
+              print(sum);
+            } else {
+              sum = (sum - (item.area?.hours??0));
+              print(sum);
+            }
+        }else{
+            sum = sum -(item.area?.hours ?? 0);
+            print(sum);
+           /* functions.openSnackBarInfo(context, Strings.warning_limit_hours,
+                CustomColors.red, 'ic_sad.png');*/
+          }
+      }else{
+      }
+    /*   if ((provider.typesServiceSelect?.serviceType?.hours ?? 0) >= sum) {
         if (item.id == idItemArea) {
           item.area!.select = !item.area!.select!;
           provider.areaSelect = item.area;
@@ -556,7 +577,7 @@ class BookingHomeCustomService extends State<BookingHomeCustomServicePage> {
       } else {
         functions.openSnackBarInfo(context, Strings.warning_limit_hours,
             CustomColors.red, 'ic_sad.png');
-      }
+      }*/
     }
   }
 
@@ -652,14 +673,13 @@ class BookingHomeCustomService extends State<BookingHomeCustomServicePage> {
           id: provider.summaryServices.length + 1, services: itemsService);
       //provider.addSummaryServices = DataSummaryServiceVO(id: provider.summaryServices.length+1,services: itemsService);
     }
-      validators.continueCustomService(
-          context,
-          provider.summaryService,
-          provider.checkDifferentRoutineService,
-          provider.checkSameRoutineService,
-          provider.countMeters,
-          _eventContinueCreateService);
-
+    validators.continueCustomService(
+        context,
+        provider.summaryService,
+        provider.checkDifferentRoutineService,
+        provider.checkSameRoutineService,
+        provider.countMeters,
+        _eventContinueCreateService);
   }
 
   _eventTimeOutAreasService() {
@@ -705,7 +725,7 @@ class BookingHomeCustomService extends State<BookingHomeCustomServicePage> {
         providerHome.serviceSelect?.id.toString() ?? "1",
         _eventTimeOutAreasService));
     if (request!.items != null) {
-      provider.serviceTypeId = request.items?[0].id??0;
+      provider.serviceTypeId = request.items?[0].id ?? 0;
       /*Primary Areas*/
       if (request.items![0].propertyServiceArea != null) {
         await Future.delayed(Duration(milliseconds: 500));

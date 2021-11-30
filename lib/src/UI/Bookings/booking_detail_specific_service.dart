@@ -144,104 +144,102 @@ class BookingMachineDetailPageState
           borderRadius: BorderRadius.only(
               topLeft: Radius.circular(22), topRight: Radius.circular(22)),
           color: CustomColors.white),
-      child: Expanded(
-        child: Column(
-          children: [
-            /*Name Service*/
-            Container(
-                padding: EdgeInsets.symmetric(horizontal: 10),
-                child: Row(
-                  children: [
-                    Image(
-                      image: AssetImage('assets/images/ic_limpieza.png'),
-                    ),
-                    SizedBox(width: 12),
-                    Column(
-                      mainAxisAlignment: MainAxisAlignment.start,
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          provider.machines?[0].name ?? '',
-                          textAlign: TextAlign.start,
-                          maxLines: 2,
-                          style: TextStyle(
-                              fontFamily: Strings.font_semiBold,
-                              fontSize: Dimens.fontSize23,
-                              color: CustomColors.blue),
-                        ),
-                        Text(
-                          Strings.additional_service,
-                          textAlign: TextAlign.start,
-                          maxLines: 2,
-                          style: TextStyle(
-                              fontFamily: Strings.font_semiBold,
-                              fontSize: Dimens.fontSize13,
-                              color: CustomColors.grayText),
-                        ),
-                      ],
-                    ),
-                  ],
-                )),
-            SizedBox(height: 10),
-            Padding(
-              padding: EdgeInsets.all(8.0),
-              child: Container(
-                width: MediaQuery.of(context).size.width,
-                padding: EdgeInsets.symmetric(vertical: 10, horizontal: 5),
-                color: CustomColors.grayLightBackground,
-                child: Text(
-                  Strings.description,
-                  style: TextStyle(
-                      fontFamily: Strings.font_semiBold,
-                      fontSize: Dimens.fontSize19,
-                      color: CustomColors.black),
-                ),
-              ),
-            ),
-            Padding(
-              padding: EdgeInsets.all(8.0),
-              child: Container(
-                width: MediaQuery.of(context).size.width,
-                padding: EdgeInsets.symmetric(vertical: 10, horizontal: 5),
-                child: Text(
-                  provider.machines?[0].description??"",
-                  style: TextStyle(
-                      fontFamily: Strings.font_medium,
-                      fontSize: Dimens.fontSize16,
-                      color: CustomColors.black),
-                ),
-              ),
-            ),
-            Divider(),
-            Container(
-              alignment: Alignment.topCenter,
+      child: Column(
+        children: [
+          /*Name Service*/
+          Container(
+              padding: EdgeInsets.symmetric(horizontal: 10),
+              child: Row(
+                children: [
+                  Image(
+                    image: AssetImage('assets/images/ic_limpieza.png'),
+                  ),
+                  SizedBox(width: 12),
+                  Column(
+                    mainAxisAlignment: MainAxisAlignment.start,
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        provider.machines?[0].name ?? '',
+                        textAlign: TextAlign.start,
+                        maxLines: 2,
+                        style: TextStyle(
+                            fontFamily: Strings.font_semiBold,
+                            fontSize: Dimens.fontSize23,
+                            color: CustomColors.blue),
+                      ),
+                      Text(
+                        Strings.additional_service,
+                        textAlign: TextAlign.start,
+                        maxLines: 2,
+                        style: TextStyle(
+                            fontFamily: Strings.font_semiBold,
+                            fontSize: Dimens.fontSize13,
+                            color: CustomColors.grayText),
+                      ),
+                    ],
+                  ),
+                ],
+              )),
+          SizedBox(height: 10),
+          Padding(
+            padding: EdgeInsets.all(8.0),
+            child: Container(
+              width: MediaQuery.of(context).size.width,
+              padding: EdgeInsets.symmetric(vertical: 10, horizontal: 5),
+              color: CustomColors.grayLightBackground,
               child: Text(
-                Strings.value_machine + utils.formatMoney(provider.machines?[0].price??0).toString(),
+                Strings.description,
+                style: TextStyle(
+                    fontFamily: Strings.font_semiBold,
+                    fontSize: Dimens.fontSize19,
+                    color: CustomColors.black),
+              ),
+            ),
+          ),
+          Padding(
+            padding: EdgeInsets.all(8.0),
+            child: Container(
+              width: MediaQuery.of(context).size.width,
+              padding: EdgeInsets.symmetric(vertical: 10, horizontal: 5),
+              child: Text(
+                provider.machines?[0].description??"",
                 style: TextStyle(
                     fontFamily: Strings.font_medium,
                     fontSize: Dimens.fontSize16,
-                    color: CustomColors.aquamarine
-                ),
+                    color: CustomColors.black),
               ),
             ),
-            SizedBox(height: 15),
-            btnCustom(
-                context,
-                (){
-                  provider.addMachine = true;
-                  functions.openBookingHomeCustomServiceConfirmation(context);
-                },
-                Strings.add,
-                CustomColors.blueDark,
-                CustomColors.blueDark,
-                CustomColors.white,
-                Strings.font_semiBold,
-                Dimens.fontSize19,
-                TextAlign.center,
-                90,
-                false)
-          ],
-        ),
+          ),
+          Divider(),
+          Container(
+            alignment: Alignment.topCenter,
+            child: Text(
+              Strings.value_machine + utils.formatMoney(provider.machines?[0].price??0).toString(),
+              style: TextStyle(
+                  fontFamily: Strings.font_medium,
+                  fontSize: Dimens.fontSize16,
+                  color: CustomColors.aquamarine
+              ),
+            ),
+          ),
+          SizedBox(height: 15),
+          btnCustom(
+              context,
+              (){
+                provider.addMachine = true;
+                functions.openBookingHomeCustomServiceConfirmation(context);
+              },
+              Strings.add,
+              CustomColors.blueDark,
+              CustomColors.blueDark,
+              CustomColors.white,
+              Strings.font_semiBold,
+              Dimens.fontSize19,
+              TextAlign.center,
+              90,
+              false)
+        ],
       ),
     );
   }
