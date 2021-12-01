@@ -1,5 +1,6 @@
 import 'package:another_flushbar/flushbar.dart';
 import 'package:flutter/material.dart';
+import 'package:intl/intl.dart';
 import 'package:toc_toc/src/Models/data_cities_VO.dart';
 import 'package:toc_toc/src/Models/data_district_VO.dart';
 import 'package:toc_toc/src/Models/data_professionals_VO.dart';
@@ -42,7 +43,12 @@ class Validators {
       function();
     }
   }
-
+// 'dd-MM-yyyy', "es_CO"
+//'h:mm a', "es_CO"
+  String formatDate(DateTime date, String pattern, String locale) {
+    final formatDateFirst = DateFormat(pattern, locale);
+    return formatDateFirst.format(date);
+  }
   /*Validator recovery pwd*/
   recoveryPwd(BuildContext context, String email, Function function) {
     if(email.trim().isEmpty){

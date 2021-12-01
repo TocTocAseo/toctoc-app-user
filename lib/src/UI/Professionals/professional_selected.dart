@@ -307,9 +307,12 @@ class ProfessionalSelected extends State<ProfessionalSelectedPage> {
         return Strings.general;
     }
   }
-
+  //Temporal
+  _continueService(){
+    functions.openFinishOrder(context);
+  }
   /*Continue service*/
-  _continueService() async {
+  _continueServices() async {
     //Added machine id
     var machineId;
     if (providerBookings.addMachine) {

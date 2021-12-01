@@ -17,6 +17,7 @@ import 'package:toc_toc/src/UI/Bookings/booking_home_same_hour.dart';
 import 'package:toc_toc/src/UI/Bookings/booking_home_select_hour_day.dart';
 import 'package:toc_toc/src/UI/Bookings/booking_home_summary.dart';
 import 'package:toc_toc/src/UI/Bookings/booking_home_summary_confirmation.dart';
+import 'package:toc_toc/src/UI/CreateOrder/finish_order.dart';
 import 'package:toc_toc/src/UI/HelpCenter/help_center.dart';
 import 'package:toc_toc/src/UI/HelpCenter/help_center_detail.dart';
 import 'package:toc_toc/src/UI/Home/home.dart';
@@ -406,7 +407,11 @@ class Functions {
     Navigator.of(context).push(PageTransition(type: PageTransitionType.bottomToTop,
         curve: Curves.decelerate, duration: Duration(milliseconds: 500), child: ProfessionalDetailPage()));
   }
-
+  /*View detail professional*/
+  openFinishOrder(BuildContext context) {
+    Navigator.of(context).push(PageTransition(type: PageTransitionType.bottomToTop,
+        curve: Curves.decelerate, duration: Duration(milliseconds: 500), child: FinishOrderPage()));
+  }
   /*View dialog delete date*/
   openDialogDelete(BuildContext context,Function functionLeft,Function functionRight) {
     dialogDelete(context, Strings.delete_date, Strings.no, Strings.yes,functionLeft,functionRight);

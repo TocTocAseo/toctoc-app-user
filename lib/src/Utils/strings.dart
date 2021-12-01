@@ -262,6 +262,7 @@ class Strings {
   static const String theme_tendency =            'Temas de tendencia';
 
   /*Create order*/
+  static const String date_hour_service =         'Fecha y hora en que se agenda el servicio';
   static const String error_create_order =        'Tu orden no se ha podido crear correctamente';
   /*Know Want*/
   static const String have_a_pet =                '¿Tienes mascota?';
