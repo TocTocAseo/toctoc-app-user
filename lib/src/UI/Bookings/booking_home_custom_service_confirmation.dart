@@ -29,8 +29,6 @@ class _BookingHomeCustomServiceConfirmationPageState
   late ProviderBookings provider;
   var _controllerComment = TextEditingController();
   var _commentFocus = FocusNode();
-  var _controllerTip = TextEditingController();
-  var _tipFocus = FocusNode();
   final servicesBookings = new ServicesBookings();
   @override
   void initState() {
@@ -299,31 +297,6 @@ class _BookingHomeCustomServiceConfirmationPageState
                           child: textFieldBooking(
                               context, textFieldComment(context)))),
                   SizedBox(height: 20),
-                  Container(
-                    color: CustomColors.blueLightTwo,
-                    child: Padding(
-                      padding: const EdgeInsets.symmetric(
-                          vertical: 10, horizontal: 8),
-                      child: Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceAround,
-                        children: [
-                          Text(
-                            Strings.tip,
-                            style: TextStyle(
-                                fontFamily: Strings.font_book,
-                                fontSize: Dimens.fontSize17,
-                                color: CustomColors.fontDarkBlueText),
-                          ),
-                          /*Add tip value*/
-                          Container(
-                              height: 35,
-                              width: MediaQuery.of(context).size.width * 0.4,
-                              child: textFieldTips(context, provider.tip)),
-                        ],
-                      ),
-                    ),
-                  ),
-                  SizedBox(height: 20),
                   FadeInUp(
                       delay: Duration(milliseconds: 450),
                       duration: Duration(milliseconds: 550),
@@ -357,36 +330,6 @@ class _BookingHomeCustomServiceConfirmationPageState
     }
   }
 
-  /*Widget text field tip*/
-  Widget textFieldTips(BuildContext context, int tip) {
-    return TextFormField(
-      controller: _controllerTip,
-      onChanged: (tip) {
-        provider.tip = int.parse(tip);
-      },
-      inputFormatters: <TextInputFormatter>[
-        LengthLimitingTextInputFormatter(8),
-      ],
-      decoration: InputDecoration(
-          contentPadding: EdgeInsets.symmetric(horizontal: 5, vertical: 0),
-          fillColor: CustomColors.white,
-          border: InputBorder.none,
-          filled: true,
-          hintText: 'Escriba un valor',
-          hintStyle: TextStyle(
-              fontFamily: Strings.font_book,
-              fontSize: Dimens.fontSize15,
-              color: CustomColors.blackText.withOpacity(0.17))),
-      style: TextStyle(
-          fontFamily: Strings.font_book,
-          fontSize: Dimens.fontSize15,
-          color: CustomColors.blackText),
-      maxLines: 1,
-      textAlign: TextAlign.start,
-      keyboardType: TextInputType.number,
-      focusNode: _tipFocus,
-    );
-  }
 
   /*Widget text field comment*/
   Widget textFieldComment(BuildContext context) {
@@ -453,7 +396,7 @@ class _BookingHomeCustomServiceConfirmationPageState
                   curve: Curves.decelerate,
                   child: FadeInAnimation(
                     child: itemMachineSummaryService(
-                        context, provider.machines![index]),
+                        context, provider.machines![index], (){provider.addMachine = false;}),
                   ),
                 ));
           },

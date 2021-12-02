@@ -128,7 +128,7 @@ class ServicesBookings {
       return DataWhatsAppVO();
     }
   }
-
+  /*Activity service*/
   /*Areas service*/
   Future<DataAreas?> areasService(BuildContext context, String serviceTypeId, String propertyId, Function function) async {
     try {

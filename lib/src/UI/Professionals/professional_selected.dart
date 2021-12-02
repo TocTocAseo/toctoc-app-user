@@ -3,7 +3,6 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_staggered_animations/flutter_staggered_animations.dart';
 import 'package:provider/provider.dart';
-import 'package:toc_toc/src/Models/data_dates_create_order.dart';
 import 'package:toc_toc/src/Providers/provider_bookings.dart';
 import 'package:toc_toc/src/Providers/provider_create_order.dart';
 import 'package:toc_toc/src/Providers/provider_home.dart';
@@ -149,14 +148,6 @@ class ProfessionalSelected extends State<ProfessionalSelectedPage> {
         delay: Duration(milliseconds: 500),
         child: Column(
           children: [
-            labelText(
-                context,
-                Strings.reference + '001',
-                Strings.font_bold,
-                Dimens.fontSize19,
-                TextAlign.end,
-                Alignment.topRight,
-                CustomColors.blackText),
             SizedBox(height: 25),
             Image(
               image: AssetImage('assets/images/img_logo_toctoc.png'),
@@ -293,93 +284,9 @@ class ProfessionalSelected extends State<ProfessionalSelectedPage> {
       ),
     );
   }
-
-  //Show type of service gang, general or specific
-  String typeService() {
-    switch (providerHome.serviceSelect?.type ?? "") {
-      case "puntuales":
-        return Strings.specific;
-      case "general":
-        return Strings.general;
-      case "brigada":
-        return Strings.gang;
-      default:
-        return Strings.general;
-    }
-  }
-  //Temporal
+  //Continue service
   _continueService(){
     functions.openFinishOrder(context);
-  }
-  /*Continue service*/
-  _continueServices() async {
-    //Added machine id
-    var machineId;
-    if (providerBookings.addMachine) {
-      machineId = providerBookings.machines?[0].id;
-    } else {
-      machineId = 0;
-    }
-    //Added list gifts
-    List<GiftCreateOrder>? giftList = [];
-    if (providerBookings.gift?.select ?? false) {
-      GiftCreateOrder data =
-          GiftCreateOrder(gift: providerBookings.gift?.id ?? 0);
-      giftList.add(data);
-    }
-    //List of areas
-    List<AreasCreateOrder> areas = [];
-    providerBookings.summaryService!.services!.last.areas!.forEach((value) {
-      AreasCreateOrder data = AreasCreateOrder(
-        area: value.area?.id.toString(),
-        quantity: value.area?.quantityUpdate
-      );
-      areas.add(data);
-    });
-    //Create list of dates
-    List<DataDatesCreateOrder> dates =[];
-    providerBookings.daysServiceDifferentHour.forEach((element) {
-      var tempArryHour = element.hour?.split("-");
-      var startHourtemp = tempArryHour![0].split(":");
-      var startHour = startHourtemp[0];
-      var endtHourTemp = tempArryHour[1].split(":");
-      var endHour = endtHourTemp[0];
-
-      DataDatesCreateOrder dat = DataDatesCreateOrder(
-          date: element.date,
-          totalperday:
-              int.parse(providerBookings.typesServiceSelect?.price ?? "0"),
-          startHour: int.parse(startHour),
-          endHour: int.parse(endHour),
-          activities: [],
-          areas: areas
-      );
-      dates.add(dat);
-    });
-    int? request = await servicesCreateOrder.serviceCreateOrder(
-        context,
-        provider.professionalSelect!.id!,
-        providerAddress.addressSelect!.id!,
-        providerBookings.serviceTypeId,
-        providerBookings.comments,
-        machineId,
-        dates,
-        1,
-        double.parse(providerBookings.valueService?.costTotal ?? "0").toInt(),
-        providerBookings.tip,
-        double.parse(providerBookings.valueService?.discount ?? "0").toInt(),
-        10000,
-        providerBookings.countMeters,
-        giftList,
-        typeService());
-    if (request != 0) {
-      providerCreateOrder.createOrderId = request??0;
-      functions.openSnackBarInfo(
-          context, "Tu orden ha sido creada con exito", CustomColors.green, 'ic_happy.png');
-    } else {
-      functions.openSnackBarInfo(
-          context, Strings.error_create_order, CustomColors.red, 'ic_sad.png');
-    }
   }
 
   /*Back service*/

@@ -173,7 +173,7 @@ class Strings {
   static const String extra_benefits =            '¡Beneficios extra!';
   static const String select_extra_benefits =     'Selecciona un (1) beneficio';
   static const String discount =                  'Descuento';
-  static const String cost_basic =                'Costo básico';
+  static const String cost_basic =                'Subtotal del servicio';
   static const String total =                     'Total';
   static const String brilliant =                 '¡Genial!';
   static const String custom_your_service =       'Personaliza tu servicio';
@@ -264,6 +264,10 @@ class Strings {
   /*Create order*/
   static const String date_hour_service =         'Fecha y hora en que se agenda el servicio';
   static const String error_create_order =        'Tu orden no se ha podido crear correctamente';
+  static const String validate_coupon =           'Validar Cupón';
+  static const String error_validate_coupon =     'Lo sentimos, el cupón no es válido';
+  static const String success_validate_coupon =     'El cupón ha sido registrado con éxito';
+
   /*Know Want*/
   static const String have_a_pet =                '¿Tienes mascota?';
   static const String happy_birthday =            '¿Cuál es el día de tu cumpleaños?';

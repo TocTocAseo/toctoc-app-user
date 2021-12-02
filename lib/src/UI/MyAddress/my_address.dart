@@ -28,7 +28,7 @@ class MyAddress extends State<MyAddressPage>{
   final servicesAddress = new ServicesAddress();
   var limit = 10;
   RefreshController refreshController = RefreshController(initialRefresh: false);
-
+  bool canReverse = false;
   @override
   void initState() {
     provider = Provider.of<ProviderMyAddress>(this.context,listen: false);
@@ -38,6 +38,7 @@ class MyAddress extends State<MyAddressPage>{
       provider.addressList = [];
       provider.addressSelect = null;
     });
+    canReverse = Navigator.canPop(context);
     _address();
     super.initState();
   }
@@ -116,7 +117,7 @@ class MyAddress extends State<MyAddressPage>{
             Align(alignment:Alignment.bottomCenter,child: _footer(),),
             /*App Bar*/
             Builder(builder: (context){
-              if(Navigator.canPop(context)){
+              if(canReverse){
                 return appBarWithoutMenu(context, Strings.my_address);
               }else{
                 return appBar(context, Strings.my_address, openMenuDrawer);
@@ -163,7 +164,7 @@ class MyAddress extends State<MyAddressPage>{
   }
 _selectAddres(DataAddressInfoVO item) {
   provider.addressSelect = item;
-  functions.openProfessionals(context);
+    functions.openProfessionals(context);
 }
   _footer() {
     return Container(

@@ -56,6 +56,7 @@ class ProviderBookings with ChangeNotifier{
   double? _selectDiscount =0;
   int _countMeters =0;
   int _tip =0;
+  String? _coupon;
   int _serviceTypeId =0;
 
   int get countMeters{
@@ -80,6 +81,14 @@ class ProviderBookings with ChangeNotifier{
 
   set tip (int tip){
     this._tip = tip;
+    notifyListeners();
+  }
+  String? get coupon{
+    return _coupon;
+  }
+
+  set coupon (String? coupon){
+    this._coupon = coupon;
     notifyListeners();
   }
 

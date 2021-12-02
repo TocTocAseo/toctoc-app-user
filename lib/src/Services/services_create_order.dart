@@ -3,6 +3,7 @@ import 'package:http/http.dart' as http;
 
 import 'package:flutter/cupertino.dart';
 import 'package:toc_toc/src/Models/data_dates_create_order.dart';
+import 'package:toc_toc/src/Models/data_validate_coupon.dart';
 import 'package:toc_toc/src/Services/helper_services_create_order.dart';
 import 'package:toc_toc/src/Utils/api_constants.dart';
 import 'package:toc_toc/src/Utils/preferences_user.dart';
@@ -12,6 +13,22 @@ class ServicesCreateOrder {
   HelperServicesCreateOrder helperServicesCreateOrder =
       HelperServicesCreateOrder();
 
+  Future<ItemsValidateCoupon?> serviceValidateCoupon ( BuildContext context,
+      String code)async{
+   Map jsonData={
+     "code": code
+   };
+   var body = jsonEncode(jsonData);
+   try {
+     var response = await http.post(Uri.parse(ApiConstants.apiValidateCoupon), headers: apiConstants.getHeaderAuthToken(prefs.authToken.toString())
+     as Map<String, String>?,
+         body: body)
+         .timeout(const Duration(seconds: ApiConstants.timeOut));
+     return helperServicesCreateOrder.helperValidateCoupon(context, response);
+   } catch (_) {
+     print(_);
+   }
+  }
   /*Create order service*/
   Future<int?> serviceCreateOrder(
     BuildContext context,

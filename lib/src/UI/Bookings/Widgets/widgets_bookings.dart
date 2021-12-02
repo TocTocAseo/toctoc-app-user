@@ -1214,7 +1214,181 @@ Widget containerValuesService(BuildContext context, String? discount,
     ),
   );
 }
-
+/*Container values of created order*/
+Widget containerValuesCreatedOrder(BuildContext context,double percent, String? discount,
+    String? costBasic, String coupon, int valueCoupon, String? total, Function function) {
+  return Container(
+    decoration: BoxDecoration(
+        borderRadius: BorderRadius.only(
+            topLeft: Radius.circular(12), topRight: Radius.circular(12)),
+        color: CustomColors.blue),
+    child: Column(
+      children: [
+        /*Title*/
+        Container(
+          padding: EdgeInsets.symmetric(vertical: 10, horizontal: 30),
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.start,
+            crossAxisAlignment: CrossAxisAlignment.center,
+            children: [
+              Text(
+                "Total costos",
+                textAlign: TextAlign.start,
+                style: TextStyle(
+                    fontFamily: Strings.font_bold,
+                    fontSize: Dimens.fontSize16,
+                    color: CustomColors.white),
+              ),
+            ],
+          ),
+        ),
+        /*Cost Basic*/
+        Container(
+          padding: EdgeInsets.symmetric(vertical: 10, horizontal: 30),
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            crossAxisAlignment: CrossAxisAlignment.center,
+            children: [
+              Text(
+                Strings.cost_basic,
+                textAlign: TextAlign.start,
+                style: TextStyle(
+                    fontFamily: Strings.font_bold,
+                    fontSize: Dimens.fontSize16,
+                    color: CustomColors.white),
+              ),
+              Text(
+                Strings.signe_price +
+                    utils
+                        .formatMoney(utils.convertDoubleToInt(costBasic ?? '0'))
+                        .trim(),
+                textAlign: TextAlign.end,
+                style: TextStyle(
+                    fontFamily: Strings.font_book,
+                    fontSize: Dimens.fontSize16,
+                    color: CustomColors.white),
+              ),
+            ],
+          ),
+        ), /*Discount*/
+        Container(
+          padding: EdgeInsets.only(top: 10, bottom: 10, left: 30, right: 30),
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            crossAxisAlignment: CrossAxisAlignment.center,
+            children: [
+              Text(
+                Strings.discount + " "+percent.toStringAsFixed(0)+"%",
+                textAlign: TextAlign.start,
+                style: TextStyle(
+                    fontFamily: Strings.font_bold,
+                    fontSize: Dimens.fontSize16,
+                    color: CustomColors.white),
+              ),
+              Text(
+                "-" +
+                    Strings.signe_price +
+                    utils
+                        .formatMoney(utils.convertDoubleToInt(discount ?? '0'))
+                        .trim(),
+                textAlign: TextAlign.end,
+                style: TextStyle(
+                    fontFamily: Strings.font_book,
+                    fontSize: Dimens.fontSize16,
+                    color: CustomColors.white),
+              ),
+            ],
+          ),
+        ),
+        /*Cost Coupon*/
+        Container(
+          padding: EdgeInsets.symmetric(vertical: 10, horizontal: 30),
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            crossAxisAlignment: CrossAxisAlignment.center,
+            children: [
+              Text(
+                "Cupón #"+ coupon,
+                textAlign: TextAlign.start,
+                style: TextStyle(
+                    fontFamily: Strings.font_bold,
+                    fontSize: Dimens.fontSize16,
+                    color: CustomColors.white),
+              ),
+              Text(
+                  (valueCoupon ==0)?
+                Strings.signe_price +
+                    utils
+                        .formatMoney(valueCoupon)
+                        .trim():"-"+Strings.signe_price +
+                      utils
+                          .formatMoney(valueCoupon)
+                          .trim(),
+                textAlign: TextAlign.end,
+                style: TextStyle(
+                    fontFamily: Strings.font_book,
+                    fontSize: Dimens.fontSize16,
+                    color: CustomColors.white),
+              ),
+            ],
+          ),
+        ),
+        /*Cost Total*/
+        Container(
+          padding: EdgeInsets.only(top: 10, bottom: 10, left: 30, right: 30),
+          color: CustomColors.blueLightLabel,
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            crossAxisAlignment: CrossAxisAlignment.center,
+            children: [
+              Text(
+                Strings.total,
+                textAlign: TextAlign.start,
+                style: TextStyle(
+                    fontFamily: Strings.font_bold,
+                    fontSize: Dimens.fontSize23,
+                    color: CustomColors.white),
+              ),
+              Text(
+                Strings.signe_price +
+                    utils
+                        .formatMoney(utils.convertDoubleToInt(total ?? '0'))
+                        .trim(),
+                textAlign: TextAlign.end,
+                style: TextStyle(
+                    fontFamily: Strings.font_bold,
+                    fontSize: Dimens.fontSize23,
+                    color: CustomColors.white),
+              ),
+            ],
+          ),
+        ),
+        SizedBox(height: 20),
+        Container(
+          margin: EdgeInsets.only(left: 30, right: 30),
+          child: Row(
+            children: [
+              Expanded(
+                  child: btnCustom(
+                      context,
+                      function,
+                      Strings.continue_tour,
+                      CustomColors.blueLightButton,
+                      CustomColors.white,
+                      CustomColors.white,
+                      Strings.font_semiBold,
+                      Dimens.fontSize17,
+                      TextAlign.center,
+                      20,
+                      false))
+            ],
+          ),
+        ),
+        SizedBox(height: 20),
+      ],
+    ),
+  );
+}
 /*Container values of specific service*/
 Widget containerValuesSpecificService(BuildContext context,double percent, String? discount,
     String? costBasic, String? total, Function function) {
@@ -2000,23 +2174,27 @@ areaSection(BuildContext context, AreaSectionDescription areaSections) {
 
 /*Item area summary service*/
 Widget itemMachineSummaryService(
-    BuildContext context, DataMachinesInfoVO item) {
+    BuildContext context, DataMachinesInfoVO item, Function function) {
   return Padding(
     padding: const EdgeInsets.symmetric(horizontal: 15),
     child: Container(
+      decoration: BoxDecoration(
+          borderRadius: BorderRadius.all(Radius.circular(5)),
+          border: Border.all(
+              color: CustomColors.gray.withOpacity(.3), width: 1)),
       child: Column(
         children: [
           SizedBox(height: 10),
           Row(
             crossAxisAlignment: CrossAxisAlignment.center,
-            mainAxisAlignment: MainAxisAlignment.start,
+            mainAxisAlignment: MainAxisAlignment.spaceEvenly,
             children: [
               Container(
                 height: 60,
                 width: 60,
-                decoration: BoxDecoration(
-                    borderRadius: BorderRadius.all(Radius.circular(5)),
-                    color: CustomColors.grayBackground),
+                margin: EdgeInsets.only(top: 5, right: 5),
+                padding:
+                EdgeInsets.only(left: 10, right: 10, top: 10, bottom: 10),
                 child: Stack(
                   children: [
                     Center(
@@ -2060,6 +2238,23 @@ Widget itemMachineSummaryService(
                   ],
                 ),
               ),
+              Align(
+                alignment: Alignment.topRight,
+                child: InkWell(
+                  onTap: () {
+                    function();
+                  },
+                  child: Container(
+                    child: Image(
+                      height: 30,
+                      width: 30,
+                      fit: BoxFit.fill,
+                      image: AssetImage('assets/images/ic_close_red.png'),
+                    ),
+                  ),
+                ),
+              ),
+              SizedBox(width: 15)
             ],
           )
         ],
