@@ -5,7 +5,7 @@ class DataDatesCreateOrder {
   int totalperday = 0;
   int startHour = 0 ;
   int endHour = 0;
-  List<Activities>? activities;
+  List<ActivitiesCreateOrder>? activities;
   List<AreasCreateOrder>? areas;
 
   DataDatesCreateOrder(
@@ -26,7 +26,7 @@ class DataDatesCreateOrder {
     } else {
       if (json['activities'] != null) {
         activities = [];
-        json['activities'].forEach((v) { activities!.add(new Activities.fromJson(v)); });
+        json['activities'].forEach((v) { activities!.add(new ActivitiesCreateOrder.fromJson(v)); });
       }
     }
     //Areas
@@ -69,10 +69,10 @@ class AreasCreateOrder {
     return data;
   }
 }
-class Activities {
+class ActivitiesCreateOrder {
   String? activity;
-  Activities({this.activity});
-  Activities.fromJson(Map<String, dynamic> json) {
+  ActivitiesCreateOrder({this.activity});
+  ActivitiesCreateOrder.fromJson(Map<String, dynamic> json) {
     activity = json['activity'];
   }
   Map<String, dynamic> toJson() {

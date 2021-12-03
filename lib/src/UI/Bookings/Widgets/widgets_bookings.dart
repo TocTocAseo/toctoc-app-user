@@ -5,7 +5,9 @@ import 'package:flutter_bounce/flutter_bounce.dart' as btn;
 import 'package:flutter_spinkit/flutter_spinkit.dart';
 import 'package:flutter_staggered_animations/flutter_staggered_animations.dart';
 import 'package:shimmer/shimmer.dart';
+import 'package:toc_toc/src/Models/data_activities_service.dart';
 import 'package:toc_toc/src/Models/data_areas_service_VO.dart';
+import 'package:toc_toc/src/Models/data_dates_create_order.dart';
 import 'package:toc_toc/src/Models/data_duration_services_VO.dart';
 import 'package:toc_toc/src/Models/data_gifts.dart';
 import 'package:toc_toc/src/Models/data_machines_VO.dart';
@@ -1558,7 +1560,7 @@ Widget itemCheckSameDifferentRoutine(
 }
 
 /*Item Specific area*/
-Widget itemSpecificArea(BuildContext context, Area item,int? idArea,
+Widget itemSpecificActivity(BuildContext context, ItemsActivity? item,int? idActivity,
     Function function, Function functionSelect) {
   return Container(
       decoration: BoxDecoration(
@@ -1572,7 +1574,7 @@ Widget itemSpecificArea(BuildContext context, Area item,int? idArea,
     children: [
       InkWell(
         onTap: () {
-          functionSelect(item, idArea);
+          functionSelect(item, idActivity);
         },
         child: Container(
           height: 150,
@@ -1580,7 +1582,7 @@ Widget itemSpecificArea(BuildContext context, Area item,int? idArea,
           decoration: BoxDecoration(
               color: CustomColors.grayBackground,
               border: Border.all(
-                  color: item.select!
+                  color: item?.activity?.select??false
                       ? CustomColors.blueLightLabel
                       : CustomColors.grayBackground,
                   width: 1),
@@ -1592,13 +1594,14 @@ Widget itemSpecificArea(BuildContext context, Area item,int? idArea,
                 child: FadeInImage.memoryNetwork(
                   fit: BoxFit.fill,
                   placeholder: kTransparentImage,
-                  image: item.photoUrl ?? 'assets/images/img_logo_toctoc.png',
+                  image:'https://thumbs.dreamstime.com/b/cesta-metálica-con-productos-y-herramientas-de-limpieza-naturales-accesorios-bambú-para-la-cocina-copiar-imagen-espacio-213855602.jpg',
+                  //item?.activity?.photoUrl ?? 'assets/images/img_logo_toctoc.png' ,
                   height: 150,
                   width: 154,
                 ),
               ),
               Visibility(
-                visible: item.select!,
+                visible: item?.activity?.select??false,
                 child: Container(
                   height: 150,
                   width: 154,
@@ -1663,7 +1666,7 @@ Widget itemSpecificArea(BuildContext context, Area item,int? idArea,
             ),
             SizedBox(height: 5),
             Text(
-              item.name!,
+              item?.activity?.name??"",
               textAlign: TextAlign.center,
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
@@ -1703,7 +1706,7 @@ Widget itemSpecificArea(BuildContext context, Area item,int? idArea,
                       ),
                       SizedBox(width: 8),
                       Text(
-                        "\$ "+utils.formatMoney(item.value??0),
+                        "\$ "+utils.formatMoney(item?.activity?.price??0),
                         style: TextStyle(
                             fontFamily: Strings.font_bold,
                             fontSize: Dimens.fontSize16,
@@ -1736,7 +1739,7 @@ Widget itemSpecificArea(BuildContext context, Area item,int? idArea,
                       ),
                       SizedBox(width: 8),
                       Text(
-                        item.hours.toString() + " horas",
+                      (item?.activity?.hours??0).toString() + " horas",
                         style: TextStyle(
                             fontFamily: Strings.font_medium,
                             fontSize: Dimens.fontSize16,
@@ -2262,7 +2265,77 @@ Widget itemMachineSummaryService(
     ),
   );
 }
-
+/*Item activity summary service*/
+Widget itemActivitySummaryService(BuildContext context, Activity? item) {
+  return Container(
+    child: Column(
+      children: [
+        SizedBox(height: 10),
+        Row(
+          crossAxisAlignment: CrossAxisAlignment.center,
+          mainAxisAlignment: MainAxisAlignment.start,
+          children: [
+            Container(
+              height: 60,
+              width: 60,
+              decoration: BoxDecoration(
+                  borderRadius: BorderRadius.all(Radius.circular(5)),
+                  color: CustomColors.grayBackground),
+              child: Stack(
+                children: [
+                  Center(
+                    child: Image(
+                      image: AssetImage('assets/images/img_logo_toctoc.png'),
+                      fit: BoxFit.contain,
+                      height: 40,
+                      width: 40,
+                    ),
+                  ),
+                  FadeIn(
+                    duration: Duration(milliseconds: 550),
+                    delay: Duration(milliseconds: 300),
+                    child: ClipRRect(
+                      borderRadius: BorderRadius.all(Radius.circular(5)),
+                      child: FadeInImage.assetNetwork(
+                        fit: BoxFit.cover,
+                        placeholder: '',
+                        image: 'https://thumbs.dreamstime.com/b/cesta-metálica-con-productos-y-herramientas-de-limpieza-naturales-accesorios-bambú-para-la-cocina-copiar-imagen-espacio-213855602.jpg',
+                        //item?.photoUrl??"",
+                        height: 60,
+                        width: 60,
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            SizedBox(width: 15),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    item?.name??"",
+                    textAlign: TextAlign.start,
+                    style: TextStyle(
+                        fontFamily: Strings.font_book,
+                        fontSize: Dimens.fontSize17,
+                        color: CustomColors.blackText),
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ),
+        SizedBox(height: 10),
+        Divider(
+          color: CustomColors.grayBorder,
+          height: 1,
+        )
+      ],
+    ),
+  );
+}
 /*Item area summary service*/
 Widget itemAreaSummaryService(BuildContext context, PropertyServiceArea item) {
   return Container(

@@ -1,6 +1,7 @@
 import 'dart:convert';
 
 import 'package:flutter/material.dart';
+import 'package:toc_toc/src/Models/data_activities_service.dart';
 import 'package:toc_toc/src/Models/data_areas_service_VO.dart';
 import 'package:toc_toc/src/Models/data_duration_services_VO.dart';
 import 'package:toc_toc/src/Models/data_gifts.dart';
@@ -124,6 +125,22 @@ class HelperServicesBookings {
       }
     } else {
       return DataWhatsAppVO();
+    }
+  }
+
+  /*Activity service*/
+  Future<List<ItemsActivity>?> helperActivityService(
+      BuildContext context, dynamic response) async {
+    var decodeJSON = jsonDecode(response.body);
+    ActivitiesService data = ActivitiesService.fromJson(decodeJSON);
+    if (data.code.toString() == "100") {
+      if (data.data!.items!.isEmpty) {
+        return null;
+      } else {
+      return data.data?.items;
+    }
+    } else {
+      return null;
     }
   }
 

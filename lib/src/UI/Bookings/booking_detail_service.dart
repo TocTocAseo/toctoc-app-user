@@ -3,6 +3,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_staggered_animations/flutter_staggered_animations.dart';
 import 'package:provider/provider.dart';
+import 'package:toc_toc/src/Models/data_activities_service.dart';
 import 'package:toc_toc/src/Models/data_areas_service_VO.dart';
 import 'package:toc_toc/src/Providers/provider_bookings.dart';
 import 'package:toc_toc/src/UI/Widgets/snack_bar_internet.dart';
@@ -131,7 +132,8 @@ class _BookingDetailSpecificServiceState
               child: FadeInImage.assetNetwork(
                   fit: BoxFit.fill,
                   placeholder: "",
-                  image: providerBookings.areaSelect?.photoUrl ?? '',
+                  image: 'https://thumbs.dreamstime.com/b/cesta-metálica-con-productos-y-herramientas-de-limpieza-naturales-accesorios-bambú-para-la-cocina-copiar-imagen-espacio-213855602.jpg',
+                  //providerBookings.activitySelect?.activity?.photoUrl ?? '',
                   height: MediaQuery.of(context).size.height * 0.35,
                   width: MediaQuery.of(context).size.height),
             ),
@@ -159,7 +161,7 @@ class _BookingDetailSpecificServiceState
                     width: 30,
                     height: 30,
                     placeholder: "assets/images/ic_limpieza.png",
-                    image: providerBookings.areaSelect?.icon ??
+                    image: providerBookings.activitySelect?.activity?.icon ??
                         "assets/images/ic_limpieza.png"),
                 SizedBox(width: 12),
                 Column(
@@ -167,7 +169,7 @@ class _BookingDetailSpecificServiceState
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      providerBookings.areaSelect?.name ?? "",
+                      providerBookings.activitySelect?.activity?.name ?? "",
                       textAlign: TextAlign.start,
                       maxLines: 2,
                       style: TextStyle(
@@ -227,7 +229,7 @@ class _BookingDetailSpecificServiceState
                           Text(
                             "\$ " +
                                 utils.formatMoney(
-                                    providerBookings.areaSelect?.value ?? 0),
+                                    providerBookings.activitySelect?.activity?.price ?? 0),
                             style: TextStyle(
                                 fontFamily: Strings.font_bold,
                                 fontSize: Dimens.fontSize19,
@@ -262,7 +264,7 @@ class _BookingDetailSpecificServiceState
                                 color: CustomColors.black),
                           ),
                           Text(
-                            (providerBookings.areaSelect?.hours ?? 0)
+                            (providerBookings.activitySelect?.activity?.hours ?? 0)
                                     .toString() +
                                 " horas",
                             style: TextStyle(
@@ -303,7 +305,7 @@ class _BookingDetailSpecificServiceState
                 width: MediaQuery.of(context).size.width,
                 padding: EdgeInsets.symmetric(vertical: 10, horizontal: 5),
                 child: Text(
-                  providerBookings.areaSelect?.description ?? "",
+                  providerBookings.activitySelect?.activity?.description ?? "",
                   style: TextStyle(
                       fontFamily: Strings.font_medium,
                       fontSize: Dimens.fontSize16,
@@ -322,9 +324,7 @@ class _BookingDetailSpecificServiceState
                       child: ListView.builder(
                     padding: EdgeInsets.all(0.0),
                     shrinkWrap: true,
-                    itemCount: providerBookings.areaSelect?.areaSections?[0]
-                            .areaSectionDescription?.length ??
-                        0,
+                    itemCount: providerBookings.activitySelect?.activity?.itemsDescription?.length ??0,
                     scrollDirection: Axis.vertical,
                     itemBuilder: (BuildContext context, int index) {
                       return AnimationConfiguration.staggeredList(
@@ -337,45 +337,13 @@ class _BookingDetailSpecificServiceState
                               child: FadeInAnimation(
                                   child: areaSectionDescription(
                                       context,
-                                      providerBookings
-                                          .areaSelect!
-                                          .areaSections![0]
-                                          .areaSectionDescription![index]))));
+                                      providerBookings.activitySelect?.activity?.itemsDescription?[index]))));
                     },
                   )),
                 )
               ],
             ),
           ),
-          SizedBox(height: 10),
-         Opacity(
-           opacity: providerBookings.areaSelect!.aditionalText== ""?0.0 :1.0,
-           child: Column(
-             children: [
-               Divider(
-                 color: CustomColors.grayText.withOpacity(0.14),
-                 height: 3,
-               ),
-               SizedBox(height: 10),
-               Row(
-                 mainAxisAlignment: MainAxisAlignment.start,
-                 children: [
-                   SizedBox(
-                     width: 25,
-                   ),
-                   Text(
-                     "* " + providerBookings.areaSelect!.aditionalText!,
-                     textAlign: TextAlign.start,
-                     style: TextStyle(
-                         fontFamily: Strings.font_medium,
-                         fontSize: Dimens.fontSize16,
-                         color: CustomColors.aquamarine),
-                   ),
-                 ],
-               ),
-             ],
-           ),
-         ),
           SizedBox(height: 15),
           btnCustom(context, () {
             functions.openBookingHomeCustomServiceSpecific(context);
@@ -396,7 +364,7 @@ class _BookingDetailSpecificServiceState
 }
 
 areaSectionDescription(
-    BuildContext context, AreaSectionDescription areaSectionDescription) {
+    BuildContext context, ItemsDescriptionActivities? itemsDescriptionActivities) {
   return Padding(
     padding: const EdgeInsets.symmetric(vertical: 5, horizontal: 25),
     child: Row(
@@ -411,7 +379,7 @@ areaSectionDescription(
         Container(
           width: MediaQuery.of(context).size.width * 0.8,
           child: Text(
-            areaSectionDescription.item?.text ?? "",
+            itemsDescriptionActivities?.name ?? "",
             maxLines: 3,
             style: TextStyle(
                 fontFamily: Strings.font_medium,

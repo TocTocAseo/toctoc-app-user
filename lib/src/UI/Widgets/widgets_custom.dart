@@ -607,7 +607,8 @@ Widget appBarWithoutMenuAndSearchBox(
                     SizedBox(height: 10),
                     Row(
                       children: [
-                        Expanded(child: search),
+                        Expanded(child:
+                          search),
                       ],
                     ),
                   ],

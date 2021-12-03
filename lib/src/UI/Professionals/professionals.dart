@@ -306,14 +306,12 @@ class Professionals extends State<ProfessionalsPage> {
           SizedBox(width: 5),
           InkWell(
               onTap: () {
-                if (_controllerSearch.text.length > 0) {
-                  _updateView();
+                if (_controllerSearch.text.length >= 0) {
+                  _services();
                 }
               },
               child: Image(
-                image: _controllerSearch.text.length > 0
-                    ? AssetImage('assets/images/ic_close_red.png')
-                    : AssetImage('assets/images/ic_search.png'),
+                image: AssetImage('assets/images/ic_search.png'),
                 width: 25,
                 height: 25,
                 fit: BoxFit.cover,

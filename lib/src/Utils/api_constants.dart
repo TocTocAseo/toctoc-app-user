@@ -38,6 +38,7 @@ class ApiConstants {
   static const String holidays =                  urlBase + 'service/holidays';
   static const String apiContactWhatsApp =        urlBase + 'system/contact-number/';
   static const String apiAreasService =           urlBase + 'service/areas-by-property/';
+  static const String apiActivitiesService =      urlBase + 'service/activities-property';
   static const String apiCountries =              urlBase + 'system/countries/';
   static const String apiStates =                 urlBase + 'address/states/';
   static const String apiCities =                 urlBase + 'address/cities/';

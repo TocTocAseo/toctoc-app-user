@@ -237,9 +237,8 @@ class FinishOrderPageState extends State<FinishOrderPage> {
                                    fontSize: Dimens.fontSize16,
                                    color: CustomColors.black)),
                            Text(
-                               providerBookings
-                                   .typesServiceSelect?.serviceType?.name ??
-                                   '',
+                               (providerBookings
+                                   .typesServiceSelect?.serviceType?.hours??0).toString()+" horas",
                                style: TextStyle(
                                    fontFamily: Strings.font_book,
                                    fontSize: Dimens.fontSize14,
@@ -476,6 +475,7 @@ class FinishOrderPageState extends State<FinishOrderPage> {
   String typeService() {
     switch (providerHome.serviceSelect?.type ?? "") {
       case "puntuales":
+        providerBookings.serviceTypeId = providerBookings.typesServiceSelect?.id??0;
         return Strings.specific;
       case "general":
         return Strings.general;
@@ -503,13 +503,31 @@ class FinishOrderPageState extends State<FinishOrderPage> {
     }
     //List of areas
     List<AreasCreateOrder> areas = [];
-    providerBookings.summaryService!.services!.last.areas!.forEach((value) {
-      AreasCreateOrder data = AreasCreateOrder(
-          area: value.area?.id.toString(),
-          quantity: value.area?.quantityUpdate
-      );
-      areas.add(data);
-    });
+    if(providerBookings.summaryService!.services != null){
+      providerBookings.summaryService!.services!.last.areas!.forEach((value) {
+        AreasCreateOrder data = AreasCreateOrder(
+            area: value.area?.id.toString(),
+            quantity: value.area?.quantityUpdate
+        );
+        areas.add(data);
+      });
+    }else{
+      areas = [];
+    }
+
+    //List of activities
+    List<ActivitiesCreateOrder> activity = [];
+    if(providerBookings.summaryService!.activityService !=null){
+      providerBookings.summaryService!.activityService!.last.activity!.forEach((value) {
+        ActivitiesCreateOrder data = ActivitiesCreateOrder(
+          activity: (value?.id??0).toString(),
+        );
+        activity.add(data);
+      });
+    }else{
+      activity = [];
+    }
+
     //Create list of dates
     List<DataDatesCreateOrder> dates =[];
     providerBookings.daysServiceDifferentHour.forEach((element) {
@@ -525,11 +543,12 @@ class FinishOrderPageState extends State<FinishOrderPage> {
           int.parse(providerBookings.typesServiceSelect?.price ?? "0"),
           startHour: int.parse(startHour),
           endHour: int.parse(endHour),
-          activities: [],
+          activities: activity,
           areas: areas
       );
       dates.add(dat);
     });
+
     int? request = await servicesCreateOrder.serviceCreateOrder(
         context,
         providerProfessionals.professionalSelect!.id!,
@@ -538,7 +557,7 @@ class FinishOrderPageState extends State<FinishOrderPage> {
         providerBookings.comments,
         machineId,
         dates,
-        providerCreateOrder.itemValidateCoupon?.id??0,
+        providerCreateOrder.itemValidateCoupon?.id,
         double.parse(providerBookings.valueService?.costTotal ?? "0").toInt(),
         providerBookings.tip,
         double.parse(providerBookings.valueService?.discount ?? "0").toInt(),

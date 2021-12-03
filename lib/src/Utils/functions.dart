@@ -2,7 +2,6 @@ import 'package:another_flushbar/flushbar.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_styled_toast/flutter_styled_toast.dart';
 import 'package:page_transition/page_transition.dart';
-import 'package:toc_toc/src/Models/data_professionals_VO.dart';
 import 'package:toc_toc/src/UI/Bookings/Widgets/dialog_delete.dart';
 import 'package:toc_toc/src/UI/Bookings/booking_detail_area.dart';
 import 'package:toc_toc/src/UI/Bookings/booking_detail_service.dart';
@@ -12,6 +11,7 @@ import 'package:toc_toc/src/UI/Bookings/booking_home_custom_service.dart';
 import 'package:toc_toc/src/UI/Bookings/booking_home_custom_service_confirmation.dart';
 import 'package:toc_toc/src/UI/Bookings/booking_home_custom_service_detail.dart';
 import 'package:toc_toc/src/UI/Bookings/booking_home_custom_service_specific.dart';
+import 'package:toc_toc/src/UI/Bookings/booking_home_custom_specific_service_confirmation.dart';
 import 'package:toc_toc/src/UI/Bookings/booking_home_different_hour.dart';
 import 'package:toc_toc/src/UI/Bookings/booking_home_same_hour.dart';
 import 'package:toc_toc/src/UI/Bookings/booking_home_select_hour_day.dart';
@@ -324,26 +324,27 @@ class Functions {
 
   /*View Booking Home Summary*/
   openBookingHomeSummary(BuildContext context) {
-    // cambie pushReplacement por push
     Navigator.of(context).push(PageTransition(type: PageTransitionType.bottomToTop,
         curve: Curves.decelerate, duration: Duration(milliseconds: 500), child: BookingHomeSummaryPage()));
   }
 
   /*View Booking Home Summary Confirmation*/
   openBookingHomeSummaryConfirmation(BuildContext context) {
-    // cambie pushReplacement por push
     Navigator.of(context).push(PageTransition(type: PageTransitionType.bottomToTop,
         curve: Curves.decelerate, duration: Duration(milliseconds: 500), child: BookingHomeSummaryConfirmationPage()));
   }
+  /*View Booking Home Summary Specific Service Confirmation Confirmation*/
+  openBookingHomeSummarySpecificServiceConfirmation(BuildContext context) {
+    Navigator.of(context).push(PageTransition(type: PageTransitionType.bottomToTop,
+        curve: Curves.decelerate, duration: Duration(milliseconds: 500), child: BookingHomeCustomSpecificServiceConfirmationPage()));
+  }
   /*View Booking Home Custom Service*/
   openBookingHomeCustomService(BuildContext context) {
-    // cambie pushReplacement por push
     Navigator.of(context).push(PageTransition(type: PageTransitionType.bottomToTop,
         curve: Curves.decelerate, duration: Duration(milliseconds: 500), child: BookingHomeCustomServicePage()));
   }
   /*View Booking Home Custom Service*/
   openBookingHomeCustomServiceSpecific(BuildContext context) {
-    // cambie pushReplacement por push
     Navigator.of(context).push(PageTransition(type: PageTransitionType.bottomToTop,
         curve: Curves.decelerate, duration: Duration(milliseconds: 500), child: BookingHomeCustomSpecificServicePage()));
   }

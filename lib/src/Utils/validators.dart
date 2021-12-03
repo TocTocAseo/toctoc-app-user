@@ -239,7 +239,7 @@ class Validators {
 
   /*Continue custom specific service*/
   continueCustomSpecificService(BuildContext context, DataSummaryServiceVO? services,Function function){
-    if(services==null||services.services!.length==0){
+    if(services==null||services.activityService!.length==0){
       functions.openSnackBarInfo(context, Strings.warning_specific_serv, CustomColors.red, 'ic_sad.png');
     }else{function();}
 

@@ -563,22 +563,6 @@ class BookingHomeCustomService extends State<BookingHomeCustomServicePage> {
           }
       }else{
       }
-    /*   if ((provider.typesServiceSelect?.serviceType?.hours ?? 0) >= sum) {
-        if (item.id == idItemArea) {
-          item.area!.select = !item.area!.select!;
-          provider.areaSelect = item.area;
-          if (item.area?.select ?? false) {
-            sum += provider.areaSelect?.hours ?? 0;
-            print(sum);
-          } else {
-            sum -= provider.areaSelect?.hours ?? 0;
-            print(sum);
-          }
-        } else {}
-      } else {
-        functions.openSnackBarInfo(context, Strings.warning_limit_hours,
-            CustomColors.red, 'ic_sad.png');
-      }*/
     }
   }
 
@@ -672,7 +656,6 @@ class BookingHomeCustomService extends State<BookingHomeCustomServicePage> {
           areas: areasSelected));
       provider.summaryService = DataSummaryServiceVO(
           id: provider.summaryServices.length + 1, services: itemsService);
-      //provider.addSummaryServices = DataSummaryServiceVO(id: provider.summaryServices.length+1,services: itemsService);
     }
     validators.continueCustomService(
         context,

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:toc_toc/src/Models/data_activities_service.dart';
 import 'package:toc_toc/src/Models/data_areas_service_VO.dart';
 import 'package:toc_toc/src/Models/data_duration_services_VO.dart';
 import 'package:toc_toc/src/Models/data_events_calendar.dart';
@@ -28,10 +29,12 @@ class ProviderBookings with ChangeNotifier{
   HolidaysItems? _holiday;
   DataRangeTimeServiceInfoVO? _rangeServiceSelect;
   List<PropertyServiceArea> _areas = [];
+  List<ItemsActivity>? _activities =[];
   List<PropertyServiceArea> _primaryAreas = [];
   List<PropertyServiceArea> _secondaryAreas = [];
   List<DataMachinesInfoVO>? _machines =[];
   Area? _areaSelect;
+  ItemsActivity? _activitySelect;
   Area? _primaryAreaSelect;
   Area? _secondaryAreaSelect;
   List<DataSummaryServiceVO?> _summaryServices = [];
@@ -382,6 +385,13 @@ class ProviderBookings with ChangeNotifier{
     notifyListeners();
   }
 
+  List<ItemsActivity>? get activities {
+    return _activities;
+  }
+  set activities(  List<ItemsActivity>? activities) {
+    this._activities=activities;
+    notifyListeners();
+  }
   List<PropertyServiceArea> get primaryAreas {
     return _primaryAreas;
   }
@@ -407,6 +417,13 @@ class ProviderBookings with ChangeNotifier{
   }
   set areaSelect(Area? areaSelect) {
     this._areaSelect = areaSelect;
+    notifyListeners();
+  }
+  ItemsActivity? get activitySelect {
+    return _activitySelect;
+  }
+  set activitySelect(ItemsActivity? activitySelect) {
+    this._activitySelect = activitySelect;
     notifyListeners();
   }
 

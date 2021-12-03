@@ -61,7 +61,7 @@ dialogLogOut(BuildContext context) {
                                     Strings.log_out_message,
                                     textAlign: TextAlign.center,
                                     style: TextStyle(
-                                        fontFamily: Strings.font_bold,
+                                        fontFamily: Strings.font_semiBold,
                                         fontSize: Dimens.fontSize19,
                                         color: CustomColors.black
                                     ),

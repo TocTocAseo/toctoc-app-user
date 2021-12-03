@@ -45,7 +45,7 @@ class Strings {
   static const String empty_pwd_new =             'Por favor escribe tu nueva contraseña.';
   static const String empty_pwd_repeat =          'Por favor escribe nuevamente tu contraseña.';
   static const String min_length_pwd =            'Tu contraseña debe tener 6 o más carácteres.';
-  static const String pwd_invalid =               'Tu contraseña debe contener una letra mayúscula, una letra minúscula, un número, un carácter especial y 8 carácteres como mínimo.';
+  static const String pwd_invalid =               'Tu contraseña debe contener una letra mayúscula, una letra minúscula, un número y 8 carácteres como mínimo.';
   static const String incorrect_pwd =             'Por favor verifica que sean iguales las contraseñas.';
   static const String empty_name =                'Por favor escribe tu nombre y apellido.';
   static const String empty_phone =               'Por favor escribe tu número de celular.';
@@ -205,7 +205,7 @@ class Strings {
 
   /*Specific service*/
   static const String des_specific_service =     'Limpieza profunda, donde un grupo de profesionales llegan a tu hogar para realizar un servicio de manera más ágil y al detalle.';
-  static const String warning_specific_serv =     'Por favor selecciona al menos un área';
+  static const String warning_specific_serv =     'Por favor selecciona al menos una actividad';
 
   /*Professionals*/
   static const String select_professionals =      'Selecciona a tu profesional \ntoc toc';

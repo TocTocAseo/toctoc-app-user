@@ -38,7 +38,7 @@ class ServicesCreateOrder {
     String comments,
     int machineId,
     List<DataDatesCreateOrder> dates,
-    int couponId,
+    String? couponId,
     int? total,
     int tip,
     int discount,
