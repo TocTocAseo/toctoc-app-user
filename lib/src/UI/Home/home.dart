@@ -275,11 +275,12 @@ class Home extends State<HomePage> {
   _openService(DataServicesInfoVO item) {
     if(prefs.dataUser!="0"){
       provider.serviceSelect = item;
-      functions.openBookingHome(context);
+      if(provider.serviceSelect?.type == "gang"){
+        functions.openBookingGangHome(context);
+      }else{functions.openBookingHome(context);}
     }else{
       functions.openLogin(context);
     }
-    // functions.openProfessionals(context);
   }
 
   _eventTimeOutServices() {

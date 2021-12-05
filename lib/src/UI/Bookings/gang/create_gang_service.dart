@@ -1,0 +1,433 @@
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_staggered_animations/flutter_staggered_animations.dart';
+import 'package:provider/provider.dart';
+import 'package:toc_toc/src/Models/data_machines_VO.dart';
+import 'package:toc_toc/src/Providers/provider_bookings.dart';
+import 'package:toc_toc/src/Providers/provider_home.dart';
+import 'package:toc_toc/src/Services/services_bookings.dart';
+import 'package:toc_toc/src/UI/Bookings/Widgets/widgets_bookings.dart';
+import 'package:toc_toc/src/UI/MyAddress/Widgets/widgets_my_address.dart';
+import 'package:toc_toc/src/UI/Widgets/widgets_custom.dart';
+import 'package:toc_toc/src/Utils/colors.dart';
+import 'package:toc_toc/src/Utils/dimens.dart';
+import 'package:toc_toc/src/Utils/preferences_user.dart';
+import 'package:toc_toc/src/Utils/strings.dart';
+import 'package:toc_toc/src/Utils/validators.dart';
+
+class CreatedGangServicePage extends StatefulWidget {
+  @override
+  _CreatedGangServicePageState createState() => _CreatedGangServicePageState();
+}
+
+class _CreatedGangServicePageState extends State<CreatedGangServicePage> {
+  final prefs = PreferencesUser();
+  final GlobalKey<ScaffoldState> _scaffoldKey = new GlobalKey<ScaffoldState>();
+  late ProviderHome providerHome;
+  late ProviderBookings providerBookings;
+  final servicesBookings = new ServicesBookings();
+  var limit = 10;
+  var _controllerMeter = TextEditingController();
+  var _meterFocus = FocusNode();
+
+  @override
+  void initState() {
+    WidgetsBinding.instance!.addPostFrameCallback((_) async{
+      providerHome = Provider.of<ProviderHome>(this.context, listen: false);
+      providerBookings = Provider.of<ProviderBookings>(this.context, listen: false);
+      providerBookings.typesServiceSelect =null;
+      providerBookings.typesService =[];
+      List<DataMachinesInfoVO>? mach =
+          await servicesBookings.machineService(context);
+      providerBookings.machines = mach;
+      _typeServices();
+    });
+    super.initState();
+  }
+
+  @override
+  void dispose() {
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    providerBookings = Provider.of<ProviderBookings>(this.context);
+    providerHome = Provider.of<ProviderHome>(this.context);
+    return Scaffold(
+      key: _scaffoldKey,
+      body: Builder(
+        builder: (context) {
+          return _body(context);
+        },
+      ),
+      backgroundColor: CustomColors.blue,
+    );
+  }
+
+  Widget _body(BuildContext context) {
+    return SafeArea(
+      child: Container(
+        width: MediaQuery.of(context).size.width,
+        child: Stack(
+          children: [
+            /*Background*/
+            Container(
+              height: MediaQuery.of(context).size.height,
+              width: MediaQuery.of(context).size.width,
+              color: CustomColors.white,
+            ),
+            /*Body form*/
+            Container(
+              margin: EdgeInsets.only(top: 70),
+              child: SingleChildScrollView(
+                child: Column(
+                  children: [_header(),
+                  _form(),
+                  _footer()],
+                ),
+              ),
+            ),
+            /*App Bar*/
+            appBarWithoutMenu(context, Strings.custom_your_service),
+          ],
+        ),
+      ),
+    );
+  }
+
+  _header() {
+    return Container(
+      width: MediaQuery.of(context).size.width,
+      decoration: BoxDecoration(
+          color: CustomColors.grayLightBackground,
+          borderRadius: BorderRadius.only(
+              bottomLeft: Radius.circular(17),
+              bottomRight: Radius.circular(17))),
+      child: Column(
+        children: [
+          SizedBox(height: 10),
+          labelText(
+              context,
+              providerHome.serviceSelect?.name ?? "",
+              Strings.font_semiBold,
+              Dimens.fontSize23,
+              TextAlign.center,
+              Alignment.center,
+              CustomColors.blackText),
+          SizedBox(height: 5),
+          labelText(
+              context,
+              Strings.protocol_clean,
+              Strings.font_semiBold,
+              Dimens.fontSize23,
+              TextAlign.center,
+              Alignment.center,
+              CustomColors.blackText),
+          SizedBox(height: 10),
+          labelText(
+              context,
+              Strings.des_specific_service,
+              Strings.font_medium,
+              Dimens.fontSize15,
+              TextAlign.center,
+              Alignment.center,
+              CustomColors.blackText),
+          SizedBox(height: 10),
+        ],
+      ),
+    );
+  }
+  _form(){
+    return Container(
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 25, vertical: 20),
+        child: Column(
+          children: [
+            labelText(
+                context,
+                Strings.message_gang,
+                Strings.font_medium,
+                Dimens.fontSize15,
+                TextAlign.center,
+                Alignment.center,
+                CustomColors.blackText),
+            SizedBox(
+              height: 20
+            ),
+            labelText(
+                context,
+                "Tipo de servicio",
+                Strings.font_medium,
+                Dimens.fontSize15,
+                TextAlign.start,
+                Alignment.bottomLeft,
+                CustomColors.blackText),
+            SizedBox(
+                height: 10
+            ),
+            fieldSelectDropRangeTime(
+                context, dropDownRangesTime()),
+            SizedBox(
+                height: 20
+            ),
+            labelText(
+                context,
+                "Cantidad de metros cuadrados",
+                Strings.font_medium,
+                Dimens.fontSize15,
+                TextAlign.start,
+                Alignment.bottomLeft,
+                CustomColors.blackText),
+            SizedBox(
+                height: 10
+            ),
+            Container(
+                child: textFieldBooking(
+                    context, textFieldCount(
+                    context, providerBookings.countMeters))),
+            SizedBox(
+                height: 20
+            ),
+            labelText(
+                context,
+                "Adjuntar imágenes",
+                Strings.font_medium,
+                Dimens.fontSize15,
+                TextAlign.start,
+                Alignment.bottomLeft,
+                CustomColors.blackText),
+              SizedBox(
+                height: 20
+            ),
+            labelText(
+                context,
+                "Selecciona que máquina quieres para tu servicio:",
+                Strings.font_medium,
+                Dimens.fontSize15,
+                TextAlign.start,
+                Alignment.bottomLeft,
+                CustomColors.blackText),
+          ],
+        ),
+      ),
+
+    );
+  }
+  _footer(){
+    return Container(
+      child: Column(
+        children: [
+          _addMachine(),
+        ],
+      ),
+    );
+  }
+  //Add any machine
+  _addMachine() {
+    if (providerBookings.addMachine) {
+      return AnimationLimiter(
+        child: ListView.builder(
+          padding: EdgeInsets.all(0.0),
+          physics: NeverScrollableScrollPhysics(),
+          shrinkWrap: true,
+          itemCount: providerBookings.machines?.length ?? 0,
+          scrollDirection: Axis.vertical,
+          itemBuilder: (BuildContext context, int index) {
+            return AnimationConfiguration.staggeredList(
+                position: index,
+                delay: Duration(milliseconds: 250),
+                duration: Duration(milliseconds: 700),
+                child: SlideAnimation(
+                  verticalOffset: 50.0,
+                  curve: Curves.decelerate,
+                  child: FadeInAnimation(
+                    child: itemMachineSummaryService(
+                        context, providerBookings.machines![index], (){providerBookings.addMachine = false;}),
+                  ),
+                ));
+          },
+        ),
+      );
+    } else {
+      var hasData = false;
+      if (providerBookings.machines != null) {
+        hasData = true;
+      }
+      return Column(
+        children: [
+          hasData
+              ? Column(
+            children: [
+              Padding(
+                padding: const EdgeInsets.only(left: 0, right: 0, top: 0),
+                child: AnimationLimiter(
+                  child: ListView.builder(
+                    padding: EdgeInsets.all(0.0),
+                    physics: NeverScrollableScrollPhysics(),
+                    shrinkWrap: true,
+                    itemCount: providerBookings.machines?.length ?? 0,
+                    scrollDirection: Axis.vertical,
+                    itemBuilder: (BuildContext context, int index) {
+                      return AnimationConfiguration.staggeredList(
+                          position: index,
+                          delay: Duration(milliseconds: 250),
+                          duration: Duration(milliseconds: 700),
+                          child: SlideAnimation(
+                              verticalOffset: 50.0,
+                              curve: Curves.decelerate,
+                              child: FadeInAnimation(
+                                  child: itemMachine(
+                                      context, providerBookings.machines![index],
+                                          () {
+                                        providerBookings.addMachine = true;
+                                      }))));
+                    },
+                  ),
+                ),
+              ),
+            ],
+          )
+              : Container(),
+        ],
+      );
+    }
+  }
+  /*Widget text field meters house*/
+  Widget textFieldCount(BuildContext context, int countMeters) {
+    return TextFormField(
+      controller: _controllerMeter,
+      onChanged: (countMeters) {
+        if (countMeters == "") {
+          providerBookings.countMeters = 0;
+        }
+        providerBookings.countMeters = int.parse(countMeters);
+      },
+      inputFormatters: <TextInputFormatter>[
+        LengthLimitingTextInputFormatter(8),
+      ],
+      decoration: InputDecoration(
+          fillColor: CustomColors.transparent,
+          border: InputBorder.none,
+          filled: true,
+          hintText: '',
+          hintStyle: TextStyle(
+              fontFamily: Strings.font_book,
+              fontSize: Dimens.fontSize17,
+              color: CustomColors.blackText)),
+      style: TextStyle(
+          fontFamily: Strings.font_book,
+          fontSize: Dimens.fontSize17,
+          color: CustomColors.blackText),
+      maxLines: 1,
+      textAlign: TextAlign.start,
+      keyboardType: TextInputType.number,
+      focusNode: _meterFocus,
+    );
+  }
+
+  Widget textFieldBooking(BuildContext context, Widget textField) {
+    return Container(
+      width: MediaQuery.of(context).size.width,
+      decoration: BoxDecoration(
+        color: CustomColors.grayBackground,
+        borderRadius: BorderRadius.all(Radius.circular(5)),
+      ),
+      child: Column(
+        children: [
+          Row(
+            children: [
+              Expanded(child: textField),
+            ],
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget fieldSelectDropRangeTime(BuildContext context, Widget field) {
+    return Container(
+      width: MediaQuery.of(context).size.width,
+      padding: EdgeInsets.only(left: 15, right: 5),
+      decoration: BoxDecoration(
+        color: CustomColors.grayLightBackground.withOpacity(.3),
+        border: Border.all(color: CustomColors.grayLightBackground, width: 1),
+        borderRadius: BorderRadius.all(Radius.circular(6)),
+      ),
+      child: field,
+    );
+  }
+
+  /*Widget dropDown ranges time*/
+  Widget dropDownRangesTime() {
+    return DropdownButton(
+        value: providerBookings.typesServiceSelect,
+        items: providerBookings.typesService.map((item) {
+          return DropdownMenuItem(
+            child: Text(
+              item.serviceType?.name??"",
+              textAlign: TextAlign.center,
+              style: TextStyle(
+                  fontFamily: Strings.font_book,
+                  fontSize: Dimens.fontSize15,
+                  color: CustomColors.blackText),
+            ),
+            value: item,
+          );
+        }).toList(),
+        isExpanded: true,
+        underline: Container(color: CustomColors.white),
+        hint: Text(
+          Strings.selection,
+          textAlign: TextAlign.start,
+          style: TextStyle(
+              fontFamily: Strings.font_book,
+              fontSize: Dimens.fontSize15,
+              color: CustomColors.blackText.withOpacity(0.3)),
+        ),
+        icon: Image(
+          height: 35,
+          width: 35,
+          fit: BoxFit.cover,
+          image: AssetImage('assets/images/ic_arrow_drop.png'),
+        ),
+        onChanged: (dynamic value) {
+          providerBookings.typesServiceSelect = value;
+          print(providerBookings.typesServiceSelect);
+        });
+  }
+
+  /*List type services*/
+  _typeServices() {
+    validators.connectionStatus(context, _eventTypeServices);
+  }
+  _eventTimeOutTypeServices() {
+    _typeServices();
+  }
+  _eventTypeServices() async {
+    var request = await (servicesBookings.typeServices(
+        this.context,
+        limit,
+        providerBookings.page,
+        providerHome.serviceSelect!.id,
+        _eventTimeOutTypeServices));
+    if (request!.items != null) {
+      await Future.delayed(Duration(milliseconds: 500));
+      for (var item in request.items!) {
+        providerBookings.addTypeService = item;
+      }
+      providerBookings.totalPage = request.totalPages;
+      providerBookings.loadingView = false;
+      providerBookings.viewEmpty = false;
+    } else {
+      if (providerBookings.typesService.length != 0) {
+        providerBookings.viewEmpty = false;
+        providerBookings.loadingView = false;
+      } else {
+        providerBookings.viewEmpty = true;
+        providerBookings.loadingView = false;
+        providerBookings.typesService = [];
+      }
+    }
+  }
+}

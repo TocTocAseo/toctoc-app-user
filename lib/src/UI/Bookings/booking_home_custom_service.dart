@@ -323,27 +323,6 @@ class BookingHomeCustomService extends State<BookingHomeCustomServicePage> {
           SizedBox(
             height: 20,
           ),
-          /*  Visibility(
-            visible: provider.addOtherActivities,
-            child: Column(
-              children: [
-                provider.loadingViewSecondaryArea
-                    ? gridViewLoading(
-                        this.context, 4, 0.9, itemLoadingAreas(this.context))
-                    : !provider.viewEmptySecondaryArea
-                        ? Container(
-                            child: _listOtherAreas(),
-                          )
-                        : Container(),
-                SizedBox(
-                  height: 20,
-                ),
-                Divider(
-                  color: CustomColors.grayBorder,
-                )
-              ],
-            ),
-          )*/
         ],
       ),
     );
@@ -385,44 +364,6 @@ class BookingHomeCustomService extends State<BookingHomeCustomServicePage> {
       ),
     );
   }
-
-/*  _listOtherAreas() {
-    return Padding(
-      padding: const EdgeInsets.only(left: 0, right: 0, top: 0),
-      child: AnimationLimiter(
-        child: GridView.builder(
-          gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-              crossAxisCount: 2,
-              crossAxisSpacing: 10,
-              mainAxisSpacing: 10,
-            childAspectRatio: 0.65
-          ),
-          padding: EdgeInsets.all(0.0),
-          physics: NeverScrollableScrollPhysics(),
-          shrinkWrap: true,
-          itemCount: provider.secondaryAreas.length,
-          itemBuilder: (BuildContext context, int index) {
-            return AnimationConfiguration.staggeredList(
-                position: index,
-                duration: const Duration(milliseconds: 100),
-                child: SlideAnimation(
-                  verticalOffset: 10.0,
-                  curve: Curves.decelerate,
-                  child: FadeInAnimation(
-                      child: itemArea(
-                          context,
-                          provider.secondaryAreas[index].area!,
-                          provider.secondaryAreas[index].id,
-                          _lessQuantity,
-                          _moreQuantity,
-                          _openDetailSecondaryArea,
-                          _selectSecondaryArea)),
-                ));
-          },
-        ),
-      ),
-    );
-  }*/
 
   /*Init view*/
   _initCustomService() async {
@@ -566,22 +507,6 @@ class BookingHomeCustomService extends State<BookingHomeCustomServicePage> {
     }
   }
 
-  /*View Detail Area Primary*/
-  _openDetailSecondaryArea(Area item) {
-    provider.secondaryAreaSelect = item;
-    provider.primaryAreaSelect = null;
-    functions.openBookingDetailArea(context);
-  }
-
-  /*Select Area Primary*/
-  _selectSecondaryArea(Area item, int idItemArea) {
-    for (var item in provider.secondaryAreas) {
-      if (item.id == idItemArea) {
-        item.area!.select = !item.area!.select!;
-        provider.primaryAreaSelect = item.area;
-      }
-    }
-  }
 
   /*Less quantity of area*/
   _lessQuantity(Area itemArea, int idItemArea) {

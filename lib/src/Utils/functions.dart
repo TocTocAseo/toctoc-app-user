@@ -17,6 +17,8 @@ import 'package:toc_toc/src/UI/Bookings/booking_home_same_hour.dart';
 import 'package:toc_toc/src/UI/Bookings/booking_home_select_hour_day.dart';
 import 'package:toc_toc/src/UI/Bookings/booking_home_summary.dart';
 import 'package:toc_toc/src/UI/Bookings/booking_home_summary_confirmation.dart';
+import 'package:toc_toc/src/UI/Bookings/gang/booking_gang_home.dart';
+import 'package:toc_toc/src/UI/Bookings/gang/create_gang_service.dart';
 import 'package:toc_toc/src/UI/CreateOrder/finish_order.dart';
 import 'package:toc_toc/src/UI/HelpCenter/help_center.dart';
 import 'package:toc_toc/src/UI/HelpCenter/help_center_detail.dart';
@@ -304,6 +306,12 @@ class Functions {
         curve: Curves.decelerate, duration: Duration(milliseconds: 500), child: BookingHomePage()));
   }
 
+  /*View Booking  Gang Home*/
+  openBookingGangHome(BuildContext context) {
+    Navigator.of(context).push(PageTransition(type: PageTransitionType.bottomToTop,
+        curve: Curves.decelerate, duration: Duration(milliseconds: 500), child: BookingGangHomePage()));
+  }
+
   /*View Booking Home Same Hour*/
   openBookingHomeSameHour(BuildContext context) {
     Navigator.of(context).push(PageTransition(type: PageTransitionType.bottomToTop,
@@ -343,6 +351,12 @@ class Functions {
     Navigator.of(context).push(PageTransition(type: PageTransitionType.bottomToTop,
         curve: Curves.decelerate, duration: Duration(milliseconds: 500), child: BookingHomeCustomServicePage()));
   }
+  /*View Booking Home Custom  Gang Service*/
+  openBookingHomeCustomGangService(BuildContext context) {
+    Navigator.of(context).push(PageTransition(type: PageTransitionType.bottomToTop,
+        curve: Curves.decelerate, duration: Duration(milliseconds: 500), child: CreatedGangServicePage()));
+  }
+
   /*View Booking Home Custom Service*/
   openBookingHomeCustomServiceSpecific(BuildContext context) {
     Navigator.of(context).push(PageTransition(type: PageTransitionType.bottomToTop,

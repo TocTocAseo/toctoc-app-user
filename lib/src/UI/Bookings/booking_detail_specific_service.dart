@@ -2,6 +2,7 @@ import 'package:animate_do/animate_do.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:toc_toc/src/Providers/provider_bookings.dart';
+import 'package:toc_toc/src/Providers/provider_home.dart';
 import 'package:toc_toc/src/UI/Widgets/snack_bar_internet.dart';
 import 'package:toc_toc/src/UI/Widgets/widgets_custom.dart';
 import 'package:toc_toc/src/Utils/colors.dart';
@@ -22,9 +23,11 @@ class BookingMachineDetailPageState
   final prefs = PreferencesUser();
   final GlobalKey<ScaffoldState> _scaffoldKey = new GlobalKey<ScaffoldState>();
   late ProviderBookings provider;
+  late ProviderHome providerHome;
   @override
   void initState() {
     provider = Provider.of<ProviderBookings>(this.context, listen: false);
+    providerHome = Provider.of<ProviderHome>(this.context, listen: false);
     super.initState();
   }
 
@@ -36,6 +39,7 @@ class BookingMachineDetailPageState
   @override
   Widget build(BuildContext context) {
     provider = Provider.of<ProviderBookings>(this.context);
+    providerHome = Provider.of<ProviderHome>(this.context);
     return Scaffold(
       key: _scaffoldKey,
       body: Builder(
@@ -228,7 +232,9 @@ class BookingMachineDetailPageState
               context,
               (){
                 provider.addMachine = true;
-                functions.openBookingHomeCustomServiceConfirmation(context);
+                if(providerHome.serviceSelect?.type == "gang"){
+                  functions.openBookingHomeCustomGangService(context);
+                }else{functions.openBookingHomeCustomServiceConfirmation(context);}
               },
               Strings.add,
               CustomColors.blueDark,

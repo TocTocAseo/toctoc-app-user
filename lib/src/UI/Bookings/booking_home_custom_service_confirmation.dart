@@ -14,7 +14,6 @@ import 'package:toc_toc/src/Utils/dimens.dart';
 import 'package:toc_toc/src/Utils/functions.dart';
 import 'package:toc_toc/src/Utils/preferences_user.dart';
 import 'package:toc_toc/src/Utils/strings.dart';
-import 'package:toc_toc/src/Utils/strings.dart';
 
 class BookingHomeCustomServiceConfirmationPage extends StatefulWidget {
   @override
@@ -30,6 +29,7 @@ class _BookingHomeCustomServiceConfirmationPageState
   var _controllerComment = TextEditingController();
   var _commentFocus = FocusNode();
   final servicesBookings = new ServicesBookings();
+
   @override
   void initState() {
     provider = Provider.of<ProviderBookings>(this.context, listen: false);

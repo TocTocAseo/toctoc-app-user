@@ -172,6 +172,14 @@ class Validators {
       function();
     }
   }
+  /*Create gang service*/
+  createServiceGang(BuildContext context, bool daysSelect, Function function) {
+    if(!daysSelect){
+      if(functions.flushStatus==FlushbarStatus.DISMISSED){functions.openSnackBarInfo(context, Strings.no_select_days_service, CustomColors.red, 'ic_sad.png');}
+    } else {
+      function();
+    }
+  }
 
   /*Create service same hour*/
   createServiceHouseSameHour(BuildContext context, bool rangeTimeSelect, Function function) {

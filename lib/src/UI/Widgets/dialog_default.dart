@@ -47,7 +47,7 @@ dialogDefault(BuildContext context, String title, String? message, String txtBtn
                                       title,
                                       textAlign: TextAlign.center,
                                       style: TextStyle(
-                                          fontFamily: Strings.font_bold,
+                                          fontFamily: Strings.font_semiBold,
                                           fontWeight: FontWeight.bold,
                                           fontSize: Dimens.fontSize23,
                                           color: CustomColors.blackText

@@ -104,7 +104,9 @@ class BookingHome extends State<BookingHomePage> {
               child: SingleChildScrollView(
                 controller: controllerScroll,
                 child: Column(
-                  children: [_itemsHeader(), _itemsBody(context)],
+                  children: [
+                    _itemsHeader(),
+                    _itemsBody(context)],
                 ),
               ),
             ),
@@ -162,7 +164,22 @@ class BookingHome extends State<BookingHomePage> {
                       Alignment.center,
                       CustomColors.white),
                   SizedBox(height: 5),
-                  _calendar(context)
+                  _calendar(context),
+                  SizedBox(height: 10),
+                  Row(
+                    children: [
+                      SizedBox(width: 20),
+                      Container(
+                        width: 9,
+                        height: 9,
+                        decoration:
+                        BoxDecoration(shape: BoxShape.circle, color: CustomColors.black),
+                      ),
+                      SizedBox(width: 10),
+                      Text("Selección de días festivos")
+                    ],
+                  ),
+                  SizedBox(height: 10),
                 ],
               ),
             ),
@@ -296,20 +313,6 @@ class BookingHome extends State<BookingHomePage> {
                           children: [
                             checkServiceSameHour(provider.selectSameHour,
                                 _selectSameHourService),
-                            SizedBox(height: 20),
-                            Row(
-                              children: [
-                                SizedBox(width: 7),
-                                Container(
-                                  width: 9,
-                                  height: 9,
-                                  decoration:
-                                  BoxDecoration(shape: BoxShape.circle, color: CustomColors.black),
-                                ),
-                                SizedBox(width: 10),
-                                Text("Selección de días festivos")
-                              ],
-                            ),
                             SizedBox(height: 30),
                           ],
                         ),

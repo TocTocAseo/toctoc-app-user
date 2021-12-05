@@ -207,6 +207,9 @@ class Strings {
   static const String des_specific_service =     'Limpieza profunda, donde un grupo de profesionales llegan a tu hogar para realizar un servicio de manera más ágil y al detalle.';
   static const String warning_specific_serv =     'Por favor selecciona al menos una actividad';
 
+  /*Gang*/
+  static const String message_gang =              'La cantidad de profesionales y la duración de servicio dependerá del área de tu hogar';
+
   /*Professionals*/
   static const String select_professionals =      'Selecciona a tu profesional \ntoc toc';
   static const String search =                    'Buscar';
@@ -225,6 +228,7 @@ class Strings {
   static const String additional_service =        'Servicio adicional';
   static const String description =               'Descripción';
   static const String value_machine =             'Valor de la Máquina de vapor \$ ';
+
   /*Profile*/
   static const String update_data =               'Actualiza tus datos';
   static const String save =                      'Guardar';
