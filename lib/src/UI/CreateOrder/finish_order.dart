@@ -51,7 +51,8 @@ class FinishOrderPageState extends State<FinishOrderPage> {
     providerMyAddress =
         Provider.of<ProviderMyAddress>(this.context, listen: false);
     providerHome = Provider.of<ProviderHome>(this.context, listen: false);
-    providerCreateOrder = Provider.of<ProviderCreateOrder>(this.context, listen: false);
+    providerCreateOrder =
+        Provider.of<ProviderCreateOrder>(this.context, listen: false);
     WidgetsBinding.instance!.addPostFrameCallback((_) {});
     super.initState();
   }
@@ -180,128 +181,148 @@ class FinishOrderPageState extends State<FinishOrderPage> {
                   Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                     Padding(
-                       padding: EdgeInsets.symmetric(horizontal: 20, vertical: 10),
-                       child: Column(
-                         crossAxisAlignment: CrossAxisAlignment.start,
-                         children: [ Text(Strings.date_hour_service,
-                             style: TextStyle(
-                                 fontFamily: Strings.font_semiBold,
-                                 fontSize: Dimens.fontSize16,
-                                 color: CustomColors.black)),
-                           Container(
-                             margin: EdgeInsets.only(bottom: 5),
-                             child: Column(
-                               crossAxisAlignment: CrossAxisAlignment.center,
-                               mainAxisAlignment: MainAxisAlignment.start,
-                               children: [
-                                 Padding(
-                                   padding: const EdgeInsets.only(
-                                       left: 0, right: 0, top: 5),
-                                   child: AnimationLimiter(
-                                     child: ListView.builder(
-                                       padding: EdgeInsets.all(0.0),
-                                       shrinkWrap: true,
-                                       itemCount: providerBookings
-                                           .daysServiceDifferentHour.length,
-                                       scrollDirection: Axis.vertical,
-                                       itemBuilder:
-                                           (BuildContext context, int index) {
-                                         return AnimationConfiguration
-                                             .staggeredList(
-                                           position: index,
-                                           delay: Duration(milliseconds: 250),
-                                           duration: Duration(milliseconds: 700),
-                                           child: SlideAnimation(
-                                             verticalOffset: 50.0,
-                                             curve: Curves.decelerate,
-                                             child: FadeInAnimation(
-                                               child: listDays(
-                                                   context,
-                                                   providerBookings
-                                                       .daysServiceDifferentHour[
-                                                   index]),
-                                             ),
-                                           ),
-                                         );
-                                       },
-                                     ),
-                                   ),
-                                 )
-                               ],
-                             ),
-                           ),
-                           Text("Duración del servicio",
-                               style: TextStyle(
-                                   fontFamily: Strings.font_semiBold,
-                                   fontSize: Dimens.fontSize16,
-                                   color: CustomColors.black)),
-                           Text(
-                               (providerBookings
-                                   .typesServiceSelect?.serviceType?.hours??0).toString()+" horas",
-                               style: TextStyle(
-                                   fontFamily: Strings.font_book,
-                                   fontSize: Dimens.fontSize14,
-                                   color: CustomColors.black)),],
-                       ),
-                     ),
-
+                      Padding(
+                        padding:
+                            EdgeInsets.symmetric(horizontal: 20, vertical: 10),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(Strings.date_hour_service,
+                                style: TextStyle(
+                                    fontFamily: Strings.font_semiBold,
+                                    fontSize: Dimens.fontSize16,
+                                    color: CustomColors.black)),
+                            Container(
+                              margin: EdgeInsets.only(bottom: 5),
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.center,
+                                mainAxisAlignment: MainAxisAlignment.start,
+                                children: [
+                                  Padding(
+                                    padding: const EdgeInsets.only(
+                                        left: 0, right: 0, top: 5),
+                                    child: AnimationLimiter(
+                                      child: ListView.builder(
+                                        padding: EdgeInsets.all(0.0),
+                                        shrinkWrap: true,
+                                        itemCount: providerBookings
+                                            .daysServiceDifferentHour.length,
+                                        scrollDirection: Axis.vertical,
+                                        itemBuilder:
+                                            (BuildContext context, int index) {
+                                          return AnimationConfiguration
+                                              .staggeredList(
+                                            position: index,
+                                            delay: Duration(milliseconds: 250),
+                                            duration:
+                                                Duration(milliseconds: 700),
+                                            child: SlideAnimation(
+                                              verticalOffset: 50.0,
+                                              curve: Curves.decelerate,
+                                              child: FadeInAnimation(
+                                                child: listDays(
+                                                    context,
+                                                    providerBookings
+                                                            .daysServiceDifferentHour[
+                                                        index]),
+                                              ),
+                                            ),
+                                          );
+                                        },
+                                      ),
+                                    ),
+                                  )
+                                ],
+                              ),
+                            ),
+                            Visibility(
+                              visible:
+                                  providerHome.serviceSelect?.type == "gang"
+                                      ? false
+                                      : true,
+                              child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  mainAxisAlignment: MainAxisAlignment.start,
+                                  children: [
+                                    Text("Duración del servicio",
+                                        style: TextStyle(
+                                            fontFamily: Strings.font_semiBold,
+                                            fontSize: Dimens.fontSize16,
+                                            color: CustomColors.black)),
+                                    Text(
+                                        (providerBookings.typesServiceSelect
+                                                        ?.serviceType?.hours ??
+                                                    0)
+                                                .toString() +
+                                            " horas",
+                                        style: TextStyle(
+                                            fontFamily: Strings.font_book,
+                                            fontSize: Dimens.fontSize14,
+                                            color: CustomColors.black)),
+                                  ]),
+                            ),
+                          ],
+                        ),
+                      ),
                       Divider(
                         color: CustomColors.grayBorder,
                         height: 1,
                       ),
-                      Padding(padding: EdgeInsets.symmetric(horizontal: 20, vertical: 10),
-                          child:Column(
+                      Padding(
+                          padding: EdgeInsets.symmetric(
+                              horizontal: 20, vertical: 10),
+                          child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
-                          children:[
-                      Text("Dirección del servicio",
-                          style: TextStyle(
-                              fontFamily: Strings.font_semiBold,
-                              fontSize: Dimens.fontSize16,
-                              color: CustomColors.black)),
-                      SizedBox(height: 5),
-                      Text(
-                          providerMyAddress.addressSelect!.typeStreet! +
-                              ' ' +
-                              providerMyAddress.addressSelect!.street! +
-                              ' # ' +
-                              providerMyAddress.addressSelect!.streetNumber! +
-                              '-' +
-                              providerMyAddress.addressSelect!.interior!,
-                          style: TextStyle(
-                              fontFamily: Strings.font_book,
-                              fontSize: Dimens.fontSize14,
-                              color: CustomColors.black)),
-                      Text(
-                          providerMyAddress.addressSelect!.typeHouse!,
-                          style: TextStyle(
-                              fontFamily: Strings.font_book,
-                              fontSize: Dimens.fontSize14,
-                              color: CustomColors.black)),
-                      SizedBox(height: 5),
-                      Row(
-                        children: [
-                          Text("Indicaciones:",
-                              style: TextStyle(
-                                  fontFamily: Strings.font_bold,
-                                  fontSize: Dimens.fontSize14,
-                                  color: CustomColors.black)),
-                          SizedBox(width: 5),
-                          Container(
-                            width: MediaQuery.of(context).size.width*0.3,
-                            child: Text(
-                                providerMyAddress.addressSelect!.indication!,
-                                style: TextStyle(
-                                    fontFamily: Strings.font_book,
-                                    fontSize: Dimens.fontSize14,
-                                    color: CustomColors.black)
-                            ),
-                          )
-                        ],
-                      ),
-                        ],
-                      )
-                      ),
+                            children: [
+                              Text("Dirección del servicio",
+                                  style: TextStyle(
+                                      fontFamily: Strings.font_semiBold,
+                                      fontSize: Dimens.fontSize16,
+                                      color: CustomColors.black)),
+                              SizedBox(height: 5),
+                              Text(
+                                  providerMyAddress.addressSelect!.typeStreet! +
+                                      ' ' +
+                                      providerMyAddress.addressSelect!.street! +
+                                      ' # ' +
+                                      providerMyAddress
+                                          .addressSelect!.streetNumber! +
+                                      '-' +
+                                      providerMyAddress
+                                          .addressSelect!.interior!,
+                                  style: TextStyle(
+                                      fontFamily: Strings.font_book,
+                                      fontSize: Dimens.fontSize14,
+                                      color: CustomColors.black)),
+                              Text(providerMyAddress.addressSelect!.typeHouse!,
+                                  style: TextStyle(
+                                      fontFamily: Strings.font_book,
+                                      fontSize: Dimens.fontSize14,
+                                      color: CustomColors.black)),
+                              SizedBox(height: 5),
+                              Row(
+                                children: [
+                                  Text("Indicaciones:",
+                                      style: TextStyle(
+                                          fontFamily: Strings.font_bold,
+                                          fontSize: Dimens.fontSize14,
+                                          color: CustomColors.black)),
+                                  SizedBox(width: 5),
+                                  Container(
+                                    width:
+                                        MediaQuery.of(context).size.width * 0.3,
+                                    child: Text(
+                                        providerMyAddress
+                                            .addressSelect!.indication!,
+                                        style: TextStyle(
+                                            fontFamily: Strings.font_book,
+                                            fontSize: Dimens.fontSize14,
+                                            color: CustomColors.black)),
+                                  )
+                                ],
+                              ),
+                            ],
+                          )),
                       Divider(
                         color: CustomColors.grayBorder,
                         height: 1,
@@ -311,50 +332,60 @@ class FinishOrderPageState extends State<FinishOrderPage> {
                         color: CustomColors.grayBorder,
                         height: 1,
                       ),
-                      Padding(
-                        padding: EdgeInsets.symmetric(horizontal: 20, vertical: 10),
-                        child: Text(
-                           "¡Beneficios Extra!",
-                            style: TextStyle(
-                                fontFamily: Strings.font_bold,
-                                fontSize: Dimens.fontSize16,
-                                color: CustomColors.black)
-                        ),
-                      ),
-                      Divider(
-                        color: CustomColors.grayBorder,
-                        height: 1,
-                      ),
-                      /*Benefits selected*/
-                      Padding(
-                        padding: EdgeInsets.symmetric(horizontal: 20, vertical: 10),
-                        child: Row(
-                          crossAxisAlignment: CrossAxisAlignment.center,
-                          mainAxisAlignment: MainAxisAlignment.start,
-                          children: [
-                            Image(
-                              height: 20,
-                              width: 20,
-                              fit: BoxFit.cover,
-                              image:
-                              AssetImage('assets/images/ic_star_select.png'),
-                            ),
-                            SizedBox(width: 10),
-                            Text(
-                              _benefit(),
-                              textAlign: TextAlign.start,
-                              style: TextStyle(
-                                  fontFamily: Strings.font_book,
-                                  fontSize: Dimens.fontSize16,
-                                  color: CustomColors.blackText),
-                            ),
-                          ],
-                        ),
-                      ),
-                      Divider(
-                        color: CustomColors.grayBorder,
-                        height: 1,
-                      ),
+                      Visibility(
+                          visible: providerHome.serviceSelect?.type == "gang"
+                              ? false
+                              : true,
+                          child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              mainAxisAlignment: MainAxisAlignment.start,
+                              children: [
+                                Padding(
+                                  padding: EdgeInsets.symmetric(
+                                      horizontal: 20, vertical: 10),
+                                  child: Text("¡Beneficios Extra!",
+                                      style: TextStyle(
+                                          fontFamily: Strings.font_bold,
+                                          fontSize: Dimens.fontSize16,
+                                          color: CustomColors.black)),
+                                ),
+                                Divider(
+                                  color: CustomColors.grayBorder,
+                                  height: 1,
+                                ),
+                                /*Benefits selected*/
+                                Padding(
+                                  padding: EdgeInsets.symmetric(
+                                      horizontal: 20, vertical: 10),
+                                  child: Row(
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.center,
+                                    mainAxisAlignment: MainAxisAlignment.start,
+                                    children: [
+                                      Image(
+                                        height: 20,
+                                        width: 20,
+                                        fit: BoxFit.cover,
+                                        image: AssetImage(
+                                            'assets/images/ic_star_select.png'),
+                                      ),
+                                      SizedBox(width: 10),
+                                      Text(
+                                        _benefit(),
+                                        textAlign: TextAlign.start,
+                                        style: TextStyle(
+                                            fontFamily: Strings.font_book,
+                                            fontSize: Dimens.fontSize16,
+                                            color: CustomColors.blackText),
+                                      ),
+                                    ],
+                                  ),
+                                ),
+                                Divider(
+                                  color: CustomColors.grayBorder,
+                                  height: 1,
+                                ),
+                              ])),
                       SizedBox(height: 10),
                       /*Tip*/
                       Container(
@@ -375,8 +406,10 @@ class FinishOrderPageState extends State<FinishOrderPage> {
                               /*Add tip value*/
                               Container(
                                   height: 35,
-                                  width: MediaQuery.of(context).size.width * 0.4,
-                                  child: textFieldTips(context, providerBookings.tip)),
+                                  width:
+                                      MediaQuery.of(context).size.width * 0.4,
+                                  child: textFieldTips(
+                                      context, providerBookings.tip)),
                             ],
                           ),
                         ),
@@ -387,7 +420,8 @@ class FinishOrderPageState extends State<FinishOrderPage> {
                         height: 1,
                       ),
                       Padding(
-                        padding: EdgeInsets.symmetric(vertical: 10, horizontal: 20),
+                        padding:
+                            EdgeInsets.symmetric(vertical: 10, horizontal: 20),
                         child: Column(
                           children: [
                             Row(
@@ -397,23 +431,39 @@ class FinishOrderPageState extends State<FinishOrderPage> {
                                   width: 40,
                                   fit: BoxFit.cover,
                                   image:
-                                  AssetImage('assets/images/ic_coupon.png'),
+                                      AssetImage('assets/images/ic_coupon.png'),
                                 ),
                                 SizedBox(width: 10),
                                 /*Add coupon value*/
                                 Container(
-                                  alignment: Alignment.center,
+                                    alignment: Alignment.center,
                                     height: 35,
                                     decoration: BoxDecoration(
-                                        border:
-                                        Border.all(color: CustomColors.gray.withOpacity(0.5), width: 1),
-                                        borderRadius: BorderRadius.all(Radius.circular(5))),
-                                    width: MediaQuery.of(context).size.width * 0.7,
-                                    child: textFieldCoupon(context, providerBookings.coupon)),
-                               ],
+                                        border: Border.all(
+                                            color: CustomColors.gray
+                                                .withOpacity(0.5),
+                                            width: 1),
+                                        borderRadius: BorderRadius.all(
+                                            Radius.circular(5))),
+                                    width:
+                                        MediaQuery.of(context).size.width * 0.7,
+                                    child: textFieldCoupon(
+                                        context, providerBookings.coupon)),
+                              ],
                             ),
                             SizedBox(height: 10),
-                            btnCustom(context,_validateCoupon, Strings.validate_coupon, CustomColors.blue,  CustomColors.blue,  CustomColors.white, Strings.font_semiBold, Dimens.fontSize17, TextAlign.center, 21, false),
+                            btnCustom(
+                                context,
+                                _validateCoupon,
+                                Strings.validate_coupon,
+                                CustomColors.blue,
+                                CustomColors.blue,
+                                CustomColors.white,
+                                Strings.font_semiBold,
+                                Dimens.fontSize17,
+                                TextAlign.center,
+                                21,
+                                false),
                             SizedBox(height: 10),
                             Divider(
                               color: CustomColors.grayBorder,
@@ -435,8 +485,9 @@ class FinishOrderPageState extends State<FinishOrderPage> {
       ),
     ));
   }
+
   /*Footer*/
-  _footer(){
+  _footer() {
     return Container(
       color: CustomColors.white,
       child: Padding(
@@ -452,17 +503,21 @@ class FinishOrderPageState extends State<FinishOrderPage> {
                       duration: Duration(milliseconds: 550),
                       child: containerValuesCreatedOrder(
                           context,
-                          (providerBookings.gift?.giftProperties?.discountPercent ??
-                              0) *
+                          (providerBookings
+                                      .gift?.giftProperties?.discountPercent ??
+                                  0) *
                               100,
                           providerBookings.valueService?.discount,
                           providerBookings.valueService?.costBasic,
-                          providerBookings.coupon??"",
-                          providerCreateOrder.itemValidateCoupon?.discountValue??0,
+                          providerBookings.coupon ?? "",
+                          providerCreateOrder
+                                  .itemValidateCoupon?.discountValue ??
+                              0,
                           _priceTotal(providerBookings),
-                           //_createOrder,
-                          (){ _createOrder();}
-                      ))
+                          //_createOrder,
+                          () {
+                        _createOrder();
+                      }))
                 ],
               ),
             ),
@@ -471,22 +526,25 @@ class FinishOrderPageState extends State<FinishOrderPage> {
       ),
     );
   }
+
   //Show type of service gang, general or specific
   String typeService() {
     switch (providerHome.serviceSelect?.type ?? "") {
       case "puntuales":
-        providerBookings.serviceTypeId = providerBookings.typesServiceSelect?.id??0;
+        providerBookings.serviceTypeId =
+            providerBookings.typesServiceSelect?.id ?? 0;
         return Strings.specific;
       case "general":
         return Strings.general;
-      case "brigada":
+      case "gang":
         return Strings.gang;
       default:
         return Strings.general;
     }
   }
+
   //Create Order with all data
-  _createOrder()async {
+  _createOrder() async {
     //Added machine id
     var machineId;
     if (providerBookings.addMachine) {
@@ -496,58 +554,80 @@ class FinishOrderPageState extends State<FinishOrderPage> {
     }
     //Added list gifts
     List<GiftCreateOrder>? giftList = [];
-    if (providerBookings.gift?.select ?? false) {
-      GiftCreateOrder data =
-      GiftCreateOrder(gift: providerBookings.gift?.id ?? 0);
-      giftList.add(data);
+    if(providerHome.serviceSelect?.type == "gang"){
+      giftList = [];
+    }else{
+      if (providerBookings.gift?.select ?? false) {
+        GiftCreateOrder data =
+        GiftCreateOrder(gift: providerBookings.gift?.id ?? 0);
+        giftList.add(data);
+      }
     }
     //List of areas
     List<AreasCreateOrder> areas = [];
-    if(providerBookings.summaryService!.services != null){
-      providerBookings.summaryService!.services!.last.areas!.forEach((value) {
-        AreasCreateOrder data = AreasCreateOrder(
-            area: value.area?.id.toString(),
-            quantity: value.area?.quantityUpdate
-        );
-        areas.add(data);
-      });
-    }else{
-      areas = [];
+    if(providerHome.serviceSelect?.type != "gang"){
+      if (providerBookings.summaryService!.services != null) {
+        providerBookings.summaryService!.services!.last.areas!.forEach((value) {
+          AreasCreateOrder data = AreasCreateOrder(
+              area: value.area?.id.toString(),
+              quantity: value.area?.quantityUpdate);
+          areas.add(data);
+        });
+      } else {
+        areas = [];
+      }
     }
 
     //List of activities
     List<ActivitiesCreateOrder> activity = [];
-    if(providerBookings.summaryService!.activityService !=null){
-      providerBookings.summaryService!.activityService!.last.activity!.forEach((value) {
-        ActivitiesCreateOrder data = ActivitiesCreateOrder(
-          activity: (value?.id??0).toString(),
-        );
-        activity.add(data);
-      });
-    }else{
-      activity = [];
+    if(providerHome.serviceSelect?.type != "gang"){
+      if (providerBookings.summaryService!.activityService != null) {
+        providerBookings.summaryService!.activityService!.last.activity!
+            .forEach((value) {
+          ActivitiesCreateOrder data = ActivitiesCreateOrder(
+            activity: (value?.id ?? 0).toString(),
+          );
+          activity.add(data);
+        });
+      } else {
+        activity = [];
+      }
     }
 
     //Create list of dates
-    List<DataDatesCreateOrder> dates =[];
-    providerBookings.daysServiceDifferentHour.forEach((element) {
-      var tempArryHour = element.hour?.split("-");
-      var startHourtemp = tempArryHour![0].split(":");
-      var startHour = startHourtemp[0];
-      var endtHourTemp = tempArryHour[1].split(":");
-      var endHour = endtHourTemp[0];
+    List<DataDatesCreateOrder> dates = [];
+    if(providerHome.serviceSelect?.type == "gang"){
+      providerBookings.daysServiceDifferentHour.forEach((value) {
+        DataDatesCreateOrder dat = DataDatesCreateOrder(
+            date: value.date,
+            totalperday:
+            int.parse(providerBookings.typesServiceSelect?.price ?? "0"),
+            startHour: providerBookings.startHourGang,
+            endHour: 0,
+            activities: [],
+            areas: []);
+        dates.add(dat);
+      });
+    }else{
+      providerBookings.daysServiceDifferentHour.forEach((element) {
+        var tempArryHour = element.hour?.split("-");
+        var startHourtemp = tempArryHour![0].split(":");
+        var startHour = startHourtemp[0];
+        var endtHourTemp = tempArryHour[1].split(":");
+        var endHour = endtHourTemp[0];
 
-      DataDatesCreateOrder dat = DataDatesCreateOrder(
-          date: element.date,
-          totalperday:
-          int.parse(providerBookings.typesServiceSelect?.price ?? "0"),
-          startHour: int.parse(startHour),
-          endHour: int.parse(endHour),
-          activities: activity,
-          areas: areas
-      );
-      dates.add(dat);
-    });
+        DataDatesCreateOrder dat = DataDatesCreateOrder(
+            date: element.date,
+            totalperday:
+            int.parse(providerBookings.typesServiceSelect?.price ?? "0"),
+            startHour: int.parse(startHour),
+            endHour: int.parse(endHour),
+            activities: activity,
+            areas: areas);
+        dates.add(dat);
+      });
+    }
+
 
     int? request = await servicesCreateOrder.serviceCreateOrder(
         context,
@@ -557,44 +637,48 @@ class FinishOrderPageState extends State<FinishOrderPage> {
         providerBookings.comments,
         machineId,
         dates,
-        providerCreateOrder.itemValidateCoupon?.id,
+        providerCreateOrder.itemValidateCoupon?.id.toString(),
         double.parse(providerBookings.valueService?.costTotal ?? "0").toInt(),
         providerBookings.tip,
         double.parse(providerBookings.valueService?.discount ?? "0").toInt(),
-        providerCreateOrder.itemValidateCoupon?.discountValue??0,
+        providerCreateOrder.itemValidateCoupon?.discountValue ?? 0,
         providerBookings.countMeters,
         giftList,
         typeService());
     if (request != 0) {
-      providerCreateOrder.createOrderId = request??0;
-      functions.openSnackBarInfo(
-          context, "Tu orden ha sido creada con exito", CustomColors.green, 'ic_happy.png');
+      providerCreateOrder.createOrderId = request ?? 0;
+      functions.openSnackBarInfo(context, "Tu orden ha sido creada con exito",
+          CustomColors.green, 'ic_happy.png');
     } else {
       functions.openSnackBarInfo(
           context, Strings.error_create_order, CustomColors.red, 'ic_sad.png');
     }
   }
+
   _priceTotal(ProviderBookings provider) {
     if (provider.addMachine) {
       return ((double.parse(provider.valueService?.costTotal ?? "0")) +
-          (provider.machines?[0].price ?? 0)).toString();
+              (provider.machines?[0].price ?? 0))
+          .toString();
     } else {
       return provider.valueService?.costTotal ?? 0;
     }
   }
+
   /*Validate coupon*/
-  _validateCoupon()async{
-    ItemsValidateCoupon? request  = await servicesCreateOrder.serviceValidateCoupon(context, (providerBookings.coupon??""));
+  _validateCoupon() async {
+    ItemsValidateCoupon? request = await servicesCreateOrder
+        .serviceValidateCoupon(context, (providerBookings.coupon ?? ""));
     if (request != null) {
       providerCreateOrder.itemValidateCoupon = request;
-      functions.openSnackBarInfo(
-          context, Strings.success_validate_coupon, CustomColors.green, 'ic_happy.png');
+      functions.openSnackBarInfo(context, Strings.success_validate_coupon,
+          CustomColors.green, 'ic_happy.png');
     } else {
-      functions.openSnackBarInfo(
-          context, Strings.error_validate_coupon, CustomColors.red, 'ic_sad.png');
+      functions.openSnackBarInfo(context, Strings.error_validate_coupon,
+          CustomColors.red, 'ic_sad.png');
     }
-
   }
+
   /*Widget text field tip*/
   Widget textFieldCoupon(BuildContext context, String? coupon) {
     return TextFormField(
@@ -625,15 +709,18 @@ class FinishOrderPageState extends State<FinishOrderPage> {
       focusNode: _couponFocus,
     );
   }
+
   /*show benefit*/
   _benefit() {
     switch (providerBookings.gift?.giftProperties?.giftType ?? "") {
       case "machine":
-        String text = providerBookings.gift?.giftProperties?.machine?.name ?? "";
+        String text =
+            providerBookings.gift?.giftProperties?.machine?.name ?? "";
         return text;
       case "discount":
         String text = "Descuento de " +
-            (((providerBookings.gift?.giftProperties?.discountPercent ?? 0) * 100))
+            (((providerBookings.gift?.giftProperties?.discountPercent ?? 0) *
+                    100))
                 .toStringAsFixed(0) +
             "%";
         return text;
@@ -648,6 +735,7 @@ class FinishOrderPageState extends State<FinishOrderPage> {
         }
     }
   }
+
   /*Widget text field tip*/
   Widget textFieldTips(BuildContext context, int tip) {
     return TextFormField(
@@ -678,8 +766,9 @@ class FinishOrderPageState extends State<FinishOrderPage> {
       focusNode: _tipFocus,
     );
   }
+
   //Select Machine text
-  selectedMachine(){
+  selectedMachine() {
     if (providerBookings.addMachine) {
       return Padding(
         padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 10),
@@ -701,7 +790,8 @@ class FinishOrderPageState extends State<FinishOrderPage> {
                       children: [
                         Center(
                           child: Image(
-                            image: AssetImage('assets/images/img_logo_toctoc.png'),
+                            image:
+                                AssetImage('assets/images/img_logo_toctoc.png'),
                             fit: BoxFit.contain,
                             height: 60,
                             width: 60,
@@ -715,7 +805,8 @@ class FinishOrderPageState extends State<FinishOrderPage> {
                             child: FadeInImage.assetNetwork(
                               fit: BoxFit.cover,
                               placeholder: '',
-                              image: providerBookings.machines![0].photoUrl ?? "",
+                              image:
+                                  providerBookings.machines![0].photoUrl ?? "",
                               height: 60,
                               width: 60,
                             ),
@@ -755,8 +846,11 @@ class FinishOrderPageState extends State<FinishOrderPage> {
           ),
         ),
       );
-    }else{return Container();}
+    } else {
+      return Container();
+    }
   }
+
   listDays(BuildContext context, DataServiceDateDifferentHour day) {
     var date = validators.formatDate(day.date, 'dd \'de\' MMMM', 'es_CO');
     return Column(
@@ -767,8 +861,8 @@ class FinishOrderPageState extends State<FinishOrderPage> {
             Container(
               width: 9,
               height: 9,
-              decoration:
-              BoxDecoration(shape: BoxShape.circle, color: CustomColors.blue),
+              decoration: BoxDecoration(
+                  shape: BoxShape.circle, color: CustomColors.blue),
             ),
             SizedBox(width: 10),
             Text(date + " " + (day.hour ?? ""),

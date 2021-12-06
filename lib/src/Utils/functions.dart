@@ -19,6 +19,7 @@ import 'package:toc_toc/src/UI/Bookings/booking_home_summary.dart';
 import 'package:toc_toc/src/UI/Bookings/booking_home_summary_confirmation.dart';
 import 'package:toc_toc/src/UI/Bookings/gang/booking_gang_home.dart';
 import 'package:toc_toc/src/UI/Bookings/gang/create_gang_service.dart';
+import 'package:toc_toc/src/UI/Bookings/gang/detail_gang.dart';
 import 'package:toc_toc/src/UI/CreateOrder/finish_order.dart';
 import 'package:toc_toc/src/UI/HelpCenter/help_center.dart';
 import 'package:toc_toc/src/UI/HelpCenter/help_center_detail.dart';
@@ -362,7 +363,11 @@ class Functions {
     Navigator.of(context).push(PageTransition(type: PageTransitionType.bottomToTop,
         curve: Curves.decelerate, duration: Duration(milliseconds: 500), child: BookingHomeCustomSpecificServicePage()));
   }
-
+  /*View Booking Home Custom Service*/
+  openDetailGang (BuildContext context) {
+    Navigator.of(context).push(PageTransition(type: PageTransitionType.bottomToTop,
+        curve: Curves.decelerate, duration: Duration(milliseconds: 500), child: DetailGangPage()));
+  }
   /*View Booking Home Custom Service Detail*/
   openBookingHomeCustomServiceDetail(BuildContext context, Function function) {
     Navigator.of(context).push(PageTransition(type: PageTransitionType.fade,

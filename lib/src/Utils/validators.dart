@@ -1,4 +1,5 @@
 import 'package:another_flushbar/flushbar.dart';
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import 'package:toc_toc/src/Models/data_cities_VO.dart';
@@ -177,6 +178,20 @@ class Validators {
     if(!daysSelect){
       if(functions.flushStatus==FlushbarStatus.DISMISSED){functions.openSnackBarInfo(context, Strings.no_select_days_service, CustomColors.red, 'ic_sad.png');}
     } else {
+      function();
+    }
+  }
+  /*Create gang service*/
+  customServiceGang(BuildContext context,bool timeSelect, int startHour, int meters, bool image, Function function) {
+    if(!timeSelect) {
+      functions.openSnackBarInfo(context, "Por favor seleccione un tipo de servicio ", CustomColors.red, 'ic_sad.png');
+    }else if(startHour <=0 || startHour >24) {
+        functions.openSnackBarInfo(context, "Por favor escriba la hora en la que quiere que comience su servicio", CustomColors.red, 'ic_sad.png');
+      }else if (meters <=0){
+        functions.openSnackBarInfo(context, "Por favor escriba la cantidad de metros que tiene el lugar", CustomColors.red, 'ic_sad.png');
+      }else if(image){
+        functions.openSnackBarInfo(context, "Por favor adjunte una imagen del lugar", CustomColors.red, 'ic_sad.png');
+      } else {
       function();
     }
   }

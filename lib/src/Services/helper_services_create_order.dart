@@ -14,8 +14,10 @@ class HelperServicesCreateOrder {
     print(decodeJSON.toString());
     ValidateCoupon data = ValidateCoupon.fromJson(decodeJSON);
     if(data.code.toString()=="100"){
-      print(data.data?.items);
-      return data.data?.items;
+      if(data.data?.items !=null){
+        print(data.data?.items);
+        return data.data?.items;
+      }
     }else{
       return null;
     }

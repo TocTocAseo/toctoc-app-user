@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:toc_toc/src/Models/data_activities_service.dart';
 import 'package:toc_toc/src/Models/data_areas_service_VO.dart';
@@ -58,9 +60,19 @@ class ProviderBookings with ChangeNotifier{
   String _type = "diff";
   double? _selectDiscount =0;
   int _countMeters =0;
+  int _startHourGang =0;
   int _tip =0;
   String? _coupon;
   int _serviceTypeId =0;
+  File? _imageGang;
+
+  File? get imageGang {
+    return _imageGang;
+  }
+  set imageGang(File? imageGang) {
+    this._imageGang = imageGang;
+    notifyListeners();
+  }
 
   int get countMeters{
     return _countMeters;
@@ -68,6 +80,14 @@ class ProviderBookings with ChangeNotifier{
 
   set countMeters (int countMeters){
     this._countMeters = countMeters;
+    notifyListeners();
+
+  }  int get startHourGang{
+    return _startHourGang;
+  }
+
+  set startHourGang (int startHourGang){
+    this._startHourGang = startHourGang;
     notifyListeners();
   }
   int get serviceTypeId{

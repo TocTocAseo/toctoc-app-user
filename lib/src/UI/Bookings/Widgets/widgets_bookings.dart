@@ -1067,8 +1067,8 @@ Widget itemMachine(
                   IconButton(
                     padding: EdgeInsets.all(0.0),
                     color: Colors.red,
-                    icon: Image.asset('assets/images/ic_add.png'),
-                    iconSize: 30,
+                    icon: Image.asset('assets/images/ic_add.png',
+                    width: 30),
                     onPressed: () {
                       dialogDefault(context, '', Strings.verification_machine,
                           Strings.accept, () {

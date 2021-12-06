@@ -69,7 +69,7 @@ class ItemsValidateCoupon {
     finishDate = json['finishDate'];
     options = json['options'] != null ? Options.fromJson(json['options']) : null;
   }
-  String? id;
+  int? id;
   String? code;
   String? discountType;
   int? discountValue;

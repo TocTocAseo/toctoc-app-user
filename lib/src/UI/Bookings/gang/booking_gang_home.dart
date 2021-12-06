@@ -32,6 +32,7 @@ class _BookingGangHomePageState extends State<BookingGangHomePage> {
   final GlobalKey<ScaffoldState> _scaffoldKey = new GlobalKey<ScaffoldState>();
   late ProviderBookings provider;
   late ProviderHome providerHome;
+  late ProviderBookings providerBookings;
   final servicesBookings = new ServicesBookings();
   DateTime selectedDayTemp = DateTime.now();
   ScrollController controllerScroll = new ScrollController();
@@ -45,17 +46,18 @@ class _BookingGangHomePageState extends State<BookingGangHomePage> {
   void initState() {
     provider = Provider.of<ProviderBookings>(this.context, listen: false);
     providerHome = Provider.of<ProviderHome>(this.context, listen: false);
+    providerBookings = Provider.of<ProviderBookings>(this.context, listen: false);
     WidgetsBinding.instance!.addPostFrameCallback((_) async{
       List<HolidaysItems>? holidayList = await servicesBookings.holidays(context);
       provider.holidayList = holidayList;
       provider.selectedDays = {};
-      provider.daysService = [];
       provider.loadingView = true;
       provider.selectSameHour = false;
       provider.rangesServices = [];
       provider.rangeServiceSelect = null;
       provider.typesServiceSelect = null;
       provider.typesService = [];
+      providerBookings.addMachine = false;
     });
     _initCreateService();
     super.initState();
@@ -161,19 +163,34 @@ class _BookingGangHomePageState extends State<BookingGangHomePage> {
                   SizedBox(height: 5),
                   _calendar(context),
                   SizedBox(height: 10),
-                  Row(
-                    children: [
-                      SizedBox(width: 20),
                       Container(
-                        width: 9,
-                        height: 9,
-                        decoration:
-                        BoxDecoration(shape: BoxShape.circle, color: CustomColors.black),
+                        height: 30,
+                        decoration: BoxDecoration(
+                          borderRadius: BorderRadius.circular(7.5),
+                          border: Border.all(
+                            color: CustomColors.white,
+                          )
+                        ),
+                        child: Row(
+                          mainAxisSize: MainAxisSize.max,
+                          children: [
+                            SizedBox(width: 20),
+                            Container(
+                              width: 9,
+                              height: 9,
+                              decoration:
+                              BoxDecoration(shape: BoxShape.circle, color: CustomColors.black),
+                            ),
+                            SizedBox(width: 5),
+                            Text("Selección de días festivos",
+                                style: TextStyle (
+                                    fontFamily: Strings.font_book,
+                                    fontSize: Dimens.fontSize17,
+                                    color: CustomColors.white
+                                )),
+                          ],
+                        ),
                       ),
-                      SizedBox(width: 10),
-                      Text("Selección de días festivos")
-                    ],
-                  ),
                   SizedBox(height: 10),
                 ],
               ),

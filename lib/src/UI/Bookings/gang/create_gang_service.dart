@@ -1,3 +1,6 @@
+import 'dart:io';
+
+import 'package:animate_do/animate_do.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_staggered_animations/flutter_staggered_animations.dart';
@@ -11,27 +14,42 @@ import 'package:toc_toc/src/UI/MyAddress/Widgets/widgets_my_address.dart';
 import 'package:toc_toc/src/UI/Widgets/widgets_custom.dart';
 import 'package:toc_toc/src/Utils/colors.dart';
 import 'package:toc_toc/src/Utils/dimens.dart';
+import 'package:toc_toc/src/Utils/functions.dart';
+import 'package:toc_toc/src/Utils/image_picker_handler.dart';
 import 'package:toc_toc/src/Utils/preferences_user.dart';
 import 'package:toc_toc/src/Utils/strings.dart';
 import 'package:toc_toc/src/Utils/validators.dart';
+
 
 class CreatedGangServicePage extends StatefulWidget {
   @override
   _CreatedGangServicePageState createState() => _CreatedGangServicePageState();
 }
 
-class _CreatedGangServicePageState extends State<CreatedGangServicePage> {
+class _CreatedGangServicePageState extends State<CreatedGangServicePage> with TickerProviderStateMixin, ImagePickerListener{
   final prefs = PreferencesUser();
   final GlobalKey<ScaffoldState> _scaffoldKey = new GlobalKey<ScaffoldState>();
   late ProviderHome providerHome;
   late ProviderBookings providerBookings;
   final servicesBookings = new ServicesBookings();
+  var _controllerComment = TextEditingController();
+  var _commentFocus = FocusNode();
   var limit = 10;
+
   var _controllerMeter = TextEditingController();
   var _meterFocus = FocusNode();
+  var _controllerHours = TextEditingController();
+  var _hoursFocus = FocusNode();
+
+  //Image
+  AnimationController? _controllerImage;
+  late ImagePickerHandler imagePicker;
 
   @override
   void initState() {
+    _controllerImage = new AnimationController(vsync: this, duration: const Duration(milliseconds: 500),);
+    imagePicker = new ImagePickerHandler(this, _controllerImage);
+    imagePicker.initialize();
     WidgetsBinding.instance!.addPostFrameCallback((_) async{
       providerHome = Provider.of<ProviderHome>(this.context, listen: false);
       providerBookings = Provider.of<ProviderBookings>(this.context, listen: false);
@@ -40,6 +58,9 @@ class _CreatedGangServicePageState extends State<CreatedGangServicePage> {
       List<DataMachinesInfoVO>? mach =
           await servicesBookings.machineService(context);
       providerBookings.machines = mach;
+      providerBookings.imageGang = null;
+      providerBookings.startHourGang = 0;
+      providerBookings.countMeters =0;
       _typeServices();
     });
     super.initState();
@@ -125,14 +146,17 @@ class _CreatedGangServicePageState extends State<CreatedGangServicePage> {
               Alignment.center,
               CustomColors.blackText),
           SizedBox(height: 10),
-          labelText(
-              context,
-              Strings.des_specific_service,
-              Strings.font_medium,
-              Dimens.fontSize15,
-              TextAlign.center,
-              Alignment.center,
-              CustomColors.blackText),
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 20),
+            child: labelText(
+                context,
+                Strings.des_specific_service,
+                Strings.font_medium,
+                Dimens.fontSize15,
+                TextAlign.center,
+                Alignment.center,
+                CustomColors.blackText),
+          ),
           SizedBox(height: 10),
         ],
       ),
@@ -173,6 +197,24 @@ class _CreatedGangServicePageState extends State<CreatedGangServicePage> {
             ),
             labelText(
                 context,
+                "Escribe tu hora inicial en la que empezará tu servicio",
+                Strings.font_medium,
+                Dimens.fontSize15,
+                TextAlign.start,
+                Alignment.bottomLeft,
+                CustomColors.blackText),
+            SizedBox(
+                height: 10
+            ),
+            Container(
+                child: textFieldBooking(
+                    context, textFieldHour(
+                    context, providerBookings.startHourGang))),
+            SizedBox(
+                height: 20
+            ),
+            labelText(
+                context,
                 "Cantidad de metros cuadrados",
                 Strings.font_medium,
                 Dimens.fontSize15,
@@ -191,12 +233,43 @@ class _CreatedGangServicePageState extends State<CreatedGangServicePage> {
             ),
             labelText(
                 context,
-                "Adjuntar imágenes",
+                "Adjuntar imágen",
                 Strings.font_medium,
                 Dimens.fontSize15,
                 TextAlign.start,
                 Alignment.bottomLeft,
                 CustomColors.blackText),
+              SizedBox(height: 10),
+              Container(
+                width: MediaQuery.of(context).size.width,
+                decoration: BoxDecoration(
+                    color: CustomColors.grayLightBackground,
+                    borderRadius: BorderRadius.all(Radius.circular(17))),
+                child: Padding(
+                  padding: const EdgeInsets.all(16),
+                  child: Column(
+                    children: [
+                      //Add image file
+                      photoArea(context),
+                      labelText(
+                          context,
+                          "Adjuntar imágen",
+                          Strings.font_semiBold,
+                          Dimens.fontSize15,
+                          TextAlign.center,
+                          Alignment.center,
+                          CustomColors.blackText),labelText(
+                          context,
+                          "Recuerda subir la imágen en 1 MB",
+                          Strings.font_book,
+                          Dimens.fontSize12,
+                          TextAlign.center,
+                          Alignment.center,
+                          CustomColors.blackText),
+                    ],
+                  ),
+                )
+              ),
               SizedBox(
                 height: 20
             ),
@@ -214,15 +287,160 @@ class _CreatedGangServicePageState extends State<CreatedGangServicePage> {
 
     );
   }
+  photoArea(BuildContext context){
+    return Container(
+      child: ZoomIn(
+        duration: Duration(milliseconds: 400),
+        delay: Duration(milliseconds: 350),
+        child: InkWell(
+          onTap: (){_takePhoto();},
+          child: Container(
+            child: Stack(
+              children: [
+                ClipRRect(borderRadius: BorderRadius.all(Radius.circular(10)),
+                  child: FadeInImage(
+                    height: 100,
+                    width: 100,
+                    fit: BoxFit.cover,
+                    placeholder: AssetImage('assets/images/ic_image.png'),
+                    image:( providerBookings.imageGang!=null ?
+                    FileImage(providerBookings.imageGang!): AssetImage ("assets/images/ic_image.png"))as ImageProvider<Object>
+                  ),
+                )
+              ],
+            ),
+          ),
+        )
+      ),
+    );
+  }
+  //Take photo of image
+  _takePhoto(){
+    imagePicker.showDialog(context);
+  }
   _footer(){
     return Container(
       child: Column(
         children: [
           _addMachine(),
+          SizedBox(height: 20),
+          Container(
+            padding: EdgeInsets.symmetric(horizontal: 20),
+            child: Row(
+              children: [
+                Image(
+                  height: 20,
+                  width: 20,
+                  image: AssetImage('assets/images/ic_faq.png'),
+                  fit: BoxFit.contain,
+                ),
+                SizedBox(width: 5),
+                Expanded(
+                    child: labelText(
+                        context,
+                        Strings.comments_additional,
+                        Strings.font_book,
+                        Dimens.fontSize17,
+                        TextAlign.start,
+                        Alignment.centerLeft,
+                        CustomColors.blackText)),
+                SizedBox(width: 5),
+                InkWell(
+                  onTap: () async {
+                    providerBookings.addComment = !providerBookings.addComment;
+                  },
+                  child: Container(
+                    child: Image(
+                      height: 20,
+                      width: 40,
+                      image: providerBookings.addComment
+                          ? AssetImage('assets/images/ic_activate.png')
+                          : AssetImage(
+                          'assets/images/ic_deactivate.png'),
+                      fit: BoxFit.contain,
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+          SizedBox(height: 20),
+          Visibility(
+              visible: providerBookings.addComment ? true : false,
+              child: Container(
+                  padding: EdgeInsets.symmetric(horizontal: 20),
+                  child: textFieldBooking(
+                      context, textFieldComment(context)))),
+          Column(
+            children: [
+              SizedBox(height: 30),
+              Container(
+                margin: EdgeInsets.only(left: 30, right: 30),
+                child: Row(
+                  children: [
+                    Expanded(
+                        child: btnCustom(
+                            context,
+                            _validationContinueService,
+                            Strings.continue_tour,
+                            CustomColors.blueDark,
+                            CustomColors.blueDark,
+                            CustomColors.white,
+                            Strings.font_medium,
+                            Dimens.fontSize17,
+                            TextAlign.center,
+                            10,
+                            false)),
+                  ],
+                ),
+              ),
+              SizedBox(height: 30),
+            ],
+          )
         ],
       ),
     );
   }
+  /*Widget text field comment*/
+  Widget textFieldComment(BuildContext context) {
+    return TextFormField(
+      controller: _controllerComment,
+      inputFormatters: <TextInputFormatter>[
+        LengthLimitingTextInputFormatter(100),
+      ],
+      decoration: InputDecoration(
+          contentPadding: EdgeInsets.all(10),
+          fillColor: CustomColors.transparent,
+          border: InputBorder.none,
+          filled: true,
+          hintText: '',
+          hintStyle: TextStyle(
+              fontFamily: Strings.font_book,
+              fontSize: Dimens.fontSize17,
+              color: CustomColors.blackText)),
+      style: TextStyle(
+          fontFamily: Strings.font_book,
+          fontSize: Dimens.fontSize17,
+          color: CustomColors.blackText),
+      maxLines: null,
+      maxLength: 100,
+      textAlign: TextAlign.start,
+      onChanged: (String value) {
+        String result;
+        result = value;
+        if (result.length > 100) {
+          result = result.substring(0, 100);
+          _controllerComment.text = result;
+          _controllerComment.selection =
+              TextSelection.fromPosition(TextPosition(offset: result.length));
+        }
+      },
+      textCapitalization: TextCapitalization.sentences,
+      keyboardType: TextInputType.text,
+      focusNode: _commentFocus,
+    );
+  }
+
   //Add any machine
   _addMachine() {
     if (providerBookings.addMachine) {
@@ -325,6 +543,38 @@ class _CreatedGangServicePageState extends State<CreatedGangServicePage> {
       focusNode: _meterFocus,
     );
   }
+  /*Widget text field start hour service*/
+  Widget textFieldHour(BuildContext context, int countMeters) {
+    return TextFormField(
+      controller: _controllerHours,
+      onChanged: (countMeters) {
+        if (countMeters == "") {
+          providerBookings.startHourGang = 0;
+        }
+        providerBookings.startHourGang = int.parse(countMeters);
+      },
+      inputFormatters: <TextInputFormatter>[
+        LengthLimitingTextInputFormatter(8),
+      ],
+      decoration: InputDecoration(
+          fillColor: CustomColors.transparent,
+          border: InputBorder.none,
+          filled: true,
+          hintText: 'Sistema horario 24 horas. Ej: 11, 18',
+          hintStyle: TextStyle(
+              fontFamily: Strings.font_book,
+              fontSize: Dimens.fontSize17,
+              color: CustomColors.gray.withOpacity(0.5))),
+      style: TextStyle(
+          fontFamily: Strings.font_book,
+          fontSize: Dimens.fontSize17,
+          color: CustomColors.blackText),
+      maxLines: 1,
+      textAlign: TextAlign.start,
+      keyboardType: TextInputType.number,
+      focusNode: _hoursFocus,
+    );
+  }
 
   Widget textFieldBooking(BuildContext context, Widget textField) {
     return Container(
@@ -393,6 +643,7 @@ class _CreatedGangServicePageState extends State<CreatedGangServicePage> {
         ),
         onChanged: (dynamic value) {
           providerBookings.typesServiceSelect = value;
+          providerBookings.serviceTypeId = value.id;
           print(providerBookings.typesServiceSelect);
         });
   }
@@ -429,5 +680,29 @@ class _CreatedGangServicePageState extends State<CreatedGangServicePage> {
         providerBookings.typesService = [];
       }
     }
+  }
+  _validationContinueService(){
+    validators.connectionStatus(context, _continueService);
+  }
+  _continueService(){
+
+    validators.customServiceGang(context,
+   providerBookings.typesServiceSelect ==null? false: true, providerBookings.startHourGang,
+      providerBookings.countMeters, providerBookings.imageGang == null ?true: false,
+        openDetailGang
+    );
+  }
+  openDetailGang(){
+    providerBookings.comments = _controllerComment.text;
+    print(providerBookings.comments);
+    functions.openDetailGang(context);
+  }
+
+  @override
+  getImage(File? _image) {
+    if(_image!=null){
+      providerBookings.imageGang=_image;
+    }
+    return null;
   }
 }

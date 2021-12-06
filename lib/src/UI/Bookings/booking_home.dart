@@ -166,18 +166,32 @@ class BookingHome extends State<BookingHomePage> {
                   SizedBox(height: 5),
                   _calendar(context),
                   SizedBox(height: 10),
-                  Row(
-                    children: [
-                      SizedBox(width: 20),
-                      Container(
-                        width: 9,
-                        height: 9,
-                        decoration:
-                        BoxDecoration(shape: BoxShape.circle, color: CustomColors.black),
-                      ),
-                      SizedBox(width: 10),
-                      Text("Selección de días festivos")
-                    ],
+                  Container(
+                    height: 30,
+                    decoration: BoxDecoration(
+                        borderRadius: BorderRadius.circular(7.5),
+                        border: Border.all(
+                          color: CustomColors.white,
+                        )
+                    ),
+                    child: Row(
+                      children: [
+                        SizedBox(width: 20),
+                        Container(
+                          width: 9,
+                          height: 9,
+                          decoration:
+                          BoxDecoration(shape: BoxShape.circle, color: CustomColors.black),
+                        ),
+                        SizedBox(width: 10),
+                        Text("Selección de días festivos",
+                            style: TextStyle (
+                                fontFamily: Strings.font_book,
+                                fontSize: Dimens.fontSize17,
+                                color: CustomColors.white
+                            ))
+                      ],
+                    ),
                   ),
                   SizedBox(height: 10),
                 ],

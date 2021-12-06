@@ -11,6 +11,7 @@ import 'package:pull_to_refresh/pull_to_refresh.dart';
 import 'package:toc_toc/src/Models/data_dates.dart';
 import 'package:toc_toc/src/Models/data_professionals_VO.dart';
 import 'package:toc_toc/src/Providers/provider_bookings.dart';
+import 'package:toc_toc/src/Providers/provider_home.dart';
 import 'package:toc_toc/src/Providers/provider_my_address.dart';
 import 'package:toc_toc/src/Providers/provider_onboarding.dart';
 import 'package:toc_toc/src/Providers/provider_professionals.dart';
@@ -35,6 +36,7 @@ class Professionals extends State<ProfessionalsPage> {
   late ProviderProfessionals provider;
   late ProviderBookings providerDate;
   late ProviderMyAddress providerAddress;
+  late ProviderHome providerHome;
   late ProviderOnboarding providerOnboarding;
   final preferencesUser = PreferencesUser();
   final servicesProfessionals = new ServicesProfessional();
@@ -52,6 +54,7 @@ class Professionals extends State<ProfessionalsPage> {
     providerAddress =
         Provider.of<ProviderMyAddress>(this.context, listen: false);
     provider = Provider.of<ProviderProfessionals>(this.context, listen: false);
+    providerHome = Provider.of<ProviderHome>(this.context, listen: false);
     providerDate = Provider.of<ProviderBookings>(context, listen: false);
     WidgetsBinding.instance!.addPostFrameCallback((_) {
       provider.loadingView = true;
@@ -70,19 +73,29 @@ class Professionals extends State<ProfessionalsPage> {
   _eventService() async {
     print(providerDate.type);
     List<DataDates> listDates = [];
-    providerDate.daysServiceDifferentHour.forEach((value) {
-      var tempArryHour = value.hour?.split("-");
-      var startHourtemp = tempArryHour![0].split(":");
-      var startHour = startHourtemp[0];
-      var endtHourTemp = tempArryHour[1].split(":");
-      var endtHour = endtHourTemp[0];
+    if(providerHome.serviceSelect?.type == "gang"){
+      providerDate.daysServiceDifferentHour.forEach((value) {
+        DataDates data = DataDates(
+            date: value.date,
+            startHour: providerDate.startHourGang,
+            endtHour: 0);
+        listDates.add(data);
+      });
+    }else{
+      providerDate.daysServiceDifferentHour.forEach((value) {
+        var tempArryHour = value.hour?.split("-");
+        var startHourtemp = tempArryHour![0].split(":");
+        var startHour = startHourtemp[0];
+        var endtHourTemp = tempArryHour[1].split(":");
+        var endtHour = endtHourTemp[0];
 
-      DataDates data = DataDates(
-          date: value.date,
-          startHour: int.parse(startHour),
-          endtHour: int.parse(endtHour));
-      listDates.add(data);
-    });
+        DataDates data = DataDates(
+            date: value.date,
+            startHour: int.parse(startHour),
+            endtHour: int.parse(endtHour));
+        listDates.add(data);
+      });
+    }
     List<DataServiceProfessionalInfoVO>? request =
         await servicesProfessionals.services(
             context,

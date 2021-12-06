@@ -30,12 +30,14 @@ class BookingHomeSummary extends State<BookingHomeSummaryPage> {
   final GlobalKey<ScaffoldState> _scaffoldKey = new GlobalKey<ScaffoldState>();
   late ProviderBookings provider;
   late ProviderHome providerHome;
+  late ProviderBookings providerBookings;
   final servicesBookings = new ServicesBookings();
 
   @override
   void initState() {
     provider = Provider.of<ProviderBookings>(this.context, listen: false);
     providerHome = Provider.of<ProviderHome>(this.context, listen: false);
+    providerBookings = Provider.of<ProviderBookings>(this.context, listen: false);
     WidgetsBinding.instance!.addPostFrameCallback((_) async {
       List<ItemsGift>? list = await servicesBookings.giftService(
           context,
@@ -51,6 +53,7 @@ class BookingHomeSummary extends State<BookingHomeSummaryPage> {
       provider.loadingView = true;
       provider.gift = null;
       provider.selectDiscount = null;
+      providerBookings.addMachine = false;
       _initDays();
       _calculateCostService();
       _contactWhatsAppService();

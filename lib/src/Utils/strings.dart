@@ -53,6 +53,7 @@ class Strings {
   static const String forgiveness =               '¡Perdón!';
   static const String message_time_out =          'Presentamos inconvenientes de nuestro lado. Intentalo más tarde.';
   static const String hours_no_select =           'Selecciona de cuántas horas deseas tu servicio.';
+  static const String service_type =              'Selecciona que tipo de servicio deseas.';
   static const String no_select_days_service =    'Selecciona al menos un día para tu servicio.';
   static const String no_select_range_time =      'Selecciona el rango de tiempo para tu servicio.';
   static const String no_select_all_range_time =  'Selecciona todos los rangos de tiempo para tu servicio.';
