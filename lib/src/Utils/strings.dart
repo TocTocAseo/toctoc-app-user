@@ -132,8 +132,7 @@ class Strings {
   static const String my_profile =                'Mi perfíl';
   static const String home =                      'Home';
   static const String notifications =             'Notificaciones';
-  static const String my_reserves =               'Mis reservas';
-  static const String my_orders =                 'Mis órdenes de compra';
+  static const String my_historial_orders =               'Mi historial de órdenes';
   static const String my_address =                'Mis direcciones';
   static const String center_help =               'Centro de ayuda';
   static const String you_know =                  'Te queremos conocer';
@@ -225,7 +224,7 @@ class Strings {
   static const String change_professional =       'Cambiar profesional';
   static const String professionals_empty_msg =   'No hay ninguna profesional disponible en el horario seleccionado.';
 
-  /*Servicios adicionales*/
+  /*Additional services*/
   static const String additional_service =        'Servicio adicional';
   static const String description =               'Descripción';
   static const String value_machine =             'Valor de la Máquina de vapor \$ ';
@@ -282,4 +281,9 @@ class Strings {
   /*LogOut*/
   static const String log_out_message =           '¿Está seguro que deseas cerrar sesión?';
 
+  /*Orders*/
+  static const String my_orders =                 'Mis órdenes de compra';
+  static const String history_order =             'Mi historial de órdenes';
+  /*Epayco*/
+ static const String responce_epayco =            'http://secure2.payco.co/callback_app';
 }

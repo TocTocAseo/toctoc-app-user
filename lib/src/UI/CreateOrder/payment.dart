@@ -1,14 +1,111 @@
+import 'dart:async';
+import 'dart:convert';
+import 'dart:io';
+
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
+import 'package:toc_toc/src/Models/data_user_VO.dart';
+import 'package:toc_toc/src/Providers/provider_bookings.dart';
+import 'package:toc_toc/src/Providers/provider_create_order.dart';
+import 'package:toc_toc/src/Providers/provider_my_address.dart';
+import 'package:toc_toc/src/Utils/colors.dart';
+import 'package:toc_toc/src/Utils/functions.dart';
+import 'package:toc_toc/src/Utils/preferences_user.dart';
+import 'package:toc_toc/src/Utils/strings.dart';
+import 'package:webview_flutter/webview_flutter.dart';
 
 class PaymentPage extends StatefulWidget {
-
   @override
   _PaymentPageState createState() => _PaymentPageState();
 }
 
 class _PaymentPageState extends State<PaymentPage> {
+  final prefs = PreferencesUser();
+  final GlobalKey<ScaffoldState> _scaffoldKey = new GlobalKey<ScaffoldState>();
+  late ProviderCreateOrder providerCreateOrder;
+  late ProviderBookings providerBookings;
+  late ProviderMyAddress providerMyAddress;
+  var dataUser = DataUserVO();
+
+  final Completer<WebViewController> _controller =
+  Completer<WebViewController>();
+  @override
+  void initState() {
+    var decodeJSON = jsonDecode(prefs.dataUser);
+    dataUser = DataUserVO.fromJson(decodeJSON);
+    providerCreateOrder =
+        Provider.of<ProviderCreateOrder>(this.context, listen: false);
+    providerBookings =
+        Provider.of<ProviderBookings>(this.context, listen: false);
+    providerMyAddress =
+        Provider.of<ProviderMyAddress>(this.context, listen: false);
+    WidgetsBinding.instance!.addPostFrameCallback((_) {});
+
+    super.initState();
+  }
+
+  @override
+  void dispose() {
+    super.dispose();
+  }
+
   @override
   Widget build(BuildContext context) {
-    return Container();
+    providerCreateOrder = Provider.of<ProviderCreateOrder>(this.context);
+    providerBookings = Provider.of<ProviderBookings>(this.context);
+    providerMyAddress = Provider.of<ProviderMyAddress>(this.context);
+    return Scaffold(
+      key: _scaffoldKey,
+      body: Builder(
+        builder: (context) {
+          return _body(context);
+        },
+      ),
+      backgroundColor: CustomColors.blue,
+    );
+  }
+
+  Widget _body(BuildContext context) {
+    //Data to form epayco link
+    var tempMachine =0;
+    if(providerBookings.addMachine){
+     tempMachine = providerBookings.machines?[0].price??0;
+    }
+    var tempName = dataUser.user!.fullname!.replaceAll(" ", "");
+    var total = double.parse(providerBookings.valueService?.costTotal ?? "0").toInt() +(providerBookings.tip)+(tempMachine
+    )- (providerCreateOrder.itemValidateCoupon?.discountValue ?? 0);
+    var direction = (providerMyAddress.addressSelect?.typeStreet ?? "cra") +
+        (providerMyAddress.addressSelect?.street ?? "0") +
+        (providerMyAddress.addressSelect?.streetNumber ?? "0") +
+        (providerMyAddress.addressSelect?.interior ?? "");
+    //Url epayco
+    var url ='http://toctocapi.inkubo.co:50039/payment/' +
+        providerCreateOrder.createOrderId.toString() +
+        "/" +
+        total.toString() +
+        "/" +
+        tempName+"/"+direction;
+    return SafeArea(
+        child: Container(
+      height: MediaQuery.of(context).size.height,
+      width: MediaQuery.of(context).size.width,
+      color: CustomColors.white,
+      child:
+            WebView(
+              initialUrl: url,
+              javascriptMode: JavascriptMode.unrestricted,
+              onWebViewCreated: (WebViewController webViewController) {
+                _controller.complete(webViewController);
+              },
+              navigationDelegate: (NavigationRequest request) {
+                print(request.url);
+                if (request.url == Strings.responce_epayco) {
+                  Navigator.pushReplacement(context,
+                      functions.openHome(context));
+                }
+                return NavigationDecision.navigate;
+              },
+            )
+    ));
   }
 }

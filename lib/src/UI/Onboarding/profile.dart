@@ -22,7 +22,9 @@ import 'package:toc_toc/src/Utils/strings.dart';
 class ProfilePage extends StatefulWidget {
   Profile createState() => Profile();
 }
-class Profile extends State<ProfilePage> with TickerProviderStateMixin, ImagePickerListener{
+
+class Profile extends State<ProfilePage>
+    with TickerProviderStateMixin, ImagePickerListener {
   var dataUser = DataUserVO();
   final prefs = PreferencesUser();
   final GlobalKey<ScaffoldState> _scaffoldKey = new GlobalKey<ScaffoldState>();
@@ -39,15 +41,17 @@ class Profile extends State<ProfilePage> with TickerProviderStateMixin, ImagePic
 
   @override
   void initState() {
-    _controllerImage = new AnimationController(vsync: this, duration: const Duration(milliseconds: 500),);
+    _controllerImage = new AnimationController(
+      vsync: this,
+      duration: const Duration(milliseconds: 500),
+    );
     imagePicker = new ImagePickerHandler(this, _controllerImage);
     imagePicker.initialize();
 
     var decodeJSON = jsonDecode(prefs.dataUser);
     dataUser = DataUserVO.fromJson(decodeJSON);
-    provider = Provider.of<ProviderOnboarding>(this.context,listen: false);
-    WidgetsBinding.instance!.addPostFrameCallback((_) {
-    });
+    provider = Provider.of<ProviderOnboarding>(this.context, listen: false);
+    WidgetsBinding.instance!.addPostFrameCallback((_) {});
     _controllerName.text = dataUser.user!.fullname!;
     _controllerEmail.text = dataUser.user!.email!;
     _controllerPhone.text = dataUser.user!.phoneNumber!;
@@ -75,7 +79,7 @@ class Profile extends State<ProfilePage> with TickerProviderStateMixin, ImagePic
           ),
           child: MenuDrawer()),
       body: Builder(
-        builder: (context){
+        builder: (context) {
           return _body(context);
         },
       ),
@@ -111,17 +115,19 @@ class Profile extends State<ProfilePage> with TickerProviderStateMixin, ImagePic
             /*Body form*/
             Container(
               margin: EdgeInsets.only(top: 70),
-              child: SingleChildScrollView(child: _items(),),
+              child: SingleChildScrollView(
+                child: _items(),
+              ),
             ),
             /*App Bar*/
-            appBar(context,'',openMenuDrawer),
+            appBar(context, '', openMenuDrawer),
           ],
         ),
       ),
     );
   }
 
-  _items(){
+  _items() {
     return Padding(
       padding: EdgeInsets.only(left: 0, right: 0, bottom: 20),
       child: Column(
@@ -162,15 +168,36 @@ class Profile extends State<ProfilePage> with TickerProviderStateMixin, ImagePic
           Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              FadeInRight(delay: Duration(milliseconds: 850), duration: Duration(milliseconds: 450),child: labelText(context, Strings.my_profile, Strings.font_bold, Dimens.fontSize19, TextAlign.start, Alignment.centerLeft, CustomColors.white)),
-              FadeInRight(delay: Duration(milliseconds: 900), duration: Duration(milliseconds: 450),child: labelText(context, Strings.update_data, Strings.font_book, Dimens.fontSize17, TextAlign.start, Alignment.centerLeft, CustomColors.white)),
+              FadeInRight(
+                  delay: Duration(milliseconds: 850),
+                  duration: Duration(milliseconds: 450),
+                  child: labelText(
+                      context,
+                      Strings.my_profile,
+                      Strings.font_bold,
+                      Dimens.fontSize19,
+                      TextAlign.start,
+                      Alignment.centerLeft,
+                      CustomColors.white)),
+              FadeInRight(
+                  delay: Duration(milliseconds: 900),
+                  duration: Duration(milliseconds: 450),
+                  child: labelText(
+                      context,
+                      Strings.update_data,
+                      Strings.font_book,
+                      Dimens.fontSize17,
+                      TextAlign.start,
+                      Alignment.centerLeft,
+                      CustomColors.white)),
             ],
           )
         ],
       ),
     );
   }
-  Widget photoUser(BuildContext context){
+
+  Widget photoUser(BuildContext context) {
     return Container(
       child: Column(
         children: [
@@ -178,9 +205,12 @@ class Profile extends State<ProfilePage> with TickerProviderStateMixin, ImagePic
             duration: Duration(milliseconds: 400),
             delay: Duration(milliseconds: 350),
             child: InkWell(
-              onTap: (){_takePhoto();},
+              onTap: () {
+                _takePhoto();
+              },
               child: Container(
-                height: 100, width: 100,
+                height: 100,
+                width: 100,
                 child: ClipRRect(
                   borderRadius: BorderRadius.all(Radius.circular(100)),
                   child: Stack(
@@ -191,11 +221,16 @@ class Profile extends State<ProfilePage> with TickerProviderStateMixin, ImagePic
                             height: 100,
                             width: 100,
                             fit: BoxFit.cover,
-                            placeholder:(provider.imageUser!=null?
-                            FileImage(provider.imageUser!):AssetImage('assets/images/ic_photo_user_white.png')) as ImageProvider<Object>,
-                            image: (provider.imageUser!=null?
-                            FileImage(provider.imageUser!):AssetImage('assets/images/ic_photo_user_white.png')) as ImageProvider<Object>
-                        ),
+                            placeholder: (provider.imageUser != null
+                                    ? FileImage(provider.imageUser!)
+                                    : AssetImage(
+                                        'assets/images/ic_photo_user_white.png'))
+                                as ImageProvider<Object>,
+                            image: (provider.imageUser != null
+                                    ? FileImage(provider.imageUser!)
+                                    : AssetImage(
+                                        'assets/images/ic_photo_user_white.png'))
+                                as ImageProvider<Object>),
                       )
                     ],
                   ),
@@ -212,69 +247,116 @@ class Profile extends State<ProfilePage> with TickerProviderStateMixin, ImagePic
   _takePhoto() {
     imagePicker.showDialog(context);
   }
+
   _bodyInfo() {
     return FadeInUpBig(
       delay: Duration(milliseconds: 900),
       duration: Duration(milliseconds: 550),
       child: Container(
         width: MediaQuery.of(context).size.width,
-        margin: EdgeInsets.only(left: 20 , right: 20),
+        margin: EdgeInsets.only(left: 20, right: 20),
         padding: EdgeInsets.only(left: 20, right: 20, top: 25, bottom: 25),
         decoration: BoxDecoration(
-          borderRadius: BorderRadius.all(Radius.circular(10)),
-          color: CustomColors.white
-        ),
+            borderRadius: BorderRadius.all(Radius.circular(10)),
+            color: CustomColors.white),
         child: FadeIn(
           delay: Duration(milliseconds: 1300),
           duration: Duration(milliseconds: 600),
           child: AnimationLimiter(
-            child: Column(
-              children: AnimationConfiguration.toStaggeredList(
-                duration: const Duration(milliseconds: 0),
-                childAnimationBuilder: (widget) => SlideAnimation(
-                  verticalOffset: 0.0,
-                  child: FadeInAnimation(
-                    child: widget,
-                  ),
+              child: Column(
+            children: AnimationConfiguration.toStaggeredList(
+              duration: const Duration(milliseconds: 0),
+              childAnimationBuilder: (widget) => SlideAnimation(
+                verticalOffset: 0.0,
+                child: FadeInAnimation(
+                  child: widget,
                 ),
-                children: [
-                  /*FullName*/
-                  labelText(context, Strings.name_lastname, Strings.font_semiBold, Dimens.fontSize16, TextAlign.start, Alignment.centerLeft, CustomColors.black),
-                  SizedBox(height: 5),
-                  textFieldWithoutIcon(context, CustomColors.white, CustomColors.grayBorder, textFieldFullName(context)),
-                  SizedBox(height: 10),
-                  /*Email*/
-                  labelText(context, Strings.email, Strings.font_semiBold, Dimens.fontSize16, TextAlign.start, Alignment.centerLeft, CustomColors.black),
-                  SizedBox(height: 5),
-                  textFieldWithoutIcon(context, CustomColors.white, CustomColors.grayBorder, textFieldEmail(context)),
-                  SizedBox(height: 10),
-                  /*Phone*/
-                  labelText(context, Strings.number_phone, Strings.font_semiBold, Dimens.fontSize16, TextAlign.start, Alignment.centerLeft, CustomColors.black),
-                  SizedBox(height: 5),
-                  textFieldWithoutIcon(context, CustomColors.white, CustomColors.grayBorder, textFieldPhone(context)),
-                  SizedBox(height: 40),
-                  Row(
-                    children: [
-                      Expanded(child: btnCustom(context, _changePassword, Strings.change_password, CustomColors.blue, CustomColors.blue, CustomColors.white, Strings.font_book, Dimens.fontSize19, TextAlign.center, 20, false)),
-                    ],
-                  ),
-                  SizedBox(height: 10),
-                  Row(
-                    children: [
-                      Expanded(child: btnCustom(context, _saveUser, Strings.save, CustomColors.blueDark, CustomColors.blueDark, CustomColors.white, Strings.font_book, Dimens.fontSize19, TextAlign.center, 20, false)),
-                    ],
-                  ),
-                  ],
               ),
-            )
-          ),
+              children: [
+                /*FullName*/
+                labelText(
+                    context,
+                    Strings.name_lastname,
+                    Strings.font_semiBold,
+                    Dimens.fontSize16,
+                    TextAlign.start,
+                    Alignment.centerLeft,
+                    CustomColors.black),
+                SizedBox(height: 5),
+                textFieldWithoutIcon(context, CustomColors.white,
+                    CustomColors.grayBorder, textFieldFullName(context)),
+                SizedBox(height: 10),
+                /*Email*/
+                labelText(
+                    context,
+                    Strings.email,
+                    Strings.font_semiBold,
+                    Dimens.fontSize16,
+                    TextAlign.start,
+                    Alignment.centerLeft,
+                    CustomColors.black),
+                SizedBox(height: 5),
+                textFieldWithoutIcon(context, CustomColors.white,
+                    CustomColors.grayBorder, textFieldEmail(context)),
+                SizedBox(height: 10),
+                /*Phone*/
+                labelText(
+                    context,
+                    Strings.number_phone,
+                    Strings.font_semiBold,
+                    Dimens.fontSize16,
+                    TextAlign.start,
+                    Alignment.centerLeft,
+                    CustomColors.black),
+                SizedBox(height: 5),
+                textFieldWithoutIcon(context, CustomColors.white,
+                    CustomColors.grayBorder, textFieldPhone(context)),
+                SizedBox(height: 40),
+                Row(
+                  children: [
+                    Expanded(
+                        child: btnCustom(
+                            context,
+                            _changePassword,
+                            Strings.change_password,
+                            CustomColors.blue,
+                            CustomColors.blue,
+                            CustomColors.white,
+                            Strings.font_book,
+                            Dimens.fontSize19,
+                            TextAlign.center,
+                            20,
+                            false)),
+                  ],
+                ),
+                SizedBox(height: 10),
+                Row(
+                  children: [
+                    Expanded(
+                        child: btnCustom(
+                            context,
+                            _saveUser,
+                            Strings.save,
+                            CustomColors.blueDark,
+                            CustomColors.blueDark,
+                            CustomColors.white,
+                            Strings.font_book,
+                            Dimens.fontSize19,
+                            TextAlign.center,
+                            20,
+                            false)),
+                  ],
+                ),
+              ],
+            ),
+          )),
         ),
       ),
     );
   }
 
   /*Widget text field name*/
-  Widget textFieldFullName (BuildContext context) {
+  Widget textFieldFullName(BuildContext context) {
     return TextFormField(
       controller: _controllerName,
       decoration: InputDecoration(
@@ -286,14 +368,11 @@ class Profile extends State<ProfilePage> with TickerProviderStateMixin, ImagePic
           hintStyle: TextStyle(
               fontFamily: Strings.font_light,
               fontSize: Dimens.fontSize15,
-              color: CustomColors.blackText
-          )
-      ),
+              color: CustomColors.blackText)),
       style: TextStyle(
           fontFamily: Strings.font_book,
           fontSize: Dimens.fontSize15,
-          color: CustomColors.blackText
-      ),
+          color: CustomColors.blackText),
       textCapitalization: TextCapitalization.sentences,
       maxLines: 1,
       textAlign: TextAlign.start,
@@ -303,7 +382,7 @@ class Profile extends State<ProfilePage> with TickerProviderStateMixin, ImagePic
   }
 
   /*Widget text field email*/
-  Widget textFieldEmail (BuildContext context) {
+  Widget textFieldEmail(BuildContext context) {
     return TextFormField(
       controller: _controllerEmail,
       decoration: InputDecoration(
@@ -315,14 +394,11 @@ class Profile extends State<ProfilePage> with TickerProviderStateMixin, ImagePic
           hintStyle: TextStyle(
               fontFamily: Strings.font_light,
               fontSize: Dimens.fontSize15,
-              color: CustomColors.blackText
-          )
-      ),
+              color: CustomColors.blackText)),
       style: TextStyle(
           fontFamily: Strings.font_book,
           fontSize: Dimens.fontSize15,
-          color: CustomColors.blackText
-      ),
+          color: CustomColors.blackText),
       maxLines: 1,
       textAlign: TextAlign.start,
       keyboardType: TextInputType.emailAddress,
@@ -331,7 +407,7 @@ class Profile extends State<ProfilePage> with TickerProviderStateMixin, ImagePic
   }
 
   /*Widget text field phone*/
-  Widget textFieldPhone (BuildContext context) {
+  Widget textFieldPhone(BuildContext context) {
     return TextFormField(
       controller: _controllerPhone,
       inputFormatters: <TextInputFormatter>[
@@ -346,14 +422,11 @@ class Profile extends State<ProfilePage> with TickerProviderStateMixin, ImagePic
           hintStyle: TextStyle(
               fontFamily: Strings.font_light,
               fontSize: Dimens.fontSize15,
-              color: CustomColors.blackText
-          )
-      ),
+              color: CustomColors.blackText)),
       style: TextStyle(
           fontFamily: Strings.font_book,
           fontSize: Dimens.fontSize15,
-          color: CustomColors.blackText
-      ),
+          color: CustomColors.blackText),
       maxLines: 1,
       textAlign: TextAlign.start,
       keyboardType: TextInputType.number,
@@ -362,12 +435,14 @@ class Profile extends State<ProfilePage> with TickerProviderStateMixin, ImagePic
   }
 
   /*View menu drawer*/
-  openMenuDrawer(){_scaffoldKey.currentState!.openDrawer();}
+  openMenuDrawer() {
+    _scaffoldKey.currentState!.openDrawer();
+  }
 
   /*Save info user*/
   _saveUser() {
-    provider.imageUser=provider.dataUserRegister.photo;
-    dataUser.user?.fullname =_controllerName.text;
+    provider.imageUser = provider.dataUserRegister.photo;
+    dataUser.user?.fullname = _controllerName.text;
     dataUser.user?.email = _controllerEmail.text;
     dataUser.user?.phoneNumber = _controllerPhone.text;
     functions.openHome(context);
@@ -380,11 +455,10 @@ class Profile extends State<ProfilePage> with TickerProviderStateMixin, ImagePic
 
   @override
   getImage(File? _image) {
-    if(_image!=null){
-    provider.imageUser=_image;
-    provider.dataUserRegister.photo=_image;
+    if (_image != null) {
+      provider.imageUser = _image;
+      provider.dataUserRegister.photo = _image;
     }
     return null;
   }
-
 }

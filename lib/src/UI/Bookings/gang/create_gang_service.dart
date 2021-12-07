@@ -529,11 +529,11 @@ class _CreatedGangServicePageState extends State<CreatedGangServicePage> with Ti
           fillColor: CustomColors.transparent,
           border: InputBorder.none,
           filled: true,
-          hintText: '',
+          hintText: 'Escribe valor',
           hintStyle: TextStyle(
               fontFamily: Strings.font_book,
               fontSize: Dimens.fontSize17,
-              color: CustomColors.blackText)),
+              color: CustomColors.gray.withOpacity(0.5))),
       style: TextStyle(
           fontFamily: Strings.font_book,
           fontSize: Dimens.fontSize17,

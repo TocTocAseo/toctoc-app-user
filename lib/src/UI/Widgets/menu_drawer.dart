@@ -326,7 +326,7 @@ class _MenuDrawerPage extends State<MenuDrawer>{
   addItems() {
     items.add(DataItemMenu(idItem: 1,key:idShowCoachHome,msgTutorial:Strings.msg_tutorial_menu_home,nameItem: Strings.home, iconItem: 'assets/images/ic_home.png'));
     items.add(DataItemMenu(idItem: 2,key:idShowCoachNotifications,msgTutorial:Strings.msg_tutorial_menu_not,nameItem: Strings.notifications, iconItem: 'assets/images/ic_notifications.png'));
-    items.add(DataItemMenu(idItem: 3,key:idShowCoachBookings,msgTutorial:Strings.msg_tutorial_menu_booking,nameItem: Strings.my_reserves, iconItem: 'assets/images/ic_bookings.png'));
+    items.add(DataItemMenu(idItem: 3,key:idShowCoachBookings,msgTutorial:Strings.msg_tutorial_menu_booking,nameItem: Strings.my_historial_orders, iconItem: 'assets/images/ic_bookings.png'));
     items.add(DataItemMenu(idItem: 4,key:idShowCoachOrders,msgTutorial:Strings.msg_tutorial_menu_orders,nameItem: Strings.my_orders, iconItem: 'assets/images/ic_orders.png'));
     items.add(DataItemMenu(idItem: 5,key:idShowCoachAddress,msgTutorial:Strings.msg_tutorial_menu_address,nameItem: Strings.my_address, iconItem: 'assets/images/ic_address.png'));
     itemsHelp.add(DataItemMenu(idItem: 6,key:idShowCoachHelp,msgTutorial:Strings.msg_tutorial_menu_help,nameItem: Strings.center_help, iconItem: 'assets/images/ic_help_center.png'));

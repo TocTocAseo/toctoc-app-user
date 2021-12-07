@@ -9,7 +9,6 @@ class ApiConstants {
 
   /*Development environment*/
   static const String urlBase =                   'http://toctocapi.inkubo.co:50039/v1/';
-  static const String urlBaseEPAYCO =             'http://toctocapi.inkubo.co:50039/';
   //static const String urlBase =                 'http://192.168.1.35:50039/v1/';
   /*Production environment*/
   //static const String urlBase =                 'http://maxxibeachapirestaurant.inkubo.co:50023/v1/';
@@ -52,7 +51,6 @@ class ApiConstants {
   static const String apiGetMachines =            urlBase + 'service/service-machines';
   static const String apiCreateOrder =            urlBase + 'service/create-order';
   static const String apiValidateCoupon =         urlBase + 'service/validate-coupon';
-  static const String apiEPayCO =                 urlBaseEPAYCO + 'payment';
 }
 
 final apiConstants = ApiConstants();

@@ -47,6 +47,7 @@ import 'package:toc_toc/src/UI/Onboarding/restore_password.dart';
 import 'package:toc_toc/src/UI/Onboarding/select_access.dart';
 import 'package:toc_toc/src/UI/Onboarding/tour.dart';
 import 'package:toc_toc/src/UI/Onboarding/welcome.dart';
+import 'package:toc_toc/src/UI/Order/historial_orders.dart';
 import 'package:toc_toc/src/UI/Order/search_order.dart';
 import 'package:toc_toc/src/UI/Professionals/professional_detail.dart';
 import 'package:toc_toc/src/UI/Professionals/professional_selected.dart';
@@ -471,6 +472,11 @@ class Functions {
       Navigator.of(context).pushReplacement(PageTransition(type: PageTransitionType.bottomToTop,
           curve: Curves.decelerate, duration: Duration(milliseconds: 500), child: SearchOrderPage()));
     }
+  /*View My Address*/
+  openHistoryOrders(BuildContext context) {
+    Navigator.of(context).pushReplacement(PageTransition(type: PageTransitionType.bottomToTop,
+        curve: Curves.decelerate, duration: Duration(milliseconds: 500), child: HistorialOrders()));
+  }
 
   /*View Add Address*/
   openAddAddress(BuildContext context) {
@@ -541,8 +547,7 @@ class Functions {
           singleton.idItemMenu=2;
           break;
         case 3:
-          //openBookings(context);
-          _closeMenu(context);
+          Future.delayed(const Duration(milliseconds: 500),(){openHistoryOrders(singleton.contextGlobal!);});
           openHome(context);
           singleton.idItemMenu=3;
           break;
