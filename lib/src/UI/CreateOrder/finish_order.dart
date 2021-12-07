@@ -647,8 +647,7 @@ class FinishOrderPageState extends State<FinishOrderPage> {
         typeService());
     if (request != 0) {
       providerCreateOrder.createOrderId = request ?? 0;
-      functions.openSnackBarInfo(context, "Tu orden ha sido creada con exito",
-          CustomColors.green, 'ic_happy.png');
+       functions.openPayment(context);
     } else {
       functions.openSnackBarInfo(
           context, Strings.error_create_order, CustomColors.red, 'ic_sad.png');

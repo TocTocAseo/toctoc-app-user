@@ -7,10 +7,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter_staggered_animations/flutter_staggered_animations.dart';
 import 'package:toc_toc/src/Models/data_item_menu.dart';
 import 'package:toc_toc/src/Models/data_user_VO.dart';
+import 'package:toc_toc/src/Providers/provider_onboarding.dart';
 import 'package:toc_toc/src/UI/Widgets/widgets_custom.dart';
 import 'package:toc_toc/src/Utils/colors.dart';
 import 'package:toc_toc/src/Utils/dimens.dart';
 import 'package:toc_toc/src/Utils/functions.dart';
+import 'package:toc_toc/src/Utils/image_picker_handler.dart';
 import 'package:toc_toc/src/Utils/preferences_user.dart';
 import 'package:toc_toc/src/Utils/singleton.dart';
 import 'package:toc_toc/src/Utils/strings.dart';
@@ -20,7 +22,7 @@ class MenuDrawer extends StatefulWidget {
   _MenuDrawerPage createState() => _MenuDrawerPage();
 }
 
-class _MenuDrawerPage extends State<MenuDrawer> {
+class _MenuDrawerPage extends State<MenuDrawer>{
 
   var dataUser = DataUserVO();
   final prefs = PreferencesUser();
@@ -44,7 +46,7 @@ class _MenuDrawerPage extends State<MenuDrawer> {
       var decodeJSON = jsonDecode(prefs.dataUser);
       dataUser = DataUserVO.fromJson(decodeJSON);
       name = dataUser.user!.fullname;
-      photo = dataUser.user?.photoUrl??"";
+      photo = dataUser.user?.photoUrl;
     }else{
       name = 'Invitado';
       photo = 'assets/images/ic_photo_user';
@@ -148,7 +150,7 @@ class _MenuDrawerPage extends State<MenuDrawer> {
                                   width: 45,
                                   fit: BoxFit.cover,
                                   placeholder: AssetImage('assets/images/ic_photo_user.png'),
-                                  image: NetworkImage(photo!),
+                                  image: (photo !="" ? AssetImage(photo!):AssetImage('assets/images/ic_photo_user.png')as ImageProvider<Object>),
                                   imageErrorBuilder: (_,__,___){
                                     return Image.asset("assets/images/ic_photo_user.png");
                                   },

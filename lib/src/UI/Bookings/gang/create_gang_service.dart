@@ -68,6 +68,7 @@ class _CreatedGangServicePageState extends State<CreatedGangServicePage> with Ti
 
   @override
   void dispose() {
+    _controllerImage!.dispose();
     super.dispose();
   }
 

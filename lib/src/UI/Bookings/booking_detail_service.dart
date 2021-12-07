@@ -4,13 +4,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter_staggered_animations/flutter_staggered_animations.dart';
 import 'package:provider/provider.dart';
 import 'package:toc_toc/src/Models/data_activities_service.dart';
-import 'package:toc_toc/src/Models/data_areas_service_VO.dart';
 import 'package:toc_toc/src/Providers/provider_bookings.dart';
 import 'package:toc_toc/src/UI/Widgets/snack_bar_internet.dart';
-import 'package:toc_toc/src/UI/Widgets/widgets_custom.dart';
 import 'package:toc_toc/src/Utils/colors.dart';
 import 'package:toc_toc/src/Utils/dimens.dart';
-import 'package:toc_toc/src/Utils/functions.dart';
 import 'package:toc_toc/src/Utils/preferences_user.dart';
 import 'package:toc_toc/src/Utils/strings.dart';
 import 'package:toc_toc/src/Utils/utils.dart';
@@ -132,8 +129,7 @@ class _BookingDetailSpecificServiceState
               child: FadeInImage.assetNetwork(
                   fit: BoxFit.fill,
                   placeholder: "",
-                  image: 'https://thumbs.dreamstime.com/b/cesta-metálica-con-productos-y-herramientas-de-limpieza-naturales-accesorios-bambú-para-la-cocina-copiar-imagen-espacio-213855602.jpg',
-                  //providerBookings.activitySelect?.activity?.photoUrl ?? '',
+                  image: providerBookings.activitySelect?.activity?.photoUrl ?? '',
                   height: MediaQuery.of(context).size.height * 0.35,
                   width: MediaQuery.of(context).size.height),
             ),
@@ -345,7 +341,8 @@ class _BookingDetailSpecificServiceState
             ),
           ),
           SizedBox(height: 15),
-          btnCustom(context, () {
+     /*     btnCustom(context, () {
+
             functions.openBookingHomeCustomServiceSpecific(context);
           },
               Strings.add,
@@ -356,7 +353,7 @@ class _BookingDetailSpecificServiceState
               Dimens.fontSize19,
               TextAlign.center,
               80,
-              false)
+              false)*/
         ],
       ),
     );

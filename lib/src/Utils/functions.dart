@@ -21,6 +21,7 @@ import 'package:toc_toc/src/UI/Bookings/gang/booking_gang_home.dart';
 import 'package:toc_toc/src/UI/Bookings/gang/create_gang_service.dart';
 import 'package:toc_toc/src/UI/Bookings/gang/detail_gang.dart';
 import 'package:toc_toc/src/UI/CreateOrder/finish_order.dart';
+import 'package:toc_toc/src/UI/CreateOrder/payment.dart';
 import 'package:toc_toc/src/UI/HelpCenter/help_center.dart';
 import 'package:toc_toc/src/UI/HelpCenter/help_center_detail.dart';
 import 'package:toc_toc/src/UI/Home/home.dart';
@@ -46,6 +47,7 @@ import 'package:toc_toc/src/UI/Onboarding/restore_password.dart';
 import 'package:toc_toc/src/UI/Onboarding/select_access.dart';
 import 'package:toc_toc/src/UI/Onboarding/tour.dart';
 import 'package:toc_toc/src/UI/Onboarding/welcome.dart';
+import 'package:toc_toc/src/UI/Order/search_order.dart';
 import 'package:toc_toc/src/UI/Professionals/professional_detail.dart';
 import 'package:toc_toc/src/UI/Professionals/professional_selected.dart';
 import 'package:toc_toc/src/UI/Professionals/professionals.dart';
@@ -432,6 +434,11 @@ class Functions {
     Navigator.of(context).push(PageTransition(type: PageTransitionType.bottomToTop,
         curve: Curves.decelerate, duration: Duration(milliseconds: 500), child: FinishOrderPage()));
   }
+  //Open web view
+  openPayment(BuildContext context) {
+    Navigator.of(context).push(PageTransition(type: PageTransitionType.bottomToTop,
+        curve: Curves.decelerate, duration: Duration(milliseconds: 500), child: PaymentPage()));
+  }
   /*View dialog delete date*/
   openDialogDelete(BuildContext context,Function functionLeft,Function functionRight) {
     dialogDelete(context, Strings.delete_date, Strings.no, Strings.yes,functionLeft,functionRight);
@@ -459,6 +466,11 @@ class Functions {
     Navigator.of(context).pushReplacement(PageTransition(type: PageTransitionType.bottomToTop,
         curve: Curves.decelerate, duration: Duration(milliseconds: 500), child: MyAddressPage()));
   }
+/*View My Address*/
+  openMyOrder(BuildContext context) {
+      Navigator.of(context).pushReplacement(PageTransition(type: PageTransitionType.bottomToTop,
+          curve: Curves.decelerate, duration: Duration(milliseconds: 500), child: SearchOrderPage()));
+    }
 
   /*View Add Address*/
   openAddAddress(BuildContext context) {
@@ -535,8 +547,7 @@ class Functions {
           singleton.idItemMenu=3;
           break;
         case 4:
-          //openOrders(context);
-          _closeMenu(context);
+          Future.delayed(const Duration(milliseconds: 500),(){openMyOrder(singleton.contextGlobal!);});
           openHome(context);
           singleton.idItemMenu=4;
           break;

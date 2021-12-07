@@ -1,4 +1,3 @@
-
 class ResponseLogin{
   int? code;
   DataUserVO? data;
@@ -46,7 +45,7 @@ class DataUserInfoVO {
   String? id;
   String? fullname;
   String? email;
-  String? photoUrl = '';
+  String? photoUrl;
   String? phoneNumber;
   String? type;
   DataUserInfoVO({this.id, this.fullname, this.email, this.photoUrl, this.phoneNumber, this.type});

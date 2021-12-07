@@ -1594,8 +1594,7 @@ Widget itemSpecificActivity(BuildContext context, ItemsActivity? item,int? idAct
                 child: FadeInImage.memoryNetwork(
                   fit: BoxFit.fill,
                   placeholder: kTransparentImage,
-                  image:'https://thumbs.dreamstime.com/b/cesta-metálica-con-productos-y-herramientas-de-limpieza-naturales-accesorios-bambú-para-la-cocina-copiar-imagen-espacio-213855602.jpg',
-                  //item?.activity?.photoUrl ?? 'assets/images/img_logo_toctoc.png' ,
+                  image:item?.activity?.photoUrl ?? 'assets/images/img_logo_toctoc.png' ,
                   height: 150,
                   width: 154,
                 ),

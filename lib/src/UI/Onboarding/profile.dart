@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:io';
 
 import 'package:animate_do/animate_do.dart';
 import 'package:flutter/cupertino.dart';
@@ -14,17 +15,18 @@ import 'package:toc_toc/src/UI/Widgets/widgets_custom.dart';
 import 'package:toc_toc/src/Utils/colors.dart';
 import 'package:toc_toc/src/Utils/dimens.dart';
 import 'package:toc_toc/src/Utils/functions.dart';
+import 'package:toc_toc/src/Utils/image_picker_handler.dart';
 import 'package:toc_toc/src/Utils/preferences_user.dart';
 import 'package:toc_toc/src/Utils/strings.dart';
 
 class ProfilePage extends StatefulWidget {
   Profile createState() => Profile();
 }
-class Profile extends State<ProfilePage>{
+class Profile extends State<ProfilePage> with TickerProviderStateMixin, ImagePickerListener{
   var dataUser = DataUserVO();
   final prefs = PreferencesUser();
   final GlobalKey<ScaffoldState> _scaffoldKey = new GlobalKey<ScaffoldState>();
-  ProviderOnboarding? provider;
+  late ProviderOnboarding provider;
   var _controllerName = TextEditingController();
   var _controllerEmail = TextEditingController();
   var _controllerPhone = TextEditingController();
@@ -32,9 +34,15 @@ class Profile extends State<ProfilePage>{
   var _emailFocus = FocusNode();
   var _phoneFocus = FocusNode();
 
+  AnimationController? _controllerImage;
+  late ImagePickerHandler imagePicker;
 
   @override
   void initState() {
+    _controllerImage = new AnimationController(vsync: this, duration: const Duration(milliseconds: 500),);
+    imagePicker = new ImagePickerHandler(this, _controllerImage);
+    imagePicker.initialize();
+
     var decodeJSON = jsonDecode(prefs.dataUser);
     dataUser = DataUserVO.fromJson(decodeJSON);
     provider = Provider.of<ProviderOnboarding>(this.context,listen: false);
@@ -48,6 +56,7 @@ class Profile extends State<ProfilePage>{
 
   @override
   void dispose() {
+    _controllerImage!.dispose();
     _controllerName.dispose();
     _controllerEmail.dispose();
     _controllerPhone.dispose();
@@ -148,17 +157,7 @@ class Profile extends State<ProfilePage>{
         crossAxisAlignment: CrossAxisAlignment.center,
         children: [
           /*Photo*/
-          FadeIn(
-            delay: Duration(milliseconds: 800),
-            duration: Duration(milliseconds: 500),
-            child: Container(
-              height: 80, width: 80,
-              decoration: BoxDecoration(
-                shape: BoxShape.circle,
-                color: CustomColors.grayBorder
-              ),
-            ),
-          ),
+          photoUser(context),
           SizedBox(width: 10),
           Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -171,7 +170,48 @@ class Profile extends State<ProfilePage>{
       ),
     );
   }
+  Widget photoUser(BuildContext context){
+    return Container(
+      child: Column(
+        children: [
+          ZoomIn(
+            duration: Duration(milliseconds: 400),
+            delay: Duration(milliseconds: 350),
+            child: InkWell(
+              onTap: (){_takePhoto();},
+              child: Container(
+                height: 100, width: 100,
+                child: ClipRRect(
+                  borderRadius: BorderRadius.all(Radius.circular(100)),
+                  child: Stack(
+                    children: [
+                      ClipRRect(
+                        borderRadius: BorderRadius.all(Radius.circular(100)),
+                        child: FadeInImage(
+                            height: 100,
+                            width: 100,
+                            fit: BoxFit.cover,
+                            placeholder:(provider.imageUser!=null?
+                            FileImage(provider.imageUser!):AssetImage('assets/images/ic_photo_user_white.png')) as ImageProvider<Object>,
+                            image: (provider.imageUser!=null?
+                            FileImage(provider.imageUser!):AssetImage('assets/images/ic_photo_user_white.png')) as ImageProvider<Object>
+                        ),
+                      )
+                    ],
+                  ),
+                ),
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
 
+  /*View dialog select image*/
+  _takePhoto() {
+    imagePicker.showDialog(context);
+  }
   _bodyInfo() {
     return FadeInUpBig(
       delay: Duration(milliseconds: 900),
@@ -326,11 +366,25 @@ class Profile extends State<ProfilePage>{
 
   /*Save info user*/
   _saveUser() {
+    provider.imageUser=provider.dataUserRegister.photo;
+    dataUser.user?.fullname =_controllerName.text;
+    dataUser.user?.email = _controllerEmail.text;
+    dataUser.user?.phoneNumber = _controllerPhone.text;
+    functions.openHome(context);
   }
 
   /*Change password*/
   _changePassword() {
     functions.openChangePassword(context);
+  }
+
+  @override
+  getImage(File? _image) {
+    if(_image!=null){
+    provider.imageUser=_image;
+    provider.dataUserRegister.photo=_image;
+    }
+    return null;
   }
 
 }
