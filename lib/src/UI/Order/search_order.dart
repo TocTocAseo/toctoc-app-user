@@ -26,6 +26,7 @@ class _SearchOrderPageState extends State<SearchOrderPage> {
   }
   @override
   Widget build(BuildContext context) {
+    singleton.contextGlobal = context;
     return Scaffold(
       key: _scaffoldKey,
       drawer: Theme(

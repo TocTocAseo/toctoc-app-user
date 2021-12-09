@@ -1,20 +1,33 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_staggered_animations/flutter_staggered_animations.dart';
+import 'package:intl/intl.dart';
+import 'package:provider/provider.dart';
+import 'package:toc_toc/src/Models/data_history_order.dart';
+import 'package:toc_toc/src/Providers/provider_Orders.dart';
+import 'package:toc_toc/src/Services/services_order.dart';
 import 'package:toc_toc/src/UI/Widgets/menu_drawer.dart';
 import 'package:toc_toc/src/UI/Widgets/widgets_custom.dart';
 import 'package:toc_toc/src/Utils/colors.dart';
+import 'package:toc_toc/src/Utils/dimens.dart';
+import 'package:toc_toc/src/Utils/functions.dart';
 import 'package:toc_toc/src/Utils/preferences_user.dart';
 import 'package:toc_toc/src/Utils/strings.dart';
+import 'package:toc_toc/src/Utils/validators.dart';
 
 class HistorialOrders extends StatefulWidget {
   _HistorialOrdersState createState() => _HistorialOrdersState();
 }
 
 class _HistorialOrdersState extends State<HistorialOrders> {
+  DateTime _startDate = DateTime.now();
+  DateTime _finishDate = DateTime.now();
   final prefs = PreferencesUser();
   final GlobalKey<ScaffoldState> _scaffoldKey = new GlobalKey<ScaffoldState>();
-
+  final servicesOrder = new ServicesOrder();
+  late ProviderOrders providerOrders;
   @override
-  void initState(){
+  void initState() {
+    providerOrders = Provider.of<ProviderOrders>(this.context, listen: false);
     super.initState();
   }
 
@@ -22,8 +35,11 @@ class _HistorialOrdersState extends State<HistorialOrders> {
   void dispose() {
     super.dispose();
   }
+
   @override
   Widget build(BuildContext context) {
+    providerOrders = Provider.of<ProviderOrders>(this.context);
+    singleton.contextGlobal = context;
     return Scaffold(
       key: _scaffoldKey,
       drawer: Theme(
@@ -39,7 +55,8 @@ class _HistorialOrdersState extends State<HistorialOrders> {
       backgroundColor: CustomColors.blue,
     );
   }
-  Widget _body(BuildContext context){
+
+  Widget _body(BuildContext context) {
     return SafeArea(
       child: Container(
         width: MediaQuery.of(context).size.width,
@@ -51,17 +68,263 @@ class _HistorialOrdersState extends State<HistorialOrders> {
               width: MediaQuery.of(context).size.width,
               color: CustomColors.white,
             ),
-            //Data
-            Container(),
+            Container(
+              margin: EdgeInsets.only(top: 70),
+              child: Column(
+                children: [
+                  _header(),
+                  SizedBox(height: 20),
+                  SingleChildScrollView(
+                    child:
+                        //Orders
+                        Container(),
+                  ),
+                ],
+              ),
+            ),
             appBar(context, Strings.history_order, openMenuDrawer)
           ],
         ),
       ),
     );
   }
+
+  _header() {
+    return Padding(
+        padding: EdgeInsets.symmetric(vertical: 10, horizontal: 20),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          mainAxisAlignment: MainAxisAlignment.start,
+          children: AnimationConfiguration.toStaggeredList(
+            duration: const Duration(milliseconds: 200),
+            delay: Duration(milliseconds: 80),
+            childAnimationBuilder: (widget) => SlideAnimation(
+              verticalOffset: 0.0,
+              child: FadeInAnimation(
+                child: widget,
+              ),
+            ),
+            children: [
+              SizedBox(height: 20),
+              Text(
+                "Selecciona las fechas",
+                style: TextStyle(
+                    fontFamily: Strings.font_semiBold,
+                    fontSize: Dimens.fontSize19,
+                    color: CustomColors.blackText),
+              ),
+              SizedBox(height: 10),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  startDate(),
+                  SizedBox(
+                    width: 30,
+                  ),
+                  finishDate()
+                ],
+              ),
+              SizedBox(height: 10),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  btnCustom(
+                      context,
+                      searchHistory,
+                      "Buscar",
+                      CustomColors.blue,
+                      CustomColors.blue,
+                      CustomColors.white,
+                      Strings.font_semiBold,
+                      Dimens.fontSize19,
+                      TextAlign.center,
+                      50,
+                      false),
+                ],
+              ),
+              SizedBox(height: 10),
+              Divider(
+                color: CustomColors.gray,
+                height: 2,
+              )
+            ],
+          ),
+        ));
+  }
+
+  /*Calendar start date*/
+  Widget startDate() {
+    return Column(
+      children: [
+        Container(
+          decoration: BoxDecoration(
+            boxShadow: [
+              BoxShadow(
+                color: CustomColors.blue.withOpacity(0.3),
+                spreadRadius: 0.5,
+                blurRadius: 10,
+                offset: Offset(0, 1), // changes position of shadow
+              ),
+            ],
+          ),
+          child: ElevatedButton(
+              style: ElevatedButton.styleFrom(
+                  primary: CustomColors.white,
+                  shadowColor: CustomColors.blue,
+                  shape: new RoundedRectangleBorder(
+                    borderRadius: new BorderRadius.circular(5),
+                  )),
+              child: Padding(
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 2, vertical: 10),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Text(
+                      DateFormat("yyyy-MM-dd").format(_startDate) ==
+                              DateFormat("yyyy-MM-dd").format(DateTime.now())
+                          ? "Fecha inicio"
+                          : DateFormat("yyyy-MM-dd")
+                              .format(_startDate)
+                              .toString(),
+                      style: TextStyle(
+                          fontFamily: Strings.font_medium,
+                          fontSize: Dimens.fontSize15,
+                          color: CustomColors.gray),
+                    ),
+                    SizedBox(width: 20),
+                    Container(
+                        width: 20,
+                        height: 20,
+                        child: Image(
+                          image: AssetImage('assets/images/ic_arrow_drop.png'),
+                        ))
+                  ],
+                ),
+              ),
+              onPressed: () {
+                showDatePicker(
+                        context: context,
+                        initialDate:
+                            _startDate == null ? DateTime.now() : _startDate,
+                        firstDate: DateTime(2020),
+                        lastDate: DateTime.now())
+                    .then((date) => {
+                          setState(() {
+                            _startDate = date!;
+                          })
+                        });
+              }),
+        )
+      ],
+    );
+  }
+
+  /*Calendar finish date*/
+  Widget finishDate() {
+    return Column(
+      children: [
+        Container(
+          decoration: BoxDecoration(
+            boxShadow: [
+              BoxShadow(
+                color: CustomColors.blue.withOpacity(0.3),
+                spreadRadius: 0.5,
+                blurRadius: 10,
+                offset: Offset(0, 1), // changes position of shadow
+              ),
+            ],
+          ),
+          child: ElevatedButton(
+              style: ElevatedButton.styleFrom(
+                  primary: CustomColors.white,
+                  shape: new RoundedRectangleBorder(
+                    borderRadius: new BorderRadius.circular(5),
+                  )),
+              child: Padding(
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 2, vertical: 10),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Text(
+                      DateFormat("yyyy-MM-dd").format(_finishDate) ==
+                              DateFormat("yyyy-MM-dd").format(DateTime.now())
+                          ? "Fecha final"
+                          : DateFormat("yyyy-MM-dd")
+                              .format(_finishDate)
+                              .toString(),
+                      style: TextStyle(
+                          fontFamily: Strings.font_medium,
+                          fontSize: Dimens.fontSize15,
+                          color: CustomColors.gray),
+                    ),
+                    SizedBox(width: 20),
+                    Container(
+                        width: 20,
+                        height: 20,
+                        child: Image(
+                          image: AssetImage('assets/images/ic_arrow_drop.png'),
+                        ))
+                  ],
+                ),
+              ),
+              onPressed: () {
+                showDatePicker(
+                        context: context,
+                        initialDate:
+                            _finishDate == null ? DateTime.now() : _finishDate,
+                        firstDate: _startDate,
+                        lastDate: DateTime(2022)
+                       // DateTime.now()
+                )
+                    .then((date) => {
+                          setState(() {
+                            _finishDate = date!;
+                          })
+                        });
+              }),
+        )
+      ],
+    );
+  }
+
+  //Search all he orders that was made it
+  searchHistory() {
+    validators.connectionStatus(context, _eventSearchHistory);
+  }
+
+  _eventSearchHistory() async {
+    if (DateFormat("yyyy-MM-dd").format(_startDate) ==
+            DateFormat("yyyy-MM-dd").format(DateTime.now()) ||
+        DateFormat("yyyy-MM-dd").format(_finishDate) ==
+            DateFormat("yyyy-MM-dd").format(DateTime.now())) {
+      functions.openSnackBarInfo(
+          context,
+          Strings.no_date_history,
+          CustomColors.yellow,
+          'ic_prevention.png');
+    } else {
+      List<ItemsHistoryOrder>? request =
+          await (servicesOrder.serviceGetHistoryOrder(
+              context,
+              DateFormat("yyyy-MM-dd").format(_startDate).toString(),
+              DateFormat("yyyy-MM-dd").format(_finishDate).toString()));
+      if (request != null) {
+        providerOrders.listHistoryOrder = request;
+      } else {
+        functions.openSnackBarInfo(
+            context,
+            Strings.no_orders_history,
+            CustomColors.red,
+            'ic_sad.png');
+      }
+    }
+  }
+
   /*View menu drawer*/
   openMenuDrawer() {
     _scaffoldKey.currentState!.openDrawer();
   }
-
 }

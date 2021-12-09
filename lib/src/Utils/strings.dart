@@ -270,7 +270,11 @@ class Strings {
   static const String error_create_order =        'Tu orden no se ha podido crear correctamente';
   static const String validate_coupon =           'Validar Cupón';
   static const String error_validate_coupon =     'Lo sentimos, el cupón no es válido';
-  static const String success_validate_coupon =     'El cupón ha sido registrado con éxito';
+  static const String success_validate_coupon =   'El cupón ha sido registrado con éxito';
+
+  /*Order*/
+  static const String no_date_history =           'Por favor digite el campo de la fecha';
+  static const String no_orders_history =         'No se han encontrado ordenes en este rango de fechas';
 
   /*Know Want*/
   static const String have_a_pet =                '¿Tienes mascota?';

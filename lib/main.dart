@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:provider/provider.dart';
+import 'package:toc_toc/src/Providers/provider_Orders.dart';
 import 'package:toc_toc/src/Providers/provider_bookings.dart';
 import 'package:toc_toc/src/Providers/provider_create_order.dart';
 import 'package:toc_toc/src/Providers/provider_global.dart';
@@ -88,6 +89,9 @@ class StateMyApp extends State<MyApp> {
                 ),
                 ChangeNotifierProvider(
                   create: (_) => ProviderCreateOrder(),
+                ),
+                ChangeNotifierProvider(
+                  create: (_) => ProviderOrders(),
                 ),
 
               ],

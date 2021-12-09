@@ -35,7 +35,6 @@ class BookingHomeCustomServiceDetail
   var _controllerComment = TextEditingController();
   var _commentFocus = FocusNode();
   final servicesBookings = new ServicesBookings();
-  var hasData;
 
   @override
   void initState() {
@@ -49,12 +48,6 @@ class BookingHomeCustomServiceDetail
       _initView();
     });
     super.initState();
-  }
-
-  @override
-  void dispose() {
-    _controllerComment.dispose();
-    super.dispose();
   }
 
   @override
@@ -260,9 +253,6 @@ class BookingHomeCustomServiceDetail
   }
 
   _footer() {
-    if (provider.machines != null) {
-      hasData = true;
-    }
     return Container(
       color: CustomColors.white,
       child: Padding(
@@ -274,16 +264,7 @@ class BookingHomeCustomServiceDetail
                 children: [
                   Text(Strings.addSteamMachine),
                   SizedBox(height: 20),
-                  hasData
-                      ? Column(
-                          children: [
-                            _listMachine(),
-                            SizedBox(
-                              height: 20,
-                            )
-                          ],
-                        )
-                      : Container(),
+                  _addMachine(),
                 ],
               ),
             ),
@@ -356,26 +337,15 @@ class BookingHomeCustomServiceDetail
               ),
             ),
             SizedBox(height: 25),
-            labelTextOnTapUnderLine(
-                context,
-                Strings.config_routine_all_days,
-                Strings.font_semiBold,
-                Dimens.fontSize17,
-                TextAlign.center,
-                Alignment.center,
-                CustomColors.blackText,
-                _eventContinueCreateService),
           ],
         ),
       ),
     );
   }
 
-  /* Machine Lists*/
-  _listMachine() {
-    return Padding(
-      padding: const EdgeInsets.only(left: 0, right: 0, top: 0),
-      child: AnimationLimiter(
+  _addMachine() {
+    if (provider.addMachine) {
+      return AnimationLimiter(
         child: ListView.builder(
           padding: EdgeInsets.all(0.0),
           physics: NeverScrollableScrollPhysics(),
@@ -388,154 +358,61 @@ class BookingHomeCustomServiceDetail
                 delay: Duration(milliseconds: 250),
                 duration: Duration(milliseconds: 700),
                 child: SlideAnimation(
-                    verticalOffset: 50.0,
-                    curve: Curves.decelerate,
-                    child: FadeInAnimation(
-                        child: itemMachine(context, provider.machines![index]))));
+                  verticalOffset: 50.0,
+                  curve: Curves.decelerate,
+                  child: FadeInAnimation(
+                    child: itemMachineSummaryService(
+                        context, provider.machines![index], (){provider.addMachine = false;}),
+                  ),
+                ));
           },
         ),
-      ),
-    );
-  }
-
-  Widget itemMachine(BuildContext context, DataMachinesInfoVO? machine) {
-    return Container(
-      color: CustomColors.grayLightBackground.withOpacity(1),
-      padding: EdgeInsets.symmetric(vertical: 10),
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        mainAxisAlignment: MainAxisAlignment.center,
+      );
+    } else {
+      var hasData = false;
+      if (provider.machines != null) {
+        hasData = true;
+      }
+      return Column(
         children: [
-          /*Image*/
-          Column(
+          Text(Strings.addSteamMachine),
+          SizedBox(height: 20),
+          hasData
+              ? Column(
             children: [
-              Container(
-                padding: EdgeInsets.symmetric(vertical: 5),
-                child: Row(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    SizedBox(width: 10),
-                    ClipRRect(
-                      borderRadius: BorderRadius.all(Radius.circular(5)),
-                      child: FadeInImage.memoryNetwork(
-                        fit: BoxFit.fill,
-                        placeholder: kTransparentImage,
-                        image: machine?.photoUrl ??
-                            'assets/images/img_logo_toctoc.png',
-                        imageErrorBuilder: (BuildContext context,
-                            Object exception, StackTrace? stackTrace) {
-                          return Image(
-                            width: (MediaQuery.of(context).size.width)*0.2,
-                            image:
-                                AssetImage('assets/images/img_logo_toctoc.png'),
-                          );
-                        },
-                        height: 100,
-                        width: 100,
-                      ),
-                    ),
-                  ],
+              Padding(
+                padding: const EdgeInsets.only(left: 0, right: 0, top: 0),
+                child: AnimationLimiter(
+                  child: ListView.builder(
+                    padding: EdgeInsets.all(0.0),
+                    physics: NeverScrollableScrollPhysics(),
+                    shrinkWrap: true,
+                    itemCount: provider.machines?.length ?? 0,
+                    scrollDirection: Axis.vertical,
+                    itemBuilder: (BuildContext context, int index) {
+                      return AnimationConfiguration.staggeredList(
+                          position: index,
+                          delay: Duration(milliseconds: 250),
+                          duration: Duration(milliseconds: 700),
+                          child: SlideAnimation(
+                              verticalOffset: 50.0,
+                              curve: Curves.decelerate,
+                              child: FadeInAnimation(
+                                  child: itemMachine(
+                                      context, provider.machines![index],
+                                          () {
+                                        provider.addMachine = true;
+                                      }))));
+                    },
+                  ),
                 ),
               ),
             ],
-          ),
-          SizedBox(width: 10),
-          /*Price and button detail*/
-          Container(
-            padding: EdgeInsets.symmetric(vertical: 5),
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.start,
-              children: [
-                Text(
-                  Strings.price,
-                  style: TextStyle(
-                      fontFamily: Strings.font_bold,
-                      fontSize: Dimens.fontSize16,
-                      color: CustomColors.blueDark,
-                      fontWeight: FontWeight.bold),
-                ),
-                Text(
-                  String.fromCharCodes(new Runes('\u0024')) +
-                      utils.formatMoney(machine!.price ?? 0).toString(),
-                  style: TextStyle(
-                      fontFamily: Strings.font_bold,
-                      fontSize: Dimens.fontSize20,
-                      color: CustomColors.blue,
-                      fontWeight: FontWeight.bold),
-                ),
-                InkWell(
-                  onTap: (){
-                    functions.openBookingDetailSpecificMachine(context);
-                  },
-                  child: Container(
-                    padding:
-                        EdgeInsets.only(top: 5, bottom: 5, left: 7, right: 2),
-                    decoration: BoxDecoration(
-                        color: CustomColors.blue,
-                        borderRadius: BorderRadius.all(Radius.circular(5))),
-                    child: Row(
-                      crossAxisAlignment: CrossAxisAlignment.center,
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        Text(
-                          Strings.view_more,
-                          textAlign: TextAlign.start,
-                          maxLines: 1,
-                          style: TextStyle(
-                              fontFamily: Strings.font_book,
-                              fontSize: Dimens.fontSize14,
-                              color: CustomColors.white),
-                        ),
-                        SizedBox(width: 5),
-                        Image(
-                          image: AssetImage('assets/images/ic_arrow_next.png'),
-                          width: 20,
-                          height: 20,
-                          fit: BoxFit.cover,
-                        ),
-                      ],
-                    ),
-                  ),
-                ),
-              ],
-            ),
-          ),
-          SizedBox(width: 40),
-          /*Add button*/
-          Column(
-            children: [
-              Container(
-                child: Row(
-                  children: [
-                    Text(
-                      Strings.add,
-                      style: TextStyle(
-                          fontFamily: Strings.font_light,
-                          fontSize: Dimens.fontSize13,
-                          color: CustomColors.grayText),
-                    ),
-                    IconButton(
-                      padding: EdgeInsets.all(0.0),
-                      color: Colors.red,
-                      icon: Image.asset('assets/images/ic_add.png'),
-                      iconSize: 30,
-                      onPressed: () {
-                        dialogDefault(context, '', Strings.verification_machine,
-                            Strings.accept, () {
-                          Navigator.pop(context);
-                        });
-                      },
-                    )
-                  ],
-                ),
-              )
-            ],
-          ),
+          )
+              : Container(),
         ],
-      ),
-    );
+      );
+    }
   }
 
   /*Init view*/
@@ -596,6 +473,7 @@ class BookingHomeCustomServiceDetail
 
   /*Continue next service*/
   _continueNextService() async {
+    provider.comments = _controllerComment.text;
     provider.summaryService = DataSummaryServiceVO(
         id: provider.summaryService!.id,
         services: provider.summaryService!.services,
@@ -605,5 +483,4 @@ class BookingHomeCustomServiceDetail
     Navigator.of(context).pop({'update': true});
   }
 
-  _eventContinueCreateService() {}
 }

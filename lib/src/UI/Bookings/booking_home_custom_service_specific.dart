@@ -339,7 +339,7 @@ class BookingHomeCustomSpecificService
     var request = await (servicesBookings.activityService(
         context,
         providerHome.serviceSelect?.id ?? 1,
-        provider.typesServiceSelect?.serviceType?.id ?? 1));
+        provider.typesServiceSelect?.id ?? 1));
     if (request != null) {
 
       for (var item in request) {

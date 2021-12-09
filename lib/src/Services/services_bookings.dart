@@ -171,7 +171,7 @@ class ServicesBookings {
 
   /*Activity service*/
   Future<List<ItemsActivity>?> activityService(BuildContext context, int propertyId, int activityId) async {
-    Map jsonData = {"propertyId": propertyId, "activityTypeId": 1};
+    Map jsonData = {"propertyId": propertyId, "activityTypeId": activityId};
     var body = jsonEncode(jsonData);
     try {
       var response = await http
