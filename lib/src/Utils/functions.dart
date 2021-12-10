@@ -91,11 +91,10 @@ class Functions {
 
   Flushbar? flush;
   FlushbarStatus flushStatus= FlushbarStatus.DISMISSED;
-  FlushbarStatus? openSnackBarInfo(BuildContext context, String message, Color color, String icon) {
+  FlushbarStatus? openSnackBarInfo(BuildContext context, String message, Color color,String icon) {
     flush = Flushbar(
       margin: EdgeInsets.only(left: 20, right: 20, bottom: 0),
       backgroundColor: color,
-      //borderColor: CustomColorsparent,
       borderWidth: 0.0,
       padding: EdgeInsets.only(left: 15, right: 15, top: 15, bottom: 15),
       onTap: (flush) => flush.dismiss(),
@@ -157,7 +156,69 @@ class Functions {
   }
 
 
-
+  FlushbarStatus? openSnackBarInfoYellow(BuildContext context, String message, Color color,String icon) {
+    flush = Flushbar(
+      margin: EdgeInsets.only(left: 20, right: 20, bottom: 0),
+      backgroundColor: color,
+      borderWidth: 0.0,
+      padding: EdgeInsets.only(left: 15, right: 15, top: 15, bottom: 15),
+      onTap: (flush) => flush.dismiss(),
+      icon: Image(
+        height: 35, width: 35,
+        image: AssetImage('assets/images/' + icon),
+        fit: BoxFit.cover,
+      ),
+      messageText: Text(
+        message,
+        textAlign: TextAlign.start,
+        style: TextStyle(
+            color: CustomColors.blackText,
+            fontSize: Dimens.fontSize16,
+            fontFamily: Strings.font_book
+        ),
+      ),
+      borderRadius: BorderRadius.circular(10),
+      dismissDirection: FlushbarDismissDirection.VERTICAL,
+      barBlur: 1.0,
+      boxShadows: [
+        BoxShadow(
+            color: CustomColors.shadowGray,
+            blurRadius: 30.0,
+            spreadRadius: 4.0,
+            offset: Offset(3, 3)),
+      ],
+      duration: Duration(milliseconds: 3500),
+      animationDuration: Duration(milliseconds: 700),
+      forwardAnimationCurve: Curves.decelerate,
+      reverseAnimationCurve: Curves.easeInOutCubic,
+    )
+    /*..onStatusChanged = (FlushbarStatus status) {
+        switch (status) {
+          case FlushbarStatus.SHOWING:
+            {
+              flushStatus = status;
+              break;
+            }
+          case FlushbarStatus.IS_APPEARING:
+            {
+              flushStatus = status;
+              break;
+            }
+          case FlushbarStatus.IS_HIDING:
+            {
+              flushStatus = status;
+              break;
+            }
+          case FlushbarStatus.DISMISSED:
+            {
+              flushStatus = status;
+              break;
+            }
+        }
+      }*/
+      ..show(context);
+    return flushStatus;
+  }
 
   /*Toast message default*/
   openToast(String message) {

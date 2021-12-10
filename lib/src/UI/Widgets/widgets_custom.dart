@@ -66,6 +66,55 @@ Widget btnCustom(
       ),
     ),
   );
+
+}Widget btnCustomDetail(
+    BuildContext context,
+    Function function,
+    String text,
+    Color colorBtn,
+    Color colorBorder,
+    Color colorText,
+    String fontFamily,
+    double fontSize,
+    TextAlign textAlign,
+    double marginHorizontal,
+    bool loading) {
+  return Material(
+    color: colorBtn,
+    borderRadius: BorderRadius.all(Radius.circular(5)),
+    child: InkWell(
+      onTap: () {
+        function();
+      },
+      splashColor: CustomColors.shadowGray,
+      borderRadius: BorderRadius.all(Radius.circular(5)),
+      child: Container(
+        padding: EdgeInsets.only(
+            left: marginHorizontal,
+            right: marginHorizontal,
+            top: 2,
+            bottom: 2),
+        decoration: BoxDecoration(
+            color: CustomColors.transparent,
+            border: Border.all(color: colorBorder, width: 1),
+            borderRadius: BorderRadius.all(Radius.circular(5))),
+        child: loading
+            ? SpinKitThreeBounce(
+                color: colorText,
+                size: 20.0,
+              )
+            : Text(
+                text,
+                textAlign: textAlign,
+                maxLines: 1,
+                style: TextStyle(
+                    fontFamily: fontFamily,
+                    fontSize: fontSize,
+                    color: colorText),
+              ),
+      ),
+    ),
+  );
 }
 Widget btnCustomProfessional(
     BuildContext context,

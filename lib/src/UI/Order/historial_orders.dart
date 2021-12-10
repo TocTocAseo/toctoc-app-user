@@ -5,6 +5,7 @@ import 'package:provider/provider.dart';
 import 'package:toc_toc/src/Models/data_history_order.dart';
 import 'package:toc_toc/src/Providers/provider_Orders.dart';
 import 'package:toc_toc/src/Services/services_order.dart';
+import 'package:toc_toc/src/UI/Order/widgets/widget_order.dart';
 import 'package:toc_toc/src/UI/Widgets/menu_drawer.dart';
 import 'package:toc_toc/src/UI/Widgets/widgets_custom.dart';
 import 'package:toc_toc/src/Utils/colors.dart';
@@ -25,6 +26,7 @@ class _HistorialOrdersState extends State<HistorialOrders> {
   final GlobalKey<ScaffoldState> _scaffoldKey = new GlobalKey<ScaffoldState>();
   final servicesOrder = new ServicesOrder();
   late ProviderOrders providerOrders;
+  bool hasData = false;
   @override
   void initState() {
     providerOrders = Provider.of<ProviderOrders>(this.context, listen: false);
@@ -69,16 +71,54 @@ class _HistorialOrdersState extends State<HistorialOrders> {
               color: CustomColors.white,
             ),
             Container(
-              margin: EdgeInsets.only(top: 70),
+              margin: EdgeInsets.only(top: 80),
               child: Column(
                 children: [
                   _header(),
-                  SizedBox(height: 20),
-                  SingleChildScrollView(
-                    child:
-                        //Orders
-                        Container(),
+                  SizedBox(height: 10),
+                  hasData
+                      ?Container(
+                        width: MediaQuery.of(context).size.width,
+                        height: MediaQuery.of(context).size.height*0.5,
+                        child: ListView.builder(
+                        padding: const EdgeInsets.all(8),
+                        itemCount: providerOrders.listHistoryOrder!.length,
+                        itemBuilder: (BuildContext context, int index) {
+                          return itemOldOrder(context,providerOrders.listHistoryOrder?[index]);
+                        }
                   ),
+                      )
+                      : Container(
+                          child: Column(
+                            children: [
+                              Container(
+                                width:MediaQuery.of(context).size.width*0.6,
+                                child: Image(
+                                image:
+                                    AssetImage('assets/images/ic_empty_notifications.png'),
+                        ),
+                              ),
+                              SizedBox(
+                                height: 20,
+                              ) ,Text("Está muy vacío",
+                                style: TextStyle(
+                                    fontFamily: Strings.font_bold,
+                                    fontSize: Dimens.fontSize19,
+                                    color: CustomColors.blue
+                                ),), SizedBox(
+                                height: 10,
+                              ) ,Padding(
+                                padding: const EdgeInsets.symmetric(horizontal: 30),
+                                child: Text(Strings.no_orders_history,
+                                  textAlign: TextAlign.center,
+                                  style: TextStyle(
+                                      fontFamily: Strings.font_light,
+                                      fontSize: Dimens.fontSize17,
+                                      color: CustomColors.fontDarkBlueText
+                                  ),),
+                              ),
+                            ],
+                          )),
                 ],
               ),
             ),
@@ -114,7 +154,7 @@ class _HistorialOrdersState extends State<HistorialOrders> {
                     fontSize: Dimens.fontSize19,
                     color: CustomColors.blackText),
               ),
-              SizedBox(height: 10),
+              SizedBox(height: 15),
               Row(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
@@ -125,7 +165,7 @@ class _HistorialOrdersState extends State<HistorialOrders> {
                   finishDate()
                 ],
               ),
-              SizedBox(height: 10),
+              SizedBox(height: 15),
               Row(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
@@ -137,9 +177,9 @@ class _HistorialOrdersState extends State<HistorialOrders> {
                       CustomColors.blue,
                       CustomColors.white,
                       Strings.font_semiBold,
-                      Dimens.fontSize19,
+                      Dimens.fontSize15,
                       TextAlign.center,
-                      50,
+                      30,
                       false),
                 ],
               ),
@@ -277,8 +317,8 @@ class _HistorialOrdersState extends State<HistorialOrders> {
                             _finishDate == null ? DateTime.now() : _finishDate,
                         firstDate: _startDate,
                         lastDate: DateTime(2022)
-                       // DateTime.now()
-                )
+                        // DateTime.now()
+                        )
                     .then((date) => {
                           setState(() {
                             _finishDate = date!;
@@ -300,11 +340,8 @@ class _HistorialOrdersState extends State<HistorialOrders> {
             DateFormat("yyyy-MM-dd").format(DateTime.now()) ||
         DateFormat("yyyy-MM-dd").format(_finishDate) ==
             DateFormat("yyyy-MM-dd").format(DateTime.now())) {
-      functions.openSnackBarInfo(
-          context,
-          Strings.no_date_history,
-          CustomColors.yellow,
-          'ic_prevention.png');
+      functions.openSnackBarInfoYellow(context, Strings.no_date_history,
+          CustomColors.yellow, 'ic_prevention.png');
     } else {
       List<ItemsHistoryOrder>? request =
           await (servicesOrder.serviceGetHistoryOrder(
@@ -312,13 +349,12 @@ class _HistorialOrdersState extends State<HistorialOrders> {
               DateFormat("yyyy-MM-dd").format(_startDate).toString(),
               DateFormat("yyyy-MM-dd").format(_finishDate).toString()));
       if (request != null) {
+        hasData = true;
         providerOrders.listHistoryOrder = request;
       } else {
+        hasData = false;
         functions.openSnackBarInfo(
-            context,
-            Strings.no_orders_history,
-            CustomColors.red,
-            'ic_sad.png');
+            context, Strings.no_orders_history, CustomColors.red, 'ic_sad.png');
       }
     }
   }
