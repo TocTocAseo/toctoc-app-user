@@ -348,7 +348,7 @@ class SelectAccess extends State<SelectAccessPage> {
   );
   /*View login google*/
   Future _openLoginGoogle() async {
-    _googleSignIn.signOut();
+  //  _googleSignIn.signOut();
     final GoogleSignInAccount? googleUser = await (_googleSignIn.signIn());
     final GoogleSignInAuthentication googleAuth =
     await googleUser!.authentication;

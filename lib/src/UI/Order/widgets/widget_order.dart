@@ -11,7 +11,7 @@ Widget itemOldOrder (BuildContext context, ItemsHistoryOrder? item){
   return Padding(
     padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
     child: Container(
-      height: 150,
+      height: 170,
       decoration: BoxDecoration(
           color: CustomColors.white,
           border: Border.all(
@@ -25,6 +25,7 @@ Widget itemOldOrder (BuildContext context, ItemsHistoryOrder? item){
           children: [
             SizedBox(height:10),
             Row(
+              crossAxisAlignment: CrossAxisAlignment.end,
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
                 Text("Profesional "+ (item?.professional?.fullname??""),
@@ -37,7 +38,7 @@ Widget itemOldOrder (BuildContext context, ItemsHistoryOrder? item){
                 Text("Reserva "+(item?.id??001).toString(),
                   style: TextStyle(
                       fontFamily: Strings.font_semiBold,
-                      fontSize: Dimens.fontSize19,
+                      fontSize: Dimens.fontSize17,
                       color: CustomColors.blackText
                   ),),
               ],
@@ -80,12 +81,12 @@ Widget itemOldOrder (BuildContext context, ItemsHistoryOrder? item){
                   ),),
               ],
             ),
-            SizedBox(height: 2),
+            SizedBox(height: 10),
             Divider(
               color: CustomColors.gray,
               height: 1,
             ),
-            SizedBox(height: 2),
+            SizedBox(height: 10),
             Row(
               mainAxisAlignment: MainAxisAlignment.start,
               children: [
@@ -96,7 +97,7 @@ Widget itemOldOrder (BuildContext context, ItemsHistoryOrder? item){
                       color: CustomColors.blackText
                   ),),
                 SizedBox(width: 5),
-                Text("\$" + utils
+                Text("\$ " + utils
                     .formatMoney(total).toString(),
                   style: TextStyle(
                       fontFamily: Strings.font_book,
@@ -110,7 +111,7 @@ Widget itemOldOrder (BuildContext context, ItemsHistoryOrder? item){
               mainAxisAlignment: MainAxisAlignment.end,
               children: [
                   btnCustomDetail(context, (){}, "Ver detalle",
-                      CustomColors.blueLight, CustomColors.blue, CustomColors.blue, Strings.font_medium, Dimens.fontSize15, TextAlign.center, 25, false)
+                      CustomColors.blueLight, CustomColors.blue, CustomColors.blue, Strings.font_medium, Dimens.fontSize17, TextAlign.center, 23, false)
               ],
             )
           ],

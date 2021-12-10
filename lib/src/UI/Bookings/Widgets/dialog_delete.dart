@@ -55,7 +55,7 @@ dialogDelete(BuildContext context, String message, String txtBtnLeft, String txt
                                   Container(
                                     child: Row(
                                       children: [
-                                        Expanded(child: btnCustom(context, functionLeft, txtBtnLeft, CustomColors.red, CustomColors.red, CustomColors.white, Strings.font_semiBold, Dimens.fontSize17, TextAlign.center, 20, false)),
+                                        Expanded(child: btnCustom(context, functionLeft, txtBtnLeft, CustomColors.lightRed, CustomColors.lightRed, CustomColors.white, Strings.font_semiBold, Dimens.fontSize17, TextAlign.center, 20, false)),
                                         SizedBox(width: 10),
                                         Expanded(child: btnCustom(context, functionRight, txtBtnRight, CustomColors.blue, CustomColors.blue, CustomColors.white, Strings.font_semiBold, Dimens.fontSize17, TextAlign.center, 20, false)),
                                       ],

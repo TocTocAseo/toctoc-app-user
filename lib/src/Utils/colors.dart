@@ -23,6 +23,7 @@ class CustomColors {
   static final blueText =                 const Color(0xFF113080);
   static final fontDarkBlueText =         const Color(0xFF020B50);
   static final red =                      const Color(0xFFFF5151);
+  static final lightRed =                 const Color(0xFFFF7E7E);
   static final green =                    const Color(0xFF14C436);
   static final blackText =                const Color(0xFF2B2B2B);
   static final darkGray =                 const Color(0xFF767676);
