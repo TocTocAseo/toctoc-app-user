@@ -12,7 +12,7 @@ class HelperServicesOrder{
     var decodeJSON = jsonDecode(response.body);
     HistoryOrder data = HistoryOrder.fromJson(decodeJSON);
     if(data.code.toString() =="100"){
-      if(data.data!.items!.isNotEmpty){
+      if(data.data?.items?.isNotEmpty??false){
         return data.data?.items;
       }
     }else{

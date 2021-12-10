@@ -12,12 +12,12 @@ class ActivityResponse {
   Activity? activity;
 
   factory ActivityResponse.fromJson(Map<String?, dynamic> json) => ActivityResponse(
-    id: json["id"] as int,
-    activity: Activity.fromJson(json["area"]),
+    id: json["id"],
+    activity:json["activity"]!=null? Activity.fromJson(json["activity"]): null,
   );
 
   Map<String?, dynamic> toJson() => {
     "id": id,
-    "area": activity!.toJson(),
+    "activity": activity!.toJson(),
   };
 }
