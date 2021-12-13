@@ -47,9 +47,10 @@ import 'package:toc_toc/src/UI/Onboarding/restore_password.dart';
 import 'package:toc_toc/src/UI/Onboarding/select_access.dart';
 import 'package:toc_toc/src/UI/Onboarding/tour.dart';
 import 'package:toc_toc/src/UI/Onboarding/welcome.dart';
+import 'package:toc_toc/src/UI/Order/detail_subOrder.dart';
 import 'package:toc_toc/src/UI/Order/historial_orders.dart';
 import 'package:toc_toc/src/UI/Order/search_order.dart';
-import 'package:toc_toc/src/UI/Order/subOrders.dart';
+import 'package:toc_toc/src/UI/Order/sub_order.dart';
 import 'package:toc_toc/src/UI/Professionals/professional_detail.dart';
 import 'package:toc_toc/src/UI/Professionals/professional_selected.dart';
 import 'package:toc_toc/src/UI/Professionals/professionals.dart';
@@ -541,8 +542,13 @@ class Functions {
   }
   /*View My Address*/
   openSubOrders(BuildContext context) {
-    Navigator.of(context).pushReplacement(PageTransition(type: PageTransitionType.bottomToTop,
+    Navigator.of(context).push(PageTransition(type: PageTransitionType.bottomToTop,
         curve: Curves.decelerate, duration: Duration(milliseconds: 500), child: SubOrders()));
+  }
+  /*View My Address*/
+  openDetailSubOrders(BuildContext context) {
+    Navigator.of(context).push(PageTransition(type: PageTransitionType.bottomToTop,
+        curve: Curves.decelerate, duration: Duration(milliseconds: 500), child: DetailSubOrder()));
   }
 
 

@@ -77,48 +77,57 @@ class _HistorialOrdersState extends State<HistorialOrders> {
                   _header(),
                   SizedBox(height: 10),
                   hasData
-                      ?Container(
-                        width: MediaQuery.of(context).size.width,
-                        height: MediaQuery.of(context).size.height*0.5,
-                        child: ListView.builder(
-                        padding: const EdgeInsets.all(8),
-                        itemCount: providerOrders.listHistoryOrder!.length,
-                        itemBuilder: (BuildContext context, int index) {
-                          return itemOldOrder(context,providerOrders.listHistoryOrder?[index]);
-                        }
-                  ),
-                      )
+                      ? Container(
+                          width: MediaQuery.of(context).size.width,
+                          height: MediaQuery.of(context).size.height * 0.5,
+                          child: ListView.builder(
+                              padding: const EdgeInsets.all(8),
+                              itemCount:
+                                  providerOrders.listHistoryOrder!.length,
+                              itemBuilder: (BuildContext context, int index) {
+                                return itemOldOrder(
+                                    context,
+                                    providerOrders.listHistoryOrder?[index],
+                                    _selectOrder);
+                              }),
+                        )
                       : Container(
                           child: Column(
-                            children: [
-                              Container(
-                                width:MediaQuery.of(context).size.width*0.6,
-                                child: Image(
-                                image:
-                                    AssetImage('assets/images/ic_empty_notifications.png'),
-                        ),
+                          children: [
+                            Container(
+                              width: MediaQuery.of(context).size.width * 0.6,
+                              child: Image(
+                                image: AssetImage(
+                                    'assets/images/ic_empty_notifications.png'),
                               ),
-                              SizedBox(
-                                height: 20,
-                              ) ,Text("Está muy vacío",
+                            ),
+                            SizedBox(
+                              height: 20,
+                            ),
+                            Text(
+                              "Está muy vacío",
+                              style: TextStyle(
+                                  fontFamily: Strings.font_bold,
+                                  fontSize: Dimens.fontSize19,
+                                  color: CustomColors.blue),
+                            ),
+                            SizedBox(
+                              height: 10,
+                            ),
+                            Padding(
+                              padding:
+                                  const EdgeInsets.symmetric(horizontal: 30),
+                              child: Text(
+                                Strings.no_orders_history,
+                                textAlign: TextAlign.center,
                                 style: TextStyle(
-                                    fontFamily: Strings.font_bold,
-                                    fontSize: Dimens.fontSize19,
-                                    color: CustomColors.blue
-                                ),), SizedBox(
-                                height: 10,
-                              ) ,Padding(
-                                padding: const EdgeInsets.symmetric(horizontal: 30),
-                                child: Text(Strings.no_orders_history,
-                                  textAlign: TextAlign.center,
-                                  style: TextStyle(
-                                      fontFamily: Strings.font_light,
-                                      fontSize: Dimens.fontSize17,
-                                      color: CustomColors.fontDarkBlueText
-                                  ),),
+                                    fontFamily: Strings.font_light,
+                                    fontSize: Dimens.fontSize17,
+                                    color: CustomColors.fontDarkBlueText),
                               ),
-                            ],
-                          )),
+                            ),
+                          ],
+                        )),
                 ],
               ),
             ),
@@ -127,6 +136,11 @@ class _HistorialOrdersState extends State<HistorialOrders> {
         ),
       ),
     );
+  }
+
+  _selectOrder(ItemsHistoryOrder? subOrder) {
+    providerOrders.itemSelected = subOrder;
+    functions.openSubOrders(context);
   }
 
   _header() {
@@ -316,7 +330,7 @@ class _HistorialOrdersState extends State<HistorialOrders> {
                         initialDate:
                             _finishDate == null ? DateTime.now() : _finishDate,
                         firstDate: _startDate,
-                        lastDate: DateTime(2022)
+                        lastDate: DateTime(2023)
                         // DateTime.now()
                         )
                     .then((date) => {

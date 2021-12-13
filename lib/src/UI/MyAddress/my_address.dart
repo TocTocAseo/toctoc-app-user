@@ -164,7 +164,7 @@ class MyAddress extends State<MyAddressPage>{
   }
 _selectAddres(DataAddressInfoVO item) {
   provider.addressSelect = item;
-    functions.openProfessionals(context);
+  if(canReverse){ functions.openProfessionals(context);}
 }
   _footer() {
     return Container(

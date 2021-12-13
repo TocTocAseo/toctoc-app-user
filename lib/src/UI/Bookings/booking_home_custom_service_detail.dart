@@ -262,8 +262,6 @@ class BookingHomeCustomServiceDetail
             Container(
               child: Column(
                 children: [
-                  Text(Strings.addSteamMachine),
-                  SizedBox(height: 20),
                   _addMachine(),
                 ],
               ),
@@ -473,6 +471,7 @@ class BookingHomeCustomServiceDetail
 
   /*Continue next service*/
   _continueNextService() async {
+    print(provider.summaryServices);
     provider.comments = _controllerComment.text;
     provider.summaryService = DataSummaryServiceVO(
         id: provider.summaryService!.id,

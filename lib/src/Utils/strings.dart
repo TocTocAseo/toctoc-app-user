@@ -173,7 +173,7 @@ class Strings {
   static const String extra_benefits =            '¡Beneficios extra!';
   static const String select_extra_benefits =     'Selecciona un (1) beneficio';
   static const String discount =                  'Descuento';
-  static const String cost_basic =                'Subtotal del servicio';
+  static const String cost_basic =                'Costo básico';
   static const String total =                     'Total';
   static const String brilliant =                 '¡Genial!';
   static const String custom_your_service =       'Personaliza tu servicio';

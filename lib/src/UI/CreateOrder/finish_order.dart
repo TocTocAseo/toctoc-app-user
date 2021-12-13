@@ -566,16 +566,28 @@ class FinishOrderPageState extends State<FinishOrderPage> {
     //List of areas
     List<AreasCreateOrder> areas = [];
     if(providerHome.serviceSelect?.type != "gang"){
-      if (providerBookings.summaryService!.services != null) {
-        providerBookings.summaryService!.services!.last.areas!.forEach((value) {
-          AreasCreateOrder data = AreasCreateOrder(
-              area: value.area?.id.toString(),
-              quantity: value.area?.quantityUpdate);
-          areas.add(data);
+      if(providerBookings.checkDifferentRoutineService){
+        providerBookings.summaryServices.forEach((element) {
+          element?.services!.last.areas!.forEach((value) {
+            AreasCreateOrder data = AreasCreateOrder(
+                area: value.id.toString(),
+                quantity: value.area?.quantityUpdate);
+            areas.add(data);
+          });
         });
-      } else {
-        areas = [];
+      }else{
+        if (providerBookings.summaryService!.services != null) {
+          providerBookings.summaryService!.services!.last.areas!.forEach((value) {
+            AreasCreateOrder data = AreasCreateOrder(
+                area: value.area?.id.toString(),
+                quantity: value.area?.quantityUpdate);
+            areas.add(data);
+          });
+        } else {
+          areas = [];
+        }
       }
+
     }
 
     //List of activities

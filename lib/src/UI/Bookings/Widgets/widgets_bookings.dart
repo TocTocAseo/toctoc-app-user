@@ -1881,47 +1881,44 @@ Widget itemArea(
                     ),
                   )),
               /*Count*/
-              Opacity(
-                opacity: item.quantity == "yes"?1.0 :0.0,
-                child: Container(
-                  padding: EdgeInsets.only(left: 25, right: 25),
-                  child: Row(
-                    children: [
-                      InkWell(
-                          onTap: () {
-                            functionLess(item, idArea);
-                          },
-                          child: Container(
-                              child: Image(
-                            image: AssetImage('assets/images/ic_less.png'),
-                            width: 20,
-                            height: 20,
-                            fit: BoxFit.cover,
-                          ))),
-                      Expanded(
-                        child: Text(
-                          item.quantityUpdate.toString(),
-                          textAlign: TextAlign.center,
-                          maxLines: 1,
-                          style: TextStyle(
-                              fontFamily: Strings.font_book,
-                              fontSize: Dimens.fontSize15,
-                              color: CustomColors.blackText),
-                        ),
+              Container(
+                padding: EdgeInsets.only(left: 25, right: 25),
+                child: Row(
+                  children: [
+                    InkWell(
+                        onTap: () {
+                          functionLess(item, idArea);
+                        },
+                        child: Container(
+                            child: Image(
+                          image: AssetImage('assets/images/ic_less.png'),
+                          width: 20,
+                          height: 20,
+                          fit: BoxFit.cover,
+                        ))),
+                    Expanded(
+                      child: Text(
+                        item.quantityUpdate.toString(),
+                        textAlign: TextAlign.center,
+                        maxLines: 1,
+                        style: TextStyle(
+                            fontFamily: Strings.font_book,
+                            fontSize: Dimens.fontSize15,
+                            color: CustomColors.blackText),
                       ),
-                      InkWell(
-                          onTap: () {
-                            functionMore(item, idArea);
-                          },
-                          child: Container(
-                              child: Image(
-                            image: AssetImage('assets/images/ic_more.png'),
-                            width: 20,
-                            height: 20,
-                            fit: BoxFit.cover,
-                          ))),
-                    ],
-                  ),
+                    ),
+                    InkWell(
+                        onTap: () {
+                          functionMore(item, idArea);
+                        },
+                        child: Container(
+                            child: Image(
+                          image: AssetImage('assets/images/ic_more.png'),
+                          width: 20,
+                          height: 20,
+                          fit: BoxFit.cover,
+                        ))),
+                  ],
                 ),
               ),
               SizedBox(height: 5),

@@ -487,7 +487,9 @@ class BookingHomeCustomService extends State<BookingHomeCustomServicePage> {
           if (!(item.area?.select ?? false)) {
             temp = sum +(item.area?.hours??0);
           } else {
-            temp = sum -(item.area?.hours??0);
+            item.area!.quantityUpdate =1;
+            temp = sum -((item.area!.quantityUpdate)*(item.area?.hours??0));
+            print(temp);
           }
           if((provider.typesServiceSelect?.serviceType?.hours ?? 0) >= temp){
             item.area!.select = !item.area!.select!;
@@ -495,7 +497,8 @@ class BookingHomeCustomService extends State<BookingHomeCustomServicePage> {
             if (item.area?.select ?? false) {
               sum += provider.areaSelect?.hours ?? 0;
             } else {
-              sum -= provider.areaSelect?.hours ?? 0;
+              sum -= (provider.areaSelect?.hours ?? 0*item.area!.quantityUpdate);
+              print(sum);
             }
         }else{
             item.area!.select = false;
@@ -539,7 +542,6 @@ class BookingHomeCustomService extends State<BookingHomeCustomServicePage> {
     provider.areaSelect = itemArea;
     for (var item in provider.areas) {
       if (item.id == idItemArea) {
-        if (item.area!.quantity! == "yes") {
           if (provider.areaSelect!.select == true) {
             item.area!.quantityUpdate = item.area!.quantityUpdate + 1;
             provider.areaSelect = item.area;
@@ -548,6 +550,7 @@ class BookingHomeCustomService extends State<BookingHomeCustomServicePage> {
               sum += (provider.areaSelect?.hours ?? 0);
               print(sum);
             } else {
+              item.area!.quantityUpdate = item.area!.quantityUpdate - 1;
               functions.openSnackBarInfo(
                   context,
                   "mas " + Strings.warning_limit_hours,
@@ -555,7 +558,6 @@ class BookingHomeCustomService extends State<BookingHomeCustomServicePage> {
                   'ic_sad.png');
             }
           }
-        }
       }
     }
   }
