@@ -288,6 +288,12 @@ class Strings {
   /*Orders*/
   static const String my_orders =                 'Mis órdenes de compra';
   static const String history_order =             'Mi historial de órdenes';
+  static const String watch_status =              'Ver Estado';
+  static const String rate_service =              'Califica el servicio';
+  static const String rating_professional =       '¿Qué tan satisfecho quedaste con el servicio?';
+  static const String rating_one_to_five =        'Califica de 1 a 5';
+  static const String rating_service =            '¿Qué tan probable es que recomiendes nuestro servicio?';
+  static const String rating_one_to_ten =         'Califica de 1 a 10';
   /*Epayco*/
  static const String responce_epayco =            'http://secure2.payco.co/callback_app';
 }

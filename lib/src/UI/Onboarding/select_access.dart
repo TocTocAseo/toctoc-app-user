@@ -346,40 +346,6 @@ class SelectAccess extends State<SelectAccessPage> {
       'email'
     ],
   );
-
-
-/*  static Future<GoogleSignInAccount?>? _openLoginGoogle() async {
-
-    try {
-
-      final GoogleSignInAccount? googleUser = await _googleSignIn.signIn();
-      final googleKey = await googleUser!.authentication;
-
-      print(googleUser);
-      print('======== ID TOKEN ========= ');
-      print( googleKey.idToken );
-
-
-      // TODO: Llamar un servicio REST a nuestro backend
-      // con el ID Token
-
-
-      return googleUser;
-
-
-    } catch (e) {
-      print('Error en google Signin');
-      print(e);
-      return null;
-    }
-
-  }
-
-  static Future signOut() async {
-    await _googleSignIn.signOut();
-  }*/
-
-
 /*  View login google*/
   Future _openLoginGoogle() async {
      _googleSignIn.signOut();

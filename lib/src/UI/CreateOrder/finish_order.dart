@@ -566,26 +566,15 @@ class FinishOrderPageState extends State<FinishOrderPage> {
     //List of areas
     List<AreasCreateOrder> areas = [];
     if(providerHome.serviceSelect?.type != "gang"){
-      if(providerBookings.checkDifferentRoutineService){
-        providerBookings.summaryServices.forEach((element) {
-          element?.services!.last.areas!.forEach((value) {
-            AreasCreateOrder data = AreasCreateOrder(
-                area: value.id.toString(),
-                quantity: value.area?.quantityUpdate);
-            areas.add(data);
-          });
+     if (providerBookings.summaryService!.services != null) {
+        providerBookings.summaryService!.services!.last.areas!.forEach((value) {
+          AreasCreateOrder data = AreasCreateOrder(
+              area: value.area?.id.toString(),
+              quantity: value.area?.quantityUpdate);
+          areas.add(data);
         });
-      }else{
-        if (providerBookings.summaryService!.services != null) {
-          providerBookings.summaryService!.services!.last.areas!.forEach((value) {
-            AreasCreateOrder data = AreasCreateOrder(
-                area: value.area?.id.toString(),
-                quantity: value.area?.quantityUpdate);
-            areas.add(data);
-          });
-        } else {
-          areas = [];
-        }
+      } else {
+        areas = [];
       }
 
     }
@@ -621,23 +610,28 @@ class FinishOrderPageState extends State<FinishOrderPage> {
         dates.add(dat);
       });
     }else{
-      providerBookings.daysServiceDifferentHour.forEach((element) {
-        var tempArryHour = element.hour?.split("-");
-        var startHourtemp = tempArryHour![0].split(":");
-        var startHour = startHourtemp[0];
-        var endtHourTemp = tempArryHour[1].split(":");
-        var endHour = endtHourTemp[0];
+      if(providerBookings.checkDifferentRoutineService){
+        dates = providerCreateOrder.dates!;
+      }else{
+        providerBookings.daysServiceDifferentHour.forEach((element) {
+          var tempArryHour = element.hour?.split("-");
+          var startHourtemp = tempArryHour![0].split(":");
+          var startHour = startHourtemp[0];
+          var endtHourTemp = tempArryHour[1].split(":");
+          var endHour = endtHourTemp[0];
 
-        DataDatesCreateOrder dat = DataDatesCreateOrder(
-            date: element.date,
-            totalperday:
-            int.parse(providerBookings.typesServiceSelect?.price ?? "0"),
-            startHour: int.parse(startHour),
-            endHour: int.parse(endHour),
-            activities: activity,
-            areas: areas);
-        dates.add(dat);
-      });
+          DataDatesCreateOrder dat = DataDatesCreateOrder(
+              date: element.date,
+              totalperday:
+              int.parse(providerBookings.typesServiceSelect?.price ?? "0"),
+              startHour: int.parse(startHour),
+              endHour: int.parse(endHour),
+              activities: activity,
+              areas: areas);
+          dates.add(dat);
+        });
+      }
+
     }
 
 

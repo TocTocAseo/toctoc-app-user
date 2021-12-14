@@ -1,11 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_rating_bar/flutter_rating_bar.dart';
+import 'package:intl/intl.dart';
 import 'package:toc_toc/src/Models/data_history_order.dart';
 import 'package:toc_toc/src/UI/Widgets/widgets_custom.dart';
 import 'package:toc_toc/src/Utils/colors.dart';
 import 'package:toc_toc/src/Utils/dimens.dart';
 import 'package:toc_toc/src/Utils/strings.dart';
 import 'package:toc_toc/src/Utils/utils.dart';
+import 'package:toc_toc/src/Utils/validators.dart';
 
 Widget itemOldOrder(
     BuildContext context, ItemsHistoryOrder? item, Function function) {
@@ -39,23 +41,31 @@ Widget itemOldOrder(
             children: [
               SizedBox(height: 10),
               Row(
+                mainAxisSize: MainAxisSize.min,
                 crossAxisAlignment: CrossAxisAlignment.end,
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                mainAxisAlignment: MainAxisAlignment.spaceAround,
                 children: [
-                  Text(
-                    "Profesional " + (item?.professional?.fullname ?? ""),
-                    style: TextStyle(
-                        fontFamily: Strings.font_semiBold,
-                        fontSize: Dimens.fontSize19,
-                        color: CustomColors.blue),
+                  Container(
+                    width: MediaQuery.of(context).size.width*0.4,
+                    child: Text(
+                      "Profesional " + (item?.professional?.fullname ?? ""),
+                      overflow: TextOverflow.ellipsis,
+                      style: TextStyle(
+                          fontFamily: Strings.font_semiBold,
+                          fontSize: Dimens.fontSize19,
+                          color: CustomColors.blue),
+                    ),
                   ),
-                  SizedBox(width: 20),
-                  Text(
-                    "Reserva " + (item?.id ?? 001).toString(),
-                    style: TextStyle(
-                        fontFamily: Strings.font_semiBold,
-                        fontSize: Dimens.fontSize17,
-                        color: CustomColors.blackText),
+                  SizedBox(width: MediaQuery.of(context).size.width*0.1),
+                  Container(
+                    width: MediaQuery.of(context).size.width*0.3,
+                    child: Text(
+                      "Reserva " + (item?.id ?? 001).toString(),
+                      style: TextStyle(
+                          fontFamily: Strings.font_semiBold,
+                          fontSize: Dimens.fontSize17,
+                          color: CustomColors.blackText),
+                    ),
                   ),
                 ],
               ),
@@ -164,7 +174,7 @@ Widget itemOldSubOrder(
     child: Padding(
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
       child: Container(
-        height: 170,
+        height: 150,
         decoration: BoxDecoration(
             boxShadow: [
               BoxShadow(
@@ -186,8 +196,15 @@ Widget itemOldSubOrder(
               SizedBox(height: 10),
               Row(
                 crossAxisAlignment: CrossAxisAlignment.center,
-                mainAxisAlignment: MainAxisAlignment.end,
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
+                  Text(
+              validators.formatDate(DateFormat("yyyy-MM-dd").parse(item?.date??""), 'dd \'de\' MMMM \'del\' yyyy', 'es_CO'),
+                    style: TextStyle(
+                        fontFamily: Strings.font_semiBold,
+                        fontSize: Dimens.fontSize17,
+                        color: CustomColors.blue),
+                  ),
                   Text(
                     "Reserva " + (item?.id ?? 001).toString(),
                     style: TextStyle(
@@ -254,7 +271,7 @@ Widget itemOldSubOrder(
                 color: CustomColors.gray,
                 height: 1,
               ),
-              SizedBox(height: 5),
+              SizedBox(height: 10),
               Row(
                 mainAxisAlignment: MainAxisAlignment.end,
                 children: [

@@ -1,20 +1,22 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_staggered_animations/flutter_staggered_animations.dart';
+import 'package:intl/intl.dart';
 import 'package:provider/provider.dart';
 import 'package:toc_toc/src/Models/data_history_order.dart';
 import 'package:toc_toc/src/Models/order/activity_response.dart';
 import 'package:toc_toc/src/Models/order/area_response.dart';
 import 'package:toc_toc/src/Providers/provider_Orders.dart';
-import 'package:toc_toc/src/Providers/provider_professionals.dart';
 import 'package:toc_toc/src/UI/Widgets/menu_drawer.dart';
 import 'package:toc_toc/src/UI/Widgets/widgets_custom.dart';
 import 'package:toc_toc/src/Utils/colors.dart';
 import 'package:toc_toc/src/Utils/dimens.dart';
+import 'package:toc_toc/src/Utils/functions.dart';
 import 'package:toc_toc/src/Utils/preferences_user.dart';
 import 'package:toc_toc/src/Utils/strings.dart';
+import 'package:toc_toc/src/Utils/validators.dart';
 import 'package:transparent_image/transparent_image.dart';
-class DetailSubOrder extends StatefulWidget {
 
+class DetailSubOrder extends StatefulWidget {
   @override
   _DetailSubOrderState createState() => _DetailSubOrderState();
 }
@@ -34,6 +36,7 @@ class _DetailSubOrderState extends State<DetailSubOrder> {
   void dispose() {
     super.dispose();
   }
+
   @override
   Widget build(BuildContext context) {
     providerOrders = Provider.of<ProviderOrders>(this.context);
@@ -53,6 +56,7 @@ class _DetailSubOrderState extends State<DetailSubOrder> {
       backgroundColor: CustomColors.blue,
     );
   }
+
   Widget _body(BuildContext context) {
     return SafeArea(
       child: Container(
@@ -78,10 +82,12 @@ class _DetailSubOrderState extends State<DetailSubOrder> {
                         padding: const EdgeInsets.symmetric(vertical: 25),
                         child: Container(
                           decoration: BoxDecoration(
-                              color: CustomColors.backgroundBlue.withOpacity(0.80),
-                              border:
-                              Border.all(color: CustomColors.blue, width: 1),
-                              borderRadius: BorderRadius.all(Radius.circular(5))),
+                              color:
+                                  CustomColors.backgroundBlue.withOpacity(0.80),
+                              border: Border.all(
+                                  color: CustomColors.blue, width: 1),
+                              borderRadius:
+                                  BorderRadius.all(Radius.circular(5))),
                           child: Padding(
                             padding: const EdgeInsets.symmetric(
                                 vertical: 30, horizontal: 8),
@@ -92,12 +98,13 @@ class _DetailSubOrderState extends State<DetailSubOrder> {
                                   padding: const EdgeInsets.only(left: 10),
                                   child: Container(
                                     child: ClipRRect(
-                                      borderRadius:
-                                      BorderRadius.all(Radius.circular(100)),
+                                      borderRadius: BorderRadius.all(
+                                          Radius.circular(100)),
                                       child: FadeInImage.memoryNetwork(
                                         fit: BoxFit.fill,
                                         placeholder: kTransparentImage,
-                                        image: providerOrders.itemSelected!.professional?.photoUrl ??
+                                        image: providerOrders.itemSelected!
+                                                .professional?.photoUrl ??
                                             'assets/images/img_logo_toctoc.png',
                                         height: 70,
                                         width: 70,
@@ -108,10 +115,12 @@ class _DetailSubOrderState extends State<DetailSubOrder> {
                                 SizedBox(width: 10),
                                 /*Information*/
                                 Column(
-                                    crossAxisAlignment: CrossAxisAlignment.start,
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
                                     children: [
                                       Text(
-                                          providerOrders.itemSelected!.professional?.fullname ??
+                                          providerOrders.itemSelected!
+                                                  .professional?.fullname ??
                                               "",
                                           style: TextStyle(
                                               fontFamily: Strings.font_semiBold,
@@ -150,63 +159,41 @@ class _DetailSubOrderState extends State<DetailSubOrder> {
                         ),
                       ),
                       SizedBox(height: 10),
-                      Text("Servicio No."+(providerOrders.subOrder?.id??0).toString(),
+                      Text(
+                          "Servicio No." +
+                              (providerOrders.subOrder?.id ?? 0).toString(),
                           style: TextStyle(
                               fontFamily: Strings.font_semiBold,
                               fontSize: Dimens.fontSize19,
-                              color: CustomColors.blue)
-                      ),
-                      SizedBox(
-                        height: 10
-                      ),
+                              color: CustomColors.blue)),
+                      SizedBox(height: 10),
                       Divider(
                         height: 1,
                         color: CustomColors.gray,
                       ),
-                      SizedBox(
-                          height: 20
-                      ),
+                      SizedBox(height: 20),
                       /*Date*/
                       Text("Fecha y hora en la que se agenda el servicio",
                           style: TextStyle(
                               fontFamily: Strings.font_semiBold,
                               fontSize: Dimens.fontSize16,
-                              color: CustomColors.black)
-                      ),
+                              color: CustomColors.black)),
                       Row(
                         children: [
-                          Text("3 de Diciembre -"+ (providerOrders.subOrder?.startHour??"0") + ":00",
-                            style: TextStyle(
-                                fontFamily: Strings.font_book,
-                                fontSize: Dimens.fontSize14,
-                                color: CustomColors.black)
-                        ),],
-                      ),
-                      Visibility(
-                        visible:
-                        providerOrders.itemSelected?.type == "gang"
-                            ? false
-                            : true,
-                        child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            mainAxisAlignment: MainAxisAlignment.start,
-                            children: [
-                              Text("Duración del servicio",
-                                  style: TextStyle(
-                                      fontFamily: Strings.font_semiBold,
-                                      fontSize: Dimens.fontSize16,
-                                      color: CustomColors.black)),
-                              Text(
-                                  /*(providerBookings.typesServiceSelect
-                                      ?.serviceType?.hours ??
-                                      0)
-                                      .toString() + */
-                                      " horas",
-                                  style: TextStyle(
-                                      fontFamily: Strings.font_book,
-                                      fontSize: Dimens.fontSize14,
-                                      color: CustomColors.black)),
-                            ]),
+                          Text(
+                              validators.formatDate(
+                                      DateFormat("yyyy-MM-dd").parse(
+                                          providerOrders.subOrder?.date ?? ""),
+                                      'dd \'de\' MMMM',
+                                      'es_CO') +
+                                  " - " +
+                                  (providerOrders.subOrder?.startHour ?? "0") +
+                                  ":00",
+                              style: TextStyle(
+                                  fontFamily: Strings.font_book,
+                                  fontSize: Dimens.fontSize14,
+                                  color: CustomColors.black)),
+                        ],
                       ),
                       SizedBox(height: 10),
                       Divider(
@@ -226,18 +213,23 @@ class _DetailSubOrderState extends State<DetailSubOrder> {
                           Text(
                               providerOrders.itemSelected!.address!.typeStreet! +
                                   ' ' +
-                                  providerOrders.itemSelected!.address!.street! +
+                                  providerOrders
+                                      .itemSelected!.address!.street! +
                                   ' # ' +
-                                  providerOrders.itemSelected!.address!.streetNumber!,
+                                  providerOrders
+                                      .itemSelected!.address!.streetNumber!,
                               style: TextStyle(
                                   fontFamily: Strings.font_book,
                                   fontSize: Dimens.fontSize14,
                                   color: CustomColors.black)),
                           Visibility(
-                            visible: providerOrders.itemSelected!.address!.interior! != "",
+                            visible: providerOrders
+                                    .itemSelected!.address!.interior! !=
+                                "",
                             child: Text(
                                 '-' +
-                                    providerOrders.itemSelected!.address!.interior!,
+                                    providerOrders
+                                        .itemSelected!.address!.interior!,
                                 style: TextStyle(
                                     fontFamily: Strings.font_book,
                                     fontSize: Dimens.fontSize14,
@@ -255,7 +247,9 @@ class _DetailSubOrderState extends State<DetailSubOrder> {
                                   fontSize: Dimens.fontSize16,
                                   color: CustomColors.black)),
                           Text(
-                              "Al lado del carulla",
+                              providerOrders
+                                      .itemSelected!.address?.indication ??
+                                  "",
                               style: TextStyle(
                                   fontFamily: Strings.font_book,
                                   fontSize: Dimens.fontSize14,
@@ -268,7 +262,88 @@ class _DetailSubOrderState extends State<DetailSubOrder> {
                         height: 1,
                       ),
                       SizedBox(height: 5),
-                     _type(providerOrders.itemSelected)
+                      _type(providerOrders.itemSelected),
+                      SizedBox(height: 10),
+                      Visibility(
+                        visible: (providerOrders.itemSelected?.gifts?.length??0) != 0 ,
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text("¡Beneficios Extra!",
+                                style: TextStyle(
+                                    fontFamily: Strings.font_bold,
+                                    fontSize: Dimens.fontSize16,
+                                    color: CustomColors.black)),
+                            SizedBox(height: 10),
+                            Row(
+                              mainAxisAlignment: MainAxisAlignment.start,
+                              children: [
+                                Image(
+                                  height: 20,
+                                  width: 20,
+                                  fit: BoxFit.cover,
+                                  image: AssetImage(
+                                      'assets/images/ic_star_select.png'),
+                                ),
+                                SizedBox(width: 10),
+                                Text(
+                                    providerOrders.itemSelected?.gifts?[0].gift?.giftProperties?.name?? "Máquina",
+                                    style: TextStyle(
+                                        fontFamily: Strings.font_book,
+                                        fontSize: Dimens.fontSize16,
+                                        color: CustomColors.black)),
+                              ],
+                            ),
+                            SizedBox(height: 20),
+                            Row(
+                              mainAxisAlignment: MainAxisAlignment.center,
+                              children: [
+                                btnCustom(
+                                    context,
+                                    () {},
+                                    Strings.watch_status,
+                                    CustomColors.blueDark,
+                                    CustomColors.blueDark,
+                                    CustomColors.white,
+                                    Strings.font_semiBold,
+                                    Dimens.fontSize17,
+                                    TextAlign.center,
+                                    20,
+                                    false),
+                              ],
+                            ),
+                            SizedBox(height: 20),
+                            Padding(
+                              padding:
+                                  const EdgeInsets.symmetric(horizontal: 20),
+                              child: Container(
+                                width: MediaQuery.of(context).size.width * 0.8,
+                                decoration: BoxDecoration(
+                                    borderRadius: BorderRadius.only(
+                                        topLeft: Radius.circular(12),
+                                        topRight: Radius.circular(12)),
+                                    color: CustomColors.blue),
+                                child: Padding(
+                                  padding: EdgeInsets.symmetric(
+                                      horizontal: 30, vertical: 25),
+                                  child: btnCustom(context, () {
+                                    functions.openRatingService(context);
+                                  },
+                                      Strings.rate_service,
+                                      CustomColors.blue,
+                                      CustomColors.white,
+                                      CustomColors.white,
+                                      Strings.font_semiBold,
+                                      Dimens.fontSize17,
+                                      TextAlign.center,
+                                      40,
+                                      false),
+                                ),
+                              ),
+                            )
+                          ],
+                        ),
+                      )
                     ],
                   ),
                 ),
@@ -280,110 +355,108 @@ class _DetailSubOrderState extends State<DetailSubOrder> {
       ),
     );
   }
-  _type(ItemsHistoryOrder? itemSelected){
-    switch(itemSelected?.type??""){
-    case "general": return(_areas()) ;
-    case "specific": return(_activities()) ;
-    case "gang": return(_specificAreas()) ;
+
+  _type(ItemsHistoryOrder? itemSelected) {
+    switch (itemSelected?.type ?? "") {
+      case "general":
+        return (_areas());
+      case "specific":
+        return (_activities());
+      case "gang":
+        return (_specificAreas());
     }
   }
-  Widget _areas(){
-    return     Padding(
+
+  Widget _areas() {
+    return Padding(
       padding: const EdgeInsets.symmetric(vertical: 25),
       child: Container(
         decoration: BoxDecoration(
             color: CustomColors.white,
-            border:
-            Border.all(color: CustomColors.gray, width: 1),
+            border: Border.all(color: CustomColors.gray, width: 1),
             borderRadius: BorderRadius.all(Radius.circular(5))),
         child: Padding(
-          padding: const EdgeInsets.symmetric(
-              vertical: 20, horizontal: 8),
+          padding: const EdgeInsets.symmetric(vertical: 20, horizontal: 8),
           child: Column(
             children: [
-              Text(
-                  "Áreas",
+              Text("Áreas",
                   style: TextStyle(
                       fontFamily: Strings.font_semiBold,
                       fontSize: Dimens.fontSize17,
-                      color: CustomColors.black)
-              ),
+                      color: CustomColors.black)),
               Visibility(
-                visible:providerOrders.subOrder?.areas?.length != 0 ? true :false,
-                child:Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    _areasList(),
-                  ],
-                )
-              ),
+                  visible: providerOrders.subOrder?.areas?.length != 0
+                      ? true
+                      : false,
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      _areasList(),
+                    ],
+                  )),
             ],
           ),
         ),
       ),
     );
   }
-  Widget _activities(){
-    return     Padding(
+
+  Widget _activities() {
+    return Padding(
       padding: const EdgeInsets.symmetric(vertical: 25),
       child: Container(
         decoration: BoxDecoration(
             color: CustomColors.white,
-            border:
-            Border.all(color: CustomColors.gray, width: 1),
+            border: Border.all(color: CustomColors.gray, width: 1),
             borderRadius: BorderRadius.all(Radius.circular(5))),
         child: Padding(
-          padding: const EdgeInsets.symmetric(
-              vertical: 20, horizontal: 8),
+          padding: const EdgeInsets.symmetric(vertical: 20, horizontal: 8),
           child: Column(
             children: [
-              Text(
-                  "Actividades",
+              Text("Actividades",
                   style: TextStyle(
                       fontFamily: Strings.font_semiBold,
                       fontSize: Dimens.fontSize17,
-                      color: CustomColors.black)
-              ),
+                      color: CustomColors.black)),
               Visibility(
-                  visible:providerOrders.subOrder?.activities?.length != 0 ? true :false,
-                  child:Column(
+                  visible: providerOrders.subOrder?.activities?.length != 0
+                      ? true
+                      : false,
+                  child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       _activityList(),
-
                     ],
-                  )
-              ),
+                  )),
             ],
           ),
         ),
       ),
     );
   }
-  Widget _specificAreas(){
-    return     Padding(
+
+  Widget _specificAreas() {
+    return Padding(
       padding: const EdgeInsets.symmetric(vertical: 25),
       child: Container(
         decoration: BoxDecoration(
             color: CustomColors.white,
-            border:
-            Border.all(color: CustomColors.gray, width: 1),
+            border: Border.all(color: CustomColors.gray, width: 1),
             borderRadius: BorderRadius.all(Radius.circular(5))),
         child: Padding(
-          padding: const EdgeInsets.symmetric(
-              vertical: 20, horizontal: 8),
+          padding: const EdgeInsets.symmetric(vertical: 20, horizontal: 8),
           child: Column(
             children: [
-              Text(
-                  "Actividades",
+              Text("Actividades",
                   style: TextStyle(
                       fontFamily: Strings.font_semiBold,
                       fontSize: Dimens.fontSize17,
-                      color: CustomColors.black)
-              ),
+                      color: CustomColors.black)),
               Visibility(
-                  visible:providerOrders.subOrder?.activities?.length != 0 ? true :false,
-                  child:Column(
+                  visible: providerOrders.subOrder?.activities?.length != 0
+                      ? true
+                      : false,
+                  child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       SizedBox(height: 10),
@@ -394,15 +467,15 @@ class _DetailSubOrderState extends State<DetailSubOrder> {
                         color: CustomColors.gray,
                       ),
                     ],
-                  )
-              ),
+                  )),
             ],
           ),
         ),
       ),
     );
   }
-  Widget _areasList(){
+
+  Widget _areasList() {
     return AnimationLimiter(
       child: ListView.builder(
         padding: EdgeInsets.all(0.0),
@@ -419,15 +492,15 @@ class _DetailSubOrderState extends State<DetailSubOrder> {
                 verticalOffset: 50.0,
                 curve: Curves.decelerate,
                 child: FadeInAnimation(
-                  child: _areasG(
-                      providerOrders.subOrder!.areas![index]),
+                  child: _areasG(providerOrders.subOrder!.areas![index]),
                 ),
               ));
         },
       ),
     );
   }
-  Widget _areasG(AreaResponse? area){
+
+  Widget _areasG(AreaResponse? area) {
     return Column(
       children: [
         SizedBox(height: 10),
@@ -438,8 +511,7 @@ class _DetailSubOrderState extends State<DetailSubOrder> {
               padding: const EdgeInsets.only(left: 10),
               child: Container(
                 child: ClipRRect(
-                  borderRadius:
-                  BorderRadius.all(Radius.circular(10)),
+                  borderRadius: BorderRadius.all(Radius.circular(10)),
                   child: FadeInImage.memoryNetwork(
                     fit: BoxFit.fill,
                     placeholder: kTransparentImage,
@@ -453,35 +525,31 @@ class _DetailSubOrderState extends State<DetailSubOrder> {
             ),
             SizedBox(width: 10),
             /*Information*/
-            Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                      area?.area?.name ??
-                          "",
-                      style: TextStyle(
-                          fontFamily: Strings.font_book,
-                          fontSize: Dimens.fontSize17,
-                          color: CustomColors.black)),
-                  SizedBox(height: 5),
-                  Container(
-                    decoration: BoxDecoration(
-                        color: CustomColors.blueLight,
-                        border:
-                        Border.all(color: CustomColors.blueLight, width: 1),
-                        borderRadius: BorderRadius.all(Radius.circular(5))),
-                    child: Padding(
-                      padding: const EdgeInsets.symmetric(vertical: 2, horizontal:5),
-                      child: Text(
-                        "5",
-                        style: TextStyle(
-                            fontFamily: Strings.font_book,
-                            fontSize: Dimens.fontSize14,
-                            color: CustomColors.black),
-                      ),
-                    ),
-                  )
-                ]),
+            Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              Text(area?.area?.name ?? "",
+                  style: TextStyle(
+                      fontFamily: Strings.font_book,
+                      fontSize: Dimens.fontSize17,
+                      color: CustomColors.black)),
+              SizedBox(height: 5),
+              Container(
+                decoration: BoxDecoration(
+                    color: CustomColors.blueLight,
+                    border: Border.all(color: CustomColors.blueLight, width: 1),
+                    borderRadius: BorderRadius.all(Radius.circular(5))),
+                child: Padding(
+                  padding:
+                      const EdgeInsets.symmetric(vertical: 2, horizontal: 5),
+                  child: Text(
+                    area?.quantity.toString() ?? "1",
+                    style: TextStyle(
+                        fontFamily: Strings.font_book,
+                        fontSize: Dimens.fontSize14,
+                        color: CustomColors.black),
+                  ),
+                ),
+              )
+            ]),
           ],
         ),
         SizedBox(height: 10),
@@ -492,7 +560,8 @@ class _DetailSubOrderState extends State<DetailSubOrder> {
       ],
     );
   }
-  Widget _activityList(){
+
+  Widget _activityList() {
     return AnimationLimiter(
       child: ListView.builder(
         padding: EdgeInsets.all(0.0),
@@ -509,15 +578,16 @@ class _DetailSubOrderState extends State<DetailSubOrder> {
                 verticalOffset: 50.0,
                 curve: Curves.decelerate,
                 child: FadeInAnimation(
-                  child: _activitiesG(
-                      providerOrders.subOrder!.activities![index]),
+                  child:
+                      _activitiesG(providerOrders.subOrder!.activities![index]),
                 ),
               ));
         },
       ),
     );
   }
-  Widget _activitiesG(ActivityResponse? activity){
+
+  Widget _activitiesG(ActivityResponse? activity) {
     return Column(
       children: [
         SizedBox(height: 10),
@@ -528,8 +598,7 @@ class _DetailSubOrderState extends State<DetailSubOrder> {
               padding: const EdgeInsets.only(left: 10),
               child: Container(
                 child: ClipRRect(
-                  borderRadius:
-                  BorderRadius.all(Radius.circular(10)),
+                  borderRadius: BorderRadius.all(Radius.circular(10)),
                   child: FadeInImage.memoryNetwork(
                     fit: BoxFit.fill,
                     placeholder: kTransparentImage,
@@ -543,35 +612,31 @@ class _DetailSubOrderState extends State<DetailSubOrder> {
             ),
             SizedBox(width: 10),
             /*Information*/
-            Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                      activity?.activity?.name ??
-                          "",
-                      style: TextStyle(
-                          fontFamily: Strings.font_book,
-                          fontSize: Dimens.fontSize17,
-                          color: CustomColors.black)),
-                  SizedBox(height: 5),
-                  Container(
-                    decoration: BoxDecoration(
-                        color: CustomColors.blueLight,
-                        border:
-                        Border.all(color: CustomColors.blueLight, width: 1),
-                        borderRadius: BorderRadius.all(Radius.circular(5))),
-                    child: Padding(
-                      padding: const EdgeInsets.symmetric(vertical: 2, horizontal:5),
-                      child: Text(
-                        "5",
-                        style: TextStyle(
-                            fontFamily: Strings.font_book,
-                            fontSize: Dimens.fontSize14,
-                            color: CustomColors.black),
-                      ),
-                    ),
-                  )
-                ]),
+            Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              Text(activity?.activity?.name ?? "",
+                  style: TextStyle(
+                      fontFamily: Strings.font_book,
+                      fontSize: Dimens.fontSize17,
+                      color: CustomColors.black)),
+              SizedBox(height: 5),
+              Container(
+                decoration: BoxDecoration(
+                    color: CustomColors.blueLight,
+                    border: Border.all(color: CustomColors.blueLight, width: 1),
+                    borderRadius: BorderRadius.all(Radius.circular(5))),
+                child: Padding(
+                  padding:
+                      const EdgeInsets.symmetric(vertical: 2, horizontal: 5),
+                  child: Text(
+                    "1",
+                    style: TextStyle(
+                        fontFamily: Strings.font_book,
+                        fontSize: Dimens.fontSize14,
+                        color: CustomColors.black),
+                  ),
+                ),
+              )
+            ]),
           ],
         ),
         SizedBox(height: 10),
@@ -582,5 +647,4 @@ class _DetailSubOrderState extends State<DetailSubOrder> {
       ],
     );
   }
-
 }

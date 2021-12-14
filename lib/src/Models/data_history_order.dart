@@ -1,4 +1,5 @@
 import 'package:toc_toc/src/Models/order/area_response.dart';
+import 'package:toc_toc/src/Models/order/gift_order.dart';
 
 import 'order/activity_response.dart';
 
@@ -60,6 +61,8 @@ class ItemsHistoryOrder {
     this.createdAt,
     this.suborders,
     this.address,
+    this.gifts,
+    this.machine,
     this.orderStatus,
     this.professional,
     this.images,
@@ -96,6 +99,15 @@ class ItemsHistoryOrder {
         images?.add(Images.fromJson(v));
       });
     }
+    if (json['gifts'] != null) {
+      gifts = [];
+      json['gifts'].forEach((v) {
+        gifts?.add(GiftsOrders.fromJson(v));
+      });
+    }
+    machine = json['machine'] != null
+        ? MachineHistoryOrder.fromJson(json['machine'])
+        : null;
   }
 
   int? id;
@@ -110,6 +122,8 @@ class ItemsHistoryOrder {
   String? createdAt;
   List<Suborder>? suborders;
   Address? address;
+  List<GiftsOrders>? gifts;
+  MachineHistoryOrder? machine;
   OrderStatus? orderStatus;
   Professional? professional;
   List<Images>? images;
@@ -268,6 +282,7 @@ class Suborder {
     this.id,
     this.startHour,
     this.endHour,
+    this.date,
     this.totalperday,
     this.rateService,
     this.rateProfessional,
@@ -280,6 +295,7 @@ class Suborder {
   int? id;
   String? startHour;
   String? endHour;
+  String? date;
   String? totalperday;
   String? rateService;
   String? rateProfessional;
@@ -292,6 +308,7 @@ class Suborder {
         id: json["id"],
         startHour: json["startHour"].toString(),
         endHour: json["endHour"].toString(),
+        date: json["date"].toString(),
         totalperday: json["totalperday"].toString(),
         rateService: json["rateService"].toString(),
         rateProfessional: json["rateProfessional"].toString(),
@@ -302,4 +319,34 @@ class Suborder {
         areas: List<AreaResponse>.from(
             json["areas"].map((x) => AreaResponse.fromJson(x))),
       );
+}
+
+class MachineHistoryOrder {
+  MachineHistoryOrder({
+
+    this.id,
+    this.name,
+    this.description,
+    this.photoUrl,
+  });
+
+  int? id;
+  String? name;
+  String? description;
+  String? photoUrl;
+
+  factory MachineHistoryOrder.fromJson(Map<String, dynamic> json) => MachineHistoryOrder(
+    id: json["id"],
+    name: json["name"],
+    description: json["description"],
+    photoUrl: json["photoUrl"],
+  );
+
+  Map<String, dynamic> toJson() =>
+      {
+        "id": id,
+        "name": name,
+        "description": description,
+        "photoUrl": photoUrl,
+      };
 }

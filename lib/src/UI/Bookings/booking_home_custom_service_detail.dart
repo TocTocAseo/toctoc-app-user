@@ -3,10 +3,13 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_staggered_animations/flutter_staggered_animations.dart';
+import 'package:intl/intl.dart';
 import 'package:provider/provider.dart';
+import 'package:toc_toc/src/Models/data_dates_create_order.dart';
 import 'package:toc_toc/src/Models/data_machines_VO.dart';
 import 'package:toc_toc/src/Models/data_summary_service_VO.dart';
 import 'package:toc_toc/src/Providers/provider_bookings.dart';
+import 'package:toc_toc/src/Providers/provider_create_order.dart';
 import 'package:toc_toc/src/Providers/provider_home.dart';
 import 'package:toc_toc/src/Services/services_bookings.dart';
 import 'package:toc_toc/src/UI/Bookings/Widgets/widgets_bookings.dart';
@@ -31,7 +34,8 @@ class BookingHomeCustomServiceDetail
   final prefs = PreferencesUser();
   final GlobalKey<ScaffoldState> _scaffoldKey = new GlobalKey<ScaffoldState>();
   late ProviderBookings provider;
-  ProviderHome? providerHome;
+  late ProviderHome providerHome;
+  late ProviderCreateOrder providerCreateOrder;
   var _controllerComment = TextEditingController();
   var _commentFocus = FocusNode();
   final servicesBookings = new ServicesBookings();
@@ -40,6 +44,7 @@ class BookingHomeCustomServiceDetail
   void initState() {
     provider = Provider.of<ProviderBookings>(this.context, listen: false);
     providerHome = Provider.of<ProviderHome>(this.context, listen: false);
+    providerCreateOrder = Provider.of<ProviderCreateOrder>(this.context, listen: false);
     WidgetsBinding.instance!.addPostFrameCallback((_) async {
       List<DataMachinesInfoVO>? mach =
           await servicesBookings.machineService(context);
@@ -54,6 +59,7 @@ class BookingHomeCustomServiceDetail
   Widget build(BuildContext context) {
     provider = Provider.of<ProviderBookings>(this.context);
     providerHome = Provider.of<ProviderHome>(this.context);
+    providerCreateOrder = Provider.of<ProviderCreateOrder>(this.context);
     return WillPopScope(
       onWillPop: _backView,
       child: Scaffold(
@@ -471,7 +477,40 @@ class BookingHomeCustomServiceDetail
 
   /*Continue next service*/
   _continueNextService() async {
-    print(provider.summaryServices);
+    //Format Hour
+    var tempArryHour = provider
+        .daysServiceDifferentHour[
+    provider.daysServiceDifferentHourCurrentIndex].hour?.split("-");
+    var startHourtemp = tempArryHour![0].split(":");
+    var startHour = startHourtemp[0];
+    var endtHourTemp = tempArryHour[1].split(":");
+    var endHour = endtHourTemp[0];
+
+    //Format areas
+    List<AreasCreateOrder> areas = [];
+    provider.summaryService!.services!.last.areas!.forEach((value) {
+      AreasCreateOrder data = AreasCreateOrder(
+          area: value.area?.id.toString(),
+          quantity: value.area?.quantityUpdate);
+      areas.add(data);
+    });
+    //Create Dates
+    DataDatesCreateOrder dat = DataDatesCreateOrder(
+
+        date: DateFormat("yyyy-MM-dd").parse(provider
+            .daysServiceDifferentHour[
+        provider.daysServiceDifferentHourCurrentIndex]
+            .date.toString()),
+        totalperday:
+        int.parse(provider.typesServiceSelect?.price ?? "0"),
+        startHour: int.parse(startHour),
+        endHour: int.parse(endHour),
+        activities: [],
+        areas: areas);
+    providerCreateOrder.dates?.add(dat);
+
+    //Continue service
+    print(providerCreateOrder.dates);
     provider.comments = _controllerComment.text;
     provider.summaryService = DataSummaryServiceVO(
         id: provider.summaryService!.id,

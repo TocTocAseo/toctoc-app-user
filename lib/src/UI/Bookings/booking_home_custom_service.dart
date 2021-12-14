@@ -7,6 +7,7 @@ import 'package:provider/provider.dart';
 import 'package:toc_toc/src/Models/data_areas_service_VO.dart';
 import 'package:toc_toc/src/Models/data_summary_service_VO.dart';
 import 'package:toc_toc/src/Providers/provider_bookings.dart';
+import 'package:toc_toc/src/Providers/provider_create_order.dart';
 import 'package:toc_toc/src/Providers/provider_home.dart';
 import 'package:toc_toc/src/Services/services_bookings.dart';
 import 'package:toc_toc/src/UI/Bookings/Widgets/dialog_service_whatsapp.dart';
@@ -32,6 +33,7 @@ class BookingHomeCustomService extends State<BookingHomeCustomServicePage> {
   final GlobalKey<ScaffoldState> _scaffoldKey = new GlobalKey<ScaffoldState>();
   late ProviderBookings provider;
   late ProviderHome providerHome;
+  late ProviderCreateOrder providerCreateOrder;
   var _controllerCount = TextEditingController();
   var _countFocus = FocusNode();
   final servicesBookings = new ServicesBookings();
@@ -42,6 +44,7 @@ class BookingHomeCustomService extends State<BookingHomeCustomServicePage> {
   void initState() {
     provider = Provider.of<ProviderBookings>(this.context, listen: false);
     providerHome = Provider.of<ProviderHome>(this.context, listen: false);
+    providerCreateOrder = Provider.of<ProviderCreateOrder>(this.context, listen: false);
     WidgetsBinding.instance!.addPostFrameCallback((_) {
       provider.addOtherActivities = false;
       provider.loadingViewPrimaryArea = true;
@@ -52,6 +55,7 @@ class BookingHomeCustomService extends State<BookingHomeCustomServicePage> {
       provider.secondaryAreaSelect = null;
       provider.summaryService = null;
       provider.summaryServices = [];
+      providerCreateOrder.dates = [];
       _areasService();
     });
     super.initState();
@@ -67,7 +71,7 @@ class BookingHomeCustomService extends State<BookingHomeCustomServicePage> {
   Widget build(BuildContext context) {
     provider = Provider.of<ProviderBookings>(this.context);
     providerHome = Provider.of<ProviderHome>(this.context);
-
+    providerCreateOrder = Provider.of<ProviderCreateOrder>(this.context);
     return Scaffold(
       key: _scaffoldKey,
       body: Builder(

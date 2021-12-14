@@ -51,7 +51,8 @@ class ApiConstants {
   static const String apiGetMachines =            urlBase + 'service/service-machines';
   static const String apiCreateOrder =            urlBase + 'service/create-order';
   static const String apiValidateCoupon =         urlBase + 'service/validate-coupon';
-  static const String apiHistory =                urlBase +  'orders/history';
+  static const String apiHistory =                urlBase + 'orders/history';
+  static const String apiRateOrder =              urlBase + 'orders/rate-suborder';
 }
 
 final apiConstants = ApiConstants();

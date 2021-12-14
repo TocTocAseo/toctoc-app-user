@@ -294,6 +294,7 @@ class Home extends State<HomePage> {
   }
 
   _eventServices() async {
+    provider.services = [];
     var request = await (servicesBookings.services(
         this.context, limit, provider.page, _eventTimeOutServices));
     if (request!.property != null) {
