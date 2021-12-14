@@ -25,4 +25,21 @@ class ServicesRating{
   }
 
   }
+  Future<bool?> serviceRateProfessional(BuildContext context, String? rate, String? subOrderId)async{
+  Map jsonData = {
+    "rate":rate,
+    "suborder":subOrderId
+  };
+  var body = jsonEncode(jsonData);
+  try {
+    var response = await http.post(Uri.parse(ApiConstants.apiRateProfessional), headers: apiConstants.getHeaderAuthToken(prefs.authToken.toString())
+    as Map<String, String>?,
+        body: body)
+        .timeout(const Duration(seconds: ApiConstants.timeOut));
+    return helperRating.helperRatingSubOrder(context, response);
+  } catch (_) {
+    print(_);
+  }
+
+  }
 }

@@ -43,7 +43,15 @@
       },
       "oauth_client": [
         {
-          "client_id": "272991988981-tghvcmb0nkkl83di3tjg1tfsvvstjdf4.apps.googleusercontent.com",
+          "client_id": "272991988981-2quginn4jatqccsanrbh74fphcce10cn.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.kubo.toctoc",
+            "certificate_hash": "d6356e9d2dbe8015cab7b762af2e77878d8384bc"
+          }
+        },
+        {
+          "client_id": "272991988981-fg4inj341o4srvk2jv367mii74d9d08j.apps.googleusercontent.com",
           "client_type": 1,
           "android_info": {
             "package_name": "com.kubo.toctoc",

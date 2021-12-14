@@ -223,9 +223,16 @@ class _RateService extends State<RateService> {
     isLoading = true;
     bool? rating = await servicesRating.serviceRateSubOrder(context, rateService, (providerOrders.subOrder?.id??0).toString());
     if(rating??false){
-      isLoading = false;
-      functions.openSnackBarInfo(
-          context, "El servicio ha sido calificado con exito", CustomColors.green, 'ic_happy.png');
+      bool? ratingProfessional = await servicesRating.serviceRateProfessional(context, rateProfessional, (providerOrders.itemSelected?.professional?.id??0).toString());
+      if(ratingProfessional??false){
+        isLoading = false;
+        functions.openSnackBarInfo(
+            context, "El servicio ha sido calificado con exito", CustomColors.green, 'ic_happy.png');
+      }else{
+        isLoading = false;
+        functions.openSnackBarInfo(
+            context, "No se ha podido calificar el servicio", CustomColors.red, 'ic_sad.png');
+      }
     }else{
       isLoading = false;
       functions.openSnackBarInfo(
