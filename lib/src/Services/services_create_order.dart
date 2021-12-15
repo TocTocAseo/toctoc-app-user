@@ -1,9 +1,11 @@
 import 'dart:convert';
+import 'dart:io';
 import 'package:http/http.dart' as http;
 
 import 'package:flutter/cupertino.dart';
 import 'package:toc_toc/src/Models/data_dates_create_order.dart';
 import 'package:toc_toc/src/Models/data_validate_coupon.dart';
+import 'package:toc_toc/src/Services/helper_rating_services.dart';
 import 'package:toc_toc/src/Services/helper_services_create_order.dart';
 import 'package:toc_toc/src/Utils/api_constants.dart';
 import 'package:toc_toc/src/Utils/preferences_user.dart';
@@ -12,6 +14,8 @@ class ServicesCreateOrder {
   final prefs = PreferencesUser();
   HelperServicesCreateOrder helperServicesCreateOrder =
       HelperServicesCreateOrder();
+  HelperRating helperRating = HelperRating();
+
 
   Future<ItemsValidateCoupon?> serviceValidateCoupon ( BuildContext context,
       String code)async{
@@ -76,6 +80,25 @@ class ServicesCreateOrder {
       print(_);
     }
   }
-  // Service payment
 
+  //Add image in a gang order
+  Future<bool?> serviceRateSubOrder({required BuildContext context,required File file, required int id}) async {
+    try {
+      final header = apiConstants.getHeaderAuthToken(prefs.authToken.toString()) as Map<String, String>;
+
+      final request = http.MultipartRequest('POST',
+        Uri.parse(ApiConstants.apiRateOrder),);
+
+      http.MultipartFile multipartFile = http.MultipartFile('file', file.readAsBytes().asStream(), file.lengthSync());
+      request.headers.addAll(header) ;
+
+      request.files.add(multipartFile);
+
+      final response = await request.send();
+      return helperRating.helperRatingSubOrder(context, response);
+    }
+    catch(e){
+      throw e;
+    }
+  }
 }

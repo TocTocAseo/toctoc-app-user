@@ -652,8 +652,12 @@ class FinishOrderPageState extends State<FinishOrderPage> {
         giftList,
         typeService());
     if (request != 0) {
-      providerCreateOrder.createOrderId = request ?? 0;
-       functions.openPayment(context);
+      if(providerHome.serviceSelect?.type == "gang"){
+
+      }else{
+        providerCreateOrder.createOrderId = request ?? 0;
+        functions.openPayment(context);
+      }
     } else {
       functions.openSnackBarInfo(
           context, Strings.error_create_order, CustomColors.red, 'ic_sad.png');

@@ -28,4 +28,15 @@ class ServicesOrder{
       print(_);
     }
   }
+  /*Get old orders*/
+  Future<List<ItemsHistoryOrder>?>serviceGetOrders(BuildContext context)async{
+    try {
+      var response = await http.post(Uri.parse(ApiConstants.apiOrder), headers: apiConstants.getHeaderAuthToken(prefs.authToken.toString())
+      as Map<String, String>?)
+          .timeout(const Duration(seconds: ApiConstants.timeOut));
+      return helperServicesOrder.helperGetOldOrders(context, response);
+    } catch (_) {
+      print(_);
+    }
+  }
 }

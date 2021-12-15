@@ -8,6 +8,7 @@ import 'package:toc_toc/src/Utils/api_constants.dart';
 class ServicesRating{
   HelperRating helperRating = HelperRating();
 
+  //Rating services
   Future<bool?> serviceRateSubOrder(BuildContext context, String? rate, String? subOrderId)async{
   Map jsonData = {
     "rate":rate,
@@ -23,8 +24,9 @@ class ServicesRating{
   } catch (_) {
     print(_);
   }
-
   }
+
+  //Rating professional services
   Future<bool?> serviceRateProfessional(BuildContext context, String? rate, String? subOrderId)async{
   Map jsonData = {
     "rate":rate,
