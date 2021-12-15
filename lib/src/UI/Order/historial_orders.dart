@@ -330,7 +330,7 @@ class _HistorialOrdersState extends State<HistorialOrders> {
                         initialDate:
                             _finishDate == null ? DateTime.now() : _finishDate,
                         firstDate: _startDate,
-                        lastDate: DateTime(2023)
+                        lastDate: DateTime.now()
                         // DateTime.now()
                         )
                     .then((date) => {

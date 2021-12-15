@@ -3,6 +3,7 @@ import 'package:flutter_rating_bar/flutter_rating_bar.dart';
 import 'package:provider/provider.dart';
 import 'package:toc_toc/src/Providers/provider_Orders.dart';
 import 'package:toc_toc/src/Services/services_rating.dart';
+import 'package:toc_toc/src/UI/Widgets/dialog_rating.dart';
 import 'package:toc_toc/src/UI/Widgets/menu_drawer.dart';
 import 'package:toc_toc/src/UI/Widgets/widgets_custom.dart';
 import 'package:toc_toc/src/Utils/colors.dart';
@@ -120,7 +121,7 @@ class _RateService extends State<RateService> {
                               borderRadius:
                               BorderRadius.all(Radius.circular(5))),
                           child:Padding(
-                            padding: const EdgeInsets.all(8.0),
+                            padding: const EdgeInsets.symmetric(horizontal: 8.0, vertical: 15),
                             child: Column(
                               crossAxisAlignment: CrossAxisAlignment.center,
                               children: [
@@ -168,7 +169,7 @@ class _RateService extends State<RateService> {
                               borderRadius:
                               BorderRadius.all(Radius.circular(5))),
                           child:Padding(
-                            padding: const EdgeInsets.all(8.0),
+                            padding: const EdgeInsets.only(left: 8.0, right: 8.0, top: 15, bottom: 20),
                             child: Column(
                               crossAxisAlignment: CrossAxisAlignment.center,
                               children: [
@@ -226,8 +227,8 @@ class _RateService extends State<RateService> {
       bool? ratingProfessional = await servicesRating.serviceRateProfessional(context, rateProfessional, (providerOrders.itemSelected?.professional?.id??0).toString());
       if(ratingProfessional??false){
         isLoading = false;
-        functions.openSnackBarInfo(
-            context, "El servicio ha sido calificado con exito", CustomColors.green, 'ic_happy.png');
+        dialogRating(context, Strings.congratulations,
+            Strings.dialog_rating, Strings.continue_tour, _functionDialogHome);
       }else{
         isLoading = false;
         functions.openSnackBarInfo(
@@ -239,4 +240,8 @@ class _RateService extends State<RateService> {
           context, "No se ha podido calificar el servicio", CustomColors.red, 'ic_sad.png');
     }
  }
+  /*Function dialog select days*/
+  _functionDialogHome() {
+    functions.openHome(context);
+  }
 }

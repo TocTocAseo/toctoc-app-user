@@ -82,20 +82,37 @@ class ServicesCreateOrder {
   }
 
   //Add image in a gang order
-  Future<bool?> serviceRateSubOrder({required BuildContext context,required File file, required int id}) async {
+  Future<bool?> serviceAddImage( BuildContext context, File file, int id) async {
     try {
+      Map<String, String> params = {
+        "order": id.toString()};
+      final url = Uri.parse(ApiConstants.apiRateOrder);
       final header = apiConstants.getHeaderAuthToken(prefs.authToken.toString()) as Map<String, String>;
+      var request = http.MultipartRequest("POST", url);
+      request.headers.addAll(header);
+      request.fields.addAll(params);
+
+
+        final multipartFile = await http.MultipartFile('file', file.readAsBytes().asStream(), file.lengthSync());
+        request.files.add(multipartFile);
+
+      final streamResponse = await request.send();
+      final response = await http.Response.fromStream(streamResponse).timeout(const Duration(seconds: 30)).catchError((value){
+       print(value);
+      });
+      return helperRating.helperRatingSubOrder(context, response);
+      //
+     /* final header = apiConstants.getHeaderAuthToken(prefs.authToken.toString()) as Map<String, String>;
 
       final request = http.MultipartRequest('POST',
         Uri.parse(ApiConstants.apiRateOrder),);
 
       http.MultipartFile multipartFile = http.MultipartFile('file', file.readAsBytes().asStream(), file.lengthSync());
       request.headers.addAll(header) ;
-
       request.files.add(multipartFile);
-
+      request.fields["order"] = id.toString();
       final response = await request.send();
-      return helperRating.helperRatingSubOrder(context, response);
+      return helperRating.helperRatingSubOrder(context, response);*/
     }
     catch(e){
       throw e;

@@ -69,6 +69,7 @@ class AreasCreateOrder {
     return data;
   }
 }
+
 class ActivitiesCreateOrder {
   String? activity;
   ActivitiesCreateOrder({this.activity});

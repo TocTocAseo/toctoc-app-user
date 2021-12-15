@@ -117,7 +117,7 @@ class Strings {
   static const String request_service =           'SOLICITA TU SERVICIO DE LIMPIEZA';
   static const String request_here =              '¡Solicítalo aquí!';
   static const String remember_request =          'Recuerda pedir tu servicio 24 horas antes';
-
+  static const String error_update_Profile =      'Lo sentimos, no se pudieron actualizar tus datos';
   /*Home*/
   static const String schedule_service =          'Programa tu servicio';
   static const String select_type_service =       'Selecciona el tipo de servicio que deseas';
@@ -281,7 +281,7 @@ class Strings {
   static const String happy_birthday =            '¿Cuál es el día de tu cumpleaños?';
   static const String communication_channel =     '¿Por cuál canal te gustaría que te enviáramos comunicación de toc toc?';
   static const String how_find =                  '¿Por qué medio te enteraste de nosotros?';
-
+  static const String conf_know =                 '¡Tus datos se han guardado Correctamente!';
   /*LogOut*/
   static const String log_out_message =           '¿Está seguro que deseas cerrar sesión?';
 
@@ -294,6 +294,9 @@ class Strings {
   static const String rating_one_to_five =        'Califica de 1 a 5';
   static const String rating_service =            '¿Qué tan probable es que recomiendes nuestro servicio?';
   static const String rating_one_to_ten =         'Califica de 1 a 10';
+  static const String dialog_rating =             'Nos importa mucho tu opinión, gracias por calificar nuestro personal.';
+  static const String congratulations =           'Felicitaciones';
+  static const String error_add_know_us =         'Lo sentimos, no se pudo agregar tus preferencias';
   /*Epayco*/
  static const String responce_epayco =            'http://secure2.payco.co/callback_app';
 }

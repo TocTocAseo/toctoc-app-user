@@ -32,6 +32,7 @@ class ApiConstants {
   static const String apiValidateEmail =          urlBase + 'onboarding/check-email';
   static const String apiValidatePhone =          urlBase + 'onboarding/verify-phone';
   static const String apiRegister =               urlBase + 'onboarding/create-account';
+  static const String apiUpdateProfile =          urlBase + 'onboarding/update-profile';
   static const String apiServices =               urlBase + 'service/property-list';
   static const String apiTypeServices =           urlBase + 'service/service-list';
   static const String apiRangesTime =             urlBase + 'service/service-list-hours';
@@ -55,6 +56,11 @@ class ApiConstants {
   static const String apiOrder =                  urlBase + 'orders/current';
   static const String apiRateOrder =              urlBase + 'orders/rate-suborder';
   static const String apiRateProfessional =       urlBase + 'orders/rate-suborder-professional';
+  static const String apiGetPets =                urlBase + 'pet/get';
+  static const String apiPostPets =               urlBase + 'pet/set';
+  static const String apiPostSetSocialNetwork =   urlBase + 'user/set-social-network';
+  static const String apiPostSetOptionContact =   urlBase + 'user/set-option-contact';
+
 }
 
 final apiConstants = ApiConstants();

@@ -9,6 +9,7 @@ import 'package:flutter_staggered_animations/flutter_staggered_animations.dart';
 import 'package:provider/provider.dart';
 import 'package:toc_toc/src/Models/data_user_VO.dart';
 import 'package:toc_toc/src/Providers/provider_onboarding.dart';
+import 'package:toc_toc/src/Services/services_onboarding.dart';
 import 'package:toc_toc/src/UI/Onboarding/Widgets/widgets_onboarding.dart';
 import 'package:toc_toc/src/UI/Widgets/menu_drawer.dart';
 import 'package:toc_toc/src/UI/Widgets/widgets_custom.dart';
@@ -35,7 +36,7 @@ class Profile extends State<ProfilePage>
   var _nameFocus = FocusNode();
   var _emailFocus = FocusNode();
   var _phoneFocus = FocusNode();
-
+  final servicesOnboarding = new ServicesOnboarding();
   AnimationController? _controllerImage;
   late ImagePickerHandler imagePicker;
 
@@ -390,6 +391,7 @@ class Profile extends State<ProfilePage>
           fillColor: CustomColors.transparent,
           border: InputBorder.none,
           filled: true,
+          enabled: false,
           hintText: Strings.email,
           hintStyle: TextStyle(
               fontFamily: Strings.font_light,
@@ -440,12 +442,19 @@ class Profile extends State<ProfilePage>
   }
 
   /*Save info user*/
-  _saveUser() {
+  _saveUser()async {
     provider.imageUser = provider.dataUserRegister.photo;
     dataUser.user?.fullname = _controllerName.text;
     dataUser.user?.email = _controllerEmail.text;
     dataUser.user?.phoneNumber = _controllerPhone.text;
-    functions.openHome(context);
+
+    bool? updateProfile = await servicesOnboarding.serviceUpdateProfile(context, dataUser.user?.fullname??"", dataUser.user?.phoneNumber, provider.dataUserRegister.photo);
+    if(updateProfile??false){
+      functions.openHome(context);
+    }else{
+      functions.openSnackBarInfo(context, Strings.error_update_Profile,
+          CustomColors.red, 'ic_sad.png');
+    }
   }
 
   /*Change password*/

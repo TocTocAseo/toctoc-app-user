@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter/material.dart';
+import 'package:toc_toc/src/Services/helper_rating_services.dart';
 import 'package:toc_toc/src/Services/helper_services_onboarding.dart';
 import 'package:toc_toc/src/Utils/api_constants.dart';
 import 'package:toc_toc/src/Utils/colors.dart';
@@ -17,6 +18,7 @@ class ServicesOnboarding {
 
   final prefs = PreferencesUser();
   HelperServicesOnboarding helperProviderOnboarding = HelperServicesOnboarding();
+  HelperRating helperRating = HelperRating();
 
   /*Generate AccessToken*/
   Future<bool> accessToken() async {
@@ -194,6 +196,31 @@ class ServicesOnboarding {
       Navigator.pop(context);
       functions.openSnackBarInfo(context, Strings.error_generic, CustomColors.red, 'ic_sad.png');
       return true;
+    }
+  }
+
+  //Update Profile
+  //Send pet selected
+  Future<bool?> serviceUpdateProfile(BuildContext context, String fullName, String? phone, File? image)async{
+    Map<String, String> params = {
+      "fullname": fullName,
+      "phoneNumber": phone=='0'?'0':'+57'+phone!,
+    };
+    try{
+    var request = http.MultipartRequest("POST", Uri.parse(ApiConstants.apiUpdateProfile));
+    request.headers.addAll(apiConstants.getHeaderAuthToken(prefs.authToken.toString()) as Map<String, String>);
+    request.fields.addAll(params);
+
+    if(image!=null){
+      final mimeType = mime(image.path)!.split('/');
+      final multipartFile = await http.MultipartFile.fromPath('file', image.path, contentType: MediaType(mimeType[0], mimeType[1]));
+      request.files.add(multipartFile);
+    }
+    final streamResponse = await request.send();
+    final response = await http.Response.fromStream(streamResponse).timeout(const Duration(seconds: ApiConstants.timeOut));
+      return helperRating.helperRatingSubOrder(context, response);
+    } catch (_) {
+      print(_);
     }
   }
 

@@ -653,9 +653,15 @@ class FinishOrderPageState extends State<FinishOrderPage> {
         typeService());
     if (request != 0) {
       if(providerHome.serviceSelect?.type == "gang"){
-
-      }else{
         providerCreateOrder.createOrderId = request ?? 0;
+       bool? addImage = await servicesCreateOrder.serviceAddImage(context, providerBookings.imageGang!, providerCreateOrder.createOrderId );
+       if(addImage??false){
+         functions.openPayment(context);
+       }else{
+         functions.openSnackBarInfo(
+             context, Strings.error_create_order, CustomColors.red, 'ic_sad.png');
+       }
+      }else{
         functions.openPayment(context);
       }
     } else {
