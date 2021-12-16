@@ -50,6 +50,7 @@ import 'package:toc_toc/src/UI/Onboarding/welcome.dart';
 import 'package:toc_toc/src/UI/Order/detail_subOrder.dart';
 import 'package:toc_toc/src/UI/Order/historial_orders.dart';
 import 'package:toc_toc/src/UI/Order/search_order.dart';
+import 'package:toc_toc/src/UI/Order/state_order.dart';
 import 'package:toc_toc/src/UI/Order/sub_order.dart';
 import 'package:toc_toc/src/UI/Professionals/professional_detail.dart';
 import 'package:toc_toc/src/UI/Professionals/professional_selected.dart';
@@ -439,6 +440,11 @@ class Functions {
   openRatingService (BuildContext context) {
     Navigator.of(context).push(PageTransition(type: PageTransitionType.bottomToTop,
         curve: Curves.decelerate, duration: Duration(milliseconds: 500), child: RateService()));
+  }
+  /*View Rating service*/
+  openStatusService (BuildContext context) {
+    Navigator.of(context).push(PageTransition(type: PageTransitionType.bottomToTop,
+        curve: Curves.decelerate, duration: Duration(milliseconds: 500), child: StateOrder()));
   }
   /*View Booking Home Custom Service Detail*/
   openBookingHomeCustomServiceDetail(BuildContext context, Function function) {

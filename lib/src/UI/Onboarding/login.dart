@@ -284,6 +284,7 @@ class Login extends State<LoginPage> {
          functions.openHomeSinceWelcome(context);
        }
      }else{
+       functions.openSnackBarInfo(context, "las credenciales son incorrectas", CustomColors.red, 'ic_sad.png');
        provider.loadingBtn = false;
      }
    }else{

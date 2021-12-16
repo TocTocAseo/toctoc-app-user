@@ -297,6 +297,10 @@ class Strings {
   static const String dialog_rating =             'Nos importa mucho tu opinión, gracias por calificar nuestro personal.';
   static const String congratulations =           'Felicitaciones';
   static const String error_add_know_us =         'Lo sentimos, no se pudo agregar tus preferencias';
+  static const String status =                    'El profesional ha terminado';
+  /*Notifications*/
+  static const String error_delete_notification = 'No se pudo eliminar tu notificacion';
+  static const String acept_notification =        'Tu notificacion ha sido eliminada con exito';
   /*Epayco*/
  static const String responce_epayco =            'http://secure2.payco.co/callback_app';
 }

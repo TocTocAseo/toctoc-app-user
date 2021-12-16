@@ -2,13 +2,19 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_staggered_animations/flutter_staggered_animations.dart';
 import 'package:provider/provider.dart';
+import 'package:pull_to_refresh/pull_to_refresh.dart';
+import 'package:toc_toc/src/Models/Notifications/data_get_notifications.dart';
 import 'package:toc_toc/src/Providers/provider_notifications.dart';
+import 'package:toc_toc/src/Services/services_notification.dart';
 import 'package:toc_toc/src/UI/Notifications/Widgets/widgets_notifications.dart';
 import 'package:toc_toc/src/UI/Widgets/container_no_internet.dart';
+import 'package:toc_toc/src/UI/Widgets/dialog_default.dart';
 import 'package:toc_toc/src/UI/Widgets/menu_drawer.dart';
 import 'package:toc_toc/src/UI/Widgets/widgets_custom.dart';
 import 'package:toc_toc/src/Utils/back_handle.dart';
 import 'package:toc_toc/src/Utils/colors.dart';
+import 'package:toc_toc/src/Utils/dimens.dart';
+import 'package:toc_toc/src/Utils/functions.dart';
 import 'package:toc_toc/src/Utils/preferences_user.dart';
 import 'package:toc_toc/src/Utils/strings.dart';
 
@@ -19,24 +25,30 @@ class Notifications extends State<NotificationsPage>{
   final prefs = PreferencesUser();
   final GlobalKey<ScaffoldState> _scaffoldKey = new GlobalKey<ScaffoldState>();
   late ProviderNotifications provider;
-
+  ServicesNotifications servicesNotifications = ServicesNotifications();
+  RefreshController refreshController =
+  RefreshController(initialRefresh: false);
   @override
   void initState() {
     provider = Provider.of<ProviderNotifications>(this.context,listen: false);
     WidgetsBinding.instance!.addPostFrameCallback((_) {
       provider.loadingView = true;
       provider.viewEmpty = false;
+
     });
     init();
     super.initState();
   }
 
   init()async{
+    List<ItemsNotifications>? notifications = await servicesNotifications.serviceNotifications(context);
+    provider.notificationsList = notifications;
     Future.delayed(const Duration(milliseconds: 2500),(){provider.loadingView = false;});
   }
 
   @override
   void dispose() {
+    refreshController.dispose();
     super.dispose();
   }
 
@@ -82,9 +94,28 @@ class Notifications extends State<NotificationsPage>{
             ):
             Container(
               margin: EdgeInsets.only(top: 70),
-              child: SingleChildScrollView(child: provider.loadingView?
-              Padding(padding: const EdgeInsets.only(top: 10), child: listLoading(this.context, 10, itemLoadingNotification(this.context)),)
-                  :_listNotifications(),),
+              child:SmartRefresher(
+                enablePullDown: true,
+                enablePullUp: true,
+                footer: ClassicFooter(
+                  loadingText: 'Cargando...',
+                  textStyle: TextStyle(
+                      fontFamily: Strings.font_book,
+                      fontSize: Dimens.fontSize17,
+                      color: CustomColors.blue),
+                ),
+                header: MaterialClassicHeader(
+                  color: CustomColors.white,
+                  backgroundColor: CustomColors.blue,
+                ),
+                physics: BouncingScrollPhysics(),
+                controller: refreshController,
+                onRefresh: _onRefresh,
+                onLoading: _onLoading,
+                child: SingleChildScrollView(child: provider.loadingView?
+                Padding(padding: const EdgeInsets.only(top: 10), child: listLoading(this.context, 10, itemLoadingNotification(this.context)),)
+                    :_listNotifications(),),
+              ),
             ),
             /*No internet*/
             ContainerNoInternet(),
@@ -104,7 +135,7 @@ class Notifications extends State<NotificationsPage>{
           padding: EdgeInsets.all(0.0),
           physics: NeverScrollableScrollPhysics(),
           shrinkWrap: true,
-          itemCount: 6,
+          itemCount: provider.notificationsList?.length??0,
           scrollDirection: Axis.vertical,
           itemBuilder: (BuildContext context, int index){
             return AnimationConfiguration.staggeredList(
@@ -115,7 +146,7 @@ class Notifications extends State<NotificationsPage>{
                   verticalOffset: 50.0,
                   curve: Curves.decelerate,
                   child: FadeInAnimation(
-                      child: itemNotifications(context)
+                      child: itemNotifications(context, provider.notificationsList![index],_removeNotification)
                   ),
                 )
             );
@@ -124,7 +155,36 @@ class Notifications extends State<NotificationsPage>{
       ),
     );
   }
+  /*Refresh list*/
+  void _onRefresh() async {
+    await Future.delayed(Duration(milliseconds: 1000));
+    provider.viewEmpty = false;
+    provider.loadingView = true;
+    provider.notificationsList =[];
+    init();
+    refreshController.refreshCompleted();
+  }
 
+  /*Refresh list loading*/
+  void _onLoading() async {
+    await Future.delayed(Duration(milliseconds: 1000));
+    init();
+      refreshController.loadComplete();
+    }
+
+  _removeNotification(int id)async{
+    bool deleteNotification = await servicesNotifications.serviceDeleteNotification(context,id);
+    if (deleteNotification){
+      _onRefresh();
+      dialogDefault(context, '', Strings.acept_notification,
+          Strings.accept, () {
+            Navigator.pop(context);
+          });
+    }else{
+      functions.openSnackBarInfo(
+          context, Strings.error_delete_notification, CustomColors.red, 'ic_sad.png');
+    }
+  }
   /*View menu drawer*/
   openMenuDrawer(){_scaffoldKey.currentState!.openDrawer();}
 

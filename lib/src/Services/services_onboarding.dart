@@ -223,5 +223,19 @@ class ServicesOnboarding {
       print(_);
     }
   }
-
+  Future<bool?> serviceUpdateBirthday(BuildContext context, String date)async{
+    functions.openLoading(context);
+    Map jsonData = {
+      "date": date,
+    };
+    var body = jsonEncode(jsonData);
+    try {
+      var response = await http.post(Uri.parse(ApiConstants.apiUpdateProfile), headers: apiConstants.getHeaderAccessToken(prefs.accessToken.toString()) as Map<String, String>, body: body)
+          .timeout(const Duration(seconds: ApiConstants.timeOut));
+      return helperRating.helperRatingSubOrder(context, response);
+    } catch (_) {
+      print(_);
+      return false;
+    }
+  }
 }

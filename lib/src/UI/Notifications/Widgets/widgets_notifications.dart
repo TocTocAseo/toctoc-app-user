@@ -1,18 +1,21 @@
 import 'package:flutter/material.dart';
 import 'package:shimmer/shimmer.dart';
+import 'package:toc_toc/src/Models/Notifications/data_get_notifications.dart';
 import 'package:toc_toc/src/Utils/colors.dart';
 import 'package:toc_toc/src/Utils/dimens.dart';
 import 'package:toc_toc/src/Utils/strings.dart';
 
 /*Item notifications*/
-Widget itemNotifications (BuildContext context) {
+Widget itemNotifications (BuildContext context, ItemsNotifications item, Function function) {
   return Container(
     padding: EdgeInsets.only(left: 10, right: 10, top: 7, bottom: 7),
     color: CustomColors.white,
     child: Column(
       children: [
         /*Date notification*/
-        Align(
+        Visibility(
+          visible: false,
+          child: Align(
           alignment: Alignment.topRight,
           child: Text(
             '08:50 am',
@@ -24,7 +27,7 @@ Widget itemNotifications (BuildContext context) {
                 color: CustomColors.blackText.withOpacity(.4)
             ),
           ),
-        ),
+        ),),
         /*Info*/
         Align(
           child: Container(
@@ -51,7 +54,7 @@ Widget itemNotifications (BuildContext context) {
                           ),
                         ),
                         Text(
-                          'Tu servicio ha sido agendado.',
+                          item.message??"",
                           textAlign: TextAlign.start,
                           style: TextStyle(
                               fontFamily: Strings.font_book,
@@ -67,12 +70,17 @@ Widget itemNotifications (BuildContext context) {
           ),
         ),
         /*Option delete notification*/
-        Align(
-          alignment: Alignment.bottomRight,
-          child: Image(
-            image: AssetImage('assets/images/ic_remove.png'),
-            fit: BoxFit.cover,
-            height: 27, width: 27,
+        InkWell(
+          onTap: (){
+            function(item.id);
+          },
+          child: Align(
+            alignment: Alignment.bottomRight,
+            child: Image(
+              image: AssetImage('assets/images/ic_remove.png'),
+              fit: BoxFit.cover,
+              height: 27, width: 27,
+            ),
           ),
         ),
         SizedBox(height: 10),

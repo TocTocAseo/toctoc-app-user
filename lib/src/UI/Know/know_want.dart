@@ -2,6 +2,7 @@ import 'package:animate_do/animate_do.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_staggered_animations/flutter_staggered_animations.dart';
+import 'package:intl/intl.dart';
 import 'package:provider/provider.dart';
 import 'package:table_calendar/table_calendar.dart';
 import 'package:toc_toc/src/Models/data_dates.dart';
@@ -11,6 +12,7 @@ import 'package:toc_toc/src/Models/userKnow/DataComunication.dart';
 import 'package:toc_toc/src/Models/userKnow/DataKnowUs.dart';
 import 'package:toc_toc/src/Providers/provider_know.dart';
 import 'package:toc_toc/src/Services/services_info_user.dart';
+import 'package:toc_toc/src/Services/services_onboarding.dart';
 import 'package:toc_toc/src/UI/Know/Widgets/widgets_know_want.dart';
 import 'package:toc_toc/src/UI/Onboarding/Widgets/widgets_onboarding.dart';
 import 'package:toc_toc/src/UI/Widgets/container_no_internet.dart';
@@ -36,6 +38,7 @@ class KnowWant extends State<KnowWantPage> {
   CalendarFormat _calendarFormat = CalendarFormat.month;
   DateTime selectedDayTemp = DateTime.now();
   ServicesPets servicesPets = ServicesPets();
+  ServicesOnboarding servicesOnboarding = ServicesOnboarding();
   List<SetPet> pet = [];
   List<SocialMedia> network = [];
   List<ContactOption> channel = [];
@@ -513,6 +516,16 @@ class KnowWant extends State<KnowWantPage> {
     bool? setCommunication =
         await servicesPets.serviceContactOption(context, channel);
     if (setCommunication ?? false) {
+      _saveBirthday();
+    } else {
+      functions.openSnackBarInfo(context, Strings.error_add_know_us,
+          CustomColors.red, 'ic_sad.png');
+    }
+  }
+  _saveBirthday()async{
+    String date = DateFormat("yyyy-MM-dd").parse(provider.birthDay.toString()).toString();
+    bool? setBithday = await servicesOnboarding.serviceUpdateBirthday(context, date);
+    if (setBithday ?? false) {
       dialogKnow(context, Strings.conf_know, Strings.continue_tour, _functionDialogHome);
     } else {
       functions.openSnackBarInfo(context, Strings.error_add_know_us,

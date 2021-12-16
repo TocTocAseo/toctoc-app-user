@@ -60,7 +60,8 @@ class ApiConstants {
   static const String apiPostPets =               urlBase + 'pet/set';
   static const String apiPostSetSocialNetwork =   urlBase + 'user/set-social-network';
   static const String apiPostSetOptionContact =   urlBase + 'user/set-option-contact';
-
+  static const String apiGetNotifications =       urlBase + 'notification/get';
+  static const String apiDeleteNotifications =    urlBase + 'notification/delete';
 }
 
 final apiConstants = ApiConstants();

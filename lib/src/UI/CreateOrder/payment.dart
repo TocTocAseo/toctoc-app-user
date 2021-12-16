@@ -11,6 +11,7 @@ import 'package:toc_toc/src/Providers/provider_my_address.dart';
 import 'package:toc_toc/src/Utils/colors.dart';
 import 'package:toc_toc/src/Utils/functions.dart';
 import 'package:toc_toc/src/Utils/preferences_user.dart';
+import 'package:toc_toc/src/Utils/singleton.dart';
 import 'package:toc_toc/src/Utils/strings.dart';
 import 'package:webview_flutter/webview_flutter.dart';
 
@@ -26,7 +27,7 @@ class _PaymentPageState extends State<PaymentPage> {
   late ProviderBookings providerBookings;
   late ProviderMyAddress providerMyAddress;
   var dataUser = DataUserVO();
-
+  Singleton singleton = Singleton();
   final Completer<WebViewController> _controller =
   Completer<WebViewController>();
   @override
@@ -101,6 +102,7 @@ class _PaymentPageState extends State<PaymentPage> {
                 print(request.url);
                 //El contains es temporal
                 if (request.url == Strings.responce_epayco || request.url.contains("https://msecure.epayco.co/response/")) {
+                 singleton.idItemMenu=1;
                   Navigator.pushReplacement(context,
                       functions.openHome(context));
                 }

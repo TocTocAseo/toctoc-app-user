@@ -300,7 +300,9 @@ class _DetailSubOrderState extends State<DetailSubOrder> {
                               children: [
                                 btnCustom(
                                     context,
-                                    () {},
+                                    () {
+                                        functions.openStatusService(context);
+                                    },
                                     Strings.watch_status,
                                     CustomColors.blueDark,
                                     CustomColors.blueDark,

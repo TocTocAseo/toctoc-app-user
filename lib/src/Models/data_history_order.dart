@@ -290,6 +290,7 @@ class Suborder {
     this.statusRateProfessional,
     this.activities,
     this.areas,
+    this.suborderStatus
   });
 
   int? id;
@@ -303,6 +304,7 @@ class Suborder {
   String? statusRateProfessional;
   List<ActivityResponse>? activities;
   List<AreaResponse>? areas;
+  SuborderStatus? suborderStatus;
 
   factory Suborder.fromJson(Map<String, dynamic> json) => Suborder(
         id: json["id"],
@@ -318,9 +320,9 @@ class Suborder {
             json["activities"].map((x) => ActivityResponse.fromJson(x))),
         areas: List<AreaResponse>.from(
             json["areas"].map((x) => AreaResponse.fromJson(x))),
+        suborderStatus: SuborderStatus.fromJson(json["suborderStatus"]),
       );
 }
-
 class MachineHistoryOrder {
   MachineHistoryOrder({
 
@@ -350,3 +352,28 @@ class MachineHistoryOrder {
         "photoUrl": photoUrl,
       };
 }
+
+class SuborderStatus {
+  SuborderStatus({
+    this.id,
+    this.name,
+    this.color,
+  });
+
+  int? id;
+  String? name;
+  String? color;
+
+  factory SuborderStatus.fromJson(Map<String, dynamic> json) => SuborderStatus(
+    id: json["id"],
+    name: json["name"],
+    color: json["color"],
+  );
+
+  Map<String, dynamic> toJson() => {
+    "id": id,
+    "name": name,
+    "color": color,
+  };
+}
+

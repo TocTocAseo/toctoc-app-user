@@ -10,6 +10,7 @@ import 'package:toc_toc/src/Utils/colors.dart';
 import 'package:toc_toc/src/Utils/dimens.dart';
 import 'package:toc_toc/src/Utils/functions.dart';
 import 'package:toc_toc/src/Utils/preferences_user.dart';
+import 'package:toc_toc/src/Utils/singleton.dart';
 import 'package:toc_toc/src/Utils/strings.dart';
 import 'package:transparent_image/transparent_image.dart';
 class RateService extends StatefulWidget {
@@ -26,6 +27,7 @@ class _RateService extends State<RateService> {
   ServicesRating servicesRating = ServicesRating();
   String rateService ="0";
   String rateProfessional ="0";
+  Singleton singleton = Singleton();
   @override
   void initState() {
     providerOrders = Provider.of<ProviderOrders>(this.context, listen: false);
@@ -227,6 +229,7 @@ class _RateService extends State<RateService> {
       bool? ratingProfessional = await servicesRating.serviceRateProfessional(context, rateProfessional, (providerOrders.itemSelected?.professional?.id??0).toString());
       if(ratingProfessional??false){
         isLoading = false;
+        singleton.idItemMenu=1;
         dialogRating(context, Strings.congratulations,
             Strings.dialog_rating, Strings.continue_tour, _functionDialogHome);
       }else{
