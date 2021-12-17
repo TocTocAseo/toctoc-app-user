@@ -3,7 +3,9 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_staggered_animations/flutter_staggered_animations.dart';
 import 'package:provider/provider.dart';
+import 'package:toc_toc/src/Models/faq/data_f_a_q.dart';
 import 'package:toc_toc/src/Providers/provider_help_center.dart';
+import 'package:toc_toc/src/Services/services_info_user.dart';
 import 'package:toc_toc/src/UI/HelpCenter/Widgets/widgets_help_center.dart';
 import 'package:toc_toc/src/UI/Onboarding/Widgets/widgets_onboarding.dart';
 import 'package:toc_toc/src/UI/Widgets/container_no_internet.dart';
@@ -23,6 +25,8 @@ class HelpCenter extends State<HelpCenterPage>{
   final prefs = PreferencesUser();
   final GlobalKey<ScaffoldState> _scaffoldKey = new GlobalKey<ScaffoldState>();
   late ProviderHelpCenter provider;
+  ServicesPets servicesPets = ServicesPets();
+
 
   @override
   void initState() {
@@ -30,12 +34,16 @@ class HelpCenter extends State<HelpCenterPage>{
     WidgetsBinding.instance!.addPostFrameCallback((_) {
       provider.loadingView = true;
       provider.viewEmpty = false;
+      provider.fac = [];
+      provider.facSelect = null;
     });
     init();
     super.initState();
   }
 
   init()async{
+    List<ItemsFaq>? temp = await servicesPets.serviceGetFaq(context);
+    provider.fac = temp;
     Future.delayed(const Duration(milliseconds: 2500),(){provider.loadingView = false;});
   }
 
@@ -127,7 +135,7 @@ class HelpCenter extends State<HelpCenterPage>{
         padding: EdgeInsets.all(0.0),
         physics: NeverScrollableScrollPhysics(),
         shrinkWrap: true,
-        itemCount: 6,
+        itemCount: provider.fac?.length??0,
         scrollDirection: Axis.vertical,
         itemBuilder: (BuildContext context, int index){
           return AnimationConfiguration.staggeredList(
@@ -138,7 +146,7 @@ class HelpCenter extends State<HelpCenterPage>{
                 verticalOffset: 50.0,
                 curve: Curves.decelerate,
                 child: FadeInAnimation(
-                    child: itemQuestionHelpCenter(context, '¿Cómo puedo cambiar o cancelar unareserva?',_openQuestion)
+                    child: itemQuestionHelpCenter(context, provider.fac?[index].name??"",provider.fac?[index],_openQuestion)
                 ),
               )
           );
@@ -151,7 +159,8 @@ class HelpCenter extends State<HelpCenterPage>{
   openMenuDrawer(){_scaffoldKey.currentState!.openDrawer();}
 
   /*View detail question*/
-  _openQuestion() {
+  _openQuestion(ItemsFaq? item) {
+    provider.facSelect = item;
     functions.openHelpCenterDetail(context);
   }
 

@@ -207,10 +207,11 @@ class _CreatedGangServicePageState extends State<CreatedGangServicePage> with Ti
             SizedBox(
                 height: 10
             ),
-            Container(
-                child: textFieldBooking(
-                    context, textFieldHour(
-                    context, providerBookings.startHourGang))),
+
+            Container(  child:  textFieldBooking(
+                context, textFieldHour(
+                context, providerBookings.startHourGang))),
+
             SizedBox(
                 height: 20
             ),
@@ -516,6 +517,7 @@ class _CreatedGangServicePageState extends State<CreatedGangServicePage> with Ti
   Widget textFieldCount(BuildContext context, int countMeters) {
     return TextFormField(
       controller: _controllerMeter,
+      maxLength: 5,
       onChanged: (countMeters) {
         if (countMeters == "") {
           providerBookings.countMeters = 0;
@@ -565,7 +567,7 @@ class _CreatedGangServicePageState extends State<CreatedGangServicePage> with Ti
           hintStyle: TextStyle(
               fontFamily: Strings.font_book,
               fontSize: Dimens.fontSize17,
-              color: CustomColors.gray.withOpacity(0.5))),
+              color: CustomColors.gray.withOpacity(0.8))),
       style: TextStyle(
           fontFamily: Strings.font_book,
           fontSize: Dimens.fontSize17,
@@ -648,7 +650,6 @@ class _CreatedGangServicePageState extends State<CreatedGangServicePage> with Ti
           print(providerBookings.typesServiceSelect);
         });
   }
-
   /*List type services*/
   _typeServices() {
     validators.connectionStatus(context, _eventTypeServices);

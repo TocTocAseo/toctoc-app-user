@@ -173,6 +173,7 @@ class Strings {
   static const String extra_benefits =            '¡Beneficios extra!';
   static const String select_extra_benefits =     'Selecciona un (1) beneficio';
   static const String discount =                  'Descuento';
+  static const String mach_cost =                 'costo máquina';
   static const String cost_basic =                'Costo básico';
   static const String total =                     'Total';
   static const String brilliant =                 '¡Genial!';

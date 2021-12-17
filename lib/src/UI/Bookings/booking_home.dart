@@ -184,7 +184,7 @@ class BookingHome extends State<BookingHomePage> {
                           BoxDecoration(shape: BoxShape.circle, color: CustomColors.black),
                         ),
                         SizedBox(width: 10),
-                        Text("Selección de días festivos",
+                        Text("Días sin servicio",
                             style: TextStyle (
                                 fontFamily: Strings.font_book,
                                 fontSize: Dimens.fontSize17,

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:toc_toc/src/Models/data_pets_VO.dart';
+import 'package:toc_toc/src/Models/faq/data_f_a_q.dart';
 import 'package:toc_toc/src/Models/userKnow/DataComunication.dart';
 import 'package:toc_toc/src/Models/userKnow/DataKnowUs.dart';
 
@@ -13,6 +14,7 @@ class ProviderKnow with ChangeNotifier{
   List<DataCommunicationVO>? _communicationSelected = [];
   List<DataKnowUsVO>? _knowUs = [];
   List<DataKnowUsVO>? _knowUsSelected = [];
+
   DateTime? _birthDay;
 
   DateTime? get birthDay {
@@ -91,4 +93,5 @@ class ProviderKnow with ChangeNotifier{
     this._knowUs?.add(knowUs);
     notifyListeners();
   }
+
 }

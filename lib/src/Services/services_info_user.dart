@@ -5,6 +5,7 @@ import 'package:http/http.dart' as http;
 import 'package:toc_toc/src/Models/data_know_us.dart';
 
 import 'package:toc_toc/src/Models/data_pets_VO.dart';
+import 'package:toc_toc/src/Models/faq/data_f_a_q.dart';
 import 'package:toc_toc/src/Services/helper_rating_services.dart';
 import 'package:toc_toc/src/Services/helper_services_info_user.dart';
 import 'package:toc_toc/src/Utils/api_constants.dart';
@@ -82,6 +83,22 @@ class ServicesPets{
       return helperRating.helperRatingSubOrder(context, response);
     } catch (_) {
       print(_);
+    }
+  }
+
+  Future< List<ItemsFaq>?>serviceGetFaq (BuildContext context) async {
+    try {
+      var response = await http
+          .get(
+          Uri.parse(ApiConstants.apiGetFaq),
+          headers:
+          apiConstants.getHeaderAuthToken(prefs.authToken.toString())
+          as Map<String, String>?)
+          .timeout(const Duration(seconds: ApiConstants.timeOut));
+      return helperPets.helperGetFaq(context, response);
+    }  catch (_) {
+      print(_);
+      return null;
     }
   }
 }

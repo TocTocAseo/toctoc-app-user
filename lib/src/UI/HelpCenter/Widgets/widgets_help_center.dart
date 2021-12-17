@@ -2,14 +2,15 @@
 import 'package:animate_do/animate_do.dart';
 import 'package:flutter/material.dart';
 import 'package:shimmer/shimmer.dart';
+import 'package:toc_toc/src/Models/faq/data_f_a_q.dart';
 import 'package:toc_toc/src/Utils/colors.dart';
 import 'package:toc_toc/src/Utils/dimens.dart';
 import 'package:toc_toc/src/Utils/strings.dart';
 
 /*Item home*/
-Widget itemQuestionHelpCenter (BuildContext context, String item, Function function) {
+Widget itemQuestionHelpCenter (BuildContext context, String item,ItemsFaq? itemfaq,  Function function) {
   return InkWell(
-    onTap: (){function();},
+    onTap: (){function(itemfaq);},
     child: Container(
       margin: EdgeInsets.only(bottom: 15),
       decoration: BoxDecoration(
@@ -109,11 +110,12 @@ Widget itemLoadingDetail (BuildContext context) {
 }
 
 /*Item detail question help center*/
-Widget detailHelpCenter(BuildContext context, bool loading){
+Widget detailHelpCenter(BuildContext context, bool loading, ItemsFaq? item){
   return FadeInUpBig(
     delay: Duration(milliseconds: 100),
     duration: Duration(milliseconds: 650),
     child: Container(
+      height: MediaQuery.of(context).size.height*0.7,
       padding: EdgeInsets.only(top: 20, left: 20, right: 20, bottom: 25),
       decoration: BoxDecoration(
         color: CustomColors.white,
@@ -138,7 +140,7 @@ Widget detailHelpCenter(BuildContext context, bool loading){
                 SizedBox(width: 12),
                 Expanded(
                     child: !loading?Text(
-                      '¿Como puedo cambiar o cancelar una reserva?',
+                      item?.name??"",
                       textAlign: TextAlign.start,
                       style: TextStyle(
                           fontFamily: Strings.font_semiBold,
@@ -155,7 +157,7 @@ Widget detailHelpCenter(BuildContext context, bool loading){
           /*Answer*/
           !loading?Container(
             child: Text(
-              'Lorem ipsum dolor sit amet, consectetuer adipiscing elit, sed diam nonummy nibh euismod tincidunt ut laoreet dolore magna aliquam erat volutpat. Ut wisi enim ad minim veniam, quis nostrud exerci tation ullamcorper suscipit lobortis nisl ut aliquip ex ea commodo consequat. Duis autem vel eum iriure dolor in hendrerit in vulputate vcommodo consequat.',
+              item?.answers?[0].name??"",
               textAlign: TextAlign.start,
               style: TextStyle(
                   fontFamily: Strings.font_book,

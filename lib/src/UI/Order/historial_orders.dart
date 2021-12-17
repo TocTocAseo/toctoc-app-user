@@ -174,7 +174,7 @@ class _HistorialOrdersState extends State<HistorialOrders> {
                 children: [
                   startDate(),
                   SizedBox(
-                    width: 30,
+                    width: 15,
                   ),
                   finishDate()
                 ],

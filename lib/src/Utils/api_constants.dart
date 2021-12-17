@@ -62,6 +62,7 @@ class ApiConstants {
   static const String apiPostSetOptionContact =   urlBase + 'user/set-option-contact';
   static const String apiGetNotifications =       urlBase + 'notification/get';
   static const String apiDeleteNotifications =    urlBase + 'notification/delete';
+  static const String apiGetFaq =                 urlBase + 'user/faq';
 }
 
 final apiConstants = ApiConstants();

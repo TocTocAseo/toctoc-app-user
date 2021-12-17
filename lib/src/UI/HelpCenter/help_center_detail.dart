@@ -120,7 +120,7 @@ class HelpCenterDetail extends State<HelpCenterDetailPage>{
             SizedBox(height: 25),
             FadeIn(delay:Duration(milliseconds: 300),duration: Duration(milliseconds: 450),child: labelText(context, Strings.theme_tendency, Strings.font_semiBold, Dimens.fontSize20, TextAlign.center, Alignment.center, CustomColors.blackText)),
             SizedBox(height: 20),
-            detailHelpCenter(context, provider.loadingDetailView)
+            detailHelpCenter(context, provider.loadingDetailView, provider.facSelect)
           ],
         ),
       ),

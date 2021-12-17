@@ -21,6 +21,7 @@ import 'package:toc_toc/src/Utils/preferences_user.dart';
 import 'package:toc_toc/src/Utils/strings.dart';
 import 'package:transparent_image/transparent_image.dart';
 import 'package:toc_toc/src/Utils/validators.dart';
+import 'package:toc_toc/src/Utils/utils.dart';
 
 class FinishOrderPage extends StatefulWidget {
   FinishOrderPageState createState() => FinishOrderPageState();
@@ -480,7 +481,7 @@ class FinishOrderPageState extends State<FinishOrderPage> {
             ),
           ),
           /*App Bar*/
-          appBarWithoutMenu(context, "Finalizar mi compra")
+          appBarFinishOrder(context, "Finalizar mi compra")
         ],
       ),
     ));
@@ -514,6 +515,7 @@ class FinishOrderPageState extends State<FinishOrderPage> {
                                   .itemValidateCoupon?.discountValue ??
                               0,
                           _priceTotal(providerBookings),
+                          providerBookings.addMachine ? (providerBookings.machines?[0].price ?? 0) : 0,
                           //_createOrder,
                           () {
                         _createOrder();
@@ -792,7 +794,7 @@ class FinishOrderPageState extends State<FinishOrderPage> {
             children: [
               SizedBox(height: 10),
               Row(
-                crossAxisAlignment: CrossAxisAlignment.center,
+                crossAxisAlignment: CrossAxisAlignment.start,
                 mainAxisAlignment: MainAxisAlignment.start,
                 children: [
                   Container(
@@ -836,21 +838,34 @@ class FinishOrderPageState extends State<FinishOrderPage> {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       mainAxisAlignment: MainAxisAlignment.start,
                       children: [
-                        Text(
-                          "Máquina",
-                          textAlign: TextAlign.start,
-                          style: TextStyle(
-                              fontFamily: Strings.font_semiBold,
-                              fontSize: Dimens.fontSize17,
-                              color: CustomColors.blackText),
+                        Row(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              "Máquina: ",
+                              textAlign: TextAlign.start,
+                              style: TextStyle(
+                                  fontFamily: Strings.font_semiBold,
+                                  fontSize: Dimens.fontSize17,
+                                  color: CustomColors.blackText),
+                            ),
+                            Text(
+                              providerBookings.machines![0].name!,
+                              textAlign: TextAlign.start,
+                              style: TextStyle(
+                                  fontFamily: Strings.font_book,
+                                  fontSize: Dimens.fontSize17,
+                                  color: CustomColors.blackText),
+                            ),
+                          ],
                         ),
                         Text(
-                          providerBookings.machines![0].name!,
+                         "\$"+ utils.formatMoney(providerBookings.machines![0].price!),
                           textAlign: TextAlign.start,
                           style: TextStyle(
-                              fontFamily: Strings.font_book,
+                              fontFamily: Strings.font_bold,
                               fontSize: Dimens.fontSize17,
-                              color: CustomColors.blackText),
+                              color: CustomColors.blue),
                         ),
                       ],
                     ),

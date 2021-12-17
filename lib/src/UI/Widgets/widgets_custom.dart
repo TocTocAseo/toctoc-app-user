@@ -11,6 +11,7 @@ import 'package:toc_toc/src/UI/Onboarding/Widgets/widgets_onboarding.dart';
 import 'package:toc_toc/src/Utils/colors.dart';
 import 'package:flutter_bounce/flutter_bounce.dart' as animBtn;
 import 'package:toc_toc/src/Utils/dimens.dart';
+import 'package:toc_toc/src/Utils/functions.dart';
 import 'package:toc_toc/src/Utils/preferences_user.dart';
 import 'package:toc_toc/src/Utils/singleton.dart';
 import 'package:toc_toc/src/Utils/strings.dart';
@@ -337,7 +338,7 @@ Widget textFieldPwdWithoutIcon(
 Widget aapBarOnlyBack(BuildContext context) {
   return Container(
     width: MediaQuery.of(context).size.width,
-    height: 60,
+    height: 70,
     color: CustomColors.transparent,
     alignment: Alignment.topCenter,
     padding: EdgeInsets.all(10),
@@ -372,7 +373,7 @@ Widget aapBarOnlyBack(BuildContext context) {
 Widget aapBarOnlyBackWithoutSafeArea(BuildContext context) {
   return Container(
     width: MediaQuery.of(context).size.width,
-    height: 65,
+    height: 70,
     color: CustomColors.transparent,
     alignment: Alignment.topCenter,
     padding: EdgeInsets.only(left: 10, right: 10, top: 25),
@@ -412,7 +413,7 @@ Widget appBarOnlyLogo(BuildContext context) {
     delay: Duration(milliseconds: 100),
     child: Container(
       width: MediaQuery.of(context).size.width,
-      height: 60,
+      height: 70,
       color: CustomColors.blue,
       child: Stack(
         children: [
@@ -461,7 +462,7 @@ Widget appBar(BuildContext context, String title, Function function) {
     duration: Duration(milliseconds: 450),
     delay: Duration(milliseconds: 50),
     child: Container(
-      height: 70,
+      height: 80,
       width: MediaQuery.of(context).size.width,
       padding: EdgeInsets.only(left: 12, right: 12, top: 20, bottom: 20),
       decoration: BoxDecoration(
@@ -515,7 +516,7 @@ Widget appBarWithoutMenu(BuildContext context, String title) {
     duration: Duration(milliseconds: 0),
     delay: Duration(milliseconds: 0),
     child: Container(
-      height: 70,
+      height: 80,
       width: MediaQuery.of(context).size.width,
       padding: EdgeInsets.only(left: 12, right: 12, top: 20, bottom: 20),
       decoration: BoxDecoration(
@@ -562,6 +563,59 @@ Widget appBarWithoutMenu(BuildContext context, String title) {
     ),
   );
 }
+/*App bar without menu*/
+Widget appBarFinishOrder(BuildContext context, String title) {
+  return FadeInDown(
+    duration: Duration(milliseconds: 0),
+    delay: Duration(milliseconds: 0),
+    child: Container(
+      height: 80,
+      width: MediaQuery.of(context).size.width,
+      padding: EdgeInsets.only(left: 12, right: 12, top: 20, bottom: 20),
+      decoration: BoxDecoration(
+          borderRadius: BorderRadius.only(
+              bottomLeft: Radius.circular(12),
+              bottomRight: Radius.circular(12)),
+          color: CustomColors.blue),
+      child: Stack(
+        children: [
+          Center(
+            child: Padding(
+              padding: const EdgeInsets.only(left: 40, right: 40),
+              child: FadeIn(
+                duration: Duration(milliseconds: 400),
+                delay: Duration(milliseconds: 500),
+                child: Text(
+                  title,
+                  textAlign: TextAlign.center,
+                  maxLines: 1,
+                  style: TextStyle(
+                      fontFamily: Strings.font_semiBold,
+                      fontSize: Dimens.fontSize23,
+                      color: CustomColors.white),
+                ),
+              ),
+            ),
+          ),
+          InkWell(
+            onTap: () {
+              functions.openHome(context);
+            },
+            child: Align(
+              alignment: Alignment.centerLeft,
+              child: Image(
+                fit: BoxFit.cover,
+                image: AssetImage('assets/images/ic_back_blue.png'),
+                height: 30,
+                width: 30,
+              ),
+            ),
+          ),
+        ],
+      ),
+    ),
+  );
+}
 
 /*App bar without menu and double line*/
 Widget appBarWithoutMenuDoubleLine(BuildContext context, String title) {
@@ -569,7 +623,7 @@ Widget appBarWithoutMenuDoubleLine(BuildContext context, String title) {
     duration: Duration(milliseconds: 0),
     delay: Duration(milliseconds: 0),
     child: Container(
-      height: 100,
+      height: 110,
       width: MediaQuery.of(context).size.width,
       padding: EdgeInsets.only(left: 12, right: 12, top: 20, bottom: 20),
       decoration: BoxDecoration(
@@ -625,7 +679,7 @@ Widget appBarWithoutMenuAndSearchBox(
     duration: Duration(milliseconds: 0),
     delay: Duration(milliseconds: 0),
     child: Container(
-      height: 140,
+      height: 150,
       width: MediaQuery.of(context).size.width,
       padding: EdgeInsets.only(left: 12, right: 12, top: 15, bottom: 10),
       decoration: BoxDecoration(
@@ -695,7 +749,7 @@ Widget appBarSetAddress(BuildContext context, String? address, bool loading) {
     duration: Duration(milliseconds: 450),
     delay: Duration(milliseconds: 50),
     child: Container(
-      height: 120,
+      height: 130,
       width: MediaQuery.of(context).size.width,
       padding: EdgeInsets.only(left: 12, right: 12, top: 20, bottom: 20),
       decoration: BoxDecoration(
@@ -858,7 +912,7 @@ Widget appBarWithoutMenuSubtitle(
                         context,
                         subtitle,
                         Strings.font_semiBold,
-                        Dimens.fontSize19,
+                        Dimens.fontSize17,
                         TextAlign.center,
                         Alignment.center,
                         CustomColors.white)),
@@ -961,7 +1015,7 @@ Widget appBarWithoutMenuSubtitleCustomFunction(
                         context,
                         subtitle,
                         Strings.font_semiBold,
-                        Dimens.fontSize19,
+                        Dimens.fontSize17,
                         TextAlign.center,
                         Alignment.center,
                         CustomColors.white)),
@@ -1045,7 +1099,7 @@ Widget appBarWithoutMenuSubtitleWithoutCurve(
           child: Container(
             margin: EdgeInsets.only(top: 70),
             width: MediaQuery.of(context).size.width,
-            height: 60,
+            height: 65,
             color: CustomColors.blue,
             child: Column(
               children: [

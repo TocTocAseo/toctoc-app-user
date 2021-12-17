@@ -264,6 +264,7 @@ class _DetailSubOrderState extends State<DetailSubOrder> {
                       SizedBox(height: 5),
                       _type(providerOrders.itemSelected),
                       SizedBox(height: 10),
+                      (providerOrders.itemSelected?.gifts?.length??0) != 0 ?
                       Visibility(
                         visible: (providerOrders.itemSelected?.gifts?.length??0) != 0 ,
                         child: Column(
@@ -345,7 +346,7 @@ class _DetailSubOrderState extends State<DetailSubOrder> {
                             )
                           ],
                         ),
-                      )
+                      ):Container()
                     ],
                   ),
                 ),

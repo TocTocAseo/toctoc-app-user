@@ -308,6 +308,7 @@ class _BookingHomeCustomServiceConfirmationPageState
                           provider.valueService?.discount,
                           provider.valueService?.costBasic,
                           _priceTotal(provider),
+                          provider.addMachine?  (provider.machines?[0].price ?? 0) :0,
                           () {
                             provider.comments = _controllerComment.text;
                         functions.openMyAddress(context);

@@ -20,7 +20,7 @@ Widget itemOldOrder(
     child: Padding(
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
       child: Container(
-        height: 170,
+        height: 180,
         decoration: BoxDecoration(
             boxShadow: [
               BoxShadow(
@@ -174,7 +174,7 @@ Widget itemOldSubOrder(
     child: Padding(
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
       child: Container(
-        height: 150,
+        height: 160,
         decoration: BoxDecoration(
             boxShadow: [
               BoxShadow(
@@ -250,7 +250,7 @@ Widget itemOldSubOrder(
                   ),
                   SizedBox(width: 5),
                   RatingBar.builder(
-                    itemSize: 25,
+                    itemSize: 22,
                     initialRating: double.parse(item?.rateProfessional ?? "1"),
                     minRating: 1,
                     direction: Axis.horizontal,

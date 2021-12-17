@@ -305,11 +305,14 @@ Widget itemDayServiceDifferentHour(
                                   padding: EdgeInsets.only(
                                       left: 10, right: 10, top: 6, bottom: 6),
                                   decoration: BoxDecoration(
-                                      color: CustomColors.blueLight.withOpacity(.2),
+                                      color: CustomColors.blueLight
+                                          .withOpacity(.2),
                                       borderRadius:
                                           BorderRadius.all(Radius.circular(6)),
                                       border: Border.all(
-                                          color: CustomColors.blueLight.withOpacity(.2), width: 1)),
+                                          color: CustomColors.blueLight
+                                              .withOpacity(.2),
+                                          width: 1)),
                                   child: Text(
                                     Strings.add_hour,
                                     textAlign: TextAlign.center,
@@ -1068,8 +1071,7 @@ Widget itemMachine(
                   IconButton(
                     padding: EdgeInsets.all(0.0),
                     color: Colors.red,
-                    icon: Image.asset('assets/images/ic_add.png',
-                    width: 30),
+                    icon: Image.asset('assets/images/ic_add.png', width: 30),
                     onPressed: () {
                       dialogDefault(context, '', Strings.verification_machine,
                           Strings.accept, () {
@@ -1144,14 +1146,18 @@ Widget containerValuesService(BuildContext context, String? discount,
                     color: CustomColors.white),
               ),
               Text(
-                ( discount =="0.0")?
-                Strings.signe_price +
-                    utils
-                        .formatMoney(utils.convertDoubleToInt(discount ?? '0'))
-                        .trim():("-"+Strings.signe_price +
-                    utils
-                        .formatMoney(utils.convertDoubleToInt(discount ?? '0'))
-                        .trim()),
+                (discount == "0.0")
+                    ? Strings.signe_price +
+                        utils
+                            .formatMoney(
+                                utils.convertDoubleToInt(discount ?? '0'))
+                            .trim()
+                    : ("-" +
+                        Strings.signe_price +
+                        utils
+                            .formatMoney(
+                                utils.convertDoubleToInt(discount ?? '0'))
+                            .trim()),
                 textAlign: TextAlign.end,
                 style: TextStyle(
                     fontFamily: Strings.font_book,
@@ -1217,9 +1223,18 @@ Widget containerValuesService(BuildContext context, String? discount,
     ),
   );
 }
+
 /*Container values of created order*/
-Widget containerValuesCreatedOrder(BuildContext context,double percent, String? discount,
-    String? costBasic, String coupon, int valueCoupon, String? total, Function function) {
+Widget containerValuesCreatedOrder(
+    BuildContext context,
+    double percent,
+    String? discount,
+    String? costBasic,
+    String coupon,
+    int valueCoupon,
+    String? total,
+    int price,
+    Function function) {
   return Container(
     decoration: BoxDecoration(
         borderRadius: BorderRadius.only(
@@ -1234,14 +1249,14 @@ Widget containerValuesCreatedOrder(BuildContext context,double percent, String? 
             mainAxisAlignment: MainAxisAlignment.start,
             crossAxisAlignment: CrossAxisAlignment.center,
             children: [
-              Text(
+            /*  Text(
                 "Total costos",
                 textAlign: TextAlign.start,
                 style: TextStyle(
                     fontFamily: Strings.font_bold,
                     fontSize: Dimens.fontSize16,
                     color: CustomColors.white),
-              ),
+              ),*/
             ],
           ),
         ),
@@ -1273,7 +1288,8 @@ Widget containerValuesCreatedOrder(BuildContext context,double percent, String? 
               ),
             ],
           ),
-        ), /*Discount*/
+        ),
+        /*Discount*/
         Container(
           padding: EdgeInsets.only(top: 10, bottom: 10, left: 30, right: 30),
           child: Row(
@@ -1281,7 +1297,7 @@ Widget containerValuesCreatedOrder(BuildContext context,double percent, String? 
             crossAxisAlignment: CrossAxisAlignment.center,
             children: [
               Text(
-                Strings.discount + " "+percent.toStringAsFixed(0)+"%",
+                Strings.discount + " " + percent.toStringAsFixed(0) + "%",
                 textAlign: TextAlign.start,
                 style: TextStyle(
                     fontFamily: Strings.font_bold,
@@ -1289,11 +1305,55 @@ Widget containerValuesCreatedOrder(BuildContext context,double percent, String? 
                     color: CustomColors.white),
               ),
               Text(
-                "-" +
+                (discount == "0.0")
+                    ? Strings.signe_price +
+                        utils
+                            .formatMoney(
+                                utils.convertDoubleToInt(discount ?? '0'))
+                            .trim()
+                    : ("-" +
+                        Strings.signe_price +
+                        utils
+                            .formatMoney(
+                                utils.convertDoubleToInt(discount ?? '0'))
+                            .trim()),
+                textAlign: TextAlign.end,
+                style: TextStyle(
+                    fontFamily: Strings.font_book,
+                    fontSize: Dimens.fontSize16,
+                    color: CustomColors.white),
+              ),
+            ],
+          ),
+        ),
+        /*Machina*/
+        Container(
+          padding: EdgeInsets.only(top: 10, bottom: 10, left: 30, right: 30),
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            crossAxisAlignment: CrossAxisAlignment.center,
+            children: [
+              Text(
+                Strings.mach_cost,
+                textAlign: TextAlign.start,
+                style: TextStyle(
+                    fontFamily: Strings.font_bold,
+                    fontSize: Dimens.fontSize16,
+                    color: CustomColors.white),
+              ),
+              Text(
+                (price == 0)
+                    ? Strings.signe_price +
+                    utils
+                        .formatMoney(
+                        utils.convertDoubleToInt(price.toString()))
+                        .trim()
+                    : (
                     Strings.signe_price +
                     utils
-                        .formatMoney(utils.convertDoubleToInt(discount ?? '0'))
-                        .trim(),
+                        .formatMoney(
+                        utils.convertDoubleToInt(price.toString()))
+                        .trim()),
                 textAlign: TextAlign.end,
                 style: TextStyle(
                     fontFamily: Strings.font_book,
@@ -1311,7 +1371,7 @@ Widget containerValuesCreatedOrder(BuildContext context,double percent, String? 
             crossAxisAlignment: CrossAxisAlignment.center,
             children: [
               Text(
-                "Cupón #"+ coupon,
+                "Cupón #" + coupon,
                 textAlign: TextAlign.start,
                 style: TextStyle(
                     fontFamily: Strings.font_bold,
@@ -1319,14 +1379,12 @@ Widget containerValuesCreatedOrder(BuildContext context,double percent, String? 
                     color: CustomColors.white),
               ),
               Text(
-                  (valueCoupon ==0)?
-                Strings.signe_price +
-                    utils
-                        .formatMoney(valueCoupon)
-                        .trim():"-"+Strings.signe_price +
-                      utils
-                          .formatMoney(valueCoupon)
-                          .trim(),
+                (valueCoupon == 0)
+                    ? Strings.signe_price +
+                        utils.formatMoney(valueCoupon).trim()
+                    : "-" +
+                        Strings.signe_price +
+                        utils.formatMoney(valueCoupon).trim(),
                 textAlign: TextAlign.end,
                 style: TextStyle(
                     fontFamily: Strings.font_book,
@@ -1392,9 +1450,10 @@ Widget containerValuesCreatedOrder(BuildContext context,double percent, String? 
     ),
   );
 }
+
 /*Container values of specific service*/
-Widget containerValuesSpecificService(BuildContext context,double percent, String? discount,
-    String? costBasic, String? total, Function function) {
+Widget containerValuesSpecificService(BuildContext context, double percent,
+    String? discount, String? costBasic, String? total, int price, Function function) {
   return Container(
     decoration: BoxDecoration(
         borderRadius: BorderRadius.only(
@@ -1431,7 +1490,8 @@ Widget containerValuesSpecificService(BuildContext context,double percent, Strin
               ),
             ],
           ),
-        ), /*Discount*/
+        ),
+        /*Discount*/
         Container(
           padding: EdgeInsets.only(top: 10, bottom: 10, left: 30, right: 30),
           child: Row(
@@ -1439,7 +1499,7 @@ Widget containerValuesSpecificService(BuildContext context,double percent, Strin
             crossAxisAlignment: CrossAxisAlignment.center,
             children: [
               Text(
-                Strings.discount + " "+percent.toStringAsFixed(0)+"%",
+                Strings.mach_cost,
                 textAlign: TextAlign.start,
                 style: TextStyle(
                     fontFamily: Strings.font_bold,
@@ -1447,11 +1507,47 @@ Widget containerValuesSpecificService(BuildContext context,double percent, Strin
                     color: CustomColors.white),
               ),
               Text(
-                "-" +
+                (price == 0)
+                    ? Strings.signe_price +
+                    utils
+                        .formatMoney(
+                        utils.convertDoubleToInt(price.toString()))
+                        .trim()
+                    : (
                     Strings.signe_price +
                     utils
-                        .formatMoney(utils.convertDoubleToInt(discount ?? '0'))
-                        .trim(),
+                        .formatMoney(
+                        utils.convertDoubleToInt(price.toString()))
+                        .trim()),
+                textAlign: TextAlign.end,
+                style: TextStyle(
+                    fontFamily: Strings.font_book,
+                    fontSize: Dimens.fontSize16,
+                    color: CustomColors.white),
+              ),
+            ],
+          ),
+        ),
+        /*Discount*/
+        Container(
+          padding: EdgeInsets.only(top: 10, bottom: 10, left: 30, right: 30),
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            crossAxisAlignment: CrossAxisAlignment.center,
+            children: [
+              Text(
+                Strings.discount + " " + percent.toStringAsFixed(0) + "%",
+                textAlign: TextAlign.start,
+                style: TextStyle(
+                    fontFamily: Strings.font_bold,
+                    fontSize: Dimens.fontSize16,
+                    color: CustomColors.white),
+              ),
+              Text(
+                  Strings.signe_price +
+                      utils
+                          .formatMoney(utils.convertDoubleToInt(discount ?? '0'))
+                          .trim(),
                 textAlign: TextAlign.end,
                 style: TextStyle(
                     fontFamily: Strings.font_book,
@@ -1561,200 +1657,205 @@ Widget itemCheckSameDifferentRoutine(
 }
 
 /*Item Specific area*/
-Widget itemSpecificActivity(BuildContext context, ItemsActivity? item,int? idActivity,
-    Function function, Function functionSelect) {
+Widget itemSpecificActivity(BuildContext context, ItemsActivity? item,
+    int? idActivity, Function function, Function functionSelect) {
   return Container(
       decoration: BoxDecoration(
           color: CustomColors.grayLightBackground,
           borderRadius: BorderRadius.only(
             bottomLeft: Radius.circular(10),
             bottomRight: Radius.circular(10),
-          )
-      ),
+          )),
       child: Stack(
-    children: [
-      InkWell(
-        onTap: () {
-          functionSelect(item, idActivity);
-        },
-        child: Container(
-          height: 150,
-          width: 154,
-          decoration: BoxDecoration(
-              color: CustomColors.grayBackground,
-              border: Border.all(
-                  color: item?.activity?.select??false
-                      ? CustomColors.blueLightLabel
-                      : CustomColors.grayBackground,
-                  width: 1),
-              borderRadius: BorderRadius.all(Radius.circular(5))),
-          child: Stack(
-            children: [
-              ClipRRect(
-                borderRadius: BorderRadius.all(Radius.circular(5)),
-                child: FadeInImage.memoryNetwork(
-                  fit: BoxFit.fill,
-                  placeholder: kTransparentImage,
-                  image:item?.activity?.photoUrl ?? 'assets/images/img_logo_toctoc.png' ,
-                  height: 150,
-                  width: 154,
-                ),
-              ),
-              Visibility(
-                visible: item?.activity?.select??false,
-                child: Container(
-                  height: 150,
-                  width: 154,
-                  decoration: BoxDecoration(
-                    color: CustomColors.shadowGray,
-                    borderRadius: BorderRadius.all(Radius.circular(5)),
-                  ),
-                  child: Image(
-                    height: 20,
-                    width: 40,
-                    image: AssetImage('assets/images/ic_white_check.png')
-                  ),
-                ),
-              ),
-            ],
-          ),
-        ),
-      ),
-      Container(
-        margin: EdgeInsets.only(top: 130),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.center,
-          children: [
-            /*Btn view more*/
-            Align(
-              alignment: Alignment.topCenter,
-              child: InkWell(
-                onTap: () {
-                  function(item);
-                },
-                child: Container(
-                  padding:
-                      EdgeInsets.only(top: 5, bottom: 5, left: 7, right: 2),
-                  decoration: BoxDecoration(
-                      color: CustomColors.blue,
-                      borderRadius: BorderRadius.all(Radius.circular(5))),
-                  child: Row(
-                    crossAxisAlignment: CrossAxisAlignment.center,
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Text(
-                        Strings.view_more,
-                        textAlign: TextAlign.start,
-                        maxLines: 1,
-                        style: TextStyle(
-                            fontFamily: Strings.font_book,
-                            fontSize: Dimens.fontSize14,
-                            color: CustomColors.white),
-                      ),
-                      SizedBox(width: 5),
-                      Image(
-                        image: AssetImage('assets/images/ic_arrow_next.png'),
-                        width: 20,
-                        height: 20,
-                        fit: BoxFit.cover,
-                      ),
-                    ],
-                  ),
-                ),
-              ),
-            ),
-            SizedBox(height: 5),
-            Text(
-              item?.activity?.name??"",
-              textAlign: TextAlign.center,
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-              style: TextStyle(
-                  fontFamily: Strings.font_medium,
-                  fontSize: Dimens.fontSize16,
-                  color: CustomColors.blackText),
-            ),
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 0),
-              child: Column(
+        children: [
+          InkWell(
+            onTap: () {
+              functionSelect(item, idActivity);
+            },
+            child: Container(
+              height: 150,
+              width: 154,
+              decoration: BoxDecoration(
+                  color: CustomColors.grayBackground,
+                  border: Border.all(
+                      color: item?.activity?.select ?? false
+                          ? CustomColors.blueLightLabel
+                          : CustomColors.grayBackground,
+                      width: 1),
+                  borderRadius: BorderRadius.all(Radius.circular(5))),
+              child: Stack(
                 children: [
-                  Divider(
-                    color: CustomColors.gray,
+                  ClipRRect(
+                    borderRadius: BorderRadius.all(Radius.circular(5)),
+                    child: FadeInImage.memoryNetwork(
+                      fit: BoxFit.fill,
+                      placeholder: kTransparentImage,
+                      image: item?.activity?.photoUrl ??
+                          'assets/images/img_logo_toctoc.png',
+                      height: 150,
+                      width: 154,
+                    ),
                   ),
-                  SizedBox(height: 3),
-                  Row(
-                    children: [
-                      SizedBox(width: 35),
-                      Text(
-                        "valor",
-                        style: TextStyle(
-                            fontFamily: Strings.font_medium,
-                            fontSize: Dimens.fontSize10,
-                            color: CustomColors.blackText),
-                      )
-                    ],
-                  ),
-                  Row(
-                    children: [
-                      SizedBox(width: 20),
-                      Container(
-                        width: 5,
-                        height: 5,
-                        decoration:
-                        BoxDecoration(shape: BoxShape.circle, color: CustomColors.blue),
+                  Visibility(
+                    visible: item?.activity?.select ?? false,
+                    child: Container(
+                      height: 150,
+                      width: 154,
+                      decoration: BoxDecoration(
+                        color: CustomColors.shadowGray,
+                        borderRadius: BorderRadius.all(Radius.circular(5)),
                       ),
-                      SizedBox(width: 8),
-                      Text(
-                        "\$ "+utils.formatMoney(item?.activity?.price??0),
-                        style: TextStyle(
-                            fontFamily: Strings.font_bold,
-                            fontSize: Dimens.fontSize16,
-                            color: CustomColors.blue),
-                      )
-                    ],
+                      child: Image(
+                          height: 20,
+                          width: 40,
+                          image:
+                              AssetImage('assets/images/ic_white_check.png')),
+                    ),
                   ),
-                  /*Tiempo*/
-                  SizedBox(height: 3),
-                  Row(
-                    children: [
-                      SizedBox(width: 35),
-                      Text(
-                        "Tiempo",
-                        style: TextStyle(
-                            fontFamily: Strings.font_medium,
-                            fontSize: Dimens.fontSize10,
-                            color: CustomColors.blackText),
-                      )
-                    ],
-                  ),
-                  Row(
-                    children: [
-                      SizedBox(width: 20),
-                      Container(
-                        width: 5,
-                        height: 5,
-                        decoration:
-                        BoxDecoration(shape: BoxShape.circle, color: CustomColors.blue),
-                      ),
-                      SizedBox(width: 8),
-                      Text(
-                      (item?.activity?.hours??0).toString() + " horas",
-                        style: TextStyle(
-                            fontFamily: Strings.font_medium,
-                            fontSize: Dimens.fontSize16,
-                            color: CustomColors.black),
-                      )
-                    ],
-                  )
                 ],
               ),
             ),
-          ],
-        ),
-      )
-    ],
-  ));
+          ),
+          Container(
+            margin: EdgeInsets.only(top: 130),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.center,
+              children: [
+                /*Btn view more*/
+                Align(
+                  alignment: Alignment.topCenter,
+                  child: InkWell(
+                    onTap: () {
+                      function(item);
+                    },
+                    child: Container(
+                      padding:
+                          EdgeInsets.only(top: 5, bottom: 5, left: 7, right: 2),
+                      decoration: BoxDecoration(
+                          color: CustomColors.blue,
+                          borderRadius: BorderRadius.all(Radius.circular(5))),
+                      child: Row(
+                        crossAxisAlignment: CrossAxisAlignment.center,
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Text(
+                            Strings.view_more,
+                            textAlign: TextAlign.start,
+                            maxLines: 1,
+                            style: TextStyle(
+                                fontFamily: Strings.font_book,
+                                fontSize: Dimens.fontSize14,
+                                color: CustomColors.white),
+                          ),
+                          SizedBox(width: 5),
+                          Image(
+                            image:
+                                AssetImage('assets/images/ic_arrow_next.png'),
+                            width: 20,
+                            height: 20,
+                            fit: BoxFit.cover,
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                ),
+                SizedBox(height: 5),
+                Text(
+                  item?.activity?.name ?? "",
+                  textAlign: TextAlign.center,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: TextStyle(
+                      fontFamily: Strings.font_medium,
+                      fontSize: Dimens.fontSize16,
+                      color: CustomColors.blackText),
+                ),
+                Padding(
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 8, vertical: 0),
+                  child: Column(
+                    children: [
+                      Divider(
+                        color: CustomColors.gray,
+                      ),
+                      SizedBox(height: 3),
+                      Row(
+                        children: [
+                          SizedBox(width: 35),
+                          Text(
+                            "valor",
+                            style: TextStyle(
+                                fontFamily: Strings.font_medium,
+                                fontSize: Dimens.fontSize10,
+                                color: CustomColors.blackText),
+                          )
+                        ],
+                      ),
+                      Row(
+                        children: [
+                          SizedBox(width: 20),
+                          Container(
+                            width: 5,
+                            height: 5,
+                            decoration: BoxDecoration(
+                                shape: BoxShape.circle,
+                                color: CustomColors.blue),
+                          ),
+                          SizedBox(width: 8),
+                          Text(
+                            "\$ " +
+                                utils.formatMoney(item?.activity?.price ?? 0),
+                            style: TextStyle(
+                                fontFamily: Strings.font_bold,
+                                fontSize: Dimens.fontSize16,
+                                color: CustomColors.blue),
+                          )
+                        ],
+                      ),
+                      /*Tiempo*/
+                      SizedBox(height: 3),
+                      Row(
+                        children: [
+                          SizedBox(width: 35),
+                          Text(
+                            "Tiempo",
+                            style: TextStyle(
+                                fontFamily: Strings.font_medium,
+                                fontSize: Dimens.fontSize10,
+                                color: CustomColors.blackText),
+                          )
+                        ],
+                      ),
+                      Row(
+                        children: [
+                          SizedBox(width: 20),
+                          Container(
+                            width: 5,
+                            height: 5,
+                            decoration: BoxDecoration(
+                                shape: BoxShape.circle,
+                                color: CustomColors.blue),
+                          ),
+                          SizedBox(width: 8),
+                          Text(
+                            (item?.activity?.hours ?? 0).toString() + " horas",
+                            style: TextStyle(
+                                fontFamily: Strings.font_medium,
+                                fontSize: Dimens.fontSize16,
+                                color: CustomColors.black),
+                          )
+                        ],
+                      )
+                    ],
+                  ),
+                ),
+              ],
+            ),
+          )
+        ],
+      ));
 }
 
 /*Item areas*/
@@ -1809,8 +1910,7 @@ Widget itemArea(
                     child: Image(
                         height: 20,
                         width: 40,
-                        image: AssetImage('assets/images/ic_white_check.png')
-                    ),
+                        image: AssetImage('assets/images/ic_white_check.png')),
                   ),
                 ),
               ],
@@ -2180,8 +2280,8 @@ Widget itemMachineSummaryService(
     child: Container(
       decoration: BoxDecoration(
           borderRadius: BorderRadius.all(Radius.circular(5)),
-          border: Border.all(
-              color: CustomColors.gray.withOpacity(.3), width: 1)),
+          border:
+              Border.all(color: CustomColors.gray.withOpacity(.3), width: 1)),
       child: Column(
         children: [
           SizedBox(height: 10),
@@ -2194,7 +2294,7 @@ Widget itemMachineSummaryService(
                 width: 60,
                 margin: EdgeInsets.only(top: 5, right: 5),
                 padding:
-                EdgeInsets.only(left: 10, right: 10, top: 10, bottom: 10),
+                    EdgeInsets.only(left: 10, right: 10, top: 10, bottom: 10),
                 child: Stack(
                   children: [
                     Center(
@@ -2262,6 +2362,7 @@ Widget itemMachineSummaryService(
     ),
   );
 }
+
 /*Item activity summary service*/
 Widget itemActivitySummaryService(BuildContext context, Activity? item) {
   return Container(
@@ -2296,7 +2397,8 @@ Widget itemActivitySummaryService(BuildContext context, Activity? item) {
                       child: FadeInImage.assetNetwork(
                         fit: BoxFit.cover,
                         placeholder: '',
-                        image: 'https://thumbs.dreamstime.com/b/cesta-metálica-con-productos-y-herramientas-de-limpieza-naturales-accesorios-bambú-para-la-cocina-copiar-imagen-espacio-213855602.jpg',
+                        image:
+                            'https://thumbs.dreamstime.com/b/cesta-metálica-con-productos-y-herramientas-de-limpieza-naturales-accesorios-bambú-para-la-cocina-copiar-imagen-espacio-213855602.jpg',
                         //item?.photoUrl??"",
                         height: 60,
                         width: 60,
@@ -2312,7 +2414,7 @@ Widget itemActivitySummaryService(BuildContext context, Activity? item) {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    item?.name??"",
+                    item?.name ?? "",
                     textAlign: TextAlign.start,
                     style: TextStyle(
                         fontFamily: Strings.font_book,
@@ -2333,6 +2435,7 @@ Widget itemActivitySummaryService(BuildContext context, Activity? item) {
     ),
   );
 }
+
 /*Item area summary service*/
 Widget itemAreaSummaryService(BuildContext context, PropertyServiceArea item) {
   return Container(
