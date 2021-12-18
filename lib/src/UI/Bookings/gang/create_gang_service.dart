@@ -11,6 +11,7 @@ import 'package:toc_toc/src/Providers/provider_home.dart';
 import 'package:toc_toc/src/Services/services_bookings.dart';
 import 'package:toc_toc/src/UI/Bookings/Widgets/widgets_bookings.dart';
 import 'package:toc_toc/src/UI/MyAddress/Widgets/widgets_my_address.dart';
+import 'package:toc_toc/src/UI/Widgets/drop_down.dart';
 import 'package:toc_toc/src/UI/Widgets/widgets_custom.dart';
 import 'package:toc_toc/src/Utils/colors.dart';
 import 'package:toc_toc/src/Utils/dimens.dart';
@@ -35,7 +36,7 @@ class _CreatedGangServicePageState extends State<CreatedGangServicePage> with Ti
   var _controllerComment = TextEditingController();
   var _commentFocus = FocusNode();
   var limit = 10;
-
+  var startHour = "7:00";
   var _controllerMeter = TextEditingController();
   var _meterFocus = FocusNode();
   var _controllerHours = TextEditingController();
@@ -198,7 +199,7 @@ class _CreatedGangServicePageState extends State<CreatedGangServicePage> with Ti
             ),
             labelText(
                 context,
-                "Escribe tu hora inicial en la que empezará tu servicio",
+                "Selecciona la hora en la que empezará tu servicio",
                 Strings.font_medium,
                 Dimens.fontSize15,
                 TextAlign.start,
@@ -208,9 +209,11 @@ class _CreatedGangServicePageState extends State<CreatedGangServicePage> with Ti
                 height: 10
             ),
 
-            Container(  child:  textFieldBooking(
+            Container(  child: dropDownHours()
+            /*textFieldBooking(
                 context, textFieldHour(
-                context, providerBookings.startHourGang))),
+                context, providerBookings.startHourGang))*/
+            ),
 
             SizedBox(
                 height: 20
@@ -546,6 +549,8 @@ class _CreatedGangServicePageState extends State<CreatedGangServicePage> with Ti
       focusNode: _meterFocus,
     );
   }
+
+
   /*Widget text field start hour service*/
   Widget textFieldHour(BuildContext context, int countMeters) {
     return TextFormField(
@@ -683,6 +688,45 @@ class _CreatedGangServicePageState extends State<CreatedGangServicePage> with Ti
       }
     }
   }
+
+  List<DropdownMenuItem<String>> getOptionHour(){
+    List<DropdownMenuItem<String>> list = [];
+    hours.forEach((element) {
+      list.add(DropdownMenuItem(child:
+      Text(element), value: element,));
+    });
+    return list;
+  }
+  Widget dropDownHours (){
+    return DropdownButton(
+        items: getOptionHour(),
+        value: startHour,
+        isExpanded: true,
+        hint: Text(
+          startHour,
+          textAlign: TextAlign.start,
+          style: TextStyle(
+              fontFamily: Strings.font_book,
+              fontSize: Dimens.fontSize15,
+              color: CustomColors.blackText.withOpacity(0.3)),
+        ),
+        underline: Container(color: CustomColors.white),
+        icon: Image(
+          height: 35,
+          width: 35,
+          fit: BoxFit.cover,
+          image: AssetImage('assets/images/ic_arrow_drop.png'),
+        ),
+        onChanged: (dynamic value) {
+          setState(() {
+            startHour = value;
+          });
+          var elementTemp = startHour.split(":");
+          String finalValue = elementTemp[0];
+           providerBookings.startHourGang = int.parse(finalValue);
+        });
+  }
+
   _validationContinueService(){
     validators.connectionStatus(context, _continueService);
   }

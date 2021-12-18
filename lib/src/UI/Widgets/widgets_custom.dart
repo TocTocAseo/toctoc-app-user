@@ -68,7 +68,9 @@ Widget btnCustom(
     ),
   );
 
-}Widget btnCustomDetail(
+}
+
+Widget btnCustomDetail(
     BuildContext context,
     Function function,
     String text,

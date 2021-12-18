@@ -182,7 +182,7 @@ class _BookingGangHomePageState extends State<BookingGangHomePage> {
                               BoxDecoration(shape: BoxShape.circle, color: CustomColors.black),
                             ),
                             SizedBox(width: 5),
-                            Text("Selección de días festivos",
+                            Text("Días sin servicio",
                                 style: TextStyle (
                                     fontFamily: Strings.font_book,
                                     fontSize: Dimens.fontSize17,
