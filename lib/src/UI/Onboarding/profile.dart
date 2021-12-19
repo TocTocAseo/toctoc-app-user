@@ -21,6 +21,7 @@ import 'package:toc_toc/src/Utils/preferences_user.dart';
 import 'package:toc_toc/src/Utils/strings.dart';
 
 class ProfilePage extends StatefulWidget {
+  @override
   Profile createState() => Profile();
 }
 

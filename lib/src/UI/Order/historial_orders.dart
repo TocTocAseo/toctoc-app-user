@@ -16,6 +16,7 @@ import 'package:toc_toc/src/Utils/strings.dart';
 import 'package:toc_toc/src/Utils/validators.dart';
 
 class HistorialOrders extends StatefulWidget {
+  @override
   _HistorialOrdersState createState() => _HistorialOrdersState();
 }
 

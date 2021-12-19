@@ -14,8 +14,8 @@ import 'package:toc_toc/src/Utils/validators.dart';
 
 
 class SearchOrderPage extends StatefulWidget {
+  const SearchOrderPage({Key? key}) : super(key: key);
 
-  @override
   _SearchOrderPageState createState() => _SearchOrderPageState();
 }
 

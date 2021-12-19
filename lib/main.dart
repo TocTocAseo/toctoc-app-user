@@ -61,37 +61,37 @@ class StateMyApp extends State<MyApp> {
             return MultiProvider(
               providers: [
                 ChangeNotifierProvider(
-                  create: (_) => ProviderGlobal(),
+                  create: (context) => ProviderGlobal(),
                 ),
                 ChangeNotifierProvider(
-                  create: (_) => ProviderOnboarding(),
+                  create: (context) => ProviderOnboarding(),
                 ),
                 ChangeNotifierProvider(
-                  create: (_) => ProviderHome(),
+                  create: (context) => ProviderHome(),
                 ),
                 ChangeNotifierProvider(
-                  create: (_) => ProviderHelpCenter(),
+                  create: (context) => ProviderHelpCenter(),
                 ),
                 ChangeNotifierProvider(
-                  create: (_) => ProviderNotifications(),
+                  create: (context) => ProviderNotifications(),
                 ),
                 ChangeNotifierProvider(
-                  create: (_) => ProviderMyAddress(),
+                  create: (context) => ProviderMyAddress(),
                 ),
                 ChangeNotifierProvider(
-                  create: (_) => ProviderKnow(),
+                  create: (context) => ProviderKnow(),
                 ),
                 ChangeNotifierProvider(
-                  create: (_) => ProviderBookings(),
+                  create: (context) => ProviderBookings(),
                 ),
                 ChangeNotifierProvider(
-                  create: (_) => ProviderProfessionals(),
+                  create: (context) => ProviderProfessionals(),
                 ),
                 ChangeNotifierProvider(
-                  create: (_) => ProviderCreateOrder(),
+                  create: (context) => ProviderCreateOrder(),
                 ),
                 ChangeNotifierProvider(
-                  create: (_) => ProviderOrders(),
+                  create: (context) => ProviderOrders(),
                 ),
 
               ],

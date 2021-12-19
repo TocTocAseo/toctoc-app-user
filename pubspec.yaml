@@ -73,7 +73,9 @@ dependencies:
   transparent_image: ^2.0.0
   webview_flutter: ^2.1.1
   flutter_rating_bar: ^4.0.0
+  flutter_zoom_drawer: ^2.1.2
 
+  
 dev_dependencies:
   flutter_test:
     sdk: flutter
