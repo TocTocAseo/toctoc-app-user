@@ -60,7 +60,6 @@ import 'package:toc_toc/src/UI/Widgets/dialog_logout.dart';
 import 'package:toc_toc/src/UI/Widgets/dialog_time_out.dart';
 import 'package:toc_toc/src/UI/Widgets/loading.dart';
 import 'package:toc_toc/src/UI/Widgets/loading_animated.dart';
-import 'package:toc_toc/src/UI/Widgets/menu_drawer_two.dart';
 import 'package:toc_toc/src/UI/rate/rate_service.dart';
 import 'package:toc_toc/src/Utils/colors.dart';
 import 'package:toc_toc/src/Utils/dimens.dart';
