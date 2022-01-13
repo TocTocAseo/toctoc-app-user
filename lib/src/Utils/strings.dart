@@ -118,6 +118,7 @@ class Strings {
   static const String request_here =              '¡Solicítalo aquí!';
   static const String remember_request =          'Recuerda pedir tu servicio 24 horas antes';
   static const String error_update_Profile =      'Lo sentimos, no se pudieron actualizar tus datos';
+  static const String validNumber =               'Por favor digite un número valido';
   /*Home*/
   static const String schedule_service =          'Programa tu servicio';
   static const String select_type_service =       'Selecciona el tipo de servicio que deseas';

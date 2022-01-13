@@ -4,6 +4,36 @@
 <dict>
 	<key>CFBundleDevelopmentRegion</key>
 	<string>$(DEVELOPMENT_LANGUAGE)</string>
+	<key>NSBluetoothAlwaysUsageDescription</key>
+	<string>La aplicación requiere este permiso para darte una mejor experiencia.</string>
+	<key>NSBluetoothPeripheralUsageDescription</key>
+	<string>La aplicación requiere este permiso para darte una mejor experiencia.</string>
+	<key>NSAppleMusicUsageDescription</key>
+	<string>La aplicación requiere este permiso para darte una mejor experiencia.</string>
+	<key>NSCalendarsUsageDescription</key>
+	<string>La aplicación requiere este permiso para darte una mejor experiencia.</string>
+	<key>NSContactsUsageDescription</key>
+	<string>La aplicación requiere permiso para acceder a tus contactos y permitir comunicarte con ellos.</string>
+	<key>NSCameraUsageDescription</key>
+	<string>La aplicación requiere permisos para acceder a la cámara y configurar tus fotos.</string>
+	<key>NSLocationAlwaysAndWhenInUseUsageDescription</key>
+	<string>La aplicación requiere permisos de ubicación para agregar tu dirección.</string>
+	<key>NSLocationAlwaysUsageDescription</key>
+	<string>La aplicación requiere permisos de ubicación para agregar tu dirección.</string>
+	<key>NSLocationUsageDescription</key>
+	<string>La aplicación requiere permisos de ubicación para agregar tu dirección.</string>
+	<key>NSLocationWhenInUseUsageDescription</key>
+	<string>La aplicación requiere permisos de ubicación para agregar tu dirección.</string>
+	<key>NSMotionUsageDescription</key>
+	<string>La aplicación requiere este permiso para darte una mejor experiencia.</string>
+	<key>NSPhotoLibraryAddUsageDescription</key>
+	<string>La aplicación requiere permisos para acceder a las fotos para configurar tu foto de perfil.</string>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>La aplicación requiere permisos para acceder a las fotos para configurar tu foto de perfil.</string>
+	<key>NSSpeechRecognitionUsageDescription</key>
+	<string>La aplicación requiere este permiso para darte una mejor experiencia.</string>
+	<key>CFBundleDisplayName</key>
+	<string>toc toc</string>
 	<key>CFBundleExecutable</key>
 	<string>$(EXECUTABLE_NAME)</string>
 	<key>CFBundleIdentifier</key>
@@ -18,8 +48,28 @@
 	<string>$(FLUTTER_BUILD_NAME)</string>
 	<key>CFBundleSignature</key>
 	<string>????</string>
+	<key>CFBundleURLTypes</key>
+	<array>
+		<dict>
+			<key>CFBundleURLSchemes</key>
+			<array>
+				<string>fb577951346769218</string>
+			</array>
+		</dict>
+	</array>
 	<key>CFBundleVersion</key>
 	<string>$(FLUTTER_BUILD_NUMBER)</string>
+	<key>FacebookAppID</key>
+	<string>577951346769218</string>
+	<key>FacebookDisplayName</key>
+	<string>Toc Toc</string>
+	<key>LSApplicationQueriesSchemes</key>
+	<array>
+		<string>fbapi</string>
+		<string>fb-messenger-share-api</string>
+		<string>fbauth2</string>
+		<string>fbshareextension</string>
+	</array>
 	<key>LSRequiresIPhoneOS</key>
 	<true/>
 	<key>UILaunchStoryboardName</key>
@@ -29,8 +79,6 @@
 	<key>UISupportedInterfaceOrientations</key>
 	<array>
 		<string>UIInterfaceOrientationPortrait</string>
-		<string>UIInterfaceOrientationLandscapeLeft</string>
-		<string>UIInterfaceOrientationLandscapeRight</string>
 	</array>
 	<key>UISupportedInterfaceOrientations~ipad</key>
 	<array>
@@ -41,37 +89,5 @@
 	</array>
 	<key>UIViewControllerBasedStatusBarAppearance</key>
 	<false/>
-
-
-	<key>CFBundleURLTypes</key>
-    <array>
-        <!--
-        <dict>
-        ... Some other CFBundleURLTypes definition.
-        </dict>
-        -->
-        <dict>
-            <key>CFBundleURLSchemes</key>
-            <array>
-
-                <string>fb577951346769218</string>
-            </array>
-        </dict>
-    </array>
-
-    <key>FacebookAppID</key>
-
-    <string>577951346769218</string>
-    <key>FacebookDisplayName</key>
-
-    <string>Toc Toc</string>
-
-    <key>LSApplicationQueriesSchemes</key>
-    <array>
-        <string>fbapi</string>
-        <string>fb-messenger-share-api</string>
-        <string>fbauth2</string>
-        <string>fbshareextension</string>
-    </array>
-	</dict>
+</dict>
 </plist>

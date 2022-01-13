@@ -56,7 +56,8 @@ class Profile extends State<ProfilePage>
     WidgetsBinding.instance!.addPostFrameCallback((_) {});
     _controllerName.text = dataUser.user!.fullname!;
     _controllerEmail.text = dataUser.user!.email!;
-    _controllerPhone.text = dataUser.user!.phoneNumber!;
+    String phone = dataUser.user!.phoneNumber!.substring(dataUser.user!.phoneNumber!.length -10);
+    _controllerPhone.text = phone;
     super.initState();
   }
 
@@ -448,21 +449,26 @@ class Profile extends State<ProfilePage>
     dataUser.user?.fullname = _controllerName.text;
     dataUser.user?.email = _controllerEmail.text;
     dataUser.user?.phoneNumber = _controllerPhone.text;
-
-    bool? updateProfile = await servicesOnboarding.serviceUpdateProfile(context, dataUser.user?.fullname??"", dataUser.user?.phoneNumber, provider.dataUserRegister.photo);
-    if(updateProfile??false){
-      var decodeJSON = jsonDecode(prefs.dataUser);
-     var dataU = DataUserVO.fromJson(decodeJSON);
-      provider.imageUser = provider.dataUserRegister.photo;
-      dataU.user?.fullname = _controllerName.text;
-      dataU.user?.email = _controllerEmail.text;
-      dataU.user?.phoneNumber = _controllerPhone.text;
-      prefs.dataUser = jsonEncode(dataU);
-      setState(() {
-      });
-      functions.openHome(context);
+    if(_controllerPhone.text.length ==10){
+      bool? updateProfile = await servicesOnboarding.serviceUpdateProfile(context, dataUser.user?.fullname??"", dataUser.user?.phoneNumber, provider.dataUserRegister.photo);
+      if(updateProfile??false){
+        var decodeJSON = jsonDecode(prefs.dataUser);
+        var dataU = DataUserVO.fromJson(decodeJSON);
+        provider.imageUser = provider.dataUserRegister.photo;
+        dataU.user?.fullname = _controllerName.text;
+        dataU.user?.email = _controllerEmail.text;
+        dataU.user?.phoneNumber = _controllerPhone.text;
+        prefs.dataUser = jsonEncode(dataU);
+        setState(() {
+        });
+        singleton.idItemMenu=1;
+        functions.openHome(context);
+      }else{
+        functions.openSnackBarInfo(context, Strings.error_update_Profile,
+            CustomColors.red, 'ic_sad.png');
+      }
     }else{
-      functions.openSnackBarInfo(context, Strings.error_update_Profile,
+      functions.openSnackBarInfo(context, Strings.validNumber,
           CustomColors.red, 'ic_sad.png');
     }
   }

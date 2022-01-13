@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_staggered_animations/flutter_staggered_animations.dart';
 import 'package:intl/intl.dart';
 import 'package:provider/provider.dart';
+import 'package:pull_to_refresh/pull_to_refresh.dart';
 import 'package:toc_toc/src/Models/data_history_order.dart';
 import 'package:toc_toc/src/Providers/provider_Orders.dart';
 import 'package:toc_toc/src/Services/services_order.dart';
@@ -28,6 +29,10 @@ class _HistorialOrdersState extends State<HistorialOrders> {
   final servicesOrder = new ServicesOrder();
   late ProviderOrders providerOrders;
   bool hasData = false;
+
+
+  RefreshController refreshController =
+  RefreshController(initialRefresh: false);
   @override
   void initState() {
     providerOrders = Provider.of<ProviderOrders>(this.context, listen: false);
@@ -81,16 +86,34 @@ class _HistorialOrdersState extends State<HistorialOrders> {
                       ? Container(
                           width: MediaQuery.of(context).size.width,
                           height: MediaQuery.of(context).size.height * 0.5,
-                          child: ListView.builder(
-                              padding: const EdgeInsets.all(8),
-                              itemCount:
-                                  providerOrders.listHistoryOrder!.length,
-                              itemBuilder: (BuildContext context, int index) {
-                                return itemOldOrder(
-                                    context,
-                                    providerOrders.listHistoryOrder?[index],
-                                    _selectOrder);
-                              }),
+                          child: SmartRefresher(
+                            enablePullDown: true,
+                            enablePullUp: true,
+                            header: MaterialClassicHeader(
+                              color: CustomColors.white,
+                              backgroundColor: CustomColors.blue,
+                            ),
+                            footer: ClassicFooter(
+                              loadingText: 'Cargando...',
+                              textStyle: TextStyle(
+                                  fontFamily: Strings.font_book,
+                                  fontSize: Dimens.fontSize17,
+                                  color: CustomColors.blue),
+                            ),
+                            physics: BouncingScrollPhysics(),
+                            controller: refreshController,
+                            onRefresh: _onRefresh,
+                            child: ListView.builder(
+                                padding: const EdgeInsets.all(8),
+                                itemCount:
+                                    providerOrders.listHistoryOrder!.length,
+                                itemBuilder: (BuildContext context, int index) {
+                                  return itemOldOrder(
+                                      context,
+                                      providerOrders.listHistoryOrder?[index],
+                                      _selectOrder);
+                                }),
+                          ),
                         )
                       : Container(
                           child: Column(
@@ -142,6 +165,17 @@ class _HistorialOrdersState extends State<HistorialOrders> {
   _selectOrder(ItemsHistoryOrder? subOrder) {
     providerOrders.itemSelected = subOrder;
     functions.openSubOrders(context);
+  }
+/*Refresh list*/
+  void _onRefresh() async {
+    await Future.delayed(Duration(milliseconds: 1000));
+    _startDate = DateTime.now();
+    _finishDate = DateTime.now();
+    refreshController.refreshCompleted();
+    hasData = false;
+    setState(() {
+
+    });
   }
 
   _header() {

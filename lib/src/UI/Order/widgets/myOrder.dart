@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import 'package:pull_to_refresh/pull_to_refresh.dart';
 import 'package:toc_toc/src/Models/data_history_order.dart';
 import 'package:toc_toc/src/Providers/provider_Orders.dart';
 import 'package:toc_toc/src/Services/services_order.dart';
@@ -7,6 +8,7 @@ import 'package:toc_toc/src/UI/Order/widgets/widget_order.dart';
 import 'package:toc_toc/src/UI/Widgets/menu_drawer.dart';
 import 'package:toc_toc/src/UI/Widgets/widgets_custom.dart';
 import 'package:toc_toc/src/Utils/colors.dart';
+import 'package:toc_toc/src/Utils/dimens.dart';
 import 'package:toc_toc/src/Utils/functions.dart';
 import 'package:toc_toc/src/Utils/preferences_user.dart';
 import 'package:toc_toc/src/Utils/strings.dart';
@@ -20,6 +22,7 @@ class MyOrder extends StatefulWidget {
 }
 
 class _MyOrderState extends State<MyOrder> {
+  RefreshController refreshController = RefreshController(initialRefresh: false);
   final prefs = PreferencesUser();
   final GlobalKey<ScaffoldState> _scaffoldKey = new GlobalKey<ScaffoldState>();
   final servicesOrder = new ServicesOrder();
@@ -69,22 +72,46 @@ class _MyOrderState extends State<MyOrder> {
               color: CustomColors.white,
             ),
             //Data
-            providerOrders.listHistoryOrder ==null ?Container()
+            providerOrders.listHistoryOrder ==null ?Container(
+              child: containerEmpty(
+                  context,
+                  'assets/images/ic_empty_notifications.png',
+                  Strings.notifications_empty,
+                  Strings.services_empty_msg),
+            )
                 :Container(
               margin: EdgeInsets.only(top: 80),
               child: Container(
                 width: MediaQuery.of(context).size.width,
                 height: MediaQuery.of(context).size.height * 0.9,
-                child: ListView.builder(
-                    padding: const EdgeInsets.all(8),
-                    itemCount:
-                    providerOrders.listHistoryOrder!.length,
-                    itemBuilder: (BuildContext context, int index) {
-                      return itemOldOrder(
-                          context,
-                          providerOrders.listHistoryOrder?[index],
-                          _selectOrder);
-                    }),
+                child: SmartRefresher(
+                  enablePullDown: true,
+                  enablePullUp: true,
+                  header: MaterialClassicHeader(
+                    color: CustomColors.white,
+                    backgroundColor: CustomColors.blue,
+                  ),
+                  footer: ClassicFooter(
+                    loadingText: 'Cargando...',
+                    textStyle: TextStyle(
+                        fontFamily: Strings.font_book,
+                        fontSize: Dimens.fontSize17,
+                        color: CustomColors.blue),
+                  ),
+                  physics: BouncingScrollPhysics(),
+                  controller: refreshController,
+                  onRefresh: _onRefresh,
+                  child: ListView.builder(
+                      padding: const EdgeInsets.all(8),
+                      itemCount:
+                      providerOrders.listHistoryOrder!.length,
+                      itemBuilder: (BuildContext context, int index) {
+                        return itemOldOrder(
+                            context,
+                            providerOrders.listHistoryOrder?[index],
+                            _selectOrder);
+                      }),
+                ),
               ),
             ),
             appBar(context, Strings.my_orders, openMenuDrawer)
@@ -93,6 +120,16 @@ class _MyOrderState extends State<MyOrder> {
       ),
     );
   }
+  /*Refresh list*/
+  void _onRefresh() async {
+    providerOrders.listHistoryOrder =null;
+    _getOrders();
+    refreshController.refreshCompleted();
+    setState(() {
+    });
+  }
+
+
   _selectOrder(ItemsHistoryOrder? subOrder) {
     providerOrders.itemSelected = subOrder;
     functions.openSubOrders(context);

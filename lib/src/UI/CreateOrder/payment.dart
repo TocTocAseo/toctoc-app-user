@@ -102,7 +102,7 @@ class _PaymentPageState extends State<PaymentPage> {
                 print(request.url);
                 //El contains es temporal
                 if (request.url == Strings.responce_epayco
-                  //  || request.url.contains("https://msecure.epayco.co/response/")
+                   || request.url.contains("https://msecure.epayco.co/response/")
                     ) {
                  singleton.idItemMenu=1;
                   Navigator.pushReplacement(context,

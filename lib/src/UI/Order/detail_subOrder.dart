@@ -339,7 +339,7 @@ class _DetailSubOrderState extends State<DetailSubOrder> {
                                       Strings.font_semiBold,
                                       Dimens.fontSize17,
                                       TextAlign.center,
-                                      40,
+                                      25,
                                       false),
                                 ),
                               ),

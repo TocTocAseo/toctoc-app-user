@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CLIENT_ID</key>
+	<string>272991988981-cue3q1ud00a1l8rn1msks2u1kjfabcf9.apps.googleusercontent.com</string>
+	<key>REVERSED_CLIENT_ID</key>
+	<string>com.googleusercontent.apps.272991988981-cue3q1ud00a1l8rn1msks2u1kjfabcf9</string>
+	<key>ANDROID_CLIENT_ID</key>
+	<string>272991988981-2quginn4jatqccsanrbh74fphcce10cn.apps.googleusercontent.com</string>
+	<key>API_KEY</key>
+	<string>AIzaSyDhuLxrmOJc8TMxlhcrSd0xX3kFdN-NDps</string>
+	<key>GCM_SENDER_ID</key>
+	<string>272991988981</string>
+	<key>PLIST_VERSION</key>
+	<string>1</string>
+	<key>BUNDLE_ID</key>
+	<string>com.kubo.toctoc</string>
+	<key>PROJECT_ID</key>
+	<string>toctoc-328921</string>
+	<key>STORAGE_BUCKET</key>
+	<string>toctoc-328921.appspot.com</string>
+	<key>IS_ADS_ENABLED</key>
+	<false></false>
+	<key>IS_ANALYTICS_ENABLED</key>
+	<false></false>
+	<key>IS_APPINVITE_ENABLED</key>
+	<true></true>
+	<key>IS_GCM_ENABLED</key>
+	<true></true>
+	<key>IS_SIGNIN_ENABLED</key>
+	<true></true>
+	<key>GOOGLE_APP_ID</key>
+	<string>1:272991988981:ios:efcd3262440043bc74e9bc</string>
+</dict>
+</plist>

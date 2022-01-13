@@ -226,7 +226,7 @@ class _RateService extends State<RateService> {
     isLoading = true;
     bool? rating = await servicesRating.serviceRateSubOrder(context, rateService, (providerOrders.subOrder?.id??0).toString());
     if(rating??false){
-      bool? ratingProfessional = await servicesRating.serviceRateProfessional(context, rateProfessional, (providerOrders.itemSelected?.professional?.id??0).toString());
+      bool? ratingProfessional = await servicesRating.serviceRateProfessional(context, rateProfessional, (providerOrders.subOrder?.id??0).toString());
       if(ratingProfessional??false){
         isLoading = false;
         singleton.idItemMenu=1;
