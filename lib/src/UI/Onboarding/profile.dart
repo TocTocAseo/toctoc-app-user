@@ -451,6 +451,15 @@ class Profile extends State<ProfilePage>
 
     bool? updateProfile = await servicesOnboarding.serviceUpdateProfile(context, dataUser.user?.fullname??"", dataUser.user?.phoneNumber, provider.dataUserRegister.photo);
     if(updateProfile??false){
+      var decodeJSON = jsonDecode(prefs.dataUser);
+     var dataU = DataUserVO.fromJson(decodeJSON);
+      provider.imageUser = provider.dataUserRegister.photo;
+      dataU.user?.fullname = _controllerName.text;
+      dataU.user?.email = _controllerEmail.text;
+      dataU.user?.phoneNumber = _controllerPhone.text;
+      prefs.dataUser = jsonEncode(dataU);
+      setState(() {
+      });
       functions.openHome(context);
     }else{
       functions.openSnackBarInfo(context, Strings.error_update_Profile,

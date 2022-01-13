@@ -275,7 +275,8 @@ class Login extends State<LoginPage> {
     var req = await servicesOnboarding.validateEmail(context,
         _controllerEmail.text, Strings.type_app,_eventCloseDialog);
    if(req){
-     var request = await servicesOnboarding.login(context, _controllerEmail.text, _controllerPassword.text, Strings.type_app, _eventCloseDialog,_openValidateCodePhone);
+     var request = await servicesOnboarding.login(context, _controllerEmail.text, _controllerPassword.text, Strings.type_app, _eventCloseDialog,_openValidateCodePhone
+     );
      if(request){
        provider.loadingBtn = false;
        if(prefs.viewWelcomeHome=="0"){
@@ -284,8 +285,9 @@ class Login extends State<LoginPage> {
          functions.openHomeSinceWelcome(context);
        }
      }else{
-       functions.openSnackBarInfo(context, "las credenciales son incorrectas", CustomColors.red, 'ic_sad.png');
+      // functions.openSnackBarInfo(context, "las credenciales son incorrectas", CustomColors.red, 'ic_sad.png');
        provider.loadingBtn = false;
+
      }
    }else{
      functions.openSnackBarInfo(context, "El usuario  no ha sido encontrado", CustomColors.red, 'ic_sad.png');

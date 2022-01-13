@@ -101,7 +101,9 @@ class _PaymentPageState extends State<PaymentPage> {
               navigationDelegate: (NavigationRequest request) {
                 print(request.url);
                 //El contains es temporal
-                if (request.url == Strings.responce_epayco || request.url.contains("https://msecure.epayco.co/response/")) {
+                if (request.url == Strings.responce_epayco
+                  //  || request.url.contains("https://msecure.epayco.co/response/")
+                    ) {
                  singleton.idItemMenu=1;
                   Navigator.pushReplacement(context,
                       functions.openHome(context));
