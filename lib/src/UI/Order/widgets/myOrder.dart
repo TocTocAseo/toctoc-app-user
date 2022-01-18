@@ -7,6 +7,7 @@ import 'package:toc_toc/src/Services/services_order.dart';
 import 'package:toc_toc/src/UI/Order/widgets/widget_order.dart';
 import 'package:toc_toc/src/UI/Widgets/menu_drawer.dart';
 import 'package:toc_toc/src/UI/Widgets/widgets_custom.dart';
+import 'package:toc_toc/src/Utils/back_handle.dart';
 import 'package:toc_toc/src/Utils/colors.dart';
 import 'package:toc_toc/src/Utils/dimens.dart';
 import 'package:toc_toc/src/Utils/functions.dart';
@@ -44,19 +45,22 @@ class _MyOrderState extends State<MyOrder> {
   Widget build(BuildContext context) {
     providerOrders = Provider.of<ProviderOrders>(this.context);
     singleton.contextGlobal = context;
-    return Scaffold(
-      key: _scaffoldKey,
-      drawer: Theme(
-          data: Theme.of(context).copyWith(
-            canvasColor: Colors.transparent,
-          ),
-          child: MenuDrawer()),
-      body: Builder(
-        builder: (context) {
-          return _body(context);
-        },
+    return WillPopScope(
+      onWillPop: backHandle.callToast,
+      child: Scaffold(
+        key: _scaffoldKey,
+        drawer: Theme(
+            data: Theme.of(context).copyWith(
+              canvasColor: Colors.transparent,
+            ),
+            child: MenuDrawer()),
+        body: Builder(
+          builder: (context) {
+            return _body(context);
+          },
+        ),
+        backgroundColor: CustomColors.blue,
       ),
-      backgroundColor: CustomColors.blue,
     );
   }
   Widget _body(BuildContext context){

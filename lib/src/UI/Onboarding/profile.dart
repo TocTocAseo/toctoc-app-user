@@ -449,28 +449,64 @@ class Profile extends State<ProfilePage>
     dataUser.user?.fullname = _controllerName.text;
     dataUser.user?.email = _controllerEmail.text;
     dataUser.user?.phoneNumber = _controllerPhone.text;
-    if(_controllerPhone.text.length ==10){
-      bool? updateProfile = await servicesOnboarding.serviceUpdateProfile(context, dataUser.user?.fullname??"", dataUser.user?.phoneNumber, provider.dataUserRegister.photo);
-      if(updateProfile??false){
-        var decodeJSON = jsonDecode(prefs.dataUser);
-        var dataU = DataUserVO.fromJson(decodeJSON);
-        provider.imageUser = provider.dataUserRegister.photo;
-        dataU.user?.fullname = _controllerName.text;
-        dataU.user?.email = _controllerEmail.text;
-        dataU.user?.phoneNumber = _controllerPhone.text;
-        prefs.dataUser = jsonEncode(dataU);
-        setState(() {
-        });
-        singleton.idItemMenu=1;
-        functions.openHome(context);
+    if(provider.imageUser !=null){
+      /*Update photo*/
+        bool? updatePhoto = await servicesOnboarding.serviceUpdatePhoto(context, provider.dataUserRegister.photo!);
+        if(updatePhoto??false){
+          /*Update Data profile*/
+          if(_controllerPhone.text.length ==10){
+            bool? updateProfile = await servicesOnboarding.serviceUpdateProfile(context, dataUser.user?.fullname??"", dataUser.user?.phoneNumber??"");
+            if(updateProfile??false){
+              var decodeJSON = jsonDecode(prefs.dataUser);
+              var dataU = DataUserVO.fromJson(decodeJSON);
+              provider.imageUser = provider.dataUserRegister.photo;
+              dataU.user?.fullname = _controllerName.text;
+              dataU.user?.email = _controllerEmail.text;
+              dataU.user?.phoneNumber = _controllerPhone.text;
+              prefs.dataUser = jsonEncode(dataU);
+              setState(() {
+              });
+              singleton.idItemMenu=1;
+              functions.openHome(context);
+            }else{
+              functions.openSnackBarInfo(context, Strings.error_update_Profile,
+                  CustomColors.red, 'ic_sad.png');
+            }
+          }else{
+            functions.openSnackBarInfo(context, Strings.validNumber,
+                CustomColors.red, 'ic_sad.png');
+          }
+        }else{
+          functions.openSnackBarInfo(context, Strings.validPhoto,
+              CustomColors.red, 'ic_sad.png');
+        }
+
+    }else{
+      /*Update Data profile*/
+      if(_controllerPhone.text.length ==10){
+        bool? updateProfile = await servicesOnboarding.serviceUpdateProfile(context, dataUser.user?.fullname??"", dataUser.user?.phoneNumber??"");
+        if(updateProfile??false){
+          var decodeJSON = jsonDecode(prefs.dataUser);
+          var dataU = DataUserVO.fromJson(decodeJSON);
+          provider.imageUser = provider.dataUserRegister.photo;
+          dataU.user?.fullname = _controllerName.text;
+          dataU.user?.email = _controllerEmail.text;
+          dataU.user?.phoneNumber = _controllerPhone.text;
+          prefs.dataUser = jsonEncode(dataU);
+          setState(() {
+          });
+          singleton.idItemMenu=1;
+          functions.openHome(context);
+        }else{
+          functions.openSnackBarInfo(context, Strings.error_update_Profile,
+              CustomColors.red, 'ic_sad.png');
+        }
       }else{
-        functions.openSnackBarInfo(context, Strings.error_update_Profile,
+        functions.openSnackBarInfo(context, Strings.validNumber,
             CustomColors.red, 'ic_sad.png');
       }
-    }else{
-      functions.openSnackBarInfo(context, Strings.validNumber,
-          CustomColors.red, 'ic_sad.png');
     }
+
   }
 
   /*Change password*/

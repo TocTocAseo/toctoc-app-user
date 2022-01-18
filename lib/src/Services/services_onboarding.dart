@@ -15,14 +15,14 @@ import 'package:mime_type/mime_type.dart';
 import 'package:http_parser/http_parser.dart';
 
 class ServicesOnboarding {
-
   final prefs = PreferencesUser();
-  HelperServicesOnboarding helperProviderOnboarding = HelperServicesOnboarding();
+  HelperServicesOnboarding helperProviderOnboarding =
+      HelperServicesOnboarding();
   HelperRating helperRating = HelperRating();
 
   /*Generate AccessToken*/
   Future<bool> accessToken() async {
-    try{
+    try {
       var response = await http.get(Uri.parse(ApiConstants.apiAccessToken));
       return helperProviderOnboarding.helperAccessToken(response);
     } on SocketException catch (_) {
@@ -31,206 +31,296 @@ class ServicesOnboarding {
   }
 
   /*Login User*/
-  Future<bool> login(BuildContext context, String email, String password, String typeAccount, Function function,Function functionVerifyAccount) async {
+  Future<bool> login(
+      BuildContext context,
+      String email,
+      String password,
+      String typeAccount,
+      Function function,
+      Function functionVerifyAccount) async {
     functions.openLoading(context);
     var mapEncrypt = utils.encryptPwdIv(password);
     Map jsonData = {
-      "email" : email,
-      "password" : mapEncrypt['encrypted'],
-      "iv" : mapEncrypt['iv'],
-      "platform" : utils.platformDevice(context),
-      "type" : typeAccount,
-      "pushToken" : prefs.tokenPush,
-      "version" : singleton.versionApp,
+      "email": email,
+      "password": mapEncrypt['encrypted'],
+      "iv": mapEncrypt['iv'],
+      "platform": utils.platformDevice(context),
+      "type": typeAccount,
+      "pushToken": prefs.tokenPush,
+      "version": singleton.versionApp,
     };
     var body = jsonEncode(jsonData);
     try {
-      var response = await http.post(Uri.parse(ApiConstants.apiLogin), headers: apiConstants.getHeaderAccessToken(prefs.accessToken.toString()) as Map<String, String>?, body: body)
-          .timeout(const Duration(seconds: ApiConstants.timeOut)).catchError((value){
+      var response = await http
+          .post(Uri.parse(ApiConstants.apiLogin),
+              headers: apiConstants.getHeaderAccessToken(
+                  prefs.accessToken.toString()) as Map<String, String>?,
+              body: body)
+          .timeout(const Duration(seconds: ApiConstants.timeOut))
+          .catchError((value) {
         functions.timeOut(context, false, function);
       });
-      return helperProviderOnboarding.helperLogin(context, response, functionVerifyAccount);
+      return helperProviderOnboarding.helperLogin(
+          context, response, functionVerifyAccount);
     } on SocketException catch (_) {
-      functions.openSnackBarInfo(context, Strings.error_generic, CustomColors.red, 'ic_sad.png');
+      functions.openSnackBarInfo(
+          context, Strings.error_generic, CustomColors.red, 'ic_sad.png');
       return false;
     }
   }
 
   /*Recovery pwd*/
-  Future<bool> recoveryPwd(BuildContext context, String email, Function function, Function functionDialog) async {
+  Future<bool> recoveryPwd(BuildContext context, String email,
+      Function function, Function functionDialog) async {
     functions.openLoading(context);
     Map jsonData = {
-      "user" : email,
+      "user": email,
     };
     var body = jsonEncode(jsonData);
     try {
-      var response = await http.post(Uri.parse(ApiConstants.apiRecoveryPwd), headers: apiConstants.getHeaderAccessToken(prefs.accessToken.toString()) as Map<String, String>?, body: body)
-          .timeout(const Duration(seconds: ApiConstants.timeOut)).catchError((value){
+      var response = await http
+          .post(Uri.parse(ApiConstants.apiRecoveryPwd),
+              headers: apiConstants.getHeaderAccessToken(
+                  prefs.accessToken.toString()) as Map<String, String>?,
+              body: body)
+          .timeout(const Duration(seconds: ApiConstants.timeOut))
+          .catchError((value) {
         functions.timeOut(context, false, function);
       });
-      return helperProviderOnboarding.helperRecoveryPwd(context, response, functionDialog);
+      return helperProviderOnboarding.helperRecoveryPwd(
+          context, response, functionDialog);
     } on SocketException catch (_) {
       Navigator.pop(context);
-      functions.openSnackBarInfo(context, Strings.error_generic, CustomColors.red, 'ic_sad.png');
+      functions.openSnackBarInfo(
+          context, Strings.error_generic, CustomColors.red, 'ic_sad.png');
       return false;
     }
   }
 
   /*Verify code restore password*/
-  Future<bool> verifyCode(BuildContext context, String? email, String code, Function function) async {
+  Future<bool> verifyCode(BuildContext context, String? email, String code,
+      Function function) async {
     functions.openLoading(context);
-    Map jsonData = {
-      "user" : email,
-      "code" : code
-    };
+    Map jsonData = {"user": email, "code": code};
     var body = jsonEncode(jsonData);
     try {
-      var response = await http.post(Uri.parse(ApiConstants.apiVerifyCodePwd), headers: apiConstants.getHeaderAccessToken(prefs.accessToken.toString()) as Map<String, String>?, body: body)
-          .timeout(const Duration(seconds: ApiConstants.timeOut)).catchError((value){
+      var response = await http
+          .post(Uri.parse(ApiConstants.apiVerifyCodePwd),
+              headers: apiConstants.getHeaderAccessToken(
+                  prefs.accessToken.toString()) as Map<String, String>?,
+              body: body)
+          .timeout(const Duration(seconds: ApiConstants.timeOut))
+          .catchError((value) {
         functions.timeOut(context, false, function);
       });
       return helperProviderOnboarding.helperVerifyCode(context, response);
     } on SocketException catch (_) {
       Navigator.pop(context);
-      functions.openSnackBarInfo(context, Strings.error_generic, CustomColors.red, 'ic_sad.png');
+      functions.openSnackBarInfo(
+          context, Strings.error_generic, CustomColors.red, 'ic_sad.png');
       return false;
     }
   }
 
   /*Update password*/
-  Future<bool> updatePwd(BuildContext context, String? email, String password, Function function) async {
+  Future<bool> updatePwd(BuildContext context, String? email, String password,
+      Function function) async {
     functions.openLoading(context);
     var mapEncrypt = utils.encryptPwdIv(password);
     Map jsonData = {
-      "email" : email,
-      "password" : mapEncrypt['encrypted'],
-      "iv" : mapEncrypt['iv'],
+      "email": email,
+      "password": mapEncrypt['encrypted'],
+      "iv": mapEncrypt['iv'],
     };
     var body = jsonEncode(jsonData);
     try {
-      var response = await http.post(Uri.parse(ApiConstants.apiUpdatePwd), headers: apiConstants.getHeaderAuthToken(prefs.authToken.toString()) as Map<String, String>?, body: body)
-          .timeout(const Duration(seconds: ApiConstants.timeOut)).catchError((value){
+      var response = await http
+          .post(Uri.parse(ApiConstants.apiUpdatePwd),
+              headers:
+                  apiConstants.getHeaderAuthToken(prefs.authToken.toString())
+                      as Map<String, String>?,
+              body: body)
+          .timeout(const Duration(seconds: ApiConstants.timeOut))
+          .catchError((value) {
         functions.timeOut(context, false, function);
       });
       return helperProviderOnboarding.helperUpdatePwd(context, response);
     } on SocketException catch (_) {
       Navigator.pop(context);
-      functions.openSnackBarInfo(context, Strings.error_generic, CustomColors.red, 'ic_sad.png');
+      functions.openSnackBarInfo(
+          context, Strings.error_generic, CustomColors.red, 'ic_sad.png');
       return false;
     }
   }
 
   /*Validate email*/
-  Future<bool> validateEmail(BuildContext context, String email, String typeAccount, Function function) async {
+  Future<bool> validateEmail(BuildContext context, String email,
+      String typeAccount, Function function) async {
     functions.openLoading(context);
     Map jsonData = {
-      "email" : email,
+      "email": email,
     };
     var body = jsonEncode(jsonData);
     try {
-      var response = await http.post(Uri.parse(ApiConstants.apiValidateEmail), headers: apiConstants.getHeaderAccessToken(prefs.accessToken.toString()) as Map<String, String>?, body: body)
-          .timeout(const Duration(seconds: ApiConstants.timeOut)).catchError((value){
+      var response = await http
+          .post(Uri.parse(ApiConstants.apiValidateEmail),
+              headers: apiConstants.getHeaderAccessToken(
+                  prefs.accessToken.toString()) as Map<String, String>?,
+              body: body)
+          .timeout(const Duration(seconds: ApiConstants.timeOut))
+          .catchError((value) {
         functions.timeOut(context, false, function);
       });
-      return helperProviderOnboarding.helperValidateEmail(context, response, typeAccount);
+      return helperProviderOnboarding.helperValidateEmail(
+          context, response, typeAccount);
     } catch (_) {
       Navigator.pop(context);
-      functions.openSnackBarInfo(context, Strings.error_generic, CustomColors.red, 'ic_sad.png');
+      functions.openSnackBarInfo(
+          context, Strings.error_generic, CustomColors.red, 'ic_sad.png');
       return false;
     }
   }
 
   /*Validate phone*/
-  Future<bool> validatePhone(BuildContext context, String phone, Function function) async {
+  Future<bool> validatePhone(
+      BuildContext context, String phone, Function function) async {
     functions.openLoading(context);
     Map jsonData = {
-      "phoneNumber" : '+57'+phone,
-      "message":'',
-      "tagbasura":''
+      "phoneNumber": '+57' + phone,
+      "message": '',
+      "tagbasura": ''
     };
     var body = jsonEncode(jsonData);
     try {
-      var response = await http.post(Uri.parse(ApiConstants.apiValidatePhone), headers: apiConstants.getHeaderAccessToken(prefs.accessToken.toString()) as Map<String, String>, body: body)
-          .timeout(const Duration(seconds: ApiConstants.timeOut)).catchError((value){
+      var response = await http
+          .post(Uri.parse(ApiConstants.apiValidatePhone),
+              headers: apiConstants.getHeaderAccessToken(
+                  prefs.accessToken.toString()) as Map<String, String>,
+              body: body)
+          .timeout(const Duration(seconds: ApiConstants.timeOut))
+          .catchError((value) {
         functions.timeOut(context, false, function);
       });
       return helperProviderOnboarding.helperValidatePhone(context, response);
     } on SocketException catch (_) {
       Navigator.pop(context);
-      functions.openSnackBarInfo(context, Strings.error_generic, CustomColors.red, 'ic_sad.png');
+      functions.openSnackBarInfo(
+          context, Strings.error_generic, CustomColors.red, 'ic_sad.png');
       return false;
     }
   }
 
   /*Register user*/
-  Future<bool> register(BuildContext context, String fullName, String email, String? phone, String password, File? image, String typeAccount, Function function) async {
+  Future<bool> register(
+      BuildContext context,
+      String fullName,
+      String email,
+      String? phone,
+      String password,
+      File? image,
+      String typeAccount,
+      Function function) async {
     functions.openLoading(context);
     var mapEncrypt = utils.encryptPwdIv(password);
     try {
       Map<String, String> params = {
         "email": email,
-        "password" :mapEncrypt['encrypted'],
-        "iv" :mapEncrypt['iv'],
-        "platform" : utils.platformDevice(context),
-        "type" : typeAccount,
-        "pushToken" : prefs.tokenPush,
-        "version" : singleton.versionApp!,
+        "password": mapEncrypt['encrypted'],
+        "iv": mapEncrypt['iv'],
+        "platform": utils.platformDevice(context),
+        "type": typeAccount,
+        "pushToken": prefs.tokenPush,
+        "version": singleton.versionApp!,
         "fullname": fullName,
-        "phoneNumber": phone=='0'?'0':'+57'+phone!,
+        "phoneNumber": phone == '0' ? '0' : '+57' + phone!,
       };
-      var request = http.MultipartRequest("POST", Uri.parse(ApiConstants.apiRegister));
-      request.headers.addAll(apiConstants.getHeaderAccessToken(prefs.accessToken.toString()) as Map<String, String>);
+      var request =
+          http.MultipartRequest("POST", Uri.parse(ApiConstants.apiRegister));
+      request.headers.addAll(
+          apiConstants.getHeaderAccessToken(prefs.accessToken.toString())
+              as Map<String, String>);
       request.fields.addAll(params);
 
-      if(image!=null){
+      if (image != null) {
         final mimeType = mime(image.path)!.split('/');
-        final multipartFile = await http.MultipartFile.fromPath('file', image.path, contentType: MediaType(mimeType[0], mimeType[1]));
+        final multipartFile = await http.MultipartFile.fromPath(
+            'file', image.path,
+            contentType: MediaType(mimeType[0], mimeType[1]));
         request.files.add(multipartFile);
       }
       final streamResponse = await request.send();
-      final response = await http.Response.fromStream(streamResponse).timeout(const Duration(seconds: ApiConstants.timeOut)).catchError((value){
+      final response = await http.Response.fromStream(streamResponse)
+          .timeout(const Duration(seconds: ApiConstants.timeOut))
+          .catchError((value) {
         functions.timeOut(context, false, function);
       });
       return helperProviderOnboarding.helperRegister(context, response);
     } on SocketException catch (_) {
       Navigator.pop(context);
-      functions.openSnackBarInfo(context, Strings.error_generic, CustomColors.red, 'ic_sad.png');
+      functions.openSnackBarInfo(
+          context, Strings.error_generic, CustomColors.red, 'ic_sad.png');
       return true;
     }
   }
 
-  //Update Profile
-  //Send pet selected
-  Future<bool?> serviceUpdateProfile(BuildContext context, String fullName, String? phone, File? image)async{
-    Map<String, String> params = {
-      "fullname": fullName,
-      "phoneNumber": phone=='0'?'0':'+57'+phone!,
-    };
-    try{
-    var request = http.MultipartRequest("POST", Uri.parse(ApiConstants.apiUpdateProfile));
-    request.headers.addAll(apiConstants.getHeaderAuthToken(prefs.authToken.toString()) as Map<String, String>);
-    request.fields.addAll(params);
+  //Upade photo
+  Future<bool?> serviceUpdatePhoto(BuildContext context, File image) async {
+    try {
+      var request =
+      http.MultipartRequest("POST", Uri.parse(ApiConstants.apiUpdatePhoto));
+      request.headers.addAll(
+          apiConstants.getHeaderAuthToken(prefs.authToken.toString())
+          as Map<String, String>);
 
-    if(image!=null){
-      final mimeType = mime(image.path)!.split('/');
-      final multipartFile = await http.MultipartFile.fromPath('file', image.path, contentType: MediaType(mimeType[0], mimeType[1]));
-      request.files.add(multipartFile);
-    }
-    final streamResponse = await request.send();
-    final response = await http.Response.fromStream(streamResponse).timeout(const Duration(seconds: ApiConstants.timeOut));
+        final mimeType = mime(image.path)!.split('/');
+        final multipartFile = await http.MultipartFile.fromPath(
+            'file', image.path,
+            contentType: MediaType(mimeType[0], mimeType[1]));
+        request.files.add(multipartFile);
+
+      final streamResponse = await request.send();
+      final response = await http.Response.fromStream(streamResponse)
+          .timeout(const Duration(seconds: ApiConstants.timeOut));
       return helperRating.helperRatingSubOrder(context, response);
     } catch (_) {
       print(_);
     }
   }
-  Future<bool?> serviceUpdateBirthday(BuildContext context, String date)async{
+
+  //Update Profile
+  Future<bool?> serviceUpdateProfile(
+      BuildContext context, String fullName, String phone) async {
+    Map jsonData = {
+      "fullname": fullName,
+      "phoneNumber": '+57' + phone,
+    };
+    var body = jsonEncode(jsonData);
+    try {
+      var request = await http
+          .post(Uri.parse(ApiConstants.apiUpdateProfile),
+              headers:  apiConstants.getHeaderAuthToken(prefs.authToken.toString())
+              as Map<String, String>?,
+              body: body)
+          .timeout(const Duration(seconds: ApiConstants.timeOut));
+
+      return helperRating.helperRatingSubOrder(context, request);
+    } catch (_) {
+      print(_);
+    }
+  }
+
+  Future<bool?> serviceUpdateBirthday(BuildContext context, String date) async {
     functions.openLoading(context);
     Map jsonData = {
       "date": date,
     };
     var body = jsonEncode(jsonData);
     try {
-      var response = await http.post(Uri.parse(ApiConstants.apiUpdateProfile), headers: apiConstants.getHeaderAccessToken(prefs.accessToken.toString()) as Map<String, String>, body: body)
+      var response = await http
+          .post(Uri.parse(ApiConstants.apiUpdateProfile),
+              headers: apiConstants.getHeaderAccessToken(
+                  prefs.accessToken.toString()) as Map<String, String>,
+              body: body)
           .timeout(const Duration(seconds: ApiConstants.timeOut));
       return helperRating.helperRatingSubOrder(context, response);
     } catch (_) {

@@ -34,7 +34,8 @@ dependencies:
   shared_preferences: ^2.0.8
   encrypt: ^5.0.1
   package_info: ^2.0.2
-  connectivity: ^3.0.6
+  connectivity_plus: ^1.0.6
+  #connectivity: ^3.0.6
   provider: ^5.0.0
   animate_do: ^2.0.0
   page_transition: ^2.0.4
