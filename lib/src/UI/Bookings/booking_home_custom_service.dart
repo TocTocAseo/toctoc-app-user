@@ -593,7 +593,6 @@ class BookingHomeCustomService extends State<BookingHomeCustomServicePage> {
         provider.summaryService,
         provider.checkDifferentRoutineService,
         provider.checkSameRoutineService,
-        provider.countMeters,
         _eventContinueCreateService);
   }
 

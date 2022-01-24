@@ -2,10 +2,8 @@ import 'package:animate_do/animate_do.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_staggered_animations/flutter_staggered_animations.dart';
-import 'package:intl/intl.dart';
 import 'package:provider/provider.dart';
 import 'package:table_calendar/table_calendar.dart';
-import 'package:toc_toc/src/Models/data_dates.dart';
 import 'package:toc_toc/src/Models/data_know_us.dart';
 import 'package:toc_toc/src/Models/data_pets_VO.dart';
 import 'package:toc_toc/src/Models/userKnow/DataComunication.dart';
@@ -17,7 +15,7 @@ import 'package:toc_toc/src/UI/Know/Widgets/widgets_know_want.dart';
 import 'package:toc_toc/src/UI/Onboarding/Widgets/widgets_onboarding.dart';
 import 'package:toc_toc/src/UI/Widgets/container_no_internet.dart';
 import 'package:toc_toc/src/UI/Widgets/dialog_know.dart';
-import 'package:toc_toc/src/UI/Widgets/dialog_rating.dart';
+import 'package:toc_toc/src/UI/Widgets/drop_down.dart';
 import 'package:toc_toc/src/UI/Widgets/menu_drawer.dart';
 import 'package:toc_toc/src/UI/Widgets/widgets_custom.dart';
 import 'package:toc_toc/src/Utils/back_handle.dart';
@@ -26,6 +24,7 @@ import 'package:toc_toc/src/Utils/dimens.dart';
 import 'package:toc_toc/src/Utils/functions.dart';
 import 'package:toc_toc/src/Utils/preferences_user.dart';
 import 'package:toc_toc/src/Utils/strings.dart';
+import 'package:toc_toc/src/Utils/validators.dart';
 
 class KnowWantPage extends StatefulWidget {
   KnowWant createState() => KnowWant();
@@ -42,6 +41,11 @@ class KnowWant extends State<KnowWantPage> {
   List<SetPet> pet = [];
   List<SocialMedia> network = [];
   List<ContactOption> channel = [];
+  //Init month and Date
+  String startMonth = "01";
+  String startDay = "01";
+  List<DropdownMenuItem<String>>? _dropdownMenuItemsMonths;
+  List<DropdownMenuItem<String>>? _dropdownMenuItemsDays;
   @override
   void initState() {
     provider = Provider.of<ProviderKnow>(this.context, listen: false);
@@ -52,15 +56,41 @@ class KnowWant extends State<KnowWantPage> {
       provider.petsSelected = [];
       provider.communicationSelected = [];
       provider.knowUs = [];
+      _dropdownMenuItemsMonths = validators.buildDropItems(validators.listMonths());
+      _dropdownMenuItemsDays = validators.buildDropItems(validators.listDays());
+      startMonth = _dropdownMenuItemsMonths?[0].value??"";
+      startDay = _dropdownMenuItemsDays?[0].value??"";
     });
     init();
     super.initState();
   }
 
   init() async {
-    provider.pets = await (servicesPets.serviceGetPet(context));
+    //provider.pets = await (servicesPets.serviceGetPet(context));
     Future.delayed(const Duration(milliseconds: 500), () {
       provider.loadingView = false;
+      //Add Pets
+      provider.addPets = DataPetsVO(
+          id: 1,
+          name: "Gato",
+          photoUrl: 'assets/images/ic_cat.png',
+          select: false);provider.addPets = DataPetsVO(
+          id: 2,
+          name: "Perro",
+          photoUrl: 'assets/images/ic_dog.png',
+          select: false);provider.addPets = DataPetsVO(
+          id: 3,
+          name: "Pájaro",
+          photoUrl: 'assets/images/ic_bird.png',
+          select: false);provider.addPets = DataPetsVO(
+          id: 4,
+          name: "Pez",
+          photoUrl: 'assets/images/ic_fish.png',
+          select: false);provider.addPets = DataPetsVO(
+          id: 5,
+          name: "Ninguno",
+          photoUrl: 'assets/images/ic_sad_know.png',
+          select: false);
       //Add communication media
       provider.addCommunication = DataCommunicationVO(
           id: 1,
@@ -397,32 +427,96 @@ class KnowWant extends State<KnowWantPage> {
 
   _birthdayCalendar() {
     return Container(
-        decoration: BoxDecoration(
-            color: CustomColors.backgroundBlue.withOpacity(0.80),
-            border: Border.all(color: CustomColors.blue, width: 1),
-            borderRadius: BorderRadius.all(Radius.circular(5))),
-        child: TableCalendar(
-          firstDay: DateTime.utc(2010, 10, 16),
-          lastDay: DateTime.now(),
-          focusedDay: selectedDayTemp,
-          selectedDayPredicate: (day) {
-            return isSameDay(selectedDayTemp, day);
-          },
-          onDaySelected: (selectedDay, focusedDay) {
-            selectedDayTemp = selectedDay;
-            _onDaySelected(DataDates(date: selectedDay), focusedDay);
-          },
-          onFormatChanged: (format) {
-            setState(() {
-              _calendarFormat = format;
-            });
-          },
-        ));
+      height: MediaQuery.of(context).size.height*0.12,
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Column(
+              children: [
+                labelText(
+                    context,
+                    Strings.month,
+                    Strings.font_semiBold,
+                    Dimens.fontSize14,
+                    TextAlign.start,
+                    Alignment.centerLeft,
+                    CustomColors.black),
+                _dropDownMonths(),
+              ],
+            ),
+            SizedBox(width: 20),
+            Column(
+              children: [
+                labelText(
+                    context,
+                    Strings.day,
+                    Strings.font_semiBold,
+                    Dimens.fontSize14,
+                    TextAlign.start,
+                    Alignment.centerLeft,
+                    CustomColors.black),
+                _dropDownDays(),
+              ],
+            ),
+          ]
+      ),
+    );
   }
-
-  void _onDaySelected(DataDates daySelect, DateTime dayFocus) async {
-    provider.birthDay = daySelect.date;
-    print(provider.birthDay);
+  Widget _dropDownMonths() {
+    return DropdownButton(
+      value: startMonth,
+      items: _dropdownMenuItemsMonths,
+      isExpanded: false,
+      iconEnabledColor: CustomColors.blue,
+      underline: Container(color: CustomColors.white),
+      hint: Text(
+        Strings.selection,
+        textAlign: TextAlign.start,
+        style: TextStyle(
+            fontFamily: Strings.font_book,
+            fontSize: Dimens.fontSize17,
+            color: CustomColors.blackText.withOpacity(0.3)),
+      ),
+      icon: Image(
+        height: 40,
+        width: 35,
+        fit: BoxFit.cover,
+        image: AssetImage('assets/images/ic_arrow_drop.png'),
+      ),
+      onChanged: (dynamic option) {
+        setState(() {
+          startMonth = option;
+        });
+      },
+    );
+  }
+  Widget _dropDownDays() {
+    return DropdownButton(
+      value: startDay,
+      items: _dropdownMenuItemsDays,
+      isExpanded: false,
+      iconEnabledColor: CustomColors.blue,
+      underline: Container(color: CustomColors.white),
+      hint: Text(
+        Strings.selection,
+        textAlign: TextAlign.start,
+        style: TextStyle(
+            fontFamily: Strings.font_book,
+            fontSize: Dimens.fontSize17,
+            color: CustomColors.blackText.withOpacity(0.3)),
+      ),
+      icon: Image(
+        height: 40,
+        width: 35,
+        fit: BoxFit.cover,
+        image: AssetImage('assets/images/ic_arrow_drop.png'),
+      ),
+      onChanged: (dynamic option) {
+        setState(() {
+          startDay = option;
+        });
+      },
+    );
   }
 
   /*View menu drawer*/
@@ -468,7 +562,8 @@ class KnowWant extends State<KnowWantPage> {
       setState(() {});
     }
   }
-  _getData(){
+
+  _getData() {
     //Created list of pets
     provider.petsSelected?.forEach((element) {
       SetPet setP = SetPet(pet: element.id);
@@ -488,6 +583,7 @@ class KnowWant extends State<KnowWantPage> {
     });
     _savePet();
   }
+
   /*Save info know user*/
   _savePet() async {
     //Send Pet
@@ -500,10 +596,11 @@ class KnowWant extends State<KnowWantPage> {
     }
     //Send Social Media
   }
-  _saveSocialMedia ()async{
+
+  _saveSocialMedia() async {
     //Send social media
     bool? setSocialMedia =
-    await servicesPets.serviceSendSocialMedia(context, network);
+        await servicesPets.serviceSendSocialMedia(context, network);
     if (setSocialMedia ?? false) {
       _saveContact();
     } else {
@@ -511,27 +608,34 @@ class KnowWant extends State<KnowWantPage> {
           context, Strings.error_add_know_us, CustomColors.red, 'ic_sad.png');
     }
   }
-  _saveContact()async{
+
+  _saveContact() async {
     //Send communication
     bool? setCommunication =
         await servicesPets.serviceContactOption(context, channel);
     if (setCommunication ?? false) {
       _saveBirthday();
     } else {
-      functions.openSnackBarInfo(context, Strings.error_add_know_us,
-          CustomColors.red, 'ic_sad.png');
+      functions.openSnackBarInfo(
+          context, Strings.error_add_know_us, CustomColors.red, 'ic_sad.png');
     }
   }
-  _saveBirthday()async{
-    String date = DateFormat("yyyy-MM-dd").parse(provider.birthDay.toString()).toString();
-    bool? setBithday = await servicesOnboarding.serviceUpdateBirthday(context, date);
+
+  _saveBirthday() async {
+    provider.birthDay = startMonth+'-'+startDay;
+    String date =provider.birthDay??"";
+
+    bool? setBithday =
+        await servicesOnboarding.serviceUpdateBirthday(context, date);
     if (setBithday ?? false) {
-      dialogKnow(context, Strings.conf_know, Strings.continue_tour, _functionDialogHome);
+      dialogKnow(context, Strings.conf_know, Strings.continue_tour,
+          _functionDialogHome);
     } else {
-      functions.openSnackBarInfo(context, Strings.error_add_know_us,
-          CustomColors.red, 'ic_sad.png');
+      functions.openSnackBarInfo(
+          context, Strings.error_add_know_us, CustomColors.red, 'ic_sad.png');
     }
   }
+
   /*Function dialog select days*/
   _functionDialogHome() {
     functions.openHome(context);

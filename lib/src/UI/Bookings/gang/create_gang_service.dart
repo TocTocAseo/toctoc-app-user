@@ -199,7 +199,7 @@ class _CreatedGangServicePageState extends State<CreatedGangServicePage> with Ti
             ),
             labelText(
                 context,
-                "Selecciona la hora en la que empezará tu servicio",
+                Strings.selectHourGang,
                 Strings.font_medium,
                 Dimens.fontSize15,
                 TextAlign.start,

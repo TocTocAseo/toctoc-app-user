@@ -198,7 +198,7 @@ class Strings {
   static const String add_other_activities =      'Agregar otras actividades';
   static const String same_routine_clean =        'Quiero esta misma rutina de aseo para mis otros servicios.';
   static const String different_routine_clean =   'Quiero una rutina diferente para mis otros servicios.';
-  static const String how_meters_your_home =      '¿Cuántos metros tiene tu hogar?';
+  static const String how_meters_your_home =      '¿Cuántos metros tiene tu hogar? (m)';
   static const String change_protocol_priori =    'Recuerda que al agregar otras actividades cambiará el cumplimiento del protocolo normal de acuerdo a tu priorización.';
   static const String change_routine_whats =      'Si quieres una rutina diferente para tus otros servicios.';
   static const String change_routine_whats_2 =    'Escríbenos ';
@@ -297,6 +297,8 @@ class Strings {
   static const String communication_channel =     '¿Por cuál canal te gustaría que te enviáramos comunicación de toc toc?';
   static const String how_find =                  '¿Por qué medio te enteraste de nosotros?';
   static const String conf_know =                 '¡Tus datos se han guardado Correctamente!';
+  static const String month =                     'Mes';
+  static const String day =                       'Día';
   /*LogOut*/
   static const String log_out_message =           '¿Está seguro que deseas cerrar sesión?';
 
@@ -313,6 +315,7 @@ class Strings {
   static const String congratulations =           'Felicitaciones';
   static const String error_add_know_us =         'Lo sentimos, no se pudo agregar tus preferencias';
   static const String status =                    'El profesional ha terminado';
+  static const String selectHourGang =            'Selecciona la hora en la que empezará tu servicio';
   /*Notifications*/
   static const String error_delete_notification = 'No se pudo eliminar tu notificacion';
   static const String acept_notification =        'Tu notificacion ha sido eliminada con exito';

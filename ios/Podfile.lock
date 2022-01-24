@@ -107,7 +107,7 @@ PODS:
   - Reachability (3.2)
   - shared_preferences (0.0.1):
     - Flutter
-  - TOCropViewController (2.6.0)
+  - TOCropViewController (2.6.1)
   - url_launcher (0.0.1):
     - Flutter
   - webview_flutter_wkwebview (0.0.1):
@@ -220,10 +220,10 @@ SPEC CHECKSUMS:
   PromisesObjC: 68159ce6952d93e17b2dfe273b8c40907db5ba58
   Reachability: 33e18b67625424e47b6cde6d202dce689ad7af96
   shared_preferences: 5033afbb22d372e15aff8ff766df9021b845f273
-  TOCropViewController: 3105367e808b7d3d886a74ff59bf4804e7d3ab38
+  TOCropViewController: edfd4f25713d56905ad1e0b9f5be3fbe0f59c863
   url_launcher: b6e016d912f04be9f5bf6e8e82dc599b7ba59649
   webview_flutter_wkwebview: 005fbd90c888a42c5690919a1527ecc6649e1162
 
 PODFILE CHECKSUM: 4b21526f2bd83cf4c62d5d1d099ee9b6a50e9687
 
-COCOAPODS: 1.11.2
+COCOAPODS: 1.10.1

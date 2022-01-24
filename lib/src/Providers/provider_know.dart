@@ -15,12 +15,12 @@ class ProviderKnow with ChangeNotifier{
   List<DataKnowUsVO>? _knowUs = [];
   List<DataKnowUsVO>? _knowUsSelected = [];
 
-  DateTime? _birthDay;
+  String? _birthDay;
 
-  DateTime? get birthDay {
+  String? get birthDay {
     return _birthDay;
   }
-  set birthDay(DateTime? birthDay) {
+  set birthDay(String? birthDay) {
     this._birthDay = birthDay;
     notifyListeners();
   }
@@ -53,6 +53,10 @@ class ProviderKnow with ChangeNotifier{
   }
   set petsSelected(List<DataPetsVO>? petsSelected) {
     this._petsSelected=petsSelected;
+    notifyListeners();
+  }
+  set addPets(DataPetsVO pet) {
+    this._pets?.add(pet);
     notifyListeners();
   }
   //Communication

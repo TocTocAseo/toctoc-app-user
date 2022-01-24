@@ -317,7 +317,7 @@ class BookingHome extends State<BookingHomePage> {
               Column(
                 children: [
                   Visibility(
-                    visible: provider.typesServiceSelect != null ? true : false,
+                    visible: (provider.typesServiceSelect != null) && ((provider.selectedDays?.length??0 )>1) ? true : false,
                     child: FadeIn(
                       duration: Duration(milliseconds: 350),
                       delay: Duration(milliseconds: 100),

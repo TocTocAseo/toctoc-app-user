@@ -88,7 +88,7 @@ class Notifications extends State<NotificationsPage>{
               color: CustomColors.white,
             ),
             /*Body form*/
-            provider.notificationsList?.length !=0?
+            provider.notificationsList?.length ==0?
             Center(
                 child: containerEmpty(context, 'assets/images/ic_empty_notifications.png', Strings.notifications_empty, Strings.notifications_empty_msg)
             ):

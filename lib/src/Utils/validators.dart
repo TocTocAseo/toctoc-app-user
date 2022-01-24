@@ -246,17 +246,15 @@ class Validators {
   }
 
   /*Continue custom service and validate different routine or same routine in selected days*/
-  continueCustomService(BuildContext context, DataSummaryServiceVO? services,bool checkDifferentRoutine, bool checkSameRoutine, int count, Function function) {
+  continueCustomService(BuildContext context, DataSummaryServiceVO? services,bool checkDifferentRoutine, bool checkSameRoutine, Function function) {
     if(services==null||services.services!.length==0){
       if(functions.flushStatus==FlushbarStatus.DISMISSED){functions.openSnackBarInfo(context, Strings.warning_area_counter, CustomColors.yellow, 'ic_prevention.png');}
     } else {
       if(checkSameRoutine ==false && checkDifferentRoutine == false){
         functions.openSnackBarInfo(context, Strings.warning_area_counter, CustomColors.yellow, 'ic_prevention.png');
-      }else{
-        if(count == 0){
-          functions.openSnackBarInfo(context, Strings.warning_area_counter, CustomColors.yellow, 'ic_prevention.png');
-        }else{function();}
       }
+       else{function();}
+
     }
   }
 
@@ -285,7 +283,42 @@ class Validators {
       function();
     }
   }
+  List<String> listMonths() {
+    List<String> lts = [];
+    for (int i = 1; i <= 12; i++) {
+      if (i <= 9) {
+        lts.add("0$i");
+      } else {
+        lts.add('$i');
+      }
+    }
+    return lts;
+  }
+  List<String> listDays() {
+    List<String> lts = [];
+    for (int i = 1; i <= 31; i++) {
+      if (i <= 9) {
+        lts.add("0$i");
+      } else {
+        lts.add('$i');
+      }
+    }
+    return lts;
+  }
 
+  List<DropdownMenuItem<String>> buildDropItems(List items) {
+    List<DropdownMenuItem<String>> list = [];
+    items.forEach((item) {
+      list.add(DropdownMenuItem(
+        child: Text(
+          item,
+          style: TextStyle(fontFamily: Strings.font_semiBold, fontSize: 13),
+        ),
+        value: item,
+      ));
+    });
+    return list;
+  }
 }
 
 final validators = Validators();
