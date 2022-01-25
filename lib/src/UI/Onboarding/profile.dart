@@ -48,7 +48,7 @@ class Profile extends State<ProfilePage>
       duration: const Duration(milliseconds: 500),
     );
     imagePicker = new ImagePickerHandler(this, _controllerImage);
-    imagePicker.initialize();
+    imagePicker.init();
 
     var decodeJSON = jsonDecode(prefs.dataUser);
     dataUser = DataUserVO.fromJson(decodeJSON);
@@ -515,7 +515,7 @@ class Profile extends State<ProfilePage>
   }
 
   @override
-  getImage(File? _image) {
+  userImage(File? _image) {
     if (_image != null) {
       provider.imageUser = _image;
       provider.dataUserRegister.photo = _image;

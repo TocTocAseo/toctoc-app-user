@@ -45,6 +45,7 @@ import 'package:toc_toc/src/UI/Onboarding/register_phone_social_media.dart';
 import 'package:toc_toc/src/UI/Onboarding/register_verification_code.dart';
 import 'package:toc_toc/src/UI/Onboarding/restore_password.dart';
 import 'package:toc_toc/src/UI/Onboarding/select_access.dart';
+import 'package:toc_toc/src/UI/Onboarding/terms_conditions.dart';
 import 'package:toc_toc/src/UI/Onboarding/tour.dart';
 import 'package:toc_toc/src/UI/Onboarding/welcome.dart';
 import 'package:toc_toc/src/UI/Order/detail_subOrder.dart';
@@ -299,6 +300,15 @@ class Functions {
         curve: Curves.decelerate,
         duration: Duration(milliseconds: 500),
         child: LoginPage()));
+  }
+
+  /*View aceptTerms*/
+  openTerms(BuildContext context) {
+    Navigator.of(context).push(PageTransition(
+        type: PageTransitionType.leftToRight,
+        curve: Curves.decelerate,
+        duration: Duration(milliseconds: 500),
+        child: TermsConditions()));
   }
 
   /*View Login Delete views*/

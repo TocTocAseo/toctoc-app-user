@@ -5,6 +5,7 @@ import 'package:toc_toc/src/UI/Onboarding/Widgets/container_loading_anim.dart';
 import 'package:toc_toc/src/UI/Widgets/widgets_custom.dart';
 import 'package:toc_toc/src/Utils/colors.dart';
 import 'package:toc_toc/src/Utils/dimens.dart';
+import 'package:toc_toc/src/Utils/functions.dart';
 import 'package:toc_toc/src/Utils/strings.dart';
 import 'package:toc_toc/src/Utils/utils.dart';
 
@@ -397,7 +398,10 @@ Widget acceptTerms (BuildContext context, bool acceptTerms, Function function) {
                         color: CustomColors.blue
                     ),
                     recognizer: new TapGestureRecognizer()
-                      ..onTap=()=>utils.openUrlWeb('https://www.google.com'),
+                      ..onTap=()=>
+                            functions.openTerms(context)
+                         // utils.openUrlWeb('https://www.google.com')
+                    ,
                   )
                 ]
               ),

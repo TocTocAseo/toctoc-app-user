@@ -33,7 +33,7 @@ class RegisterName extends State<RegisterNamePage> with TickerProviderStateMixin
   void initState() {
     _controllerImage = new AnimationController(vsync: this, duration: const Duration(milliseconds: 500),);
     imagePicker = new ImagePickerHandler(this, _controllerImage);
-    imagePicker.initialize();
+    imagePicker.init();
     provider = Provider.of<ProviderOnboarding>(this.context,listen: false);
     WidgetsBinding.instance!.addPostFrameCallback((_) {
       provider.dataUserRegister = DataRegisterUserVO();
@@ -224,7 +224,7 @@ class RegisterName extends State<RegisterNamePage> with TickerProviderStateMixin
   }
 
   /*Get image*/
-  getImage(File? _image) {
+  userImage(File? _image) {
     if(_image!=null){
       provider.imageUser=_image;
       provider.dataUserRegister.photo=_image;

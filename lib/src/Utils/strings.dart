@@ -316,9 +316,14 @@ class Strings {
   static const String error_add_know_us =         'Lo sentimos, no se pudo agregar tus preferencias';
   static const String status =                    'El profesional ha terminado';
   static const String selectHourGang =            'Selecciona la hora en la que empezará tu servicio';
+
   /*Notifications*/
   static const String error_delete_notification = 'No se pudo eliminar tu notificacion';
   static const String acept_notification =        'Tu notificacion ha sido eliminada con exito';
+
   /*Epayco*/
  static const String responce_epayco =            'http://secure2.payco.co/callback_app';
+
+ /*Pdf conditions and terms*/
+static const String path_conditions =             'assets/pdf/terms_conditions_2021.pdf';
 }

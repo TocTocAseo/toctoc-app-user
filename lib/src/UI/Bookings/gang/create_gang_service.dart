@@ -50,7 +50,7 @@ class _CreatedGangServicePageState extends State<CreatedGangServicePage> with Ti
   void initState() {
     _controllerImage = new AnimationController(vsync: this, duration: const Duration(milliseconds: 500),);
     imagePicker = new ImagePickerHandler(this, _controllerImage);
-    imagePicker.initialize();
+    imagePicker.init();
     WidgetsBinding.instance!.addPostFrameCallback((_) async{
       providerHome = Provider.of<ProviderHome>(this.context, listen: false);
       providerBookings = Provider.of<ProviderBookings>(this.context, listen: false);
@@ -745,7 +745,7 @@ class _CreatedGangServicePageState extends State<CreatedGangServicePage> with Ti
   }
 
   @override
-  getImage(File? _image) {
+  userImage(File? _image) {
     if(_image!=null){
       providerBookings.imageGang=_image;
     }

@@ -14,8 +14,10 @@ class DialogUploadPhoto extends StatelessWidget {
   late BuildContext context;
 
   DialogUploadPhoto(this._listener, this._controller);
+
   Animation<double>? _drawerContentsOpacity;
   Animation<Offset>? _drawerDetailsPosition;
+
   bool statePermissionsPhotos = false;
   bool statePermissionsGallery = false;
 
@@ -32,44 +34,38 @@ class DialogUploadPhoto extends StatelessWidget {
       curve: Curves.fastOutSlowIn,
     ));
   }
-
   getImage(BuildContext context) {
-    if (_controller == null || _drawerDetailsPosition == null ||
+    if (_controller == null ||
+        _drawerDetailsPosition == null ||
         _drawerContentsOpacity == null) {
       return;
     }
     _controller!.forward();
     showDialog(
-        context: context,
-        builder: (BuildContext context) =>
-        new SlideTransition(
-          position: _drawerDetailsPosition!,
-          child: new FadeTransition(
-            opacity: new ReverseAnimation(_drawerContentsOpacity!),
-            child: this,
-          ),
-        )
+      context: context,
+      builder: (BuildContext context) => new SlideTransition(
+        position: _drawerDetailsPosition!,
+        child: new FadeTransition(
+          opacity: new ReverseAnimation(_drawerContentsOpacity!),
+          child: this,
+        ),
+      ),
     );
   }
-
   void dispose() {
     _controller!.dispose();
   }
-
   startTime() async {
     var _duration = new Duration(milliseconds: 200);
     return new Timer(_duration, navigationPage);
   }
-
   void navigationPage() {
     Navigator.pop(context);
   }
-
   dismissDialog() {
     _controller!.reverse();
     startTime();
   }
-
   /*Validate permission camera*/
   _validateCamera() async {
     final status = await Permission.camera.request();
@@ -82,38 +78,6 @@ class DialogUploadPhoto extends StatelessWidget {
     final status = await Permission.photos.request();
     if(status==PermissionStatus.granted){statePermissionsGallery=true;statePermissionsPhotos=false;}
     validateStatusPermission(status);
-  }
-
-  /*Verify status permission*/
-  validateStatusPermission(PermissionStatus status) async {
-    switch (status) {
-      case PermissionStatus.granted:
-        if (statePermissionsPhotos) {
-          _listener.openCamera();
-        } else if (statePermissionsGallery) {
-          _listener.openGallery();
-        }
-        break;
-      case PermissionStatus.denied:
-        statePermissionsPhotos = false;
-        statePermissionsGallery = false;
-        break;
-      case PermissionStatus.restricted:
-        statePermissionsPhotos = false;
-        statePermissionsGallery = false;
-        break;
-      case PermissionStatus.limited:
-        statePermissionsPhotos = false;
-        statePermissionsGallery = false;
-        break;
-      case PermissionStatus.permanentlyDenied:
-        statePermissionsPhotos = false;
-        statePermissionsGallery = false;
-        break;
-      default:
-        statePermissionsPhotos = false;
-        statePermissionsGallery = false;
-    }
   }
 
   @override
@@ -211,6 +175,71 @@ class DialogUploadPhoto extends StatelessWidget {
             ),
           ),
         ));
+  }
+
+
+  validateCamera() async {
+    final status = await Permission.camera.request();
+    validateStatusPermission(status);
+  }
+  validateGallery() async {
+    final status = await Permission.photos.request();
+    validateStatusPermission(status);
+  }
+  Widget _btnCustom(
+      String nameBottom, Color? color, String icon, Function action) {
+    return GestureDetector(
+      child: Container(
+        width: double.infinity,
+        child: Row(
+          children: [
+            Image.asset(
+              "Assets/images/$icon",
+              width: 35,
+            ),
+            SizedBox(
+              width: 10,
+            ),
+            Text(
+              nameBottom,
+              style: TextStyle(
+                  fontFamily: Strings.font_bold,
+                  fontSize: 15,
+                  color: CustomColors.blackText),
+            ),
+          ],
+        ),
+      ),
+      onTap: () {
+        action();
+      },
+    );
+  }
+  validateStatusPermission(PermissionStatus status) async {
+    switch (status) {
+      case PermissionStatus.granted:
+        if (statePermissionsPhotos) {
+          _listener.openCamera();
+        } else if (statePermissionsGallery) {
+          _listener.openGallery();
+        }
+        break;
+      case PermissionStatus.denied:
+      //  bool aux = await showAlert(context, Strings.alertTextPhotos);
+        if (true) {
+          dismissDialog();
+          statePermissionsPhotos = false;
+        }
+        break;
+      case PermissionStatus.restricted:
+      case PermissionStatus.permanentlyDenied:
+      case PermissionStatus.limited:
+      //bool aux = await showAlert(context, Strings.alertTextPhotos);
+        if (true) {
+          dismissDialog();
+          openAppSettings();
+        }
+    }
   }
 
 }

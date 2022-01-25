@@ -622,7 +622,7 @@ class KnowWant extends State<KnowWantPage> {
   }
 
   _saveBirthday() async {
-    provider.birthDay = startMonth+'-'+startDay;
+    provider.birthDay = '2000'+'-'+startMonth+'-'+startDay;
     String date =provider.birthDay??"";
 
     bool? setBithday =

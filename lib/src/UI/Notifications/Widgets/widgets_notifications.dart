@@ -72,7 +72,7 @@ Widget itemNotifications (BuildContext context, ItemsNotifications item, Functio
         /*Option delete notification*/
         InkWell(
           onTap: (){
-            function(item.id);
+            function(item.notifications?[0].id??"0");
           },
           child: Align(
             alignment: Alignment.bottomRight,

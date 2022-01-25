@@ -9,6 +9,7 @@ import 'package:flutter_staggered_animations/flutter_staggered_animations.dart';
 import 'package:google_sign_in/google_sign_in.dart';
 import 'package:provider/provider.dart';
 import 'package:http/http.dart' as http;
+import 'package:sign_in_with_apple/sign_in_with_apple.dart';
 import 'package:toc_toc/src/Models/data_user_VO.dart';
 import 'package:toc_toc/src/Providers/provider_onboarding.dart';
 import 'package:toc_toc/src/Services/services_onboarding.dart';
@@ -394,5 +395,14 @@ class Login extends State<LoginPage> {
       }
     }
   }
-  _openLoginApple(){}
+
+  _openLoginApple()async{
+    final credential = await SignInWithApple.getAppleIDCredential(
+        scopes: [
+        AppleIDAuthorizationScopes.email,
+        AppleIDAuthorizationScopes.fullName,
+        ]
+    );
+    print(credential.authorizationCode);
+  }
 }

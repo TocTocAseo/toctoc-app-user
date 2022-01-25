@@ -16,6 +16,8 @@
 	<string>La aplicación requiere permiso para acceder a tus contactos y permitir comunicarte con ellos.</string>
 	<key>NSCameraUsageDescription</key>
 	<string>La aplicación requiere permisos para acceder a la cámara y configurar tus fotos.</string>
+	<key> NSMicrophoneUsageDescription </key>
+    <string>La aplicación requiere permisos para acceder a la cámara y configurar tus fotos. </string>
 	<key>NSLocationAlwaysAndWhenInUseUsageDescription</key>
 	<string>La aplicación requiere permisos de ubicación para agregar tu dirección.</string>
 	<key>NSLocationAlwaysUsageDescription</key>
