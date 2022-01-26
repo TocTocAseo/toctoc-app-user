@@ -25,9 +25,9 @@
             android:screenOrientation="portrait"
             android:theme="@style/Theme.AppCompat.Light.NoActionBar"/>
 
-        <!--Cambiar Key es la de DOK OJOOO-->
+        <!--key Maps-->
         <meta-data android:name="com.google.android.geo.API_KEY"
-            android:value="AIzaSyCZJHD7glBbcj7gFiFsV_4hu3NtSAsteAs"/>
+            android:value="AIzaSyARRTTlYq6tG1FLsJC9YyuR9NSRQpGRR2A"/>
 
         <activity
             android:name=".MainActivity"

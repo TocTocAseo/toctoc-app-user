@@ -403,6 +403,19 @@ class Login extends State<LoginPage> {
         AppleIDAuthorizationScopes.fullName,
         ]
     );
-    print(credential.authorizationCode);
+    sendAppleCode(credential.authorizationCode);
+
+  }
+
+  sendAppleCode(String code )async{
+     var request = await servicesOnboarding.appleCode(context, code);
+     if (request != null){
+       //Pendiente saber que devuelve el servicio para llamar al login y authenticar
+       print (request);
+     }else{
+       functions.openSnackBarInfo(context, Strings.validApple, CustomColors.red, 'ic_sad.png');
+     }
+
+
   }
 }

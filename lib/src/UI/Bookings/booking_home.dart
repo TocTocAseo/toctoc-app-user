@@ -50,6 +50,7 @@ class BookingHome extends State<BookingHomePage> {
     providerHome = Provider.of<ProviderHome>(this.context, listen: false);
     WidgetsBinding.instance!.addPostFrameCallback((_) async{
       List<HolidaysItems>? holidayList = await servicesBookings.holidays(context);
+      provider.discountFirstTime = 0;
       provider.holidayList = holidayList;
       provider.selectedDays = {};
       provider.daysService = [];
@@ -62,6 +63,7 @@ class BookingHome extends State<BookingHomePage> {
     });
     _initCreateService();
     _typeServices();
+    _firstTime();
     super.initState();
   }
 
@@ -283,6 +285,7 @@ class BookingHome extends State<BookingHomePage> {
                   ? gridViewLoading(this.context, 2, 2.5,
                       itemLoadingTypeServices(this.context))
                   : Container(
+                      height: MediaQuery.of(context).size.height*0.15,
                       margin: EdgeInsets.only(left: 30, right: 30),
                       child: AnimationLimiter(
                         child: GridView.builder(
@@ -291,7 +294,7 @@ class BookingHome extends State<BookingHomePage> {
                                   crossAxisCount: 2,
                                   crossAxisSpacing: 10,
                                   mainAxisSpacing: 10,
-                                  childAspectRatio: 2.8),
+                                  childAspectRatio: 1.7),
                           padding: EdgeInsets.all(0.0),
                           physics: NeverScrollableScrollPhysics(),
                           shrinkWrap: true,
@@ -445,14 +448,14 @@ class BookingHome extends State<BookingHomePage> {
               headerStyle: HeaderStyle(
                   formatButtonVisible: false,
                   formatButtonTextStyle:
-                      TextStyle().copyWith(color: Colors.white, fontSize: 15.0),
+                      TextStyle().copyWith(color: Colors.white, fontSize: 13.0),
                   formatButtonDecoration: BoxDecoration(
                     color: Colors.white,
                     borderRadius: BorderRadius.circular(16.0),
                   ),
                   titleCentered: true,
                   titleTextStyle: TextStyle(
-                    fontSize: Dimens.fontSize17,
+                    fontSize: Dimens.fontSize16,
                     fontFamily: Strings.font_bold,
                     color: CustomColors.white,
                   )),
@@ -466,13 +469,13 @@ class BookingHome extends State<BookingHomePage> {
               ),
               daysOfWeekStyle: DaysOfWeekStyle(
                 weekdayStyle: TextStyle(
-                  fontSize: Dimens.fontSize16,
+                  fontSize: Dimens.fontSize14,
                   color: CustomColors.white,
                   fontFamily: Strings.font_medium,
                 ),
                 weekendStyle: TextStyle(
                   color: CustomColors.white,
-                  fontSize: Dimens.fontSize16,
+                  fontSize: Dimens.fontSize14,
                   fontFamily: Strings.font_medium,
                 ),
               ),
@@ -635,6 +638,12 @@ class BookingHome extends State<BookingHomePage> {
   /*List type services*/
   _typeServices() {
     validators.connectionStatus(context, _eventTypeServices);
+  }
+  _firstTime(){
+    validators.connectionStatus(context, _eventFirstTime);
+  }
+  _eventFirstTime(){
+
   }
 
   _eventTypeServices() async {

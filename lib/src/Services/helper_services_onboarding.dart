@@ -2,6 +2,7 @@ import 'dart:convert';
 
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import 'package:toc_toc/src/Models/apple/data_apple_user.dart';
 import 'package:toc_toc/src/Models/data_access_token_VO.dart';
 import 'package:toc_toc/src/Models/data_default_VO.dart';
 import 'package:toc_toc/src/Models/data_user_VO.dart';
@@ -140,7 +141,20 @@ class HelperServicesOnboarding {
       return false;
     }
   }
-
+  /*Validate code*/
+  Future<DataApple> helperValidateCode(BuildContext context, dynamic response) async{
+    var decodeJSON = jsonDecode(response.body);
+    ResponseApple data = ResponseApple.fromJson(decodeJSON);
+    if (data.code.toString() == "100") {
+      if (data.data!.email == null) {
+        return DataApple();
+      } else {
+        return data.data!;
+      }
+    } else {
+     return DataApple();
+    }
+  }
   /*Register user*/
   Future<bool> helperRegister(BuildContext context, dynamic response) async{
     var decodeJSON = jsonDecode(response.body);

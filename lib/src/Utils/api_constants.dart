@@ -30,6 +30,7 @@ class ApiConstants {
   static const String apiVerifyCodePwd =          urlBase + 'onboarding/verify-code';
   static const String apiUpdatePwd =              urlBase + 'onboarding/update-password';
   static const String apiValidateEmail =          urlBase + 'onboarding/check-email';
+  static const String apiValidateAppleCode =      urlBase + 'onboarding/appleLogin';
   static const String apiValidatePhone =          urlBase + 'onboarding/verify-phone';
   static const String apiRegister =               urlBase + 'onboarding/create-account';
   static const String apiUpdateProfile =          urlBase + 'onboarding/update-profile';

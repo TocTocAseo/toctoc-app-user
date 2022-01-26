@@ -7,7 +7,6 @@ import 'package:flutter_staggered_animations/flutter_staggered_animations.dart';
 import 'package:shimmer/shimmer.dart';
 import 'package:toc_toc/src/Models/data_activities_service.dart';
 import 'package:toc_toc/src/Models/data_areas_service_VO.dart';
-import 'package:toc_toc/src/Models/data_dates_create_order.dart';
 import 'package:toc_toc/src/Models/data_duration_services_VO.dart';
 import 'package:toc_toc/src/Models/data_gifts.dart';
 import 'package:toc_toc/src/Models/data_machines_VO.dart';
@@ -31,38 +30,73 @@ Widget itemSelectorHour(
       function(item);
     },
     child: Container(
-      height: 50,
-      padding: EdgeInsets.only(top: 10, bottom: 10, left: 15, right: 15),
+      padding: EdgeInsets.only(top: 5, bottom: 5, left: 15, right: 15),
       decoration: BoxDecoration(
           borderRadius: BorderRadius.all(Radius.circular(5)),
           border: Border.all(
               color: item.select! ? CustomColors.blue : CustomColors.grayBorder,
               width: 1),
-          color: item.select!
+          color:
+          item.select!
               ? CustomColors.blueLight
-              : CustomColors.grayLightBackground),
-      child: Row(
+              : CustomColors.grayLightBackground
+      ),
+      child: Column(
         children: [
-          Image(
-            image: item.select!
-                ? AssetImage('assets/images/ic_check_select.png')
-                : AssetImage('assets/images/ic_check_no_select.png'),
-            width: 20,
-            height: 20,
-            fit: BoxFit.cover,
+          Row(
+            children: [
+              Image(
+                image: item.select!
+                    ? AssetImage('assets/images/ic_check_select.png')
+                    : AssetImage('assets/images/ic_check_no_select.png'),
+                width: 20,
+                height: 20,
+                fit: BoxFit.cover,
+              ),
+              SizedBox(width: 15),
+              Text(
+                item.serviceType?.name ?? "",
+                textAlign: TextAlign.start,
+                maxLines: 1,
+                style: TextStyle(
+                    fontFamily: Strings.font_book,
+                    fontSize: Dimens.fontSize17,
+                    color: CustomColors.blackText),
+              ),
+            ],
           ),
-          SizedBox(width: 15),
-          Expanded(
-            child: Text(
-              item.serviceType?.name ?? "",
-              textAlign: TextAlign.start,
-              maxLines: 1,
-              style: TextStyle(
-                  fontFamily: Strings.font_book,
-                  fontSize: Dimens.fontSize17,
-                  color: CustomColors.blackText),
+          SizedBox(height: 2),
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 5),
+            child: Divider(
+              color: item.select!
+              ? CustomColors.blue : CustomColors.grayBorder,
             ),
-          )
+          ),
+          SizedBox(height: 2),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Container(
+                width: 5,
+                height: 5,
+                decoration: BoxDecoration(
+                    shape: BoxShape.circle, color: CustomColors.black),
+              ),
+              SizedBox(
+                width: 5,
+              ),
+              Text(
+                (item.serviceType?.hours ?? 0).toString() + " horas",
+                textAlign: TextAlign.start,
+                maxLines: 1,
+                style: TextStyle(
+                    fontFamily: Strings.font_book,
+                    fontSize: Dimens.fontSize14,
+                    color: CustomColors.blackText),
+              ),
+            ],
+          ),
         ],
       ),
     ),
@@ -1249,7 +1283,7 @@ Widget containerValuesCreatedOrder(
             mainAxisAlignment: MainAxisAlignment.start,
             crossAxisAlignment: CrossAxisAlignment.center,
             children: [
-            /*  Text(
+              /*  Text(
                 "Total costos",
                 textAlign: TextAlign.start,
                 style: TextStyle(
@@ -1344,16 +1378,15 @@ Widget containerValuesCreatedOrder(
               Text(
                 (price == 0)
                     ? Strings.signe_price +
-                    utils
-                        .formatMoney(
-                        utils.convertDoubleToInt(price.toString()))
-                        .trim()
-                    : (
-                    Strings.signe_price +
-                    utils
-                        .formatMoney(
-                        utils.convertDoubleToInt(price.toString()))
-                        .trim()),
+                        utils
+                            .formatMoney(
+                                utils.convertDoubleToInt(price.toString()))
+                            .trim()
+                    : (Strings.signe_price +
+                        utils
+                            .formatMoney(
+                                utils.convertDoubleToInt(price.toString()))
+                            .trim()),
                 textAlign: TextAlign.end,
                 style: TextStyle(
                     fontFamily: Strings.font_book,
@@ -1452,8 +1485,14 @@ Widget containerValuesCreatedOrder(
 }
 
 /*Container values of specific service*/
-Widget containerValuesSpecificService(BuildContext context, double percent,
-    String? discount, String? costBasic, String? total, int price, Function function) {
+Widget containerValuesSpecificService(
+    BuildContext context,
+    double percent,
+    String? discount,
+    String? costBasic,
+    String? total,
+    int price,
+    Function function) {
   return Container(
     decoration: BoxDecoration(
         borderRadius: BorderRadius.only(
@@ -1509,16 +1548,15 @@ Widget containerValuesSpecificService(BuildContext context, double percent,
               Text(
                 (price == 0)
                     ? Strings.signe_price +
-                    utils
-                        .formatMoney(
-                        utils.convertDoubleToInt(price.toString()))
-                        .trim()
-                    : (
-                    Strings.signe_price +
-                    utils
-                        .formatMoney(
-                        utils.convertDoubleToInt(price.toString()))
-                        .trim()),
+                        utils
+                            .formatMoney(
+                                utils.convertDoubleToInt(price.toString()))
+                            .trim()
+                    : (Strings.signe_price +
+                        utils
+                            .formatMoney(
+                                utils.convertDoubleToInt(price.toString()))
+                            .trim()),
                 textAlign: TextAlign.end,
                 style: TextStyle(
                     fontFamily: Strings.font_book,
@@ -1544,10 +1582,10 @@ Widget containerValuesSpecificService(BuildContext context, double percent,
                     color: CustomColors.white),
               ),
               Text(
-                  Strings.signe_price +
-                      utils
-                          .formatMoney(utils.convertDoubleToInt(discount ?? '0'))
-                          .trim(),
+                Strings.signe_price +
+                    utils
+                        .formatMoney(utils.convertDoubleToInt(discount ?? '0'))
+                        .trim(),
                 textAlign: TextAlign.end,
                 style: TextStyle(
                     fontFamily: Strings.font_book,

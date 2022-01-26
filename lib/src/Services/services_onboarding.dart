@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter/material.dart';
+import 'package:toc_toc/src/Models/apple/data_apple_user.dart';
 import 'package:toc_toc/src/Services/helper_rating_services.dart';
 import 'package:toc_toc/src/Services/helper_services_onboarding.dart';
 import 'package:toc_toc/src/Utils/api_constants.dart';
@@ -325,6 +326,31 @@ class ServicesOnboarding {
     } catch (_) {
       print(_);
       return false;
+    }
+  }
+
+  /*Send Apple code*/
+  Future<DataApple?> appleCode(
+      BuildContext context, String code) async {
+    functions.openLoading(context);
+    Map jsonData = {
+      "code": code,
+    };
+    var body = jsonEncode(jsonData);
+    try {
+      var response = await http
+          .post(Uri.parse(ApiConstants.apiValidateAppleCode),
+          headers: apiConstants.getHeaderAccessToken(
+              prefs.accessToken.toString()) as Map<String, String>,
+          body: body)
+          .timeout(const Duration(seconds: ApiConstants.timeOut))
+          .catchError((value) {});
+      return helperProviderOnboarding.helperValidateCode(context, response);
+    } on SocketException catch (_) {
+      Navigator.pop(context);
+      functions.openSnackBarInfo(
+          context, Strings.error_generic, CustomColors.red, 'ic_sad.png');
+      return DataApple();
     }
   }
 }

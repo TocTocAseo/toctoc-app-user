@@ -62,6 +62,7 @@ class ProviderBookings with ChangeNotifier{
   int _countMeters =0;
   int _startHourGang =0;
   int _tip =0;
+  int _discountFirstTime =0;
   String? _coupon;
   int _serviceTypeId =0;
   File? _imageGang;
@@ -106,6 +107,16 @@ class ProviderBookings with ChangeNotifier{
     this._tip = tip;
     notifyListeners();
   }
+
+  int get discountFirstTime{
+    return _discountFirstTime;
+  }
+
+  set discountFirstTime (int discountFirstTime){
+    this._discountFirstTime = discountFirstTime;
+    notifyListeners();
+  }
+
   String? get coupon{
     return _coupon;
   }

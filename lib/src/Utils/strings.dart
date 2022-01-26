@@ -120,6 +120,7 @@ class Strings {
   static const String error_update_Profile =      'Lo sentimos, no se pudieron actualizar tus datos';
   static const String validNumber =               'Por favor digite un número valido';
   static const String validPhoto =                'No se pudo cargar la imagen';
+  static const String validApple =                'No ha sido posible registrarse con Apple.';
   /*Home*/
   static const String schedule_service =          'Programa tu servicio';
   static const String select_type_service =       'Selecciona el tipo de servicio que deseas';

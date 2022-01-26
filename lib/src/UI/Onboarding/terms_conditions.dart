@@ -8,6 +8,7 @@ import 'package:path_provider/path_provider.dart';
 import 'package:permission_handler/permission_handler.dart';
 import 'package:toc_toc/src/UI/Widgets/widgets_custom.dart';
 import 'package:toc_toc/src/Utils/colors.dart';
+import 'package:toc_toc/src/Utils/strings.dart';
 
 class TermsConditions extends StatefulWidget {
   @override
@@ -20,7 +21,7 @@ class _TermsConditionsState extends State<TermsConditions> {
 
   Future<bool> prepare() async {
     if(await Permission.storage.request().isGranted) {
-      var f = await fromAsset('assets/pdf/terms_conditions_2021.pdf', 'terms.pdf');
+      var f = await fromAsset(Strings.path_conditions, 'terms.pdf');
       setState(() {
         pdf = f.path;
       });
