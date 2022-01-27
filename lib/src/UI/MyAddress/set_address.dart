@@ -229,7 +229,7 @@ class SetAddress extends State<SetAddressPage> with SingleTickerProviderStateMix
 
   compareCountry()async{
     String?  temp = removeDiacritics(tempCity??"");
-    if(temp == provider.citySelect?.name){
+    if(temp == provider.citySelect?.name || ( (provider.citySelect?.name??"").contains("DC") && temp =="DC" )){
       var request = await servicesAddress.addAddress(context, provider.newAddress!, provider.latAddress.toString(), provider.lonAddress.toString(), _eventCloseDialog);
       if(request){
         provider.loadingBtn = false;
