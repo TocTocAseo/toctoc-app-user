@@ -187,8 +187,6 @@ class Validators {
       functions.openSnackBarInfo(context, "Por favor seleccione un tipo de servicio ", CustomColors.red, 'ic_sad.png');
     }else if(startHour <=0 || startHour >24) {
         functions.openSnackBarInfo(context, "Por favor escriba la hora en la que quiere que comience su servicio", CustomColors.red, 'ic_sad.png');
-      }else if (meters <=0){
-        functions.openSnackBarInfo(context, "Por favor escriba la cantidad de metros que tiene el lugar", CustomColors.red, 'ic_sad.png');
       }else if(image){
         functions.openSnackBarInfo(context, "Por favor adjunte una imagen del lugar", CustomColors.red, 'ic_sad.png');
       } else {

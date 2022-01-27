@@ -174,7 +174,7 @@ Widget itemOldSubOrder(
     child: Padding(
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
       child: Container(
-        height: 160,
+        height: 180,
         decoration: BoxDecoration(
             boxShadow: [
               BoxShadow(
@@ -241,12 +241,16 @@ Widget itemOldSubOrder(
               Row(
                 mainAxisAlignment: MainAxisAlignment.start,
                 children: [
-                  Text(
-                    "Calificacion del profesional: ",
-                    style: TextStyle(
-                        fontFamily: Strings.font_semiBold,
-                        fontSize: Dimens.fontSize15,
-                        color: CustomColors.blackText),
+                  Container(
+                    width: MediaQuery.of(context).size.width*0.4,
+                    child: Text(
+                      "Calificacion del profesional: ",
+                      maxLines: 2,
+                      style: TextStyle(
+                          fontFamily: Strings.font_semiBold,
+                          fontSize: Dimens.fontSize15,
+                          color: CustomColors.blackText),
+                    ),
                   ),
                   SizedBox(width: 5),
                   RatingBar.builder(

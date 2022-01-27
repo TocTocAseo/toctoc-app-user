@@ -251,6 +251,7 @@ class _HistorialOrdersState extends State<HistorialOrders> {
     return Column(
       children: [
         Container(
+          width: MediaQuery.of(context).size.width*0.35,
           decoration: BoxDecoration(
             boxShadow: [
               BoxShadow(
@@ -270,7 +271,7 @@ class _HistorialOrdersState extends State<HistorialOrders> {
                   )),
               child: Padding(
                 padding:
-                    const EdgeInsets.symmetric(horizontal: 2, vertical: 10),
+                    const EdgeInsets.symmetric(horizontal: 1, vertical: 10),
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
@@ -283,10 +284,10 @@ class _HistorialOrdersState extends State<HistorialOrders> {
                               .toString(),
                       style: TextStyle(
                           fontFamily: Strings.font_medium,
-                          fontSize: Dimens.fontSize15,
+                          fontSize: Dimens.fontSize13,
                           color: CustomColors.gray),
                     ),
-                    SizedBox(width: 20),
+                    SizedBox(width: 2),
                     Container(
                         width: 20,
                         height: 20,
@@ -319,6 +320,7 @@ class _HistorialOrdersState extends State<HistorialOrders> {
     return Column(
       children: [
         Container(
+          width: MediaQuery.of(context).size.width*0.35,
           decoration: BoxDecoration(
             boxShadow: [
               BoxShadow(
@@ -350,10 +352,10 @@ class _HistorialOrdersState extends State<HistorialOrders> {
                               .toString(),
                       style: TextStyle(
                           fontFamily: Strings.font_medium,
-                          fontSize: Dimens.fontSize15,
+                          fontSize: Dimens.fontSize13,
                           color: CustomColors.gray),
                     ),
-                    SizedBox(width: 20),
+                    SizedBox(width: 2),
                     Container(
                         width: 20,
                         height: 20,

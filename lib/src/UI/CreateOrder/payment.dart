@@ -107,6 +107,8 @@ class _PaymentPageState extends State<PaymentPage> {
                  singleton.idItemMenu=1;
                   Navigator.pushReplacement(context,
                       functions.openHome(context));
+                }else if(request.url.contains("http://secure2.payco.co/callback_app?ref_payco=")){
+                  Navigator.pop(context);
                 }
                 return NavigationDecision.navigate;
               },
