@@ -1101,7 +1101,7 @@ Widget appBarWithoutMenuSubtitleWithoutCurve(
           child: Container(
             margin: EdgeInsets.only(top: 70),
             width: MediaQuery.of(context).size.width,
-            height: 65,
+            height: 60,
             color: CustomColors.blue,
             child: Column(
               children: [

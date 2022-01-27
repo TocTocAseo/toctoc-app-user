@@ -656,7 +656,5 @@ class BookingHomeCustomService extends State<BookingHomeCustomServicePage> {
         provider.secondaryAreas = [];
       }
     }
-
-    //createAreas();
   }
 }

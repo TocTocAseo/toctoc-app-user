@@ -324,17 +324,16 @@ class BookingHomeSummary extends State<BookingHomeSummaryPage> {
 
   /*Continue creation service*/
   _continueCreateService() {
-    if (provider.gift != null) {
       if(providerHome.serviceSelect!.name== "Servicios especificos"){
         functions.openBookingHomeCustomServiceSpecific(context);
       }else{
         functions.openBookingHomeCustomService(context);
       }
      // functions.openBookingHomeSummaryConfirmation(context);
-    } else {
+     /*else {
       functions.openSnackBarInfo(context, Strings.verification_benefit,
           CustomColors.red, 'ic_sad.png');
-    }
+    }*/
   }
 
   _eventTimeOutRangeTime() {

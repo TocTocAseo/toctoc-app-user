@@ -14,6 +14,7 @@ import 'package:toc_toc/src/Services/services_bookings.dart';
 import 'package:toc_toc/src/UI/Bookings/Widgets/widgets_bookings.dart';
 import 'package:toc_toc/src/UI/Onboarding/Widgets/widgets_onboarding.dart';
 import 'package:toc_toc/src/UI/Widgets/dialog_default.dart';
+import 'package:toc_toc/src/UI/Widgets/dialog_first_time.dart';
 import 'package:toc_toc/src/UI/Widgets/snack_bar_internet.dart';
 import 'package:toc_toc/src/UI/Widgets/widgets_custom.dart';
 import 'package:toc_toc/src/Utils/colors.dart';
@@ -63,7 +64,6 @@ class BookingHome extends State<BookingHomePage> {
     });
     _initCreateService();
     _typeServices();
-    _firstTime();
     super.initState();
   }
 
@@ -90,6 +90,7 @@ class BookingHome extends State<BookingHomePage> {
 
   Widget _body(BuildContext context) {
     return SafeArea(
+      bottom: false,
       child: Container(
         width: MediaQuery.of(context).size.width,
         child: Stack(
@@ -638,9 +639,6 @@ class BookingHome extends State<BookingHomePage> {
   /*List type services*/
   _typeServices() {
     validators.connectionStatus(context, _eventTypeServices);
-  }
-  _firstTime(){
-    validators.connectionStatus(context, _eventFirstTime);
   }
   _eventFirstTime(){
 

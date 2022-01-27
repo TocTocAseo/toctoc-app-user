@@ -199,7 +199,7 @@ class Strings {
   static const String add_other_activities =      'Agregar otras actividades';
   static const String same_routine_clean =        'Quiero esta misma rutina de aseo para mis otros servicios.';
   static const String different_routine_clean =   'Quiero una rutina diferente para mis otros servicios.';
-  static const String how_meters_your_home =      '¿Cuántos metros tiene tu hogar? (m)';
+  static const String how_meters_your_home =      'Indique la cantidad de metros del área a trabajar';
   static const String change_protocol_priori =    'Recuerda que al agregar otras actividades cambiará el cumplimiento del protocolo normal de acuerdo a tu priorización.';
   static const String change_routine_whats =      'Si quieres una rutina diferente para tus otros servicios.';
   static const String change_routine_whats_2 =    'Escríbenos ';
@@ -314,6 +314,7 @@ class Strings {
   static const String rating_one_to_ten =         'Califica de 1 a 10';
   static const String dialog_rating =             'Nos importa mucho tu opinión, gracias por calificar nuestro personal.';
   static const String congratulations =           'Felicitaciones';
+  static const String firstTime =                 '¡Has recibo un descuento Por valor de un ';
   static const String error_add_know_us =         'Lo sentimos, no se pudo agregar tus preferencias';
   static const String status =                    'El profesional ha terminado';
   static const String selectHourGang =            'Selecciona la hora en la que empezará tu servicio';

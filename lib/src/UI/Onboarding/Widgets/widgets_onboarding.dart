@@ -40,13 +40,17 @@ Widget labelTextIcon (BuildContext context, String text, String icon, String fon
           image: AssetImage(icon),
           fit: BoxFit.contain,
         ),
-        Text(
-          text,
-          textAlign: align,
-          style: TextStyle(
-              fontFamily: fontFamily,
-              fontSize: fontSize,
-              color: color
+        Container(
+          width: MediaQuery.of(context).size.width*0.8,
+          child: Text(
+            text,
+            maxLines: 2,
+            textAlign: align,
+            style: TextStyle(
+                fontFamily: fontFamily,
+                fontSize: fontSize,
+                color: color
+            ),
           ),
         ),
       ],

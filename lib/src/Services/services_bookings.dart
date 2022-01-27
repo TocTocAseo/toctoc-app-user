@@ -11,6 +11,7 @@ import 'package:toc_toc/src/Models/data_range_time_service_VO.dart';
 import 'package:toc_toc/src/Models/data_services_VO.dart';
 import 'package:toc_toc/src/Models/data_whatsapp_contact_VO.dart';
 import 'package:toc_toc/src/Models/data_holidays.dart';
+import 'package:toc_toc/src/Models/first_time/first_time.dart';
 import 'package:toc_toc/src/Services/helper_services_bookings.dart';
 import 'package:toc_toc/src/Utils/api_constants.dart';
 import 'package:toc_toc/src/Utils/functions.dart';
@@ -207,6 +208,24 @@ class ServicesBookings {
       return helperProviderBookings.helperAreasService(context, response);
     } on SocketException catch (_) {
       return DataAreas();
+    }
+  }
+
+  /*Areas service*/
+  Future<FirstTime?> fistBuild() async {
+    try {
+      var response = await http
+          .get(
+              Uri.parse(ApiConstants.apiFirstTime),
+              headers:
+                  apiConstants.getHeaderAuthToken(prefs.authToken.toString())
+                      as Map<String, String>?)
+          .timeout(const Duration(seconds: ApiConstants.timeOut))
+          .catchError((value) {
+      });
+      return helperProviderBookings.helperFirstTime(response);
+    } on SocketException catch (_) {
+      return FirstTime();
     }
   }
 }

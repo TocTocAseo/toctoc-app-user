@@ -6,13 +6,16 @@ import 'package:provider/provider.dart';
 import 'package:toc_toc/src/Models/data_dates_create_order.dart';
 import 'package:toc_toc/src/Models/data_service_date_different_hour.dart';
 import 'package:toc_toc/src/Models/data_validate_coupon.dart';
+import 'package:toc_toc/src/Models/first_time/first_time.dart';
 import 'package:toc_toc/src/Providers/provider_bookings.dart';
 import 'package:toc_toc/src/Providers/provider_create_order.dart';
 import 'package:toc_toc/src/Providers/provider_home.dart';
 import 'package:toc_toc/src/Providers/provider_my_address.dart';
 import 'package:toc_toc/src/Providers/provider_professionals.dart';
+import 'package:toc_toc/src/Services/services_bookings.dart';
 import 'package:toc_toc/src/Services/services_create_order.dart';
 import 'package:toc_toc/src/UI/Bookings/Widgets/widgets_bookings.dart';
+import 'package:toc_toc/src/UI/Widgets/dialog_first_time.dart';
 import 'package:toc_toc/src/UI/Widgets/widgets_custom.dart';
 import 'package:toc_toc/src/Utils/colors.dart';
 import 'package:toc_toc/src/Utils/dimens.dart';
@@ -42,7 +45,9 @@ class FinishOrderPageState extends State<FinishOrderPage> {
   var _controllerCoupon = TextEditingController();
   var _couponFocus = FocusNode();
   final servicesCreateOrder = ServicesCreateOrder();
-
+  final servicesBooking = ServicesBookings();
+  // Discount First Time
+  int discountFirst = 0;
   @override
   void initState() {
     providerProfessionals =
@@ -55,6 +60,8 @@ class FinishOrderPageState extends State<FinishOrderPage> {
     providerCreateOrder =
         Provider.of<ProviderCreateOrder>(this.context, listen: false);
     WidgetsBinding.instance!.addPostFrameCallback((_) {});
+    callServiceFirstTime();
+
     super.initState();
   }
 
@@ -337,7 +344,7 @@ class FinishOrderPageState extends State<FinishOrderPage> {
                           visible: providerHome.serviceSelect?.type == "gang"
                               ? false
                               : true,
-                          child: Column(
+                          child: providerBookings.gift!= null ? Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
                               mainAxisAlignment: MainAxisAlignment.start,
                               children: [
@@ -386,7 +393,7 @@ class FinishOrderPageState extends State<FinishOrderPage> {
                                   color: CustomColors.grayBorder,
                                   height: 1,
                                 ),
-                              ])),
+                              ]):Container()),
                       SizedBox(height: 10),
                       /*Tip*/
                       Container(
@@ -516,7 +523,6 @@ class FinishOrderPageState extends State<FinishOrderPage> {
                               0,
                           _priceTotal(providerBookings),
                           providerBookings.addMachine ? (providerBookings.machines?[0].price ?? 0) : 0,
-                          //_createOrder,
                           () {
                         _createOrder();
                       }))
@@ -880,7 +886,24 @@ class FinishOrderPageState extends State<FinishOrderPage> {
       return Container();
     }
   }
+  callServiceFirstTime()async{
+    FirstTime? discountFirstTime = await servicesBooking.fistBuild();
+    if(discountFirstTime?.first == 0){
+    }else{
+      discountFirst = discountFirstTime?.discount?[0].discountPercent??0;
+      providerBookings.gift?.giftProperties?.discountPercent = ((providerBookings
+          .gift?.giftProperties?.discountPercent??0.0) + discountFirst.toDouble());
+      providerBookings.valueService?.discount = (double.parse(providerBookings.valueService?.discount??"0") + discountFirst.toDouble()).toString();
+      firstTime((discountFirstTime?.discount?[0].discountPercent??0).toString() );
+    }
+  }
 
+firstTime(String discount ){
+  dialogFirstTime(context, discount,
+      Strings.accept, () {
+    Navigator.pop(context);
+      });
+}
   listDays(BuildContext context, DataServiceDateDifferentHour day) {
     var date = validators.formatDate(day.date, 'dd \'de\' MMMM', 'es_CO');
     return Column(

@@ -10,6 +10,8 @@ import 'package:toc_toc/src/Models/data_range_time_service_VO.dart';
 import 'package:toc_toc/src/Models/data_services_VO.dart';
 import 'package:toc_toc/src/Models/data_whatsapp_contact_VO.dart';
 import 'package:toc_toc/src/Models/data_holidays.dart';
+import 'package:toc_toc/src/Models/first_time/first_time.dart';
+import 'package:toc_toc/src/Models/first_time/response_first_time.dart';
 import 'package:toc_toc/src/Utils/preferences_user.dart';
 
 class HelperServicesBookings {
@@ -28,6 +30,16 @@ class HelperServicesBookings {
       }
     } else {
       return DataServicesVO();
+    }
+  }
+  /*Service First time*/
+  Future<FirstTime?> helperFirstTime(dynamic response) async {
+    var decodeJSON = jsonDecode(response.body);
+    ResponseFirstTime data = ResponseFirstTime.fromJson(decodeJSON);
+    if (data.code.toString() == "100") {
+      return data.data;
+    } else {
+      return FirstTime();
     }
   }
 

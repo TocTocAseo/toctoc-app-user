@@ -30,12 +30,13 @@ class ApiConstants {
   static const String apiVerifyCodePwd =          urlBase + 'onboarding/verify-code';
   static const String apiUpdatePwd =              urlBase + 'onboarding/update-password';
   static const String apiValidateEmail =          urlBase + 'onboarding/check-email';
-  static const String apiValidateAppleCode =      urlBase + 'onboarding/appleLogin';
+  static const String apiValidateAppleCode =      urlBase + 'onboarding/apple-login';
   static const String apiValidatePhone =          urlBase + 'onboarding/verify-phone';
   static const String apiRegister =               urlBase + 'onboarding/create-account';
   static const String apiUpdateProfile =          urlBase + 'onboarding/update-profile';
   static const String apiUpdatePhoto =            urlBase + 'onboarding/upload-photo';
   static const String apiServices =               urlBase + 'service/property-list';
+  static const String apiFirstTime =              urlBase + 'service/first-order';
   static const String apiTypeServices =           urlBase + 'service/service-list';
   static const String apiRangesTime =             urlBase + 'service/service-list-hours';
   static const String holidays =                  urlBase + 'service/holidays';

@@ -341,7 +341,7 @@ class BookingHomeCustomSpecificService
         providerHome.serviceSelect?.id ?? 1,
         provider.typesServiceSelect?.id ?? 1));
     if (request != null) {
-
+      provider.activities =[];
       for (var item in request) {
         provider.activities!.add(item);
         provider.loadingViewPrimaryArea = false;

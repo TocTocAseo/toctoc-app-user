@@ -6,6 +6,13 @@
 	<string>$(DEVELOPMENT_LANGUAGE)</string>
 	<key>NSBluetoothAlwaysUsageDescription</key>
 	<string>La aplicación requiere este permiso para darte una mejor experiencia.</string>
+	<key>io.flutter.embedded_views_preview</key>
+    <string>YES</string>
+    <key>NSAppTransportSecurity</key>
+    <dict>
+      <key>NSAllowsArbitraryLoads</key> <true/>
+      <key>NSAllowsArbitraryLoadsInWebContent</key> <true/>
+    </dict>
 	<key>NSBluetoothPeripheralUsageDescription</key>
 	<string>La aplicación requiere este permiso para darte una mejor experiencia.</string>
 	<key>NSAppleMusicUsageDescription</key>

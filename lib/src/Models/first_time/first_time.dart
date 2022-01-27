@@ -4,7 +4,7 @@ import 'package:toc_toc/src/Models/first_time/discount.dart';
 class FirstTime {
   FirstTime({
       this.first, 
-      this.discount,});
+      this.discount});
 
   FirstTime.fromJson(dynamic json) {
     first = json['first'];
