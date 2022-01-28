@@ -555,10 +555,13 @@ class FinishOrderPageState extends State<FinishOrderPage> {
   _createOrder() async {
     //Added machine id
     var machineId;
+    var priceMachine;
     if (providerBookings.addMachine) {
       machineId = providerBookings.machines?[0].id;
+      priceMachine = providerBookings.machines?[0].price;
     } else {
       machineId = 0;
+      priceMachine = 0;
     }
     //Added list gifts
     List<GiftCreateOrder>? giftList = [];
@@ -641,7 +644,8 @@ class FinishOrderPageState extends State<FinishOrderPage> {
       }
 
     }
-
+   var realTotal = double.parse(providerBookings.valueService?.costTotal ?? "0").toInt() +(providerBookings.tip)+(priceMachine
+    )- (providerCreateOrder.itemValidateCoupon?.discountValue ?? 0);
 
     int? request = await servicesCreateOrder.serviceCreateOrder(
         context,
@@ -652,7 +656,7 @@ class FinishOrderPageState extends State<FinishOrderPage> {
         machineId,
         dates,
         providerCreateOrder.itemValidateCoupon?.id.toString(),
-        double.parse(providerBookings.valueService?.costTotal ?? "0").toInt(),
+        realTotal.toInt(),
         providerBookings.tip,
         double.parse(providerBookings.valueService?.discount ?? "0").toInt(),
         providerCreateOrder.itemValidateCoupon?.discountValue ?? 0,
@@ -681,7 +685,7 @@ class FinishOrderPageState extends State<FinishOrderPage> {
   _priceTotal(ProviderBookings provider) {
     if (provider.addMachine) {
       return ((double.parse(provider.valueService?.costTotal ?? "0")) +
-              (provider.machines?[0].price ?? 0))
+              (provider.machines?[0].price ?? 0)+ providerBookings.tip)
           .toString();
     } else {
       return provider.valueService?.costTotal ?? 0;
@@ -889,11 +893,6 @@ class FinishOrderPageState extends State<FinishOrderPage> {
   callServiceFirstTime()async{
     FirstTime? discountFirstTime = await servicesBooking.fistBuild();
     if(discountFirstTime?.first == 0){
-    }else{
-      discountFirst = discountFirstTime?.discount?[0].discountPercent??0;
-      providerBookings.gift?.giftProperties?.discountPercent = ((providerBookings
-          .gift?.giftProperties?.discountPercent??0.0) + discountFirst.toDouble());
-      providerBookings.valueService?.discount = (double.parse(providerBookings.valueService?.discount??"0") + discountFirst.toDouble()).toString();
       firstTime((discountFirstTime?.discount?[0].discountPercent??0).toString() );
     }
   }

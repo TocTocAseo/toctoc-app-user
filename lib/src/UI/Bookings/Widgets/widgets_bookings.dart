@@ -1711,7 +1711,7 @@ Widget itemSpecificActivity(BuildContext context, ItemsActivity? item,
               functionSelect(item, idActivity);
             },
             child: Container(
-              height: 150,
+              height: 160,
               width: 154,
               decoration: BoxDecoration(
                   color: CustomColors.grayBackground,

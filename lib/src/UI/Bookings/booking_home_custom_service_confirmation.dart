@@ -4,6 +4,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_staggered_animations/flutter_staggered_animations.dart';
 import 'package:provider/provider.dart';
 import 'package:toc_toc/src/Models/data_machines_VO.dart';
+import 'package:toc_toc/src/Models/first_time/first_time.dart';
 import 'package:toc_toc/src/Providers/provider_bookings.dart';
 import 'package:toc_toc/src/Services/services_bookings.dart';
 import 'package:toc_toc/src/UI/Bookings/Widgets/widgets_bookings.dart';

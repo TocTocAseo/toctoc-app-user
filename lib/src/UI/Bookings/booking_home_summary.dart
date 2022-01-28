@@ -6,6 +6,7 @@ import 'package:provider/provider.dart';
 import 'package:toc_toc/src/Models/data_gifts.dart';
 import 'package:toc_toc/src/Models/data_service_date_different_hour.dart';
 import 'package:toc_toc/src/Models/data_value_service_VO.dart';
+import 'package:toc_toc/src/Models/first_time/first_time.dart';
 import 'package:toc_toc/src/Providers/provider_bookings.dart';
 import 'package:toc_toc/src/Providers/provider_home.dart';
 import 'package:toc_toc/src/Services/services_bookings.dart';
@@ -276,10 +277,16 @@ class BookingHomeSummary extends State<BookingHomeSummaryPage> {
   }
 
   /*Calculate value of service*/
-  _calculateCostService() {
+  _calculateCostService()async {
+
+    FirstTime? discountFirstTime = await servicesBookings.fistBuild();
+    double discount = 0.0;
+    if(discountFirstTime?.first == 0){
+      discount = ((discountFirstTime?.discount?[0].discountPercent??0).toDouble())/100;
+    }
     double costBasic = double.parse(provider.typesServiceSelect!.price!) *
         provider.daysService.length;
-    double discount = provider.selectDiscount ?? 0;
+     discount = discount + (provider.selectDiscount ?? 0);
     double costTotal = costBasic - ((discount) * costBasic);
     provider.valueService = DataValueServiceVO(
         discount: (discount * costBasic).toString(),

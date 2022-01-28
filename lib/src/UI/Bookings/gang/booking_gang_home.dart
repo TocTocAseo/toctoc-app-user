@@ -369,13 +369,13 @@ class _BookingGangHomePageState extends State<BookingGangHomePage> {
                 ),
                 daysOfWeekStyle: DaysOfWeekStyle(
                   weekdayStyle: TextStyle(
-                    fontSize: Dimens.fontSize16,
+                    fontSize: Dimens.fontSize14,
                     color: CustomColors.white,
                     fontFamily: Strings.font_medium,
                   ),
                   weekendStyle: TextStyle(
                     color: CustomColors.white,
-                    fontSize: Dimens.fontSize16,
+                    fontSize: Dimens.fontSize14,
                     fontFamily: Strings.font_medium,
                   ),
                 ),
