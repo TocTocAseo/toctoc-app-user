@@ -537,7 +537,7 @@ class AddAddress extends State<AddAddressPage>{
     return TextFormField(
       controller: _controllerAddressNumberThree,
       inputFormatters: <TextInputFormatter>[
-        WhitelistingTextInputFormatter.digitsOnly,
+        FilteringTextInputFormatter.digitsOnly,
         LengthLimitingTextInputFormatter(3),
       ],
       decoration: InputDecoration(

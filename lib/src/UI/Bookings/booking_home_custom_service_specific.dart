@@ -233,7 +233,7 @@ class BookingHomeCustomSpecificService
               crossAxisCount: 2,
               crossAxisSpacing: 10,
               mainAxisSpacing: 40,
-              childAspectRatio: 0.55),
+              childAspectRatio: 0.52),
           padding: EdgeInsets.all(0.0),
           physics: NeverScrollableScrollPhysics(),
           shrinkWrap: true,
