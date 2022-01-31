@@ -270,6 +270,31 @@ class BookingHomeCustomSpecificService
     int temp = 0;
     for (var item in provider.activities!) {
       if (item.id == idItemActivity) {
+        if (!(item.activity?.select ?? false)) {
+          temp = sum +(item.activity?.hours??0);
+        } else {
+          temp = sum -(item.activity?.hours??0);
+          print(temp);
+        }
+        if((provider.typesServiceSelect?.serviceType?.hours ?? 0) >= temp){
+          item.activity!.select = !item.activity!.select;
+          provider.activitySelect = item;
+          if (item.activity?.select ?? false) {
+            sum += provider.activitySelect?.activity?.hours??0;
+          } else {
+            sum -= (provider.activitySelect?.activity?.hours??0);
+            print(sum);
+          }
+        }else{
+          item.activity!.select = false;
+          functions.openSnackBarInfo(context, Strings.warning_limit_hours,
+              CustomColors.red, 'ic_sad.png');
+        }
+      }else{
+      }
+    }
+ /*   for (var item in provider.activities!) {
+      if (item.id == idItemActivity) {
         if (!(item.activity!.select)) {
           temp = sum +(provider.activitySelect?.activity?.hours??0);
         } else {
@@ -291,7 +316,7 @@ class BookingHomeCustomSpecificService
         }
 
       }
-    }
+    }*/
   }
 
   /*Continue creation service*/
