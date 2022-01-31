@@ -9,7 +9,7 @@ class ApiConstants {
 
   /*Development environment*/
   static const String urlBase =                   'http://toctocapi.inkubo.co:50039/v1/';
-  //static const String urlBase =                 'http://192.168.1.35:50039/v1/';
+  //static const String urlBase =                     'http://192.168.1.38:50039/v1/';
   /*Production environment*/
   //static const String urlBase =                 'http://maxxibeachapirestaurant.inkubo.co:50023/v1/';
 

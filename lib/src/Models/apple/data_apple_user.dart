@@ -1,3 +1,5 @@
+import '../data_user_VO.dart';
+
 class ResponseApple {
   ResponseApple({
     this.code,
@@ -9,24 +11,11 @@ class ResponseApple {
     code = json['code'];
     message = json['message'];
     status = json['status'];
-    data = json['data'] != null ? DataApple.fromJson(json['data']) : null;
+    data = json['data'] != null ? DataUserVO.fromJson(json['data']) : null;
   }
   int? code;
   String? message;
   bool? status;
-  DataApple? data;
-
-}
-class DataApple {
-  DataApple({
-    this.name,
-    this.email,});
-
-  DataApple.fromJson(dynamic json) {
-    name = json['name'];
-    email = json['email'];
-  }
-  int? name;
-  String? email;
+  DataUserVO? data;
 
 }

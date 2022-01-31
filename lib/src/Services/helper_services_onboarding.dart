@@ -48,6 +48,8 @@ class HelperServicesOnboarding {
       prefs.authToken = data.data!.authToken!;
       var holi = DataUserVO.fromJson(jsonDecode(prefs.dataUser));
       providerOnboarding.dataUserVO = holi;
+
+      print( providerOnboarding.dataUserVO);
       return true;
     } else if(data.code.toString() == "102"){
       Navigator.pop(context);
@@ -142,19 +144,21 @@ class HelperServicesOnboarding {
     }
   }
   /*Validate code*/
-  Future<DataApple> helperValidateCode(BuildContext context, dynamic response) async{
+ /* Future<DataUserInfoVO> helperValidateCode(BuildContext context, dynamic response) async{
     var decodeJSON = jsonDecode(response.body);
     ResponseApple data = ResponseApple.fromJson(decodeJSON);
     if (data.code.toString() == "100") {
       if (data.data!.email == null) {
+        Navigator.pop(context);
         return DataApple();
       } else {
+        Navigator.pop(context);
         return data.data!;
       }
-    } else {
+    } else {Navigator.pop(context);
      return DataApple();
     }
-  }
+  }*/
   /*Register user*/
   Future<bool> helperRegister(BuildContext context, dynamic response) async{
     var decodeJSON = jsonDecode(response.body);

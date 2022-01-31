@@ -10,6 +10,7 @@ import 'package:google_sign_in/google_sign_in.dart';
 import 'package:http/http.dart' as http;
 import 'package:flutter_login_facebook/flutter_login_facebook.dart';
 import 'package:provider/provider.dart';
+import 'package:sign_in_with_apple/sign_in_with_apple.dart';
 import 'package:toc_toc/src/Providers/provider_onboarding.dart';
 import 'package:toc_toc/src/Services/services_onboarding.dart';
 import 'package:toc_toc/src/UI/Onboarding/Widgets/widgets_onboarding.dart';
@@ -289,8 +290,27 @@ class SelectAccess extends State<SelectAccessPage> {
   }
 
   /*View login apple*/
-  _openLoginApple() {}
+  _openLoginApple() async {
+    final credential = await SignInWithApple.getAppleIDCredential(
+        scopes: [
+          AppleIDAuthorizationScopes.email,
+          AppleIDAuthorizationScopes.fullName,
+        ]
+    );
+    sendAppleCode(credential.authorizationCode);
 
+  }
+  sendAppleCode(String code )async{
+    var request = await servicesOnboarding.appleCode(context, code);
+    if (request != null){
+      //Pendiente saber que devuelve el servicio para llamar al login y authenticar
+      print (request);
+    }else{
+      functions.openSnackBarInfo(context, Strings.validApple, CustomColors.red, 'ic_sad.png');
+    }
+
+
+  }
 
   /*View login facebook*/
   void _openLoginFacebook() async {

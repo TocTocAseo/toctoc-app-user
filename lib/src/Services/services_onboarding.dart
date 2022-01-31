@@ -3,6 +3,7 @@ import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:toc_toc/src/Models/apple/data_apple_user.dart';
+import 'package:toc_toc/src/Models/data_user_VO.dart';
 import 'package:toc_toc/src/Services/helper_rating_services.dart';
 import 'package:toc_toc/src/Services/helper_services_onboarding.dart';
 import 'package:toc_toc/src/Utils/api_constants.dart';
@@ -235,6 +236,7 @@ class ServicesOnboarding {
         "fullname": fullName,
         "phoneNumber": phone == '0' ? '0' : '+57' + phone!,
       };
+
       var request =
           http.MultipartRequest("POST", Uri.parse(ApiConstants.apiRegister));
       request.headers.addAll(
@@ -249,12 +251,15 @@ class ServicesOnboarding {
             contentType: MediaType(mimeType[0], mimeType[1]));
         request.files.add(multipartFile);
       }
+
       final streamResponse = await request.send();
+      print("++++++++++"+params.toString());
       final response = await http.Response.fromStream(streamResponse)
           .timeout(const Duration(seconds: ApiConstants.timeOut))
           .catchError((value) {
         functions.timeOut(context, false, function);
       });
+      print("--------"+response.body);
       return helperProviderOnboarding.helperRegister(context, response);
     } on SocketException catch (_) {
       Navigator.pop(context);
@@ -330,13 +335,12 @@ class ServicesOnboarding {
   }
 
   /*Send Apple code*/
-  Future<DataApple?> appleCode(
+  Future<bool?> appleCode(
       BuildContext context, String code) async {
     functions.openLoading(context);
     Map jsonData = {
       "code": code,
     };
-    print ( prefs.accessToken);
     var body = jsonEncode(jsonData);
     try {
       var response = await http
@@ -346,12 +350,13 @@ class ServicesOnboarding {
           body: body)
           .timeout(const Duration(seconds: ApiConstants.timeOut))
           .catchError((value) {});
-      return helperProviderOnboarding.helperValidateCode(context, response);
+      print("++++++++++++++++"+response.body);
+      return helperProviderOnboarding.helperLogin(context, response, (){});
     } on SocketException catch (_) {
       Navigator.pop(context);
       functions.openSnackBarInfo(
           context, Strings.error_generic, CustomColors.red, 'ic_sad.png');
-      return DataApple();
+      return false;
     }
   }
 }
