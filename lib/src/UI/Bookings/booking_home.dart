@@ -52,7 +52,6 @@ class BookingHome extends State<BookingHomePage> {
       List<HolidaysItems>? holidayList = await servicesBookings.holidays(context);
       provider.discountFirstTime = 0;
       provider.holidayList = holidayList;
-      provider.selectedDays = {};
       provider.daysService = [];
       provider.loadingView = true;
       provider.selectSameHour = false;

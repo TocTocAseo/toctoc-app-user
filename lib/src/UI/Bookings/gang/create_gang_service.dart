@@ -36,7 +36,7 @@ class _CreatedGangServicePageState extends State<CreatedGangServicePage> with Ti
   var _controllerComment = TextEditingController();
   var _commentFocus = FocusNode();
   var limit = 10;
-  var startHour = "7:00";
+  var startHour = "17:00";
   var _controllerMeter = TextEditingController();
   var _meterFocus = FocusNode();
   var _controllerHours = TextEditingController();

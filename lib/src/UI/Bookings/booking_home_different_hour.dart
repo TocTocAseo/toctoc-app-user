@@ -152,6 +152,7 @@ class BookingHomeDifferentHour extends State<BookingHomeDifferentHourPage>{
           scrollDirection: Axis.vertical,
           itemBuilder: (BuildContext context, int index){
             return AnimationConfiguration.staggeredList(
+
                 position: index,
                 delay: Duration(milliseconds: 250),
                 duration: Duration(milliseconds: 700),

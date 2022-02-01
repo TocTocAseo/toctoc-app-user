@@ -2436,8 +2436,7 @@ Widget itemActivitySummaryService(BuildContext context, Activity? item) {
                         fit: BoxFit.cover,
                         placeholder: '',
                         image:
-                            'https://thumbs.dreamstime.com/b/cesta-metálica-con-productos-y-herramientas-de-limpieza-naturales-accesorios-bambú-para-la-cocina-copiar-imagen-espacio-213855602.jpg',
-                        //item?.photoUrl??"",
+                         item?.photoUrl??"",
                         height: 60,
                         width: 60,
                       ),

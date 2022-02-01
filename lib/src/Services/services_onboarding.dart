@@ -350,7 +350,9 @@ class ServicesOnboarding {
           body: body)
           .timeout(const Duration(seconds: ApiConstants.timeOut))
           .catchError((value) {});
-      print("++++++++++++++++"+response.body);
+      print("-----------");
+      print(response.body);
+      print("-----------");
       return helperProviderOnboarding.helperLogin(context, response, (){});
     } on SocketException catch (_) {
       Navigator.pop(context);

@@ -251,7 +251,7 @@ class _HistorialOrdersState extends State<HistorialOrders> {
     return Column(
       children: [
         Container(
-          width: MediaQuery.of(context).size.width*0.35,
+          width: MediaQuery.of(context).size.width*0.40,
           decoration: BoxDecoration(
             boxShadow: [
               BoxShadow(
@@ -320,7 +320,7 @@ class _HistorialOrdersState extends State<HistorialOrders> {
     return Column(
       children: [
         Container(
-          width: MediaQuery.of(context).size.width*0.35,
+          width: MediaQuery.of(context).size.width*0.40,
           decoration: BoxDecoration(
             boxShadow: [
               BoxShadow(

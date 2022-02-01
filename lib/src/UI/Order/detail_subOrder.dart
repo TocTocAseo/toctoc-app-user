@@ -316,37 +316,38 @@ class _DetailSubOrderState extends State<DetailSubOrder> {
                               ],
                             ),
                             SizedBox(height: 20),
-                            Padding(
-                              padding:
-                                  const EdgeInsets.symmetric(horizontal: 20),
-                              child: Container(
-                                width: MediaQuery.of(context).size.width * 0.8,
-                                decoration: BoxDecoration(
-                                    borderRadius: BorderRadius.only(
-                                        topLeft: Radius.circular(12),
-                                        topRight: Radius.circular(12)),
-                                    color: CustomColors.blue),
-                                child: Padding(
-                                  padding: EdgeInsets.symmetric(
-                                      horizontal: 30, vertical: 25),
-                                  child: btnCustom(context, () {
-                                    functions.openRatingService(context);
-                                  },
-                                      Strings.rate_service,
-                                      CustomColors.blue,
-                                      CustomColors.white,
-                                      CustomColors.white,
-                                      Strings.font_semiBold,
-                                      Dimens.fontSize17,
-                                      TextAlign.center,
-                                      25,
-                                      false),
-                                ),
-                              ),
-                            )
+
                           ],
                         ),
-                      ):Container()
+                      ):Container(),
+                      Padding(
+                        padding:
+                        const EdgeInsets.symmetric(horizontal: 20),
+                        child: Container(
+                          width: MediaQuery.of(context).size.width * 0.8,
+                          decoration: BoxDecoration(
+                              borderRadius: BorderRadius.only(
+                                  topLeft: Radius.circular(12),
+                                  topRight: Radius.circular(12)),
+                              color: CustomColors.blue),
+                          child: Padding(
+                            padding: EdgeInsets.symmetric(
+                                horizontal: 30, vertical: 25),
+                            child: btnCustom(context, () {
+                              functions.openRatingService(context);
+                            },
+                                Strings.rate_service,
+                                CustomColors.blue,
+                                CustomColors.white,
+                                CustomColors.white,
+                                Strings.font_semiBold,
+                                Dimens.fontSize17,
+                                TextAlign.center,
+                                25,
+                                false),
+                          ),
+                        ),
+                      )
                     ],
                   ),
                 ),

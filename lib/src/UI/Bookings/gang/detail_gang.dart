@@ -200,7 +200,7 @@ class _DetailGangPageState extends State<DetailGangPage> {
   _calculateCostService() {
     double costBasic = double.parse(providerBookings.typesServiceSelect!.price!) *
         providerBookings.daysService.length;
-    double discount = providerBookings.selectDiscount ?? 0;
+    double discount = providerBookings.selectDiscount ?? 0 + providerBookings.percentFirstTime.toDouble();
     double costTotal = costBasic - ((discount) * costBasic);
     providerBookings.valueService = DataValueServiceVO(
         discount: (discount * costBasic).toString(),

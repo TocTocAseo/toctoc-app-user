@@ -48,8 +48,10 @@ class HelperServicesOnboarding {
       prefs.authToken = data.data!.authToken!;
       var holi = DataUserVO.fromJson(jsonDecode(prefs.dataUser));
       providerOnboarding.dataUserVO = holi;
-
-      print( providerOnboarding.dataUserVO);
+        print("+++++++++++++");
+      print(providerOnboarding.dataUserVO?.user?.email??"");
+        print("+++++++++++++");
+        print( prefs.dataUser);
       return true;
     } else if(data.code.toString() == "102"){
       Navigator.pop(context);

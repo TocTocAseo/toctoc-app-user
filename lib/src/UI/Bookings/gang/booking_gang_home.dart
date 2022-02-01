@@ -7,6 +7,7 @@ import 'package:provider/provider.dart';
 import 'package:table_calendar/table_calendar.dart';
 import 'package:toc_toc/src/Models/data_dates.dart';
 import 'package:toc_toc/src/Models/data_holidays.dart';
+import 'package:toc_toc/src/Models/first_time/first_time.dart';
 import 'package:toc_toc/src/Providers/provider_bookings.dart';
 import 'package:toc_toc/src/Providers/provider_home.dart';
 import 'package:toc_toc/src/Services/services_bookings.dart';
@@ -418,7 +419,12 @@ class _BookingGangHomePageState extends State<BookingGangHomePage> {
   }
 
   /*Continue service*/
-  _continueService() {
+  _continueService() async{
+    FirstTime? discountFirstTime = await servicesBookings.fistBuild();
+    if(discountFirstTime?.first == 0){
+      providerBookings.selectDiscount  = ((discountFirstTime?.discount?[0].discountPercent??0).toDouble())/100;
+      provider.percentFirstTime = discountFirstTime?.discount?[0].discountPercent??0;
+    }
     validators.createServiceGang(
         context,
         provider.selectedDays!.isEmpty ? false : true,

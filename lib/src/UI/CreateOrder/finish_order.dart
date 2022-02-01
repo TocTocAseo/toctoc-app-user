@@ -511,10 +511,10 @@ class FinishOrderPageState extends State<FinishOrderPage> {
                       duration: Duration(milliseconds: 550),
                       child: containerValuesCreatedOrder(
                           context,
-                          (providerBookings
+                          ((providerBookings
                                       .gift?.giftProperties?.discountPercent ??
                                   0) *
-                              100,
+                              100)+providerBookings.percentFirstTime,
                           providerBookings.valueService?.discount,
                           providerBookings.valueService?.costBasic,
                           providerBookings.coupon ?? "",

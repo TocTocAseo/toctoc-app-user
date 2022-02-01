@@ -568,6 +568,7 @@ class BookingHomeCustomService extends State<BookingHomeCustomServicePage> {
 
   /*Summary service*/
   _summaryService() {
+    provider.summaryService = null;
     List<PropertyServiceArea> areasSelected = [];
     for (var item in provider.areas) {
       if (item.area!.select!) {

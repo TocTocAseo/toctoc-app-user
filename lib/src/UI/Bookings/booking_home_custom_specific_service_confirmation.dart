@@ -302,9 +302,9 @@ class _BookingHomeCustomSpecificServiceConfirmationPageState
                       duration: Duration(milliseconds: 550),
                       child: containerValuesSpecificService(
                           context,
-                          (provider.gift?.giftProperties?.discountPercent ??
+                         ( (provider.gift?.giftProperties?.discountPercent ??
                                   0) *
-                              100,
+                              100)+provider.percentFirstTime,
                           provider.valueService?.discount,
                           provider.valueService?.costBasic,
                           _priceTotal(provider),

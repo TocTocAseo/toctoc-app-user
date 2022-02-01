@@ -6,6 +6,7 @@ import 'package:flutter_staggered_animations/flutter_staggered_animations.dart';
 import 'package:provider/provider.dart';
 import 'package:pull_to_refresh/pull_to_refresh.dart';
 import 'package:toc_toc/src/Models/data_services_VO.dart';
+import 'package:toc_toc/src/Providers/provider_bookings.dart';
 import 'package:toc_toc/src/Providers/provider_global.dart';
 import 'package:toc_toc/src/Providers/provider_home.dart';
 import 'package:toc_toc/src/Services/services_bookings.dart';
@@ -33,6 +34,7 @@ class Home extends State<HomePage> {
   final prefs = PreferencesUser();
   final GlobalKey<ScaffoldState> _scaffoldKey = new GlobalKey<ScaffoldState>();
   late ProviderHome provider;
+  late ProviderBookings providerBookings;
   late ProviderGlobal providerGlobal;
   final servicesBookings = new ServicesBookings();
   ConnectionAdmin connectionStatus = ConnectionAdmin.getInstance();
@@ -47,6 +49,7 @@ class Home extends State<HomePage> {
     connectionStatus.initialize('www.google.com');
     provider = Provider.of<ProviderHome>(this.context, listen: false);
     providerGlobal = Provider.of<ProviderGlobal>(this.context, listen: false);
+    providerBookings = Provider.of<ProviderBookings>(this.context, listen: false);
     WidgetsBinding.instance!.addPostFrameCallback((_) async {
       provider.page = 0;
       provider.totalPage = 0;
@@ -54,6 +57,7 @@ class Home extends State<HomePage> {
       provider.viewEmpty = false;
       provider.serviceSelect = null;
       provider.services = [];
+      providerBookings.selectedDays = {};
       if (prefs.viewTutorialHome == '0') {
         FeatureDiscovery.discoverFeatures(
             context, <String>[idShowCoachMenu, idShowCoachService]);

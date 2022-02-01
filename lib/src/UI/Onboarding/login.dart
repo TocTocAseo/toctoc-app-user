@@ -409,11 +409,10 @@ class Login extends State<LoginPage> {
 
   sendAppleCode(String code )async{
      var request = await servicesOnboarding.appleCode(context, code);
-     if (request != null){
-       //Pendiente saber que devuelve el servicio para llamar al login y authenticar
-       print (request);
-     }else{
-       functions.openSnackBarInfo(context, Strings.validApple, CustomColors.red, 'ic_sad.png');
+     if (request??false){
+       functions.openWelcomeHome(context);
+     } else {
+       functions.openHomeSinceWelcome(context);
      }
 
 
