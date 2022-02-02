@@ -117,7 +117,7 @@ class BookingHome extends State<BookingHomePage> {
               child: SnackBarInternet(),
             ),
             /*App Bar*/
-            appBarWithoutMenuWithoutCurve(
+            appBarWithoutMenuWithoutCurveP(
                 context, providerHome.serviceSelect?.name ?? ''),
           ],
         ),
@@ -406,7 +406,6 @@ class BookingHome extends State<BookingHomePage> {
         child: StatefulBuilder(
           builder: (context, setAnotherState) {
             return TableCalendar(
-
               eventLoader: (day) {
                 return _getEventsForDay(day, provider.holidayList);
               },

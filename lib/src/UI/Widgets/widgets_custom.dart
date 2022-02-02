@@ -67,7 +67,6 @@ Widget btnCustom(
       ),
     ),
   );
-
 }
 
 Widget btnCustomDetail(
@@ -93,10 +92,7 @@ Widget btnCustomDetail(
       borderRadius: BorderRadius.all(Radius.circular(5)),
       child: Container(
         padding: EdgeInsets.only(
-            left: marginHorizontal,
-            right: marginHorizontal,
-            top: 2,
-            bottom: 2),
+            left: marginHorizontal, right: marginHorizontal, top: 2, bottom: 2),
         decoration: BoxDecoration(
             color: CustomColors.transparent,
             border: Border.all(color: colorBorder, width: 1),
@@ -119,6 +115,7 @@ Widget btnCustomDetail(
     ),
   );
 }
+
 Widget btnCustomProfessional(
     BuildContext context,
     Function function,
@@ -144,30 +141,32 @@ Widget btnCustomProfessional(
         alignment: Alignment.center,
         height: 53,
         padding: EdgeInsets.only(
-            left: marginHorizontal,
-            right: marginHorizontal,),
+          left: marginHorizontal,
+          right: marginHorizontal,
+        ),
         decoration: BoxDecoration(
             color: CustomColors.transparent,
             border: Border.all(color: colorBorder, width: 1),
             borderRadius: BorderRadius.all(Radius.circular(5))),
         child: loading
             ? SpinKitThreeBounce(
-          color: colorText,
-          size: 20.0,
-        )
+                color: colorText,
+                size: 20.0,
+              )
             : Text(
-          text,
-          textAlign: textAlign,
-          maxLines: 2,
-          style: TextStyle(
-              fontFamily: fontFamily,
-              fontSize: fontSize,
-              color: colorText),
-        ),
+                text,
+                textAlign: textAlign,
+                maxLines: 2,
+                style: TextStyle(
+                    fontFamily: fontFamily,
+                    fontSize: fontSize,
+                    color: colorText),
+              ),
       ),
     ),
   );
 }
+
 Widget btnCustomCircular(BuildContext context, String icon, Color color,
     double size, Function function) {
   return animBtn.Bounce(
@@ -548,7 +547,7 @@ Widget appBarWithoutMenu(BuildContext context, String title) {
           ),
           InkWell(
             onTap: () {
-               Navigator.pop(context);
+              Navigator.pop(context);
             },
             child: Align(
               alignment: Alignment.centerLeft,
@@ -565,6 +564,7 @@ Widget appBarWithoutMenu(BuildContext context, String title) {
     ),
   );
 }
+
 /*App bar without menu*/
 Widget appBarFinishOrder(BuildContext context, String title) {
   return FadeInDown(
@@ -601,7 +601,7 @@ Widget appBarFinishOrder(BuildContext context, String title) {
           ),
           InkWell(
             onTap: () {
-              functions.openHome(context);
+              Navigator.pushReplacement(context, functions.openHome(context));
             },
             child: Align(
               alignment: Alignment.centerLeft,
@@ -712,8 +712,7 @@ Widget appBarWithoutMenuAndSearchBox(
                     SizedBox(height: 10),
                     Row(
                       children: [
-                        Expanded(child:
-                          search),
+                        Expanded(child: search),
                       ],
                     ),
                   ],
@@ -860,6 +859,60 @@ Widget appBarWithoutMenuWithoutCurve(BuildContext context, String title) {
           InkWell(
             onTap: () {
               Navigator.pop(context);
+            },
+            child: Align(
+              alignment: Alignment.centerLeft,
+              child: ZoomIn(
+                delay: Duration(milliseconds: 300),
+                duration: Duration(milliseconds: 500),
+                child: Image(
+                  fit: BoxFit.cover,
+                  image: AssetImage('assets/images/ic_back_blue.png'),
+                  height: 30,
+                  width: 30,
+                ),
+              ),
+            ),
+          ),
+        ],
+      ),
+    ),
+  );
+}
+
+/*App bar without menu and without curve and made pushReplacement to inicialize table calendar*/
+Widget appBarWithoutMenuWithoutCurveP(BuildContext context, String title) {
+  return FadeInDown(
+    duration: Duration(milliseconds: 0),
+    delay: Duration(milliseconds: 0),
+    child: Container(
+      height: 70,
+      width: MediaQuery.of(context).size.width,
+      padding: EdgeInsets.only(left: 12, right: 12, top: 20, bottom: 20),
+      decoration: BoxDecoration(color: CustomColors.blue),
+      child: Stack(
+        children: [
+          Center(
+            child: Padding(
+              padding: const EdgeInsets.only(left: 40, right: 40),
+              child: FadeIn(
+                duration: Duration(milliseconds: 400),
+                delay: Duration(milliseconds: 500),
+                child: Text(
+                  title,
+                  textAlign: TextAlign.center,
+                  maxLines: 1,
+                  style: TextStyle(
+                      fontFamily: Strings.font_semiBold,
+                      fontSize: Dimens.fontSize23,
+                      color: CustomColors.white),
+                ),
+              ),
+            ),
+          ),
+          InkWell(
+            onTap: () {
+              Navigator.pushReplacement(context, functions.openHome(context));
             },
             child: Align(
               alignment: Alignment.centerLeft,

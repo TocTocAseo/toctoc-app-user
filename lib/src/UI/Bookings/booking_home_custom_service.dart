@@ -185,6 +185,39 @@ class BookingHomeCustomService extends State<BookingHomeCustomServicePage> {
                             TextAlign.center,
                             Alignment.center,
                             CustomColors.blackText),
+                        SizedBox(height: 23),
+                    Container(
+                      padding:
+                      EdgeInsets.only(top: 5, bottom: 5, left: 7, right: 2),
+                      decoration: BoxDecoration(
+                          border: Border.all(color: CustomColors.borderBlue),
+                          color: CustomColors.blueLight,
+                          borderRadius: BorderRadius.all(Radius.circular(5))),
+                       child:  Row(
+                         crossAxisAlignment: CrossAxisAlignment.start,
+                         mainAxisAlignment: MainAxisAlignment.start,
+                         children: [
+                           labelText(
+                               context,
+                               "*",
+                               Strings.font_medium,
+                               Dimens.fontSize17,
+                               TextAlign.center,
+                               Alignment.center,
+                               CustomColors.blue),
+                           Container(
+                             width: MediaQuery.of(context).size.width*0.8,
+                             child: labelText(
+                                 context,
+                                 Strings.selectImage,
+                                 Strings.font_medium,
+                                 Dimens.fontSize16,
+                                 TextAlign.center,
+                                 Alignment.center,
+                                 CustomColors.blackText),
+                           ),
+                         ],
+                       ),),
                         SizedBox(height: 25),
                         provider.loadingViewPrimaryArea
                             ? gridViewLoading(this.context, 4, 0.9,
@@ -210,17 +243,24 @@ class BookingHomeCustomService extends State<BookingHomeCustomServicePage> {
                     child: Column(
                       children: [
                         SizedBox(height: 15),
-                        itemCheckSameDifferentRoutine(
-                            context,
-                            Strings.same_routine_clean,
-                            provider.checkSameRoutineService,
-                            _sameRoutine),
-                        SizedBox(height: 5),
-                        itemCheckSameDifferentRoutine(
-                            context,
-                            Strings.different_routine_clean,
-                            provider.checkDifferentRoutineService,
-                            _differentRoutine),
+                        Visibility(
+                          visible:provider.daysService.length>1,
+                          child: Column(
+                            children: [
+                              itemCheckSameDifferentRoutine(
+                                  context,
+                                  Strings.same_routine_clean,
+                                  provider.checkSameRoutineService,
+                                  _sameRoutine),
+                              SizedBox(height: 5),
+                              itemCheckSameDifferentRoutine(
+                                  context,
+                                  Strings.different_routine_clean,
+                                  provider.checkDifferentRoutineService,
+                                  _differentRoutine),
+                            ],
+                          ),
+                        ),
                         Divider(
                           color: CustomColors.grayBorder,
                         ),
@@ -568,6 +608,9 @@ class BookingHomeCustomService extends State<BookingHomeCustomServicePage> {
 
   /*Summary service*/
   _summaryService() {
+    if(provider.daysService.length ==1){
+      provider.checkDifferentRoutineService = true;
+    }
     provider.summaryService = null;
     List<PropertyServiceArea> areasSelected = [];
     for (var item in provider.areas) {

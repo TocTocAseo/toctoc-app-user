@@ -168,6 +168,39 @@ class BookingHomeCustomSpecificService
                             TextAlign.center,
                             Alignment.center,
                             CustomColors.blackText),
+                        SizedBox(height: 23),
+                        Container(
+                          padding:
+                          EdgeInsets.only(top: 5, bottom: 5, left: 7, right: 2),
+                          decoration: BoxDecoration(
+                              border: Border.all(color: CustomColors.borderBlue),
+                              color: CustomColors.blueLight,
+                              borderRadius: BorderRadius.all(Radius.circular(5))),
+                          child:  Row(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            mainAxisAlignment: MainAxisAlignment.start,
+                            children: [
+                              labelText(
+                                  context,
+                                  "*",
+                                  Strings.font_medium,
+                                  Dimens.fontSize17,
+                                  TextAlign.center,
+                                  Alignment.center,
+                                  CustomColors.blue),
+                              Container(
+                                width: MediaQuery.of(context).size.width*0.8,
+                                child: labelText(
+                                    context,
+                                    Strings.selectImage,
+                                    Strings.font_medium,
+                                    Dimens.fontSize16,
+                                    TextAlign.center,
+                                    Alignment.center,
+                                    CustomColors.blackText),
+                              ),
+                            ],
+                          ),),
                         SizedBox(height: 25),
                         provider.loadingViewPrimaryArea
                             ? gridViewLoading(this.context, 4, 0.9,

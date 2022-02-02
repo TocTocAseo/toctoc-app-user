@@ -215,16 +215,18 @@ class Strings {
   static const String price =                     'Valor';
   static const String verification_machine =      '¡Estaremos contactándote para agendar tu servicio de máquina a vapor!';
   static const String verification_benefit =      'Por favor seleccione un obsequio para poder continuar';
-  static const String warning_area_counter =      'Por favor llena todos los datos';
+  static const String warning_area_counter =      'Por favor seleciona un área';
+  static const String checkDifferentRoutie =      'Por favor seleciona si quiere la misma rutina para todos los dias';
   static const String tip =                       'Propina';
   static const String warning_limit_hours =       'Las horas seleccionadas superan las horas del servicio';
 
   /*Specific service*/
   static const String des_specific_service =     'Limpieza profunda, donde un grupo de profesionales llegan a tu hogar para realizar un servicio de manera más ágil y al detalle.';
-  static const String warning_specific_serv =     'Por favor selecciona al menos una actividad';
+  static const String warning_specific_serv =    'Por favor selecciona al menos una actividad';
+  static const String selectImage =              'Para seleccionar una imagen debe dar click sobre ella';
 
   /*Gang*/
-  static const String message_gang =              'La cantidad de profesionales y la duración de servicio dependerá del área de tu hogar';
+  static const String message_gang =             'La cantidad de profesionales y la duración de servicio dependerá del área de tu hogar';
 
   /*Professionals*/
   static const String select_professionals =      'Selecciona a tu profesional \ntoc toc';

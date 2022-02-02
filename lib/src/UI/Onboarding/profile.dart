@@ -56,7 +56,11 @@ class Profile extends State<ProfilePage>
     WidgetsBinding.instance!.addPostFrameCallback((_) {});
     _controllerName.text = dataUser.user!.fullname!;
     _controllerEmail.text = dataUser.user!.email!;
-    String phone = dataUser.user!.phoneNumber!.substring(dataUser.user!.phoneNumber!.length -10);
+    String phone ="";
+    if(dataUser.user!.phoneNumber!.length != 10){
+    }else{
+       phone = dataUser.user!.phoneNumber!.substring(dataUser.user!.phoneNumber!.length -10);
+    }
     _controllerPhone.text = phone;
     super.initState();
   }
