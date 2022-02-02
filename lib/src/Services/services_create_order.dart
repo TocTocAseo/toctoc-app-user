@@ -9,6 +9,8 @@ import 'package:toc_toc/src/Services/helper_rating_services.dart';
 import 'package:toc_toc/src/Services/helper_services_create_order.dart';
 import 'package:toc_toc/src/Utils/api_constants.dart';
 import 'package:toc_toc/src/Utils/preferences_user.dart';
+import 'package:mime_type/mime_type.dart';
+import 'package:http_parser/http_parser.dart';
 
 class ServicesCreateOrder {
   final prefs = PreferencesUser();
@@ -87,15 +89,17 @@ class ServicesCreateOrder {
   Future<bool?> serviceAddImage(BuildContext context, File file, int id) async {
     try {
       Map<String, String> params = {"order": id.toString()};
-      final url = Uri.parse(ApiConstants.apiRateOrder);
+      final url = Uri.parse(ApiConstants.apiAddImageGang);
       final header = apiConstants.getHeaderAuthToken(prefs.authToken.toString())
           as Map<String, String>;
       var request = http.MultipartRequest("POST", url);
       request.headers.addAll(header);
       request.fields.addAll(params);
 
-      final multipartFile = await http.MultipartFile(
-          'file', file.readAsBytes().asStream(), file.lengthSync());
+      final mimeType = mime(file.path)!.split('/');
+      final multipartFile = await http.MultipartFile.fromPath(
+          'file', file.path,
+          contentType: MediaType(mimeType[0], mimeType[1]));
       request.files.add(multipartFile);
 
       final streamResponse = await request.send();
@@ -105,18 +109,6 @@ class ServicesCreateOrder {
         print(value);
       });
       return helperRating.helperRatingSubOrder(context, response);
-      //
-      /* final header = apiConstants.getHeaderAuthToken(prefs.authToken.toString()) as Map<String, String>;
-
-      final request = http.MultipartRequest('POST',
-        Uri.parse(ApiConstants.apiRateOrder),);
-
-      http.MultipartFile multipartFile = http.MultipartFile('file', file.readAsBytes().asStream(), file.lengthSync());
-      request.headers.addAll(header) ;
-      request.files.add(multipartFile);
-      request.fields["order"] = id.toString();
-      final response = await request.send();
-      return helperRating.helperRatingSubOrder(context, response);*/
     } catch (e) {
       throw e;
     }
