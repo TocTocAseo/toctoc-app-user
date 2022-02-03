@@ -219,7 +219,7 @@ class _DetailGangPageState extends State<DetailGangPage> {
   }
   _continueService(){
     providerBookings.type = "all";
-    functions.openMyAddress(context);
+    functions.openMyAddress(context, true);
   }
 }
 

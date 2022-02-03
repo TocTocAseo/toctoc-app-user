@@ -657,6 +657,8 @@ Widget appBarWithoutMenuDoubleLine(BuildContext context, String title) {
           InkWell(
             onTap: () {
               Navigator.of(context).pop({'update': true});
+              Navigator.pushReplacement(context,
+                  functions.openHome(context));
             },
             child: Align(
               alignment: Alignment.topLeft,

@@ -416,6 +416,7 @@ class _HistorialOrdersState extends State<HistorialOrders> {
 
   /*View menu drawer*/
   openMenuDrawer() {
+    _onRefresh();
     _scaffoldKey.currentState!.openDrawer();
   }
 }

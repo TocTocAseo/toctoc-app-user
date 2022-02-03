@@ -312,7 +312,7 @@ class _BookingHomeCustomServiceConfirmationPageState
                           provider.addMachine?  (provider.machines?[0].price ?? 0) :0,
                           () {
                             provider.comments = _controllerComment.text;
-                        functions.openMyAddress(context);
+                        functions.openMyAddress(context, true);
                       }))
                 ],
               ),

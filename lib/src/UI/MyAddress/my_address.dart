@@ -19,6 +19,8 @@ import 'package:toc_toc/src/Utils/strings.dart';
 import 'package:toc_toc/src/Utils/validators.dart';
 
 class MyAddressPage extends StatefulWidget {
+  final bool can;
+  MyAddressPage({Key? key, required this.can}) : super(key: key);
   MyAddress createState() => MyAddress();
 }
 class MyAddress extends State<MyAddressPage>{
@@ -28,7 +30,6 @@ class MyAddress extends State<MyAddressPage>{
   final servicesAddress = new ServicesAddress();
   var limit = 10;
   RefreshController refreshController = RefreshController(initialRefresh: false);
-  bool canReverse = false;
   @override
   void initState() {
     provider = Provider.of<ProviderMyAddress>(this.context,listen: false);
@@ -38,7 +39,6 @@ class MyAddress extends State<MyAddressPage>{
       provider.addressList = [];
       provider.addressSelect = null;
     });
-    canReverse = Navigator.canPop(context);
     _address();
     super.initState();
   }
@@ -117,10 +117,13 @@ class MyAddress extends State<MyAddressPage>{
             Align(alignment:Alignment.bottomCenter,child: _footer(),),
             /*App Bar*/
             Builder(builder: (context){
-              if(canReverse){
+              if(widget.can){
                 return appBarWithoutMenu(context, Strings.my_address);
               }else{
-                return appBar(context, Strings.my_address, openMenuDrawer);
+                return appBar(context, Strings.my_address, (){
+                  _onRefresh();
+                  openMenuDrawer();
+                });
               }
             },)
           ],
@@ -164,7 +167,9 @@ class MyAddress extends State<MyAddressPage>{
   }
 _selectAddres(DataAddressInfoVO item) {
   provider.addressSelect = item;
-  if(canReverse){ functions.openProfessionals(context);}
+  if(widget.can){ functions.openProfessionals(context);}else{
+    (){};
+  }
 }
   _footer() {
     return Container(
@@ -206,7 +211,7 @@ _selectAddres(DataAddressInfoVO item) {
 
   /*View add address*/
   _addAddress() {
-    functions.openAddAddress(context);
+    functions.openAddAddress(context, widget.can);
   }
 
   _eventTimeOutAddress() {

@@ -657,7 +657,7 @@ class BookingHomeCustomService extends State<BookingHomeCustomServicePage> {
       Navigator.push(
           context,
           MaterialPageRoute<void>(
-              builder: (BuildContext context) => MyAddressPage()));
+              builder: (BuildContext context) => MyAddressPage(can: true,)));
     }
     if (provider.daysServiceDifferentHour.length - 1 >
         provider.daysServiceDifferentHourCurrentIndex) {

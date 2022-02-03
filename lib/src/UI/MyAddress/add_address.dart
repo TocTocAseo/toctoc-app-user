@@ -21,6 +21,8 @@ import 'package:toc_toc/src/Utils/strings.dart';
 import 'package:toc_toc/src/Utils/validators.dart';
 
 class AddAddressPage extends StatefulWidget {
+  final bool can;
+  AddAddressPage({Key? key, required this.can}) : super(key: key);
   AddAddress createState() => AddAddress();
 }
 class AddAddress extends State<AddAddressPage>{
@@ -795,7 +797,7 @@ class AddAddress extends State<AddAddressPage>{
     await Future.delayed(Duration(milliseconds: 1500));
     Navigator.pop(context);
     provider.loadingBtn = false;
-    functions.openSetAddress(context);
+    functions.openSetAddress(context, widget.can);
   }
 
 }

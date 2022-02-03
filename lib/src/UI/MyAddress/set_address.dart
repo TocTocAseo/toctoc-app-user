@@ -19,6 +19,8 @@ import 'package:toc_toc/src/Utils/validators.dart';
 import 'package:diacritic/diacritic.dart';
 
 class SetAddressPage extends StatefulWidget {
+  final bool can;
+  SetAddressPage({Key? key, required this.can}) : super(key: key);
   SetAddress createState() => SetAddress();
 }
 
@@ -263,8 +265,7 @@ class SetAddress extends State<SetAddressPage>
       if (request) {
         provider.loadingBtn = false;
         Future.delayed(const Duration(milliseconds: 500), () {
-          //functions.openProfessionals(context);
-          functions.openMyAddress(singleton.contextGlobal!);
+          functions.openMyAddress(singleton.contextGlobal!, widget.can);
         });
       } else {
         provider.loadingBtn = false;
@@ -284,7 +285,7 @@ class SetAddress extends State<SetAddressPage>
   _confirmRemove() async {
     Navigator.pop(context);
     await Future.delayed(Duration(milliseconds: 650));
-    functions.openAddAddress(context);
+    functions.openAddAddress(context, widget.can);
   }
 
   /*Event for add address*/

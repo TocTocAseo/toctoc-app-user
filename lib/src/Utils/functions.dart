@@ -696,14 +696,13 @@ class Functions {
         duration: Duration(milliseconds: 500),
         child: NotificationsPage()));
   }
-
-  /*View My Address*/
-  openMyAddress(BuildContext context) {
+  /*View My AddressDrawer*/
+  openMyAddress(BuildContext context, bool can) {
     Navigator.of(context).pushReplacement(PageTransition(
         type: PageTransitionType.bottomToTop,
         curve: Curves.decelerate,
         duration: Duration(milliseconds: 500),
-        child: MyAddressPage()));
+        child: MyAddressPage(can: can)));
   }
 
 /*View My order*/
@@ -743,21 +742,21 @@ class Functions {
   }
 
   /*View Add Address*/
-  openAddAddress(BuildContext context) {
+  openAddAddress(BuildContext context, bool can) {
     Navigator.of(context).push(PageTransition(
         type: PageTransitionType.bottomToTop,
         curve: Curves.decelerate,
         duration: Duration(milliseconds: 500),
-        child: AddAddressPage()));
+        child: AddAddressPage(can: can)));
   }
 
   /*View Set Address*/
-  openSetAddress(BuildContext context) {
+  openSetAddress(BuildContext context, bool can) {
     Navigator.of(context).push(PageTransition(
         type: PageTransitionType.bottomToTop,
         curve: Curves.decelerate,
         duration: Duration(milliseconds: 500),
-        child: SetAddressPage()));
+        child: SetAddressPage(can: can,)));
   }
 
   /*View dialog delete address*/
@@ -851,8 +850,7 @@ class Functions {
           break;
         case 5:
           Navigator.pop(context);
-          Future.delayed(const Duration(milliseconds: 500), () {
-            openMyAddress(singleton.contextGlobal!);
+          Future.delayed(const Duration(milliseconds: 500), () {openMyAddress(singleton.contextGlobal!, false);
           });
           singleton.idItemMenu = 5;
           break;
