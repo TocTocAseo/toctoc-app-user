@@ -14,15 +14,12 @@ import 'package:toc_toc/src/Providers/provider_home.dart';
 import 'package:toc_toc/src/Services/services_bookings.dart';
 import 'package:toc_toc/src/UI/Bookings/Widgets/widgets_bookings.dart';
 import 'package:toc_toc/src/UI/Onboarding/Widgets/widgets_onboarding.dart';
-import 'package:toc_toc/src/UI/Widgets/dialog_default.dart';
 import 'package:toc_toc/src/UI/Widgets/widgets_custom.dart';
 import 'package:toc_toc/src/Utils/colors.dart';
 import 'package:toc_toc/src/Utils/dimens.dart';
-import 'package:toc_toc/src/Utils/functions.dart';
 import 'package:toc_toc/src/Utils/preferences_user.dart';
 import 'package:toc_toc/src/Utils/strings.dart';
 import 'package:toc_toc/src/Utils/utils.dart';
-import 'package:transparent_image/transparent_image.dart';
 
 class BookingHomeCustomServiceDetailPage extends StatefulWidget {
   BookingHomeCustomServiceDetail createState() =>

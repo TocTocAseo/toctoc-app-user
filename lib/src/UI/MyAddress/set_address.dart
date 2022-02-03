@@ -21,10 +21,12 @@ import 'package:diacritic/diacritic.dart';
 class SetAddressPage extends StatefulWidget {
   SetAddress createState() => SetAddress();
 }
-class SetAddress extends State<SetAddressPage> with SingleTickerProviderStateMixin{
+
+class SetAddress extends State<SetAddressPage>
+    with SingleTickerProviderStateMixin {
   final prefs = PreferencesUser();
   final GlobalKey<ScaffoldState> _scaffoldKey = new GlobalKey<ScaffoldState>();
-  String? tempCity ="";
+  String? tempCity = "";
   late ProviderMyAddress provider;
   final servicesAddress = new ServicesAddress();
   AnimationController? _controllerAnimation;
@@ -36,9 +38,10 @@ class SetAddress extends State<SetAddressPage> with SingleTickerProviderStateMix
 
   @override
   void initState() {
-    _controllerAnimation = AnimationController(vsync: this,duration: Duration(milliseconds: 1500));
-    _controllerAnimation!.value=0;
-    provider = Provider.of<ProviderMyAddress>(this.context,listen: false);
+    _controllerAnimation = AnimationController(
+        vsync: this, duration: Duration(milliseconds: 1500));
+    _controllerAnimation!.value = 0;
+    provider = Provider.of<ProviderMyAddress>(this.context, listen: false);
     WidgetsBinding.instance!.addPostFrameCallback((_) {
       provider.loadingMarker = false;
       provider.viewEmpty = false;
@@ -50,8 +53,8 @@ class SetAddress extends State<SetAddressPage> with SingleTickerProviderStateMix
     super.initState();
   }
 
-  initView()async{
-    Future.delayed(const Duration(milliseconds: 1500),(){
+  initView() async {
+    Future.delayed(const Duration(milliseconds: 1500), () {
       _geocodeFromAddressToCor();
     });
   }
@@ -77,7 +80,7 @@ class SetAddress extends State<SetAddressPage> with SingleTickerProviderStateMix
             ),
             child: MenuDrawer()),
         body: Builder(
-          builder: (context){
+          builder: (context) {
             return _body(context);
           },
         ),
@@ -110,7 +113,7 @@ class SetAddress extends State<SetAddressPage> with SingleTickerProviderStateMix
                   ),
                 ),
                 Visibility(
-                  visible:  provider.viewMarker,
+                  visible: provider.viewMarker,
                   child: Center(
                     child: Container(
                       child: Lottie.asset(
@@ -131,9 +134,12 @@ class SetAddress extends State<SetAddressPage> with SingleTickerProviderStateMix
               ],
             ),
             /*Footer option*/
-            Align(alignment:Alignment.bottomCenter,child: _footer(),),
+            Align(
+              alignment: Alignment.bottomCenter,
+              child: _footer(),
+            ),
             /*App Bar*/
-            appBarSetAddress(context,provider.address,provider.loadingMarker)
+            appBarSetAddress(context, provider.address, provider.loadingMarker)
           ],
         ),
       ),
@@ -148,12 +154,22 @@ class SetAddress extends State<SetAddressPage> with SingleTickerProviderStateMix
         height: 70,
         padding: EdgeInsets.only(left: 50, right: 50, bottom: 10),
         width: MediaQuery.of(context).size.width,
-        decoration: BoxDecoration(
-          color: CustomColors.transparent
-        ),
+        decoration: BoxDecoration(color: CustomColors.transparent),
         child: Row(
           children: [
-            Expanded(child: btnCustom(context, _addAddress, Strings.continue_tour, CustomColors.blue, CustomColors.blue, CustomColors.white, Strings.font_semiBold, Dimens.fontSize19, TextAlign.center, 20, provider.loadingBtn)),
+            Expanded(
+                child: btnCustom(
+                    context,
+                    _addAddress,
+                    Strings.continue_tour,
+                    CustomColors.blue,
+                    CustomColors.blue,
+                    CustomColors.white,
+                    Strings.font_semiBold,
+                    Dimens.fontSize19,
+                    TextAlign.center,
+                    20,
+                    provider.loadingBtn)),
           ],
         ),
       ),
@@ -173,7 +189,7 @@ class SetAddress extends State<SetAddressPage> with SingleTickerProviderStateMix
       },
       initialCameraPosition: _initialPosition,
       onMapCreated: (controller) {
-          mapController = controller;
+        mapController = controller;
       },
     );
   }
@@ -182,12 +198,14 @@ class SetAddress extends State<SetAddressPage> with SingleTickerProviderStateMix
   void _geocodeFromAddressToCor() async {
     provider.loadingMarker = false;
     final query = provider.address;
-    var addresses = await GeocodingPlatform.instance.locationFromAddress(query!);
+    var addresses =
+        await GeocodingPlatform.instance.locationFromAddress(query!);
     var result = addresses.first;
     //city = result.locality;
     provider.latAddress = result.latitude;
     provider.lonAddress = result.longitude;
-    mapController.animateCamera(CameraUpdate.newLatLngZoom(LatLng(provider.latAddress, provider.lonAddress), 16.0));
+    mapController.animateCamera(CameraUpdate.newLatLngZoom(
+        LatLng(provider.latAddress, provider.lonAddress), 16.0));
     Future.delayed(const Duration(milliseconds: 1500), () {
       provider.viewMarker = true;
     });
@@ -195,15 +213,17 @@ class SetAddress extends State<SetAddressPage> with SingleTickerProviderStateMix
 
   /*Geocode the coordinates to address*/
   void _geocodeFromCorToAddress() async {
-    if(provider.enableGeoCode){
+    if (provider.enableGeoCode) {
       provider.loadingMarker = true;
       String? locationAddress = '';
-      var addresses = await GeocodingPlatform.instance.placemarkFromCoordinates(provider.latAddress,provider.lonAddress);
+      var addresses = await GeocodingPlatform.instance
+          .placemarkFromCoordinates(provider.latAddress, provider.lonAddress);
       var result = addresses.first;
       tempCity = result.administrativeArea;
       locationAddress = result.street;
       var pos = locationAddress!.indexOf(',');
-      locationAddress = locationAddress.substring(0, pos)+','+result.locality!;
+      locationAddress =
+          locationAddress.substring(0, pos) + ',' + result.locality!;
       Future.delayed(const Duration(milliseconds: 1000), () {
         provider.address = locationAddress;
         provider.loadingMarker = false;
@@ -212,55 +232,64 @@ class SetAddress extends State<SetAddressPage> with SingleTickerProviderStateMix
   }
 
   /*Init Animation*/
-  _initAnimation(){
+  _initAnimation() {
     _controllerAnimation!.duration = Duration(milliseconds: 1500);
     _controllerAnimation!.repeat();
   }
 
-  _eventCloseDialog() {provider.loadingBtn = false;}
+  _eventCloseDialog() {
+    provider.loadingBtn = false;
+  }
 
   /*Add Address*/
   _addAddress() {
-    if(!provider.loadingBtn){
+    if (!provider.loadingBtn) {
       validators.connectionStatus(context, _eventAddAddress);
     }
   }
 
-
-  compareCountry()async{
-    String?  temp = removeDiacritics(tempCity??"");
-    if(temp == provider.citySelect?.name || ( (provider.citySelect?.name??"").contains("DC") && temp =="DC" )){
-      var request = await servicesAddress.addAddress(context, provider.newAddress!, provider.latAddress.toString(), provider.lonAddress.toString(), _eventCloseDialog);
-      if(request){
+  compareCountry() async {
+    String? temp = removeDiacritics(tempCity ?? "");
+    if (temp == provider.citySelect?.name ||
+        ((provider.citySelect?.name ?? "").contains("DC") && temp == "DC") ||
+        ((provider.citySelect?.name ?? "").contains("Bogota") &&
+            temp == "Bogota")) {
+      var request = await servicesAddress.addAddress(
+          context,
+          provider.newAddress!,
+          provider.latAddress.toString(),
+          provider.lonAddress.toString(),
+          _eventCloseDialog);
+      if (request) {
         provider.loadingBtn = false;
-        Future.delayed(const Duration(milliseconds: 500),(){
+        Future.delayed(const Duration(milliseconds: 500), () {
           //functions.openProfessionals(context);
           functions.openMyAddress(singleton.contextGlobal!);
         });
-      }else{
+      } else {
         provider.loadingBtn = false;
       }
-    }else {
+    } else {
       provider.loadingBtn = false;
-        functions.openDialogDifferentCity(context,_cancelRemove,_confirmRemove);
-
+      functions.openDialogDifferentCity(context, _cancelRemove, _confirmRemove);
     }
   }
+
   /*Cancel delete item*/
   _cancelRemove() {
     Navigator.pop(context);
   }
 
   /*Confirm delete item*/
-  _confirmRemove() async{
+  _confirmRemove() async {
     Navigator.pop(context);
     await Future.delayed(Duration(milliseconds: 650));
     functions.openAddAddress(context);
   }
+
   /*Event for add address*/
   _eventAddAddress() async {
     provider.loadingBtn = true;
     compareCountry();
   }
-
 }

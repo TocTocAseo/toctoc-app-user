@@ -31,6 +31,7 @@ class BookingHomeSameHour extends State<BookingHomeSameHourPage> {
 
   @override
   void initState() {
+    Duration(milliseconds: 500);
     provider = Provider.of<ProviderBookings>(this.context, listen: false);
     providerHome = Provider.of<ProviderHome>(this.context, listen: false);
     WidgetsBinding.instance!.addPostFrameCallback((_) {

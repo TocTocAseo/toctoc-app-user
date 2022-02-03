@@ -1716,22 +1716,30 @@ Widget itemSpecificActivity(BuildContext context, ItemsActivity? item,
               decoration: BoxDecoration(
                   color: CustomColors.grayBackground,
                   border: Border.all(
+                      color: CustomColors.grayBackground,
+                      width: 1),
+                  borderRadius: BorderRadius.all(Radius.circular(5))),
+              child: Stack(
+                children: [
+                  Container(
+              decoration: BoxDecoration(
+              color: CustomColors.grayBackground,
+                  border: Border.all(
                       color: item?.activity?.select ?? false
                           ? CustomColors.blueLightLabel
                           : CustomColors.grayBackground,
                       width: 1),
                   borderRadius: BorderRadius.all(Radius.circular(5))),
-              child: Stack(
-                children: [
-                  ClipRRect(
-                    borderRadius: BorderRadius.all(Radius.circular(5)),
-                    child: FadeInImage.memoryNetwork(
-                      fit: BoxFit.fill,
-                      placeholder: kTransparentImage,
-                      image: item?.activity?.photoUrl ??
-                          'assets/images/img_logo_toctoc.png',
-                      height: 150,
-                      width: 154,
+                    child: ClipRRect(
+                      borderRadius: BorderRadius.all(Radius.circular(5)),
+                      child: FadeInImage.memoryNetwork(
+                        fit: BoxFit.fill,
+                        placeholder: kTransparentImage,
+                        image: item?.activity?.photoUrl ??
+                            'assets/images/img_logo_toctoc.png',
+                        height: 150,
+                        width: 154,
+                      ),
                     ),
                   ),
                   Visibility(
