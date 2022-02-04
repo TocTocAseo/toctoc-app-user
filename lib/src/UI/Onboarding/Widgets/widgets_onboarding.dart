@@ -403,8 +403,8 @@ Widget acceptTerms (BuildContext context, bool acceptTerms, Function function) {
                     ),
                     recognizer: new TapGestureRecognizer()
                       ..onTap=()=>
-                            functions.openTerms(context)
-                         // utils.openUrlWeb('https://www.google.com')
+                           // functions.openTerms(context)
+                          utils.openUrlWeb('https://dev-kubo.s3.us-west-2.amazonaws.com/toc/tos/tos.pdf')
                     ,
                   )
                 ]
