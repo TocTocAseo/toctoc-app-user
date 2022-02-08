@@ -186,6 +186,8 @@ class Notifications extends State<NotificationsPage>{
     }
   }
   /*View menu drawer*/
-  openMenuDrawer(){_scaffoldKey.currentState!.openDrawer();}
+  openMenuDrawer(){
+    _onRefresh();
+    _scaffoldKey.currentState!.openDrawer();}
 
 }

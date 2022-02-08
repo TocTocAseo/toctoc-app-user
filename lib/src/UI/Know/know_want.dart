@@ -3,6 +3,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_staggered_animations/flutter_staggered_animations.dart';
 import 'package:provider/provider.dart';
+import 'package:pull_to_refresh/pull_to_refresh.dart';
 import 'package:table_calendar/table_calendar.dart';
 import 'package:toc_toc/src/Models/data_know_us.dart';
 import 'package:toc_toc/src/Models/data_pets_VO.dart';
@@ -15,7 +16,6 @@ import 'package:toc_toc/src/UI/Know/Widgets/widgets_know_want.dart';
 import 'package:toc_toc/src/UI/Onboarding/Widgets/widgets_onboarding.dart';
 import 'package:toc_toc/src/UI/Widgets/container_no_internet.dart';
 import 'package:toc_toc/src/UI/Widgets/dialog_know.dart';
-import 'package:toc_toc/src/UI/Widgets/drop_down.dart';
 import 'package:toc_toc/src/UI/Widgets/menu_drawer.dart';
 import 'package:toc_toc/src/UI/Widgets/widgets_custom.dart';
 import 'package:toc_toc/src/Utils/back_handle.dart';
@@ -46,6 +46,8 @@ class KnowWant extends State<KnowWantPage> {
   String startDay = "01";
   List<DropdownMenuItem<String>>? _dropdownMenuItemsMonths;
   List<DropdownMenuItem<String>>? _dropdownMenuItemsDays;
+  RefreshController refreshController =
+  RefreshController(initialRefresh: false);
   @override
   void initState() {
     provider = Provider.of<ProviderKnow>(this.context, listen: false);
@@ -53,6 +55,8 @@ class KnowWant extends State<KnowWantPage> {
       provider.loadingView = true;
       provider.loadingDetailView = false;
       provider.pets = [];
+      provider.communication = [];
+      provider.knowUsSelected = [];
       provider.petsSelected = [];
       provider.communicationSelected = [];
       provider.knowUs = [];
@@ -63,6 +67,11 @@ class KnowWant extends State<KnowWantPage> {
     });
     init();
     super.initState();
+  }
+  @override
+  void dispose() {
+    refreshController.dispose();
+    super.dispose();
   }
 
   init() async {
@@ -78,7 +87,8 @@ class KnowWant extends State<KnowWantPage> {
           id: 2,
           name: "Perro",
           photoUrl: 'assets/images/ic_dog.png',
-          select: false);provider.addPets = DataPetsVO(
+          select: false);
+       /*   provider.addPets = DataPetsVO(
           id: 3,
           name: "Pájaro",
           photoUrl: 'assets/images/ic_bird.png',
@@ -90,7 +100,7 @@ class KnowWant extends State<KnowWantPage> {
           id: 5,
           name: "Ninguno",
           photoUrl: 'assets/images/ic_sad_know.png',
-          select: false);
+          select: false);*/
       //Add communication media
       provider.addCommunication = DataCommunicationVO(
           id: 1,
@@ -143,11 +153,6 @@ class KnowWant extends State<KnowWantPage> {
   }
 
   @override
-  void dispose() {
-    super.dispose();
-  }
-
-  @override
   Widget build(BuildContext context) {
     singleton.contextGlobal = context;
     provider = Provider.of<ProviderKnow>(this.context);
@@ -185,8 +190,27 @@ class KnowWant extends State<KnowWantPage> {
             /*Body form*/
             Container(
               margin: EdgeInsets.only(top: 70),
-              child: SingleChildScrollView(
-                child: _items(),
+              child: SmartRefresher(
+                enablePullDown: true,
+                enablePullUp: true,
+                footer: ClassicFooter(
+                  loadingText: 'Cargando...',
+                  textStyle: TextStyle(
+                      fontFamily: Strings.font_book,
+                      fontSize: Dimens.fontSize17,
+                      color: CustomColors.blue),
+                ),
+                header: MaterialClassicHeader(
+                  color: CustomColors.white,
+                  backgroundColor: CustomColors.blue,
+                ),
+                physics: BouncingScrollPhysics(),
+                controller: refreshController,
+                onRefresh: _onRefresh,
+                onLoading: _onLoading,
+                child: SingleChildScrollView(
+                  child: _items(),
+                ),
               ),
             ),
             /*No internet*/
@@ -198,7 +222,29 @@ class KnowWant extends State<KnowWantPage> {
       ),
     );
   }
+  /*Refresh list*/
+  void _onRefresh() async {
+    await Future.delayed(Duration(milliseconds: 1000));
+    provider.pets = [];
+    provider.communication = [];
+    provider.knowUsSelected = [];
+    provider.petsSelected = [];
+    provider.communicationSelected = [];
+    provider.knowUs = [];
+    _dropdownMenuItemsMonths = validators.buildDropItems(validators.listMonths());
+    _dropdownMenuItemsDays = validators.buildDropItems(validators.listDays());
+    startMonth = _dropdownMenuItemsMonths?[0].value??"";
+    startDay = _dropdownMenuItemsDays?[0].value??"";
+    init();
+    refreshController.refreshCompleted();
+  }
 
+  /*Refresh list loading*/
+  void _onLoading() async {
+    await Future.delayed(Duration(milliseconds: 1000));
+    init();
+    refreshController.loadComplete();
+  }
   _items() {
     return Padding(
       padding: EdgeInsets.only(left: 20, right: 20, bottom: 20),
@@ -628,6 +674,7 @@ class KnowWant extends State<KnowWantPage> {
     bool? setBithday =
         await servicesOnboarding.serviceUpdateBirthday(context, date);
     if (setBithday ?? false) {
+      singleton.idItemMenu=1;
       dialogKnow(context, Strings.conf_know, Strings.continue_tour,
           _functionDialogHome);
     } else {
@@ -638,6 +685,7 @@ class KnowWant extends State<KnowWantPage> {
 
   /*Function dialog select days*/
   _functionDialogHome() {
+
     functions.openHome(context);
   }
 }

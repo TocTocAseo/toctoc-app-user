@@ -285,8 +285,13 @@ class BookingHomeSummary extends State<BookingHomeSummaryPage> {
       discount = ((discountFirstTime?.discount?[0].discountPercent??0).toDouble())/100;
       provider.percentFirstTime = discountFirstTime?.discount?[0].discountPercent??0;
     }
-    double costBasic = double.parse(provider.typesServiceSelect!.price!) *
-        provider.daysService.length;
+    double costBasic;
+    if(providerHome.serviceSelect!.name== "Servicios especificos"){
+      costBasic = 0.0;
+    }else{
+      costBasic = double.parse(provider.typesServiceSelect!.price!) *
+          provider.daysService.length;
+    }
      discount = discount + (provider.selectDiscount ?? 0);
     double costTotal = costBasic - ((discount) * costBasic);
     provider.valueService = DataValueServiceVO(

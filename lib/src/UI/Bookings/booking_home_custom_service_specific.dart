@@ -170,13 +170,15 @@ class BookingHomeCustomSpecificService
                             CustomColors.blackText),
                         SizedBox(height: 23),
                         Container(
-                          padding:
-                          EdgeInsets.only(top: 5, bottom: 5, left: 7, right: 2),
+                          padding: EdgeInsets.only(
+                              top: 5, bottom: 5, left: 7, right: 2),
                           decoration: BoxDecoration(
-                              border: Border.all(color: CustomColors.borderBlue),
+                              border:
+                                  Border.all(color: CustomColors.borderBlue),
                               color: CustomColors.blueLight,
-                              borderRadius: BorderRadius.all(Radius.circular(5))),
-                          child:  Row(
+                              borderRadius:
+                                  BorderRadius.all(Radius.circular(5))),
+                          child: Row(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             mainAxisAlignment: MainAxisAlignment.start,
                             children: [
@@ -189,7 +191,7 @@ class BookingHomeCustomSpecificService
                                   Alignment.center,
                                   CustomColors.blue),
                               Container(
-                                width: MediaQuery.of(context).size.width*0.8,
+                                width: MediaQuery.of(context).size.width * 0.8,
                                 child: labelText(
                                     context,
                                     Strings.selectImage,
@@ -200,7 +202,8 @@ class BookingHomeCustomSpecificService
                                     CustomColors.blackText),
                               ),
                             ],
-                          ),),
+                          ),
+                        ),
                         SizedBox(height: 25),
                         provider.loadingViewPrimaryArea
                             ? gridViewLoading(this.context, 4, 0.9,
@@ -304,29 +307,28 @@ class BookingHomeCustomSpecificService
     for (var item in provider.activities!) {
       if (item.id == idItemActivity) {
         if (!(item.activity?.select ?? false)) {
-          temp = sum +(item.activity?.hours??0);
+          temp = sum + (item.activity?.hours ?? 0);
         } else {
-          temp = sum -(item.activity?.hours??0);
+          temp = sum - (item.activity?.hours ?? 0);
           print(temp);
         }
-        if((provider.typesServiceSelect?.serviceType?.hours ?? 0) >= temp){
+        if ((provider.typesServiceSelect?.serviceType?.hours ?? 0) >= temp) {
           item.activity!.select = !item.activity!.select;
           provider.activitySelect = item;
           if (item.activity?.select ?? false) {
-            sum += provider.activitySelect?.activity?.hours??0;
+            sum += provider.activitySelect?.activity?.hours ?? 0;
           } else {
-            sum -= (provider.activitySelect?.activity?.hours??0);
+            sum -= (provider.activitySelect?.activity?.hours ?? 0);
             print(sum);
           }
-        }else{
+        } else {
           item.activity!.select = false;
           functions.openSnackBarInfo(context, Strings.warning_limit_hours,
               CustomColors.red, 'ic_sad.png');
         }
-      }else{
-      }
+      } else {}
     }
- /*   for (var item in provider.activities!) {
+    /*   for (var item in provider.activities!) {
       if (item.id == idItemActivity) {
         if (!(item.activity!.select)) {
           temp = sum +(provider.activitySelect?.activity?.hours??0);
@@ -365,13 +367,23 @@ class BookingHomeCustomSpecificService
   /*Summary service*/
   _summaryService() {
     provider.summaryService = null;
+    provider.totalActivity = 0;
     List<Activity?> activitySelected = [];
     for (var item in provider.activities!) {
       if (item.activity!.select) {
         activitySelected.add(item.activity);
+        provider.totalActivity += (item.activity?.price ?? 0);
       }
     }
     if (activitySelected.length != 0) {
+      print(provider.valueService?.costBasic);
+      //value of total and cost basic of activities
+      provider.valueService?.costBasic = (provider.totalActivity).toString();
+      provider.valueService?.costTotal =
+          (double.parse(provider.valueService?.costBasic ?? "0") -
+                  (double.parse(provider.valueService?.costBasic ?? "0") *
+                      double.parse(provider.valueService?.discount ?? "0.0")))
+              .toString();
       provider.summaryService = null;
       List<DataSummaryServiceActivityVO> activityService = [];
       activityService.add(DataSummaryServiceActivityVO(
@@ -382,7 +394,8 @@ class BookingHomeCustomSpecificService
               .toString()),
           activity: activitySelected));
       provider.summaryService = DataSummaryServiceVO(
-          id: provider.summaryServices.length + 1, activityService: activityService);
+          id: provider.summaryServices.length + 1,
+          activityService: activityService);
     }
     validators.continueCustomSpecificService(
         context, provider.summaryService, _eventContinueCreateService);
@@ -390,6 +403,7 @@ class BookingHomeCustomSpecificService
 
   /*Areas service*/
   _activityService() {
+
     validators.connectionStatus(context, _eventActivityService);
   }
 
@@ -400,7 +414,7 @@ class BookingHomeCustomSpecificService
         providerHome.serviceSelect?.id ?? 1,
         provider.typesServiceSelect?.id ?? 1));
     if (request != null) {
-      provider.activities =[];
+      provider.activities = [];
       for (var item in request) {
         provider.activities!.add(item);
         provider.loadingViewPrimaryArea = false;

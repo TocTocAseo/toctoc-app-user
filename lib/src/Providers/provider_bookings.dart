@@ -62,6 +62,7 @@ class ProviderBookings with ChangeNotifier{
   int _countMeters =0;
   int _startHourGang =0;
   int _tip =0;
+  int _totalActivity =0;
   int _percentFirstTime =0;
   int _discountFirstTime =0;
   String? _coupon;
@@ -106,6 +107,14 @@ class ProviderBookings with ChangeNotifier{
 
   set tip (int tip){
     this._tip = tip;
+    notifyListeners();
+  }
+  int get totalActivity{
+    return _totalActivity;
+  }
+
+  set totalActivity (int totalActivity){
+    this._totalActivity = totalActivity;
     notifyListeners();
   }
 
