@@ -183,7 +183,7 @@ class _CreatedGangServicePageState extends State<CreatedGangServicePage> with Ti
             ),
             labelText(
                 context,
-                "Tipo de servicio",
+                "Tipo de inmueble",
                 Strings.font_medium,
                 Dimens.fontSize15,
                 TextAlign.start,
