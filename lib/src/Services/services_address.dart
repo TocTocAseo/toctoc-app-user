@@ -88,6 +88,7 @@ class ServicesAddress {
       "longitude" : longitudeAddress,
       "city" : address.idCity,
       "district" : address.idDistrict,
+      "name":address.name
     };
     var body = jsonEncode(jsonData);
     try {

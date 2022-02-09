@@ -92,7 +92,8 @@ Widget itemAddress (BuildContext context, DataAddressInfoVO item, Function funct
                           ),
                         ),
                         Text(
-                          item.typeStreet!+' '+item.street!+' # '+item.streetNumber!+'-'+item.interior!,
+                          item.name??"",
+                         // item.typeStreet!+' '+item.street!+' # '+item.streetNumber!+'-'+item.interior!,
                           textAlign: TextAlign.start,
                           maxLines: 2,
                           style: TextStyle(

@@ -49,6 +49,7 @@ class DataAddressInfoVO {
   int? id;
   String? typeStreet;
   String? neighborhood;
+  String? name;
   String? typeHouse;
   String? street;
   String? streetNumber;
@@ -59,11 +60,12 @@ class DataAddressInfoVO {
   String? longitude;
   DataDistrictInfoVO? district;
   DataCitiesInfoVO? city;
-  DataAddressInfoVO({this.id, this.typeStreet, this.neighborhood, this.typeHouse, this.street, this.streetNumber, this.interior, this.numberInterior, this.indication, this.latitude, this.longitude, this.district, this.city});
+  DataAddressInfoVO({this.id, this.typeStreet, this.neighborhood,this.name, this.typeHouse, this.street, this.streetNumber, this.interior, this.numberInterior, this.indication, this.latitude, this.longitude, this.district, this.city});
   DataAddressInfoVO.fromJson(Map<String, dynamic> json) {
     id = json['id'];
     typeStreet = json['typeStreet'];
     neighborhood = json['neighborhood'];
+    name = json['name'];
     typeHouse = json['typeHouse'];
     street = json['street'];
     streetNumber = json['streetNumber'];
@@ -80,6 +82,7 @@ class DataAddressInfoVO {
     data['id'] = this.id;
     data['typeStreet'] = this.typeStreet;
     data['neighborhood'] = this.neighborhood;
+    data['name'] = this.name;
     data['typeHouse'] = this.typeHouse;
     data['street'] = this.street;
     data['streetNumber'] = this.streetNumber;

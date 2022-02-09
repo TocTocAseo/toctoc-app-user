@@ -64,6 +64,7 @@ class ProviderBookings with ChangeNotifier{
   int _tip =0;
   int _totalActivity =0;
   int _percentFirstTime =0;
+  double _discountActivity =0.0;
   int _discountFirstTime =0;
   String? _coupon;
   int _serviceTypeId =0;
@@ -124,6 +125,14 @@ class ProviderBookings with ChangeNotifier{
 
   set percentFirstTime (int percentFirstTime){
     this._percentFirstTime = percentFirstTime;
+    notifyListeners();
+  }
+  double get discountActivity{
+    return _discountActivity;
+  }
+
+  set discountActivity (double discountActivity){
+    this._discountActivity = discountActivity;
     notifyListeners();
   }
 

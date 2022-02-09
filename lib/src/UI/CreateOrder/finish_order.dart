@@ -655,7 +655,7 @@ class FinishOrderPageState extends State<FinishOrderPage> {
         providerBookings.comments,
         machineId,
         dates,
-        providerCreateOrder.itemValidateCoupon?.id.toString(),
+        (providerCreateOrder.itemValidateCoupon?.id??0).toString(),
         realTotal.toInt(),
         providerBookings.tip,
         double.parse(providerBookings.valueService?.discount ?? "0").toInt(),

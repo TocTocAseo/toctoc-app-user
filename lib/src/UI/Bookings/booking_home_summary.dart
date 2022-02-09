@@ -282,6 +282,7 @@ class BookingHomeSummary extends State<BookingHomeSummaryPage> {
     FirstTime? discountFirstTime = await servicesBookings.fistBuild();
     double discount = 0.0;
     if(discountFirstTime?.first == 0){
+      providerBookings.discountFirstTime = discountFirstTime?.discount?[0].discountPercent??0;
       discount = ((discountFirstTime?.discount?[0].discountPercent??0).toDouble())/100;
       provider.percentFirstTime = discountFirstTime?.discount?[0].discountPercent??0;
     }
@@ -293,6 +294,7 @@ class BookingHomeSummary extends State<BookingHomeSummaryPage> {
           provider.daysService.length;
     }
      discount = discount + (provider.selectDiscount ?? 0);
+    providerBookings.discountActivity = discount;
     double costTotal = costBasic - ((discount) * costBasic);
     provider.valueService = DataValueServiceVO(
         discount: (discount * costBasic).toString(),

@@ -49,7 +49,7 @@ class ServicesCreateOrder {
       int? total,
       int tip,
       int discount,
-      int couponValue,
+      int? couponValue,
       int meters,
       List<GiftCreateOrder> gift,
       String type) async {

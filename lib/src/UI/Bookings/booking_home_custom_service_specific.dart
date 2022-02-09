@@ -378,11 +378,11 @@ class BookingHomeCustomSpecificService
     if (activitySelected.length != 0) {
       print(provider.valueService?.costBasic);
       //value of total and cost basic of activities
-      provider.valueService?.costBasic = (provider.totalActivity).toString();
+      provider.valueService?.costBasic = ((provider.totalActivity)*(provider.daysService.length)).toString();
+      provider.valueService?.discount = ((provider.discountActivity)*double.parse(provider.valueService?.costBasic??"0.0")).toString();
       provider.valueService?.costTotal =
           (double.parse(provider.valueService?.costBasic ?? "0") -
-                  (double.parse(provider.valueService?.costBasic ?? "0") *
-                      double.parse(provider.valueService?.discount ?? "0.0")))
+                      double.parse(provider.valueService?.discount ?? "0.0"))
               .toString();
       provider.summaryService = null;
       List<DataSummaryServiceActivityVO> activityService = [];

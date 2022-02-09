@@ -38,6 +38,7 @@ class HelperServicesBookings {
     ResponseFirstTime data = ResponseFirstTime.fromJson(decodeJSON);
     if (data.code.toString() == "100") {
       return data.data;
+
     } else {
       return FirstTime();
     }
