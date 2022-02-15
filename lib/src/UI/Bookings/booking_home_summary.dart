@@ -159,22 +159,25 @@ class BookingHomeSummary extends State<BookingHomeSummaryPage> {
                   containerCustomService(context, provider.loadingView,
                       provider.whatsAppContact, _contactWhatsApp),
                   SizedBox(height: 20),
-                  labelText(
+                /*  labelText(
                       context,
                       Strings.extra_benefits,
                       Strings.font_bold,
                       Dimens.fontSize17,
                       TextAlign.center,
                       Alignment.center,
-                      CustomColors.black),
-                  labelText(
-                      context,
-                      Strings.select_extra_benefits,
-                      Strings.font_book,
-                      Dimens.fontSize16,
-                      TextAlign.center,
-                      Alignment.center,
-                      CustomColors.blackText),
+                      CustomColors.black),*/
+                  Visibility(
+                     visible: (provider.giftList?.length?? 0) != 0,
+                    child: labelText(
+                        context,
+                        Strings.select_extra_benefits,
+                        Strings.font_book,
+                        Dimens.fontSize16,
+                        TextAlign.center,
+                        Alignment.center,
+                        CustomColors.blackText),
+                  ),
                   Divider(
                     color: CustomColors.grayBorder,
                     height: 25,

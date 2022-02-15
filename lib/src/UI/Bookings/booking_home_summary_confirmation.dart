@@ -133,22 +133,25 @@ class _BookingHomeSummaryConfirmationPageState
                       SizedBox(height: 20),
                       containerCustomService(context, provider.loadingView,
                           provider.whatsAppContact, _contactWhatsApp),
-                      labelText(
+                     /* labelText(
                           context,
                           Strings.extra_benefits,
                           Strings.font_bold,
                           Dimens.fontSize17,
                           TextAlign.center,
                           Alignment.center,
-                          CustomColors.black),
-                      labelText(
-                          context,
-                          Strings.select_extra_benefits,
-                          Strings.font_book,
-                          Dimens.fontSize16,
-                          TextAlign.center,
-                          Alignment.center,
-                          CustomColors.blackText),
+                          CustomColors.black),*/
+                      Visibility(
+                        visible: provider.gift != null,
+                        child: labelText(
+                            context,
+                            Strings.select_extra_benefits,
+                            Strings.font_book,
+                            Dimens.fontSize16,
+                            TextAlign.center,
+                            Alignment.center,
+                            CustomColors.blackText),
+                      ),
                       Divider(
                         color: CustomColors.grayBorder,
                         height: 25,
