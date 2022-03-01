@@ -445,7 +445,7 @@ class FinishOrderPageState extends State<FinishOrderPage> {
                                 /*Add coupon value*/
                                 Container(
                                     alignment: Alignment.center,
-                                    height: 35,
+                                    height: 42,
                                     decoration: BoxDecoration(
                                         border: Border.all(
                                             color: CustomColors.gray
@@ -688,7 +688,7 @@ class FinishOrderPageState extends State<FinishOrderPage> {
               (provider.machines?[0].price ?? 0)+ providerBookings.tip)
           .toString();
     } else {
-      return provider.valueService?.costTotal ?? 0;
+      return ((double.parse(provider.valueService?.costTotal ?? "0"))+(providerBookings.tip)).toString();
     }
   }
 
@@ -892,7 +892,7 @@ class FinishOrderPageState extends State<FinishOrderPage> {
   }
   callServiceFirstTime()async{
     FirstTime? discountFirstTime = await servicesBooking.fistBuild();
-    if(discountFirstTime?.first == 0){
+    if(providerBookings.percentFirstTime != 0){
       firstTime((discountFirstTime?.discount?[0].discountPercent??0).toString() );
     }
   }
