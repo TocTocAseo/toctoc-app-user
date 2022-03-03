@@ -644,7 +644,7 @@ class FinishOrderPageState extends State<FinishOrderPage> {
       }
 
     }
-   var realTotal = double.parse(providerBookings.valueService?.costTotal ?? "0").toInt() +(providerBookings.tip)+(priceMachine
+   var realTotal = double.parse(providerBookings.valueService?.costTotal ?? "0").toInt() +(priceMachine
     )- (providerCreateOrder.itemValidateCoupon?.discountValue ?? 0);
 
     int? request = await servicesCreateOrder.serviceCreateOrder(

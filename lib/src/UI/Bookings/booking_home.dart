@@ -59,6 +59,10 @@ class BookingHome extends State<BookingHomePage> {
       provider.rangeServiceSelect = null;
       provider.typesServiceSelect = null;
       provider.typesService = [];
+      provider.checkSameRoutineService = true;
+      provider.checkDifferentRoutineService = false;
+      provider.daysServiceDifferentHour =[];
+      provider.daysServiceDifferentHourCurrentIndex =0;
     });
     _initCreateService();
     _typeServices();
