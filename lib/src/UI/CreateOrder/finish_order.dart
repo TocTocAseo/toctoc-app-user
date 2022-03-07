@@ -432,46 +432,51 @@ class FinishOrderPageState extends State<FinishOrderPage> {
                             EdgeInsets.symmetric(vertical: 10, horizontal: 20),
                         child: Column(
                           children: [
-                            Row(
-                              children: [
-                                Image(
-                                  height: 40,
-                                  width: 40,
-                                  fit: BoxFit.cover,
-                                  image:
+                            Visibility(
+                              visible: providerBookings.percentFirstTime == 0,
+                              child: Column(children: [
+                                Row(
+                                  children: [
+                                    Image(
+                                      height: 40,
+                                      width: 40,
+                                      fit: BoxFit.cover,
+                                      image:
                                       AssetImage('assets/images/ic_coupon.png'),
-                                ),
-                                SizedBox(width: 10),
-                                /*Add coupon value*/
-                                Container(
-                                    alignment: Alignment.center,
-                                    height: 42,
-                                    decoration: BoxDecoration(
-                                        border: Border.all(
-                                            color: CustomColors.gray
-                                                .withOpacity(0.5),
-                                            width: 1),
-                                        borderRadius: BorderRadius.all(
-                                            Radius.circular(5))),
-                                    width:
+                                    ),
+                                    SizedBox(width: 10),
+                                    /*Add coupon value*/
+                                    Container(
+                                        alignment: Alignment.center,
+                                        height: 42,
+                                        decoration: BoxDecoration(
+                                            border: Border.all(
+                                                color: CustomColors.gray
+                                                    .withOpacity(0.5),
+                                                width: 1),
+                                            borderRadius: BorderRadius.all(
+                                                Radius.circular(5))),
+                                        width:
                                         MediaQuery.of(context).size.width * 0.7,
-                                    child: textFieldCoupon(
-                                        context, providerBookings.coupon)),
-                              ],
+                                        child: textFieldCoupon(
+                                            context, providerBookings.coupon)),
+                                  ],
+                                ),
+                                SizedBox(height: 10),
+                                btnCustom(
+                                    context,
+                                    _validateCoupon,
+                                    Strings.validate_coupon,
+                                    CustomColors.blue,
+                                    CustomColors.blue,
+                                    CustomColors.white,
+                                    Strings.font_semiBold,
+                                    Dimens.fontSize17,
+                                    TextAlign.center,
+                                    21,
+                                    false),
+                              ],),
                             ),
-                            SizedBox(height: 10),
-                            btnCustom(
-                                context,
-                                _validateCoupon,
-                                Strings.validate_coupon,
-                                CustomColors.blue,
-                                CustomColors.blue,
-                                CustomColors.white,
-                                Strings.font_semiBold,
-                                Dimens.fontSize17,
-                                TextAlign.center,
-                                21,
-                                false),
                             SizedBox(height: 10),
                             Divider(
                               color: CustomColors.grayBorder,

@@ -39,11 +39,18 @@ class MyApp extends StatefulWidget {
 class StateMyApp extends State<MyApp> {
   final singleton = Singleton();
   final prefs = PreferencesUser();
-
   @override
   void initState() {
     utils.versionApp();
     super.initState();
+
+    WidgetsBinding.instance!.addPostFrameCallback((_) async {
+    });
+ /*   NotificationsPushServices.messagesStream.listen((event) {
+      print("MyApp: ${event}");
+      providerGlobal.icon = "ic_bell_notifications.png";
+    } );*/
+
   }
 
   @override

@@ -77,7 +77,7 @@ Widget itemSelectorHour(
           Row(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              Container(
+             /* Container(
                 width: 5,
                 height: 5,
                 decoration: BoxDecoration(
@@ -85,7 +85,7 @@ Widget itemSelectorHour(
               ),
               SizedBox(
                 width: 5,
-              ),
+              ),*/
               Text(
                 (item.serviceType?.hours ?? 0).toString() + " horas",
                 textAlign: TextAlign.start,
@@ -1165,40 +1165,43 @@ Widget containerValuesService(BuildContext context, String? discount,
           ),
         ),
         /*Discount*/
-        Container(
-          padding: EdgeInsets.only(top: 10, bottom: 10, left: 30, right: 30),
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            crossAxisAlignment: CrossAxisAlignment.center,
-            children: [
-              Text(
-                Strings.discount,
-                textAlign: TextAlign.start,
-                style: TextStyle(
-                    fontFamily: Strings.font_bold,
-                    fontSize: Dimens.fontSize16,
-                    color: CustomColors.white),
-              ),
-              Text(
-                (discount == "0.0")
-                    ? Strings.signe_price +
-                        utils
-                            .formatMoney(
-                                utils.convertDoubleToInt(discount ?? '0'))
-                            .trim()
-                    : ("-" +
-                        Strings.signe_price +
-                        utils
-                            .formatMoney(
-                                utils.convertDoubleToInt(discount ?? '0'))
-                            .trim()),
-                textAlign: TextAlign.end,
-                style: TextStyle(
-                    fontFamily: Strings.font_book,
-                    fontSize: Dimens.fontSize16,
-                    color: CustomColors.white),
-              ),
-            ],
+        Visibility(
+          visible:  (discount !="0.0"),
+          child: Container(
+            padding: EdgeInsets.only(top: 10, bottom: 10, left: 30, right: 30),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              crossAxisAlignment: CrossAxisAlignment.center,
+              children: [
+                Text(
+                  Strings.discount,
+                  textAlign: TextAlign.start,
+                  style: TextStyle(
+                      fontFamily: Strings.font_bold,
+                      fontSize: Dimens.fontSize16,
+                      color: CustomColors.white),
+                ),
+                Text(
+                  (discount == "0.0")
+                      ? Strings.signe_price +
+                          utils
+                              .formatMoney(
+                                  utils.convertDoubleToInt(discount ?? '0'))
+                              .trim()
+                      : ("-" +
+                          Strings.signe_price +
+                          utils
+                              .formatMoney(
+                                  utils.convertDoubleToInt(discount ?? '0'))
+                              .trim()),
+                  textAlign: TextAlign.end,
+                  style: TextStyle(
+                      fontFamily: Strings.font_book,
+                      fontSize: Dimens.fontSize16,
+                      color: CustomColors.white),
+                ),
+              ],
+            ),
           ),
         ),
         /*Cost Total*/
@@ -1324,40 +1327,43 @@ Widget containerValuesCreatedOrder(
           ),
         ),
         /*Discount*/
-        Container(
-          padding: EdgeInsets.only(top: 10, bottom: 10, left: 30, right: 30),
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            crossAxisAlignment: CrossAxisAlignment.center,
-            children: [
-              Text(
-                Strings.discount + " " + percent.toStringAsFixed(0) + "%",
-                textAlign: TextAlign.start,
-                style: TextStyle(
-                    fontFamily: Strings.font_bold,
-                    fontSize: Dimens.fontSize16,
-                    color: CustomColors.white),
-              ),
-              Text(
-                (discount == "0.0")
-                    ? Strings.signe_price +
-                        utils
-                            .formatMoney(
-                                utils.convertDoubleToInt(discount ?? '0'))
-                            .trim()
-                    : ("-" +
-                        Strings.signe_price +
-                        utils
-                            .formatMoney(
-                                utils.convertDoubleToInt(discount ?? '0'))
-                            .trim()),
-                textAlign: TextAlign.end,
-                style: TextStyle(
-                    fontFamily: Strings.font_book,
-                    fontSize: Dimens.fontSize16,
-                    color: CustomColors.white),
-              ),
-            ],
+        Visibility(
+          visible:  (discount !='0.0'),
+          child: Container(
+            padding: EdgeInsets.only(top: 10, bottom: 10, left: 30, right: 30),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              crossAxisAlignment: CrossAxisAlignment.center,
+              children: [
+                Text(
+                  Strings.discount + " " + percent.toStringAsFixed(0) + "%",
+                  textAlign: TextAlign.start,
+                  style: TextStyle(
+                      fontFamily: Strings.font_bold,
+                      fontSize: Dimens.fontSize16,
+                      color: CustomColors.white),
+                ),
+                Text(
+                  (discount == "0.0")
+                      ? Strings.signe_price +
+                          utils
+                              .formatMoney(
+                                  utils.convertDoubleToInt(discount ?? '0'))
+                              .trim()
+                      : ("-" +
+                          Strings.signe_price +
+                          utils
+                              .formatMoney(
+                                  utils.convertDoubleToInt(discount ?? '0'))
+                              .trim()),
+                  textAlign: TextAlign.end,
+                  style: TextStyle(
+                      fontFamily: Strings.font_book,
+                      fontSize: Dimens.fontSize16,
+                      color: CustomColors.white),
+                ),
+              ],
+            ),
           ),
         ),
         /*Machina*/
@@ -1531,68 +1537,74 @@ Widget containerValuesSpecificService(
           ),
         ),
         /*Discount*/
-        Container(
-          padding: EdgeInsets.only(top: 10, bottom: 10, left: 30, right: 30),
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            crossAxisAlignment: CrossAxisAlignment.center,
-            children: [
-              Text(
-                Strings.mach_cost,
-                textAlign: TextAlign.start,
-                style: TextStyle(
-                    fontFamily: Strings.font_bold,
-                    fontSize: Dimens.fontSize16,
-                    color: CustomColors.white),
-              ),
-              Text(
-                (price == 0)
-                    ? Strings.signe_price +
-                        utils
-                            .formatMoney(
-                                utils.convertDoubleToInt(price.toString()))
-                            .trim()
-                    : (Strings.signe_price +
-                        utils
-                            .formatMoney(
-                                utils.convertDoubleToInt(price.toString()))
-                            .trim()),
-                textAlign: TextAlign.end,
-                style: TextStyle(
-                    fontFamily: Strings.font_book,
-                    fontSize: Dimens.fontSize16,
-                    color: CustomColors.white),
-              ),
-            ],
+        Visibility(
+            visible:  (price !=0),
+          child: Container(
+            padding: EdgeInsets.only(top: 10, bottom: 10, left: 30, right: 30),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              crossAxisAlignment: CrossAxisAlignment.center,
+              children: [
+                Text(
+                  Strings.mach_cost,
+                  textAlign: TextAlign.start,
+                  style: TextStyle(
+                      fontFamily: Strings.font_bold,
+                      fontSize: Dimens.fontSize16,
+                      color: CustomColors.white),
+                ),
+                Text(
+                  (price == 0)
+                      ? Strings.signe_price +
+                          utils
+                              .formatMoney(
+                                  utils.convertDoubleToInt(price.toString()))
+                              .trim()
+                      : (Strings.signe_price +
+                          utils
+                              .formatMoney(
+                                  utils.convertDoubleToInt(price.toString()))
+                              .trim()),
+                  textAlign: TextAlign.end,
+                  style: TextStyle(
+                      fontFamily: Strings.font_book,
+                      fontSize: Dimens.fontSize16,
+                      color: CustomColors.white),
+                ),
+              ],
+            ),
           ),
         ),
         /*Discount*/
-        Container(
-          padding: EdgeInsets.only(top: 10, bottom: 10, left: 30, right: 30),
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            crossAxisAlignment: CrossAxisAlignment.center,
-            children: [
-              Text(
-                Strings.discount + " " + percent.toStringAsFixed(0) + "%",
-                textAlign: TextAlign.start,
-                style: TextStyle(
-                    fontFamily: Strings.font_bold,
-                    fontSize: Dimens.fontSize16,
-                    color: CustomColors.white),
-              ),
-              Text(
-                Strings.signe_price +
-                    utils
-                        .formatMoney(utils.convertDoubleToInt(discount ?? '0'))
-                        .trim(),
-                textAlign: TextAlign.end,
-                style: TextStyle(
-                    fontFamily: Strings.font_book,
-                    fontSize: Dimens.fontSize16,
-                    color: CustomColors.white),
-              ),
-            ],
+        Visibility(
+          visible:  (discount !='0'),
+          child: Container(
+            padding: EdgeInsets.only(top: 10, bottom: 10, left: 30, right: 30),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              crossAxisAlignment: CrossAxisAlignment.center,
+              children: [
+                Text(
+                  Strings.discount + " " + percent.toStringAsFixed(0) + "%",
+                  textAlign: TextAlign.start,
+                  style: TextStyle(
+                      fontFamily: Strings.font_bold,
+                      fontSize: Dimens.fontSize16,
+                      color: CustomColors.white),
+                ),
+                Text(
+                  Strings.signe_price +
+                      utils
+                          .formatMoney(utils.convertDoubleToInt(discount ?? '0'))
+                          .trim(),
+                  textAlign: TextAlign.end,
+                  style: TextStyle(
+                      fontFamily: Strings.font_book,
+                      fontSize: Dimens.fontSize16,
+                      color: CustomColors.white),
+                ),
+              ],
+            ),
           ),
         ),
         /*Cost Total*/
