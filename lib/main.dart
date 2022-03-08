@@ -16,6 +16,7 @@ import 'package:toc_toc/src/Providers/provider_my_address.dart';
 import 'package:toc_toc/src/Providers/provider_notifications.dart';
 import 'package:toc_toc/src/Providers/provider_onboarding.dart';
 import 'package:toc_toc/src/Providers/provider_professionals.dart';
+import 'package:toc_toc/src/Services/push_notifications/notification_push.dart';
 import 'package:toc_toc/src/Services/services_onboarding.dart';
 import 'package:toc_toc/src/UI/Onboarding/splash.dart';
 import 'package:toc_toc/src/Utils/colors.dart';
@@ -27,6 +28,7 @@ void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   final prefs = PreferencesUser();
   await prefs.initPrefs();
+  await NotificationsPushServices.initializeApp();
   final servicesOnboarding = new ServicesOnboarding();
   await servicesOnboarding.accessToken();
   runApp(MyApp());
@@ -39,6 +41,8 @@ class MyApp extends StatefulWidget {
 class StateMyApp extends State<MyApp> {
   final singleton = Singleton();
   final prefs = PreferencesUser();
+  final GlobalKey<ScaffoldMessengerState> scaffoldKey = GlobalKey<ScaffoldMessengerState>();
+
   @override
   void initState() {
     utils.versionApp();
@@ -46,11 +50,11 @@ class StateMyApp extends State<MyApp> {
 
     WidgetsBinding.instance!.addPostFrameCallback((_) async {
     });
- /*   NotificationsPushServices.messagesStream.listen((event) {
+    NotificationsPushServices.messagesStream.listen((event) {
       print("MyApp: ${event}");
-      providerGlobal.icon = "ic_bell_notifications.png";
-    } );*/
-
+    //  controllerNotification.icon.value = "ic_notification_red.png";
+    }
+    );
   }
 
   @override
@@ -103,6 +107,7 @@ class StateMyApp extends State<MyApp> {
 
               ],
               child: MaterialApp(
+                scaffoldMessengerKey: scaffoldKey,
                 builder: (BuildContext context, Widget? child) {
                   final MediaQueryData data = MediaQuery.of(context);
                   return FeatureDiscovery(
