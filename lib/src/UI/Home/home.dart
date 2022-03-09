@@ -35,7 +35,7 @@ class Home extends State<HomePage> {
   final GlobalKey<ScaffoldState> _scaffoldKey = new GlobalKey<ScaffoldState>();
   late ProviderHome provider;
   late ProviderBookings providerBookings;
-  late ProviderGlobal providerGlobal;
+  late ProviderGlobal providerG;
   final servicesBookings = new ServicesBookings();
   ConnectionAdmin connectionStatus = ConnectionAdmin.getInstance();
   String idShowCoachMenu = 'keyMenu';
@@ -48,7 +48,7 @@ class Home extends State<HomePage> {
   void initState() {
     connectionStatus.initialize('www.google.com');
     provider = Provider.of<ProviderHome>(this.context, listen: false);
-    providerGlobal = Provider.of<ProviderGlobal>(this.context, listen: false);
+    providerG = Provider.of<ProviderGlobal>(this.context, listen: false);
     providerBookings = Provider.of<ProviderBookings>(this.context, listen: false);
     WidgetsBinding.instance!.addPostFrameCallback((_) async {
       provider.page = 0;
@@ -68,19 +68,19 @@ class Home extends State<HomePage> {
     super.initState();
   }
 
-  @override
+/*  @override
   void dispose() {
     refreshController.dispose();
     super.dispose();
-  }
+  }*/
 
   @override
   Widget build(BuildContext context) {
     singleton.contextGlobal = context;
     provider = Provider.of<ProviderHome>(this.context);
-    providerGlobal = Provider.of<ProviderGlobal>(this.context);
+    providerG = Provider.of<ProviderGlobal>(this.context);
     connectionStatus.connectionListen.listen((value) {
-      providerGlobal.hasConnection = value;
+      providerG.hasConnection = value;
     });
     return WillPopScope(
       onWillPop: backHandle.callToast,
@@ -197,7 +197,7 @@ class Home extends State<HomePage> {
               ),
             ),
             /*App Bar*/
-            appBar(context, Strings.schedule_service, openMenuDrawer),
+            appBarNotification(context, Strings.schedule_service, openMenuDrawer, goNotification, providerG.icon),
           ],
         ),
       ),
@@ -274,7 +274,9 @@ class Home extends State<HomePage> {
   openMenuDrawer() {
     _scaffoldKey.currentState!.openDrawer();
   }
-
+  goNotification(){
+    functions.goNotifications(context);
+  }
   /*View service*/
   _openService(DataServicesInfoVO item) {
     if(prefs.dataUser!="0"){

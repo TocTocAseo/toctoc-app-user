@@ -694,7 +694,15 @@ class Functions {
         type: PageTransitionType.bottomToTop,
         curve: Curves.decelerate,
         duration: Duration(milliseconds: 500),
-        child: NotificationsPage()));
+        child: NotificationsPage(can: false,)));
+  }
+  /*View Notifications*/
+  goNotifications(BuildContext context) {
+    Navigator.of(context).push(PageTransition(
+        type: PageTransitionType.bottomToTop,
+        curve: Curves.decelerate,
+        duration: Duration(milliseconds: 500),
+        child: NotificationsPage(can: true,)));
   }
   /*View My AddressDrawer*/
   openMyAddress(BuildContext context, bool can) {

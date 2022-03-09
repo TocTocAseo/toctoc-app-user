@@ -4,6 +4,7 @@ import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:toc_toc/src/Utils/preferences_user.dart';
 
+//Push key 2S72NQ46BA
 class NotificationsPushServices{
   static FirebaseMessaging messaging = FirebaseMessaging.instance;
   static String? token;
@@ -26,6 +27,8 @@ class NotificationsPushServices{
   static Future initializeApp()async{
     //Push notifications
    await Firebase.initializeApp();
+
+   //await requestPermission();
    token = await FirebaseMessaging.instance.getToken();
    print( "Token: ${token} ==");
    final prefs = PreferencesUser();
@@ -37,6 +40,21 @@ class NotificationsPushServices{
     FirebaseMessaging.onMessage.listen(_openHandler2);
     FirebaseMessaging.onMessageOpenedApp.listen(_openHandler3);
   }
+
+  //Ask permission apple
+static requestPermission()async{
+    NotificationSettings settings = await messaging.requestPermission(
+      alert: true,
+      announcement: false,
+      badge: true,
+      carPlay: false,
+      criticalAlert: false,
+      provisional: false,
+      sound: true
+    );
+    print('User push notifications status ${settings.authorizationStatus}');
+}
+
   static closeStreams (){
     streamController.close();
   }

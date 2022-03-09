@@ -82,5 +82,4 @@ class PreferencesUser {
   set viewWelcomeHome(String value) {
     _prefs.setString('viewWelcomeHome', value);
   }
-
 }

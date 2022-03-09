@@ -4,6 +4,7 @@ import 'package:flutter_staggered_animations/flutter_staggered_animations.dart';
 import 'package:provider/provider.dart';
 import 'package:pull_to_refresh/pull_to_refresh.dart';
 import 'package:toc_toc/src/Models/Notifications/data_get_notifications.dart';
+import 'package:toc_toc/src/Providers/provider_global.dart';
 import 'package:toc_toc/src/Providers/provider_notifications.dart';
 import 'package:toc_toc/src/Services/services_notification.dart';
 import 'package:toc_toc/src/UI/Notifications/Widgets/widgets_notifications.dart';
@@ -19,6 +20,8 @@ import 'package:toc_toc/src/Utils/preferences_user.dart';
 import 'package:toc_toc/src/Utils/strings.dart';
 
 class NotificationsPage extends StatefulWidget {
+  final bool can;
+  NotificationsPage({Key? key, required this.can}) : super(key: key);
   Notifications createState() => Notifications();
 }
 class Notifications extends State<NotificationsPage>{
@@ -26,15 +29,17 @@ class Notifications extends State<NotificationsPage>{
   final GlobalKey<ScaffoldState> _scaffoldKey = new GlobalKey<ScaffoldState>();
   late ProviderNotifications provider;
   ServicesNotifications servicesNotifications = ServicesNotifications();
+  late ProviderGlobal providerGlobal;
   RefreshController refreshController =
   RefreshController(initialRefresh: false);
   @override
   void initState() {
     provider = Provider.of<ProviderNotifications>(this.context,listen: false);
+    providerGlobal = Provider.of<ProviderGlobal>(this.context,listen: false);
     WidgetsBinding.instance!.addPostFrameCallback((_) {
       provider.loadingView = true;
       provider.viewEmpty = false;
-
+      providerGlobal.icon = "ic_bell.png";
     });
     init();
     super.initState();
@@ -56,6 +61,7 @@ class Notifications extends State<NotificationsPage>{
   Widget build(BuildContext context) {
     singleton.contextGlobal = context;
     provider = Provider.of<ProviderNotifications>(this.context);
+    providerGlobal = Provider.of<ProviderGlobal>(this.context);
     return WillPopScope(
       onWillPop: backHandle.callToast,
       child: Scaffold(
@@ -120,7 +126,19 @@ class Notifications extends State<NotificationsPage>{
             /*No internet*/
             ContainerNoInternet(),
             /*App Bar*/
-            appBar(context,Strings.notifications,openMenuDrawer),
+            Builder(builder: (context){
+              if(widget.can){
+                _onRefresh();
+                singleton.idItemMenu = 1;
+                return appBarWithoutMenuNotif(context, Strings.notifications, (){functions.openHome(context);});
+              }else{
+                return appBar(context, Strings.notifications, (){
+                  _onRefresh();
+                  openMenuDrawer();
+                });
+              }
+            },)
+           // appBar(context,Strings.notifications,openMenuDrawer),
           ],
         ),
       ),

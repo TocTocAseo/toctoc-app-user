@@ -511,8 +511,129 @@ Widget appBar(BuildContext context, String title, Function function) {
   );
 }
 
+/*App bar menu*/
+Widget appBarNotification(BuildContext context, String title, Function openMenu,  Function openNotification, String icon) {
+  return FadeInDown(
+    duration: Duration(milliseconds: 450),
+    delay: Duration(milliseconds: 50),
+    child: Container(
+      height: 80,
+      width: MediaQuery.of(context).size.width,
+      padding: EdgeInsets.only(left: 12, right: 12, top: 20, bottom: 20),
+      decoration: BoxDecoration(
+          borderRadius: BorderRadius.only(
+              bottomLeft: Radius.circular(12),
+              bottomRight: Radius.circular(12)),
+          color: CustomColors.blue),
+      child: Row(
+            mainAxisSize: MainAxisSize.max,
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              InkWell(
+                onTap: () {
+                  openMenu();
+                },
+                child: Align(
+                  alignment: Alignment.centerLeft,
+                  child: Image(
+                    fit: BoxFit.cover,
+                    image: AssetImage('assets/images/ic_menu.png'),
+                    height: 30,
+                    width: 30,
+                  ),
+                ),
+              ),
+              Padding(
+                padding: const EdgeInsets.only(left: 0, right: 0),
+                child: FadeIn(
+                  duration: Duration(milliseconds: 400),
+                  delay: Duration(milliseconds: 500),
+                  child: Text(
+                    title,
+                    textAlign: TextAlign.center,
+                    maxLines: 1,
+                    style: TextStyle(
+                        fontFamily: Strings.font_semiBold,
+                        fontSize: Dimens.fontSize23,
+                        color: CustomColors.white),
+                  ),
+                ),
+              ),
+              InkWell(
+                onTap: () {
+                  openNotification();
+                },
+                child: Align(
+                  alignment: Alignment.centerRight,
+                  child: Image(
+                    fit: BoxFit.cover,
+                    image: AssetImage('assets/images/'+icon),
+                    height: 40,
+                    width: 40,
+                  ),
+                ),
+              ),
+            ],
+          ),
+    ),
+  );
+}
+
 /*App bar without menu*/
 Widget appBarWithoutMenu(BuildContext context, String title) {
+  return FadeInDown(
+    duration: Duration(milliseconds: 0),
+    delay: Duration(milliseconds: 0),
+    child: Container(
+      height: 80,
+      width: MediaQuery.of(context).size.width,
+      padding: EdgeInsets.only(left: 12, right: 12, top: 20, bottom: 20),
+      decoration: BoxDecoration(
+          borderRadius: BorderRadius.only(
+              bottomLeft: Radius.circular(12),
+              bottomRight: Radius.circular(12)),
+          color: CustomColors.blue),
+      child: Stack(
+        children: [
+          Center(
+            child: Padding(
+              padding: const EdgeInsets.only(left: 40, right: 40),
+              child: FadeIn(
+                duration: Duration(milliseconds: 400),
+                delay: Duration(milliseconds: 500),
+                child: Text(
+                  title,
+                  textAlign: TextAlign.center,
+                  maxLines: 1,
+                  style: TextStyle(
+                      fontFamily: Strings.font_semiBold,
+                      fontSize: Dimens.fontSize23,
+                      color: CustomColors.white),
+                ),
+              ),
+            ),
+          ),
+          InkWell(
+            onTap: () {
+              Navigator.pop(context);
+            },
+            child: Align(
+              alignment: Alignment.centerLeft,
+              child: Image(
+                fit: BoxFit.cover,
+                image: AssetImage('assets/images/ic_back_blue.png'),
+                height: 30,
+                width: 30,
+              ),
+            ),
+          ),
+        ],
+      ),
+    ),
+  );
+}
+/*App bar without menu Notifications*/
+Widget appBarWithoutMenuNotif(BuildContext context, String title, Function function) {
   return FadeInDown(
     duration: Duration(milliseconds: 0),
     delay: Duration(milliseconds: 0),

@@ -3,7 +3,8 @@ import 'package:flutter/material.dart';
 class ProviderGlobal with ChangeNotifier{
 
   bool _hasConnection = false;
-  String icon = "ic_bell.png";
+  String _icon = "ic_bell.png";
+
   bool get hasConnection {
     return _hasConnection;
   }
@@ -12,11 +13,11 @@ class ProviderGlobal with ChangeNotifier{
     notifyListeners();
   }
 
-  String get getIcon {
-    return icon;
+  String get icon {
+    return _icon;
   }
-  set getIcon(String iconSelect) {
-    this.icon = iconSelect;
+  set icon(String icon) {
+    this._icon = icon;
     notifyListeners();
   }
 

@@ -4,6 +4,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:http/http.dart';
 import 'package:provider/provider.dart';
 import 'package:toc_toc/src/Providers/provider_Orders.dart';
 import 'package:toc_toc/src/Providers/provider_bookings.dart';
@@ -31,7 +32,11 @@ void main() async {
   await NotificationsPushServices.initializeApp();
   final servicesOnboarding = new ServicesOnboarding();
   await servicesOnboarding.accessToken();
-  runApp(MyApp());
+
+  runApp(ChangeNotifierProvider(
+      create: (BuildContext context) { return ProviderGlobal(); },
+      child: MyApp()
+  ));
 }
 
 class MyApp extends StatefulWidget {
@@ -47,19 +52,21 @@ class StateMyApp extends State<MyApp> {
   void initState() {
     utils.versionApp();
     super.initState();
-
     WidgetsBinding.instance!.addPostFrameCallback((_) async {
+
     });
     NotificationsPushServices.messagesStream.listen((event) {
       print("MyApp: ${event}");
-    //  controllerNotification.icon.value = "ic_notification_red.png";
+      context.read<ProviderGlobal>().icon = "ic_bell_notifications.png";
     }
     );
+
   }
 
   @override
   Widget build(BuildContext context) {
     singleton.contextGlobal = context;
+
     SystemChrome.setSystemUIOverlayStyle(SystemUiOverlayStyle(
         statusBarColor: CustomColors.transparent,
         statusBarIconBrightness: Brightness.light));
@@ -71,9 +78,6 @@ class StateMyApp extends State<MyApp> {
           if (snapshot.connectionState == ConnectionState.done) {
             return MultiProvider(
               providers: [
-                ChangeNotifierProvider(
-                  create: (context) => ProviderGlobal(),
-                ),
                 ChangeNotifierProvider(
                   create: (context) => ProviderOnboarding(),
                 ),
