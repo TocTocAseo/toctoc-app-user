@@ -128,9 +128,10 @@ class Notifications extends State<NotificationsPage>{
             /*App Bar*/
             Builder(builder: (context){
               if(widget.can){
-                _onRefresh();
-                singleton.idItemMenu = 1;
-                return appBarWithoutMenuNotif(context, Strings.notifications, (){functions.openHome(context);});
+                //_onRefresh();
+                //singleton.idItemMenu = 1;
+                return appBarFinishOrder(context, Strings.notifications);
+               // return appBarWithoutMenuNotif(context, Strings.notifications, (){functions.openHome(context);});
               }else{
                 return appBar(context, Strings.notifications, (){
                   _onRefresh();

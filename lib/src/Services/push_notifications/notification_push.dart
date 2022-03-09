@@ -2,7 +2,9 @@ import 'dart:async';
 
 import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
+import 'package:flutter/cupertino.dart';
 import 'package:toc_toc/src/Utils/preferences_user.dart';
+import 'package:toc_toc/src/Utils/utils.dart';
 
 //Push key 2S72NQ46BA
 class NotificationsPushServices{
@@ -27,8 +29,7 @@ class NotificationsPushServices{
   static Future initializeApp()async{
     //Push notifications
    await Firebase.initializeApp();
-
-   //await requestPermission();
+  // await requestPermission();
    token = await FirebaseMessaging.instance.getToken();
    print( "Token: ${token} ==");
    final prefs = PreferencesUser();

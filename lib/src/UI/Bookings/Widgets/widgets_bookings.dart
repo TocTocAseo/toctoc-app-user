@@ -1271,6 +1271,7 @@ Widget containerValuesCreatedOrder(
     int valueCoupon,
     String? total,
     int price,
+    String tip,
     Function function) {
   return Container(
     decoration: BoxDecoration(
@@ -1403,34 +1404,70 @@ Widget containerValuesCreatedOrder(
           ),
         ),
         /*Cost Coupon*/
-        Container(
-          padding: EdgeInsets.symmetric(vertical: 10, horizontal: 30),
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            crossAxisAlignment: CrossAxisAlignment.center,
-            children: [
-              Text(
-                "Cupón #" + coupon,
-                textAlign: TextAlign.start,
-                style: TextStyle(
-                    fontFamily: Strings.font_bold,
-                    fontSize: Dimens.fontSize16,
-                    color: CustomColors.white),
-              ),
-              Text(
-                (valueCoupon == 0)
-                    ? Strings.signe_price +
-                        utils.formatMoney(valueCoupon).trim()
-                    : "-" +
-                        Strings.signe_price +
-                        utils.formatMoney(valueCoupon).trim(),
-                textAlign: TextAlign.end,
-                style: TextStyle(
-                    fontFamily: Strings.font_book,
-                    fontSize: Dimens.fontSize16,
-                    color: CustomColors.white),
-              ),
-            ],
+        Visibility(
+          visible: valueCoupon != 0,
+          child: Container(
+            padding: EdgeInsets.symmetric(vertical: 10, horizontal: 30),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              crossAxisAlignment: CrossAxisAlignment.center,
+              children: [
+                Text(
+                  "Cupón #" + coupon,
+                  textAlign: TextAlign.start,
+                  style: TextStyle(
+                      fontFamily: Strings.font_bold,
+                      fontSize: Dimens.fontSize16,
+                      color: CustomColors.white),
+                ),
+                Text(
+                  (valueCoupon == 0)
+                      ? Strings.signe_price +
+                          utils.formatMoney(valueCoupon).trim()
+                      : "-" +
+                          Strings.signe_price +
+                          utils.formatMoney(valueCoupon).trim(),
+                  textAlign: TextAlign.end,
+                  style: TextStyle(
+                      fontFamily: Strings.font_book,
+                      fontSize: Dimens.fontSize16,
+                      color: CustomColors.white),
+                ),
+              ],
+            ),
+          ),
+        ),
+        /*Tip*/
+        Visibility(
+          visible:  (tip !='0'),
+          child: Container(
+            padding: EdgeInsets.only(top: 10, bottom: 10, left: 30, right: 30),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              crossAxisAlignment: CrossAxisAlignment.center,
+              children: [
+                Text(
+                  Strings.tip,
+                  textAlign: TextAlign.start,
+                  style: TextStyle(
+                      fontFamily: Strings.font_bold,
+                      fontSize: Dimens.fontSize16,
+                      color: CustomColors.white),
+                ),
+                Text(
+                Strings.signe_price +
+                      utils
+                          .formatMoney(
+                          utils.convertDoubleToInt(tip))
+                          .trim(),
+                  textAlign: TextAlign.end,
+                  style: TextStyle(
+                      fontFamily: Strings.font_book,
+                      fontSize: Dimens.fontSize16,
+                      color: CustomColors.white),
+                ),
+              ],
+            ),
           ),
         ),
         /*Cost Total*/

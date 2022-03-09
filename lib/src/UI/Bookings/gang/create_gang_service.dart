@@ -90,30 +90,38 @@ class _CreatedGangServicePageState extends State<CreatedGangServicePage> with Ti
 
   Widget _body(BuildContext context) {
     return SafeArea(
-      child: Container(
-        width: MediaQuery.of(context).size.width,
-        child: Stack(
-          children: [
-            /*Background*/
-            Container(
-              height: MediaQuery.of(context).size.height,
-              width: MediaQuery.of(context).size.width,
-              color: CustomColors.white,
-            ),
-            /*Body form*/
-            Container(
-              margin: EdgeInsets.only(top: 70),
-              child: SingleChildScrollView(
-                child: Column(
-                  children: [_header(),
-                  _form(),
-                  _footer()],
+      child: GestureDetector(
+        onTap: (){
+          FocusScopeNode currentFocus = FocusScope.of(context);
+          if (!currentFocus.hasPrimaryFocus) {
+            currentFocus.unfocus();
+          }
+        },
+        child: Container(
+          width: MediaQuery.of(context).size.width,
+          child: Stack(
+            children: [
+              /*Background*/
+              Container(
+                height: MediaQuery.of(context).size.height,
+                width: MediaQuery.of(context).size.width,
+                color: CustomColors.white,
+              ),
+              /*Body form*/
+              Container(
+                margin: EdgeInsets.only(top: 70),
+                child: SingleChildScrollView(
+                  child: Column(
+                    children: [_header(),
+                    _form(),
+                    _footer()],
+                  ),
                 ),
               ),
-            ),
-            /*App Bar*/
-            appBarWithoutMenu(context, Strings.custom_your_service),
-          ],
+              /*App Bar*/
+              appBarWithoutMenu(context, Strings.custom_your_service),
+            ],
+          ),
         ),
       ),
     );
