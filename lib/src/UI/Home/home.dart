@@ -57,6 +57,7 @@ class Home extends State<HomePage> {
       provider.viewEmpty = false;
       provider.serviceSelect = null;
       provider.services = [];
+      providerBookings.tip =0;
       providerBookings.selectedDays = {};
       if (prefs.viewTutorialHome == '0') {
         FeatureDiscovery.discoverFeatures(

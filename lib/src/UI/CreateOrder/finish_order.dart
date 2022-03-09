@@ -783,7 +783,11 @@ class FinishOrderPageState extends State<FinishOrderPage> {
       textAlignVertical: TextAlignVertical.top,
       controller: _controllerTip,
       onChanged: (tip) {
-        providerBookings.tip = int.parse(tip);
+        if(tip ==""){
+          providerBookings.tip =0;
+        }else{
+          providerBookings.tip = int.parse(tip);
+        }
       },
       inputFormatters: <TextInputFormatter>[
         LengthLimitingTextInputFormatter(8),
