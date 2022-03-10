@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:geocoding/geocoding.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:lottie/lottie.dart';
+import 'package:permission_handler/permission_handler.dart';
 import 'package:provider/provider.dart';
 import 'package:toc_toc/src/Providers/provider_my_address.dart';
 import 'package:toc_toc/src/Services/services_address.dart';
@@ -17,6 +18,7 @@ import 'package:toc_toc/src/Utils/preferences_user.dart';
 import 'package:toc_toc/src/Utils/strings.dart';
 import 'package:toc_toc/src/Utils/validators.dart';
 import 'package:diacritic/diacritic.dart';
+import 'package:location/location.dart';
 
 class SetAddressPage extends StatefulWidget {
   final bool can;
@@ -293,4 +295,31 @@ class SetAddress extends State<SetAddressPage>
     provider.loadingBtn = true;
     compareCountry();
   }
+
+ /* validatePermissions()async{
+    stateGps = await location.serviceEnabled();
+    if(stateGps) {
+      final status = await Permission.location.request();
+      statusPermissionsGPS(status);
+    }else{
+      bool? status = await showCustomAlertDialog(context,Strings.titleGPS,Strings.textInformationGPS);
+      Future.delayed(Duration(seconds: 2), () {
+        if(!status!)validatePermissions();});
+
+    }
+  }
+
+  statusPermissionsGPS(PermissionStatus status)async {
+    switch (status) {
+      case PermissionStatus.granted:
+        openApp();
+        break;
+      case PermissionStatus.denied:
+      case PermissionStatus.restricted:
+      case PermissionStatus.permanentlyDenied:
+      case PermissionStatus.limited:
+        openAppSettings();
+        break;
+    }
+  }*/
 }

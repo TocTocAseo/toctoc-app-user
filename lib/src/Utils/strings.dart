@@ -320,6 +320,7 @@ class Strings {
   static const String error_add_know_us =         'Lo sentimos, no se pudo agregar tus preferencias';
   static const String status =                    'El profesional ha terminado';
   static const String selectHourGang =            'Selecciona la hora en la que empezará tu servicio';
+  static const String cancelOrder =               '¿Estás seguro de cancelar tu compra?';
 
   /*Notifications*/
   static const String error_delete_notification = 'No se pudo eliminar tu notificacion';

@@ -1272,7 +1272,8 @@ Widget containerValuesCreatedOrder(
     String? total,
     int price,
     String tip,
-    Function function) {
+    Function function,
+    Function functionCancel) {
   return Container(
     decoration: BoxDecoration(
         borderRadius: BorderRadius.only(
@@ -1438,36 +1439,33 @@ Widget containerValuesCreatedOrder(
           ),
         ),
         /*Tip*/
-        Visibility(
-          visible:  (tip !='0'),
-          child: Container(
-            padding: EdgeInsets.only(top: 10, bottom: 10, left: 30, right: 30),
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              crossAxisAlignment: CrossAxisAlignment.center,
-              children: [
-                Text(
-                  Strings.tip,
-                  textAlign: TextAlign.start,
-                  style: TextStyle(
-                      fontFamily: Strings.font_bold,
-                      fontSize: Dimens.fontSize16,
-                      color: CustomColors.white),
-                ),
-                Text(
-                Strings.signe_price +
-                      utils
-                          .formatMoney(
-                          utils.convertDoubleToInt(tip))
-                          .trim(),
-                  textAlign: TextAlign.end,
-                  style: TextStyle(
-                      fontFamily: Strings.font_book,
-                      fontSize: Dimens.fontSize16,
-                      color: CustomColors.white),
-                ),
-              ],
-            ),
+        Container(
+          padding: EdgeInsets.only(top: 10, bottom: 10, left: 30, right: 30),
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            crossAxisAlignment: CrossAxisAlignment.center,
+            children: [
+              Text(
+                Strings.tip,
+                textAlign: TextAlign.start,
+                style: TextStyle(
+                    fontFamily: Strings.font_bold,
+                    fontSize: Dimens.fontSize16,
+                    color: CustomColors.white),
+              ),
+              Text(
+              Strings.signe_price +
+                    utils
+                        .formatMoney(
+                        utils.convertDoubleToInt(tip))
+                        .trim(),
+                textAlign: TextAlign.end,
+                style: TextStyle(
+                    fontFamily: Strings.font_book,
+                    fontSize: Dimens.fontSize16,
+                    color: CustomColors.white),
+              ),
+            ],
           ),
         ),
         /*Cost Total*/
@@ -1511,6 +1509,27 @@ Widget containerValuesCreatedOrder(
                       function,
                       Strings.continue_tour,
                       CustomColors.blueLightButton,
+                      CustomColors.white,
+                      CustomColors.white,
+                      Strings.font_semiBold,
+                      Dimens.fontSize17,
+                      TextAlign.center,
+                      20,
+                      false))
+            ],
+          ),
+        ),
+        SizedBox(height: 20),
+        Container(
+          margin: EdgeInsets.only(left: 30, right: 30),
+          child: Row(
+            children: [
+              Expanded(
+                  child: btnCustom(
+                      context,
+                      functionCancel,
+                      Strings.cancel,
+                      CustomColors.lightRed,
                       CustomColors.white,
                       CustomColors.white,
                       Strings.font_semiBold,

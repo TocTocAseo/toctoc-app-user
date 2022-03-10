@@ -15,6 +15,7 @@ import 'package:toc_toc/src/Providers/provider_professionals.dart';
 import 'package:toc_toc/src/Services/services_bookings.dart';
 import 'package:toc_toc/src/Services/services_create_order.dart';
 import 'package:toc_toc/src/UI/Bookings/Widgets/widgets_bookings.dart';
+import 'package:toc_toc/src/UI/Widgets/Dialog_cancel_order.dart';
 import 'package:toc_toc/src/UI/Widgets/dialog_first_time.dart';
 import 'package:toc_toc/src/UI/Widgets/widgets_custom.dart';
 import 'package:toc_toc/src/Utils/colors.dart';
@@ -539,7 +540,9 @@ class FinishOrderPageState extends State<FinishOrderPage> {
                           providerBookings.tip.toString(),
                           () {
                         _createOrder();
-                      }))
+                      },
+                        openCancelDialog
+                      ))
                 ],
               ),
             ),
@@ -914,6 +917,9 @@ class FinishOrderPageState extends State<FinishOrderPage> {
     if(providerBookings.percentFirstTime != 0){
       firstTime((discountFirstTime?.discount?[0].discountPercent??0).toString() );
     }
+  }
+  openCancelDialog(){
+    dialogCancelOrder(context,() {Navigator.pop(context);}, (){ Navigator.pushReplacement(context, functions.openHome(context)); });
   }
 
 firstTime(String discount ){

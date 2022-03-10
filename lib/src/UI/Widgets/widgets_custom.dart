@@ -722,7 +722,8 @@ Widget appBarFinishOrder(BuildContext context, String title) {
           ),
           InkWell(
             onTap: () {
-              Navigator.pushReplacement(context, functions.openHome(context));
+              Navigator.pop(context);
+            //  Navigator.pushReplacement(context, functions.openHome(context));
             },
             child: Align(
               alignment: Alignment.centerLeft,

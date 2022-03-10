@@ -80,6 +80,8 @@ dependencies:
   firebase_messaging: ^10.0.8
   firebase_core: ^1.7.0
   flutter_local_notifications: ^9.1.4
+  location: ^4.3.0
+
 
 dependency_overrides:
   firebase_messaging_platform_interface: 3.1.6
