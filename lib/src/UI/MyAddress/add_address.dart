@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_spinkit/flutter_spinkit.dart';
 import 'package:flutter_staggered_animations/flutter_staggered_animations.dart';
+import 'package:permission_handler/permission_handler.dart';
 import 'package:provider/provider.dart';
 import 'package:toc_toc/src/Models/data_new_address.dart';
 import 'package:toc_toc/src/Models/data_property_VO.dart';
@@ -19,6 +20,8 @@ import 'package:toc_toc/src/Utils/functions.dart';
 import 'package:toc_toc/src/Utils/preferences_user.dart';
 import 'package:toc_toc/src/Utils/strings.dart';
 import 'package:toc_toc/src/Utils/validators.dart';
+import 'package:location/location.dart';
+import 'package:permission_handler/permission_handler.dart';
 
 class AddAddressPage extends StatefulWidget {
   final bool can;
@@ -711,7 +714,6 @@ class AddAddress extends State<AddAddressPage>{
   _eventTimeOut() {
     _countries();
   }
-
   /*Countries*/
   _countries() {
     validators.connectionStatus(context, _eventCountries);
