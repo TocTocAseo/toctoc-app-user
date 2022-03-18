@@ -107,7 +107,9 @@ Widget itemAddress (BuildContext context, DataAddressInfoVO item, Function funct
                 ),
                 SizedBox(width: 10),
                 InkWell(
-                  onTap: (){functionDelete(item);},
+                  onTap: (){
+                    functionDelete(item);
+                    },
                   child: Container(
                     child: Image(
                       image: AssetImage('assets/images/ic_remove_gray.png'),

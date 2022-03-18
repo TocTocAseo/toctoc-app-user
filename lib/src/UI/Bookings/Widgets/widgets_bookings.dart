@@ -54,14 +54,17 @@ Widget itemSelectorHour(
                 fit: BoxFit.cover,
               ),
               SizedBox(width: 15),
-              Text(
-                item.serviceType?.name ?? "",
-                textAlign: TextAlign.start,
-                maxLines: 1,
-                style: TextStyle(
-                    fontFamily: Strings.font_book,
-                    fontSize: Dimens.fontSize17,
-                    color: CustomColors.blackText),
+              Expanded(
+                child: Text(
+                  item.serviceType?.name ?? "",
+                  textAlign: TextAlign.start,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: TextStyle(
+                      fontFamily: Strings.font_book,
+                      fontSize: Dimens.fontSize17,
+                      color: CustomColors.blackText),
+                ),
               ),
             ],
           ),

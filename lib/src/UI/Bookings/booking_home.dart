@@ -288,7 +288,8 @@ class BookingHome extends State<BookingHomePage> {
                   ? gridViewLoading(this.context, 2, 2.5,
                       itemLoadingTypeServices(this.context))
                   : Container(
-                      height: MediaQuery.of(context).size.height*0.15,
+
+
                       margin: EdgeInsets.only(left: 30, right: 30),
                       child: AnimationLimiter(
                         child: GridView.builder(

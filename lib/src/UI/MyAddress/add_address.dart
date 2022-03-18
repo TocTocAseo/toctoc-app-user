@@ -720,7 +720,7 @@ class AddAddress extends State<AddAddressPage>{
   }
   _eventCountries() async {
     var request = await (servicesAddress.countries(this.context, _eventTimeOut));
-    if(request!.items![0]!=null){
+    if(request!.items?[0]!=null){
       await Future.delayed(Duration(milliseconds: 500));
       for(var item in request.items!){provider.addCountry = item;}
       provider.countrySelect = provider.countries[0];
