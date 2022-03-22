@@ -225,9 +225,10 @@ class SetAddress extends State<SetAddressPage>
       var result = addresses.first;
       tempCity = result.administrativeArea;
       locationAddress = result.street;
-      var pos = locationAddress!.indexOf(',');
+      var locality = result.locality;
+      /*var pos = locationAddress!.indexOf(',');
       locationAddress =
-          locationAddress.substring(0, pos) + ',' + result.locality!;
+          locationAddress.substring(0, pos) + ',' + result.locality!;*/
       Future.delayed(const Duration(milliseconds: 1000), () {
         provider.address = locationAddress;
         provider.loadingMarker = false;
