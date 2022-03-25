@@ -313,10 +313,10 @@ class _BookingGangHomePageState extends State<BookingGangHomePage> {
                   return _getEventsForDay(day, provider.holidayList);
                 },
                 //firstDay: DateTime(2021,11,10),
-                firstDay: DateTime.now(),
+                firstDay: DateTime.now().add(Duration(days: 2)),
                 lastDay: DateTime.utc(2080, 3, 14),
-                focusedDay: selectedDayTemp,
-                rangeStartDay: DateTime.now(),
+                focusedDay: DateTime.now().add(Duration(days: 2)),
+                rangeStartDay: DateTime.now().add(Duration(days: 2)),
                 locale: 'es_ES',
                 formatAnimationCurve: Curves.easeInOut,
                 selectedDayPredicate: (DateTime day) {

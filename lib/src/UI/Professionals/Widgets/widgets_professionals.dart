@@ -93,7 +93,7 @@ Widget itemProfessional(
                               color: CustomColors.blackText),
                         ),
                         Text(
-                          item?.occupation ?? "Empleada",
+                          item?.occupation ?? "Profesional",
                           textAlign: TextAlign.start,
                           maxLines: 2,
                           style: TextStyle(

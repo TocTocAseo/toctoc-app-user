@@ -406,6 +406,8 @@ class BookingHome extends State<BookingHomePage> {
 
   /*Calendar select date service*/
    _calendar(context) {
+     print("FirstDay ${DateTime.now().add(Duration(days: 2)).toString()}");
+     print("LastDay ${DateTime.utc(2080, 3, 14)}");
     return Container(
       child: Container(
         child: StatefulBuilder(
@@ -415,10 +417,11 @@ class BookingHome extends State<BookingHomePage> {
                 return _getEventsForDay(day, provider.holidayList);
               },
               //firstDay: DateTime(2021,11,10),
-             firstDay: DateTime.now(),
+                firstDay: DateTime.now().add(Duration(days: 2)),
               lastDay: DateTime.utc(2080, 3, 14),
-              focusedDay: selectedDayTemp,
-              rangeStartDay: DateTime.now(),
+
+              focusedDay: DateTime.now().add(Duration(days: 2)),
+              rangeStartDay: DateTime.now().add(Duration(days: 2)),
               locale: 'es_ES',
               formatAnimationCurve: Curves.easeInOut,
               selectedDayPredicate: (DateTime day) {

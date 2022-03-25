@@ -43,8 +43,19 @@ class BookingHomeSummary extends State<BookingHomeSummaryPage> {
       List<ItemsGift>? list = await servicesBookings.giftService(
           context,
           provider.selectedDays!.length.toString(),
-          (providerHome.serviceSelect?.id ?? 0).toString());
-      provider.giftList = list;
+          (providerHome.serviceSelect?.id ?? 0).toString()).then((value) async {
+           FirstTime? discountFirstTime = await servicesBookings.fistBuild();
+
+      if(discountFirstTime?.first == 0) {
+          value?.removeWhere((element) => element.giftProperties!.giftType == "discount");
+          provider.giftList = value;
+        }
+          ///  print("hhh");
+      });
+
+
+
+
       provider.daysService = [];
       provider.selectedDays!.entries
           .map((e) => provider.addDayService = e.key)
@@ -287,7 +298,7 @@ class BookingHomeSummary extends State<BookingHomeSummaryPage> {
 
 
     if(discountFirstTime?.first == 0){
-      provider.giftList?.removeWhere((element) => element.giftProperties!.giftType == "discount");
+      //provider.giftList?.removeWhere((element) => element.giftProperties!.giftType == "discount");
       provider.selectDiscount = 0;
       providerBookings.discountFirstTime = discountFirstTime?.discount?[0].discountPercent??0;
       discount = ((discountFirstTime?.discount?[0].discountPercent??0).toDouble())/100;
