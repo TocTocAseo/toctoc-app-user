@@ -49,7 +49,10 @@ class BookingHomeSummary extends State<BookingHomeSummaryPage> {
       if(discountFirstTime?.first == 0) {
           value?.removeWhere((element) => element.giftProperties!.giftType == "discount");
           provider.giftList = value;
+        }else{
+          provider.giftList = value;
         }
+
           ///  print("hhh");
       });
 
