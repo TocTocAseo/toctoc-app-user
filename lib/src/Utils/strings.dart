@@ -317,6 +317,8 @@ class Strings {
   static const String dialog_rating =             'Nos importa mucho tu opinión, gracias por calificar nuestro personal.';
   static const String congratulations =           'Felicitaciones';
   static const String firstTime =                 '¡Has recibo un descuento Por valor de un ';
+  static const String firstBuy =                  'por ser tu primera compra.';
+  static const String errorWeUs =                  'Lo sentimos, estamos teniendo problemas para validar tu cupón';
   static const String error_add_know_us =         'Lo sentimos, no se pudo agregar tus preferencias';
   static const String status =                    'El profesional ha terminado';
   static const String selectHourGang =            'Selecciona la hora en la que empezará tu servicio';

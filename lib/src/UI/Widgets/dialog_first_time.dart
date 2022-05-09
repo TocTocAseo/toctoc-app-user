@@ -59,7 +59,7 @@ dialogFirstTime(BuildContext context, String message, String txtBtn, Function fu
                                     ),
                                   ),
                                   Text(
-                                   Strings.firstTime + message+"%!",
+                                   Strings.firstTime + message+"% ${Strings.firstBuy}!",
                                     textAlign: TextAlign.center,
                                     style: TextStyle(
                                         fontFamily: Strings.font_book,

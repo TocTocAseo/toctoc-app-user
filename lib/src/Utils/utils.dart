@@ -88,6 +88,7 @@ class _Utils {
     return formattedDate;
   }
 
+
   /*Convert data money*/
   String formatMoney(int price) {
     var formatPesos = new NumberFormat.currency(locale: "es_CO", symbol: "", decimalDigits: 0);

@@ -8,9 +8,12 @@ import 'package:toc_toc/src/Models/data_validate_coupon.dart';
 import 'package:toc_toc/src/Services/helper_rating_services.dart';
 import 'package:toc_toc/src/Services/helper_services_create_order.dart';
 import 'package:toc_toc/src/Utils/api_constants.dart';
+import 'package:toc_toc/src/Utils/colors.dart';
+import 'package:toc_toc/src/Utils/functions.dart';
 import 'package:toc_toc/src/Utils/preferences_user.dart';
 import 'package:mime_type/mime_type.dart';
 import 'package:http_parser/http_parser.dart';
+import 'package:toc_toc/src/Utils/strings.dart';
 
 class ServicesCreateOrder {
   final prefs = PreferencesUser();
@@ -32,7 +35,9 @@ class ServicesCreateOrder {
           .timeout(const Duration(seconds: ApiConstants.timeOut));
       return helperServicesCreateOrder.helperValidateCoupon(context, response);
     } catch (_) {
-      print(_);
+      /*functions.openSnackBarInfo(context, Strings.errorWeUs,
+          CustomColors.red, 'ic_sad.png');*/
+
     }
   }
 
@@ -89,6 +94,7 @@ class ServicesCreateOrder {
   Future<bool?> serviceAddImage(BuildContext context, File file, int id) async {
     try {
       Map<String, String> params = {"order": id.toString()};
+
       final url = Uri.parse(ApiConstants.apiAddImageGang);
       final header = apiConstants.getHeaderAuthToken(prefs.authToken.toString())
           as Map<String, String>;

@@ -6,6 +6,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_staggered_animations/flutter_staggered_animations.dart';
+import 'package:intl/intl.dart';
 import 'package:provider/provider.dart';
 import 'package:pull_to_refresh/pull_to_refresh.dart';
 import 'package:toc_toc/src/Models/data_dates.dart';
@@ -70,19 +71,54 @@ class Professionals extends State<ProfessionalsPage> {
     validators.connectionStatus(context, _eventService);
   }
 
+  int _getDayId(DateTime date){
+    var weekday = DateFormat("EEEE").format(date);
+    var dayId = 0;
+
+    switch(weekday.toLowerCase()){
+      case 'monday':
+        dayId = 1;
+        break;
+      case 'tuesday':
+        dayId = 2;
+        break;
+      case 'wednesday':
+        dayId = 3;
+        break;
+      case 'thursday':
+        dayId = 4;
+        break;
+      case 'friday':
+        dayId = 5;
+        break;
+      case 'saturday':
+        dayId = 6;
+        break;
+      case 'sunday':
+        dayId = 7;
+        break;
+    }
+    print("DayId ${dayId}");
+    return dayId;
+  }
+
   _eventService() async {
     print(providerDate.type);
     List<DataDates> listDates = [];
+
     if(providerHome.serviceSelect?.type == "gang"){
       providerDate.daysServiceDifferentHour.forEach((value) {
+
         DataDates data = DataDates(
             date: value.date,
+            day: _getDayId(value.date),
             startHour: providerDate.startHourGang,
             endtHour: 0);
         listDates.add(data);
       });
     }else{
       providerDate.daysServiceDifferentHour.forEach((value) {
+        print("el dia id es ${DateFormat("EEEE").format(value.date)}");
         var tempArryHour = value.hour?.split("-");
         var startHourtemp = tempArryHour![0].split(":");
         var startHour = startHourtemp[0];
@@ -91,6 +127,7 @@ class Professionals extends State<ProfessionalsPage> {
 
         DataDates data = DataDates(
             date: value.date,
+            day: _getDayId(value.date),
             startHour: int.parse(startHour),
             endtHour: int.parse(endtHour));
         listDates.add(data);
