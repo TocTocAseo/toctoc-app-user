@@ -111,9 +111,9 @@ class Professionals extends State<ProfessionalsPage> {
 
         DataDates data = DataDates(
             date: value.date,
-            day: _getDayId(value.date),
-            startHour: providerDate.startHourGang,
-            endtHour: 0);
+            day: _getDayId(value.date).toString(),
+            startHour: providerDate.startHourGang.toString(),
+            endtHour: "0");
         listDates.add(data);
       });
     }else{
@@ -127,16 +127,17 @@ class Professionals extends State<ProfessionalsPage> {
 
         DataDates data = DataDates(
             date: value.date,
-            day: _getDayId(value.date),
-            startHour: int.parse(startHour),
-            endtHour: int.parse(endtHour));
+            day: _getDayId(value.date).toString(),
+            startHour: startHour,
+            endtHour: endtHour);
         listDates.add(data);
       });
     }
     List<DataServiceProfessionalInfoVO>? request =
         await servicesProfessionals.services(
             context,
-            providerAddress.citySelect?.id ?? 0,
+            providerAddress.addressSelect?.city?.id ?? 0,
+            //providerAddress.citySelect?.id ?? 0,
             providerDate.type,
             listDates,
             _controllerSearch.text);

@@ -15,8 +15,8 @@ class ServicesProfessional {
   /*Search professional services*/
   Future<List<DataServiceProfessionalInfoVO>?> services(BuildContext context,
       int city, String type, List<DataDates> dates, String name) async {
-
-    Map jsonData = {"city": city, "type": type, "dates": dates, "name": name};
+    var json = jsonEncode(dates);
+    Map jsonData = {"city": city, "type": type, "dates": json, "name": name};
     print("Params ${jsonData}");
     var body = jsonEncode(jsonData);
     try {

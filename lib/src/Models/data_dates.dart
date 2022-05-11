@@ -3,11 +3,11 @@ import 'package:intl/intl.dart';
 class DataDates {
 
   late DateTime date;
-  int? day = 0;
-  int? startHour =0;
-  int? endtHour = 0;
+  String? day = "";
+  String? startHour ="";
+  String? endtHour = "";
 
-  DataDates({required this.date, this.startHour=0, this.endtHour=0,this.day});
+  DataDates({required this.date, this.startHour, this.endtHour,this.day});
 
   DataDates.fromJson(Map<String, dynamic> json){
     date = DateTime.parse(json['date']);
