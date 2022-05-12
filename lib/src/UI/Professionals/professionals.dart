@@ -142,12 +142,10 @@ class Professionals extends State<ProfessionalsPage> {
             listDates,
             _controllerSearch.text);
     if (request != null) {
+
       provider.professionals = request;
       provider.viewEmpty = false;
       provider.loadingView = false;
-    } else {
-      functions.openSnackBarInfo(
-          context, Strings.message_time_out, CustomColors.red, 'ic_sad.png');
     }
   }
 
