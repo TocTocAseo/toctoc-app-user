@@ -210,7 +210,7 @@ class ProfessionalSelected extends State<ProfessionalSelectedPage> {
                               child: FadeInImage.assetNetwork(
                                 fit: BoxFit.cover,
                                 placeholder: '',
-                                image: provider.professionalSelect!.photoUrl!,
+                                image: provider.professionalSelect!.photoUrl ?? "",
                                 height: 60,
                                 width: 60,
                               ),
