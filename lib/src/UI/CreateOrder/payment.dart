@@ -74,7 +74,7 @@ class _PaymentPageState extends State<PaymentPage> {
     var tempName = dataUser.user!.fullname!.replaceAll(" ", "");
     var total = double.parse(providerBookings.valueService?.costTotal ?? "0").toInt() +(providerBookings.tip)+(tempMachine
     )- (providerCreateOrder.itemValidateCoupon?.discountValue ?? 0);
-    var direction = (providerMyAddress.addressSelect?.typeStreet ?? "cra") +
+    var direction = (providerMyAddress.addressSelect?.typeStreet ?? "") +
         (providerMyAddress.addressSelect?.street ?? "0") +
         (providerMyAddress.addressSelect?.streetNumber ?? "0") +
         (providerMyAddress.addressSelect?.interior ?? "");

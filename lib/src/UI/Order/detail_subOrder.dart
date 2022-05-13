@@ -288,7 +288,7 @@ class _DetailSubOrderState extends State<DetailSubOrder> {
                                 ),
                                 SizedBox(width: 10),
                                 Text(
-                                    providerOrders.itemSelected?.gifts?[0].gift?.giftProperties?.name?? "Máquina",
+                                    providerOrders.itemSelected?.gifts?[0].gift?.giftProperties?.name?? "",
                                     style: TextStyle(
                                         fontFamily: Strings.font_book,
                                         fontSize: Dimens.fontSize16,

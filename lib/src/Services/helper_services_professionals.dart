@@ -16,7 +16,7 @@ class HelperServicesprofessionals {
     ResponseServicesProfessional data = ResponseServicesProfessional.fromJson(
         decodeJSON);
     if (data.code.toString() == "100") {
-      if (data.data!.items!.isEmpty) {
+      if (data.data!.items!.isEmpty ) {
         return null;
       } else {
         return data.data!.items;

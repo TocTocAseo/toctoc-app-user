@@ -223,7 +223,7 @@ class ProfessionalSelected extends State<ProfessionalSelectedPage> {
                   SizedBox(width: 15),
                   Expanded(
                     child: Text(
-                      provider.professionalSelect?.fullname ?? "Marta Rojas",
+                      provider.professionalSelect?.fullname ?? "",
                       textAlign: TextAlign.start,
                       maxLines: 2,
                       style: TextStyle(
