@@ -63,6 +63,7 @@ class FinishOrderPageState extends State<FinishOrderPage> {
     WidgetsBinding.instance!.addPostFrameCallback((_) {});
     callServiceFirstTime();
 
+
     super.initState();
   }
 
@@ -554,17 +555,19 @@ class FinishOrderPageState extends State<FinishOrderPage> {
 
   //Show type of service gang, general or specific
   String typeService() {
+
+    providerBookings.serviceTypeId =
+        providerBookings.typesServiceSelect?.id ?? 0;
+
     switch (providerHome.serviceSelect?.type ?? "") {
       case "puntuales":
-        providerBookings.serviceTypeId =
-            providerBookings.typesServiceSelect?.id ?? 0;
         return Strings.specific;
       case "general":
         return Strings.general;
       case "gang":
         return Strings.gang;
       default:
-        return Strings.general;
+       return Strings.general;
     }
   }
 
@@ -917,6 +920,7 @@ class FinishOrderPageState extends State<FinishOrderPage> {
     if(providerBookings.percentFirstTime != 0){
       firstTime((discountFirstTime?.discount?[0].discountPercent??0).toString() );
     }
+    typeService();
   }
   openCancelDialog(){
     dialogCancelOrder(context,() {Navigator.pop(context);}, (){ Navigator.pushReplacement(context, functions.openHome(context)); });
