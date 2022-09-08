@@ -8,10 +8,12 @@ final String authToken =            prefs.authToken.toString();
 class ApiConstants {
 
   /*Development environment*/
-  static const String urlBase =                   'http://toctocapi.inkubo.co:50039/v1/';
-  //static const String urlBase =                     'http://192.168.1.38:50039/v1/';
+  //static const String urlBase =                   'http://toctocapi.inkubo.co:50039/v1/';
+
+
+  //static const String urlBase =
   /*Production environment*/
-  //static const String urlBase =                 'http://maxxibeachapirestaurant.inkubo.co:50023/v1/';
+  static const String urlBase =                 'http://api.toctocaseo.com/v1/';
 
   static const String key_encrypt =               'UnMgmGNjuM8LjmMKWznskPBdhMwnablJ';
   static const int timeOut =                      40;
