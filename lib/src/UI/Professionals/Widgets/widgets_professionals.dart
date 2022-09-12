@@ -84,7 +84,7 @@ Widget itemProfessional(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          item?.fullname ?? "Marta Rojas",
+                          item?.fullname ?? "",
                           textAlign: TextAlign.start,
                           maxLines: 2,
                           style: TextStyle(
@@ -93,7 +93,7 @@ Widget itemProfessional(
                               color: CustomColors.blackText),
                         ),
                         Text(
-                          item?.occupation ?? "Profesional",
+                          item?.occupation ?? "",
                           textAlign: TextAlign.start,
                           maxLines: 2,
                           style: TextStyle(
