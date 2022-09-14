@@ -8,8 +8,6 @@ class ProviderProfessionals with ChangeNotifier{
   List<DataServiceProfessionalInfoVO?> _professionals = [];
   DataServiceProfessionalInfoVO? _professionalSelect;
 
-
-
   bool get loadingView {
     return _loadingView;
   }

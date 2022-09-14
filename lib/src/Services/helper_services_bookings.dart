@@ -35,7 +35,8 @@ class HelperServicesBookings {
   /*Service First time*/
   Future<FirstTime?> helperFirstTime(dynamic response) async {
     var decodeJSON = jsonDecode(response.body);
-    ResponseFirstTime data = ResponseFirstTime.fromJson(decodeJSON);
+    ResponseFirstTime data = ResponseFirstTime.
+    fromJson(decodeJSON);
     if (data.code.toString() == "100") {
       return data.data;
 

@@ -255,9 +255,10 @@ class SetAddress extends State<SetAddressPage>
 
   compareCountry() async {
     String? temp = removeDiacritics(tempCity ?? "");
-    if (temp == provider.citySelect?.name ||
-        ((provider.citySelect?.name ?? "").contains("DC") && temp == "DC") ||
-        ((provider.citySelect?.name ?? "").contains("Bogota") &&
+    String citySelect = removeDiacritics(provider.citySelect?.name ?? "");
+    if (temp == citySelect ||
+        (citySelect.contains("DC") && temp == "DC") ||
+        (citySelect.contains("Bogota") &&
             temp == "Bogota")) {
       var request = await servicesAddress.addAddress(
           context,
