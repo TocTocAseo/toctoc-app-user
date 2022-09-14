@@ -14,6 +14,9 @@ class ApiConstants {
 
   /*Production environment*/
   static const String urlBase =                 'http://api.toctocaseo.com/v1/';
+  static const String urlPayment =               'http://api.toctocaseo.com/payment/';
+
+
 
   static const String key_encrypt =               'UnMgmGNjuM8LjmMKWznskPBdhMwnablJ';
   static const int timeOut =                      40;

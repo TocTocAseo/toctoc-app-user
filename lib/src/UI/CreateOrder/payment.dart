@@ -7,6 +7,7 @@ import 'package:toc_toc/src/Models/data_user_VO.dart';
 import 'package:toc_toc/src/Providers/provider_bookings.dart';
 import 'package:toc_toc/src/Providers/provider_create_order.dart';
 import 'package:toc_toc/src/Providers/provider_my_address.dart';
+import 'package:toc_toc/src/Utils/api_constants.dart';
 import 'package:toc_toc/src/Utils/colors.dart';
 import 'package:toc_toc/src/Utils/functions.dart';
 import 'package:toc_toc/src/Utils/preferences_user.dart';
@@ -79,7 +80,7 @@ class _PaymentPageState extends State<PaymentPage> {
         (providerMyAddress.addressSelect?.streetNumber ?? "0") +
         (providerMyAddress.addressSelect?.interior ?? "");
     //Url epayco
-    var url ='http://toctocapi.inkubo.co:50039/payment/' +
+    var url = ApiConstants.urlPayment +
         providerCreateOrder.createOrderId.toString() +
         "/" +
         total.toString() +
