@@ -105,3 +105,17 @@ class Notifications {
   }
 
 }
+
+class ReceivedNotificationVO {
+  int? id;
+  String? title;
+  String? body;
+  String? payload;
+
+  ReceivedNotificationVO({
+    this.id,
+    this.title,
+    this.body,
+    this.payload,
+  });
+}

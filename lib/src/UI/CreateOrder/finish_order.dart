@@ -117,81 +117,75 @@ class FinishOrderPageState extends State<FinishOrderPage> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     /*Form professional*/
-                    Padding(
+                    Container(
                       padding: const EdgeInsets.all(25),
-                      child: Container(
-                        decoration: BoxDecoration(
-                            color: CustomColors.backgroundBlue.withOpacity(0.80),
-                            border:
-                                Border.all(color: CustomColors.blue, width: 1),
-                            borderRadius: BorderRadius.all(Radius.circular(5))),
-                        child: Padding(
-                          padding: const EdgeInsets.symmetric(
-                              vertical: 30, horizontal: 8),
-                          child: Row(
+                      decoration: BoxDecoration(
+                          color: CustomColors.backgroundBlue.withOpacity(.8),
+                          border:
+                          Border.all(color: CustomColors.blue, width: 1),
+                          borderRadius: BorderRadius.all(Radius.circular(5))),
+                      child: Row(
+                        children: [
+                          /*Image*/
+                          ClipRRect(
+                            borderRadius:
+                            BorderRadius.all(Radius.circular(100)),
+                            child: FadeInImage.memoryNetwork(
+                              fit: BoxFit.fill,
+                              placeholder: kTransparentImage,
+                              image: providerProfessionals
+                                  .professionalSelect?.photoUrl ??
+                                  'assets/images/img_logo_toctoc.png',
+                              height: 70,
+                              width: 70,
+                              imageErrorBuilder: (_,__,___){
+                                return Container(width: 70,height: 70,);
+                              },
+                            ),
+                          ),
+                          SizedBox(width: 10),
+                          /*Information */
+                          Expanded(
+                            child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Text(
+                                      providerProfessionals
+                                          .professionalSelect?.fullname ??
+                                          "",
+                                      style: TextStyle(
+                                          fontFamily: Strings.font_semiBold,
+                                          fontSize: Dimens.fontSize19,
+                                          color: CustomColors.black)),
+                                  SizedBox(height: 5),
+                                  Text(
+                                    "Profesional de limpieza",
+                                    style: TextStyle(
+                                        fontFamily: Strings.font_book,
+                                        fontSize: Dimens.fontSize14,
+                                        color: CustomColors.black),
+                                  )
+                                ]),
+                          ),
+                          SizedBox(width: 30),
+                          /*Redirect button*/
+                          Column(
                             children: [
-                              /*Image*/
-                              Padding(
-                                padding: const EdgeInsets.only(left: 10),
-                                child: Container(
-                                  child: ClipRRect(
-                                    borderRadius:
-                                        BorderRadius.all(Radius.circular(100)),
-                                    child: FadeInImage.memoryNetwork(
-                                      fit: BoxFit.fill,
-                                      placeholder: kTransparentImage,
-                                      image: providerProfessionals
-                                              .professionalSelect?.photoUrl ??
-                                          'assets/images/img_logo_toctoc.png',
-                                      height: 70,
-                                      width: 70,
-                                    ),
-                                  ),
+                              InkWell(
+                                onTap: () {
+                                  Navigator.pop(context);
+                                },
+                                child: Image(
+                                  fit: BoxFit.cover,
+                                  image: AssetImage(
+                                      'assets/images/ic_go_blue.png'),
+                                  height: 30,
+                                  width: 30,
                                 ),
                               ),
-                              SizedBox(width: 10),
-                              /*Information*/
-                              Column(
-                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                  children: [
-                                    Text(
-                                        providerProfessionals
-                                                .professionalSelect?.fullname ??
-                                            "",
-                                        style: TextStyle(
-                                            fontFamily: Strings.font_semiBold,
-                                            fontSize: Dimens.fontSize19,
-                                            color: CustomColors.black)),
-                                    SizedBox(height: 5),
-                                    Text(
-                                      "Profesional de limpieza",
-                                      style: TextStyle(
-                                          fontFamily: Strings.font_book,
-                                          fontSize: Dimens.fontSize14,
-                                          color: CustomColors.black),
-                                    )
-                                  ]),
-                              SizedBox(width: 30),
-                              /*Redirect button*/
-                              Column(
-                                children: [
-                                  InkWell(
-                                    onTap: () {
-                                      Navigator.pop(context);
-                                    },
-                                    child: Image(
-                                      fit: BoxFit.cover,
-                                      image: AssetImage(
-                                          'assets/images/ic_go_blue.png'),
-                                      height: 30,
-                                      width: 30,
-                                    ),
-                                  ),
-                                ],
-                              )
                             ],
-                          ),
-                        ),
+                          )
+                        ],
                       ),
                     ),
                     //User Info
@@ -737,7 +731,7 @@ class FinishOrderPageState extends State<FinishOrderPage> {
         providerBookings.coupon = coupon;
       },
       inputFormatters: <TextInputFormatter>[
-        LengthLimitingTextInputFormatter(8),
+        LengthLimitingTextInputFormatter(12),
       ],
       decoration: InputDecoration(
           contentPadding: EdgeInsets.symmetric(horizontal: 5, vertical: 2),

@@ -298,7 +298,7 @@ class BookingHomeSummary extends State<BookingHomeSummaryPage> {
 
     FirstTime? discountFirstTime = await servicesBookings.fistBuild();
     double discount = 0.0;
-
+    provider.percentFirstTime = 0;
 
     if(discountFirstTime?.first == 0){
       //provider.giftList?.removeWhere((element) => element.giftProperties!.giftType == "discount");

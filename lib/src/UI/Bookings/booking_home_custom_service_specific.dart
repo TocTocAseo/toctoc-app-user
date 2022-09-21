@@ -368,6 +368,9 @@ class BookingHomeCustomSpecificService
   _summaryService() {
     provider.summaryService = null;
     provider.totalActivity = 0;
+
+    provider.clearData();
+
     List<Activity?> activitySelected = [];
     for (var item in provider.activities!) {
       if (item.activity!.select) {

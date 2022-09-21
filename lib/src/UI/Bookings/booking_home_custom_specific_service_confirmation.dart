@@ -33,6 +33,7 @@ class _BookingHomeCustomSpecificServiceConfirmationPageState
   @override
   void initState() {
     provider = Provider.of<ProviderBookings>(this.context, listen: false);
+
     WidgetsBinding.instance!.addPostFrameCallback((_) async {
       List<DataMachinesInfoVO>? mach =
           await servicesBookings.machineService(context);
@@ -45,7 +46,7 @@ class _BookingHomeCustomSpecificServiceConfirmationPageState
 
   @override
   Widget build(BuildContext context) {
-    provider = Provider.of<ProviderBookings>(this.context);
+    provider = Provider.of<ProviderBookings>(context);
     return Scaffold(
       key: _scaffoldKey,
       body: Builder(

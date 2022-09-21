@@ -522,6 +522,15 @@ class ProviderBookings with ChangeNotifier{
     notifyListeners();
   }
 
+  clearData(){
+    valueService?.costBasic = "0";// = DataValueServiceVO();
+    valueService?.costTotal = "0";
+    valueService?.discount = "0";
+    addMachine = false;
+    machines = [];
+
+  }
+
   DataValueServiceVO? get valueService {
     return _valueService;
   }

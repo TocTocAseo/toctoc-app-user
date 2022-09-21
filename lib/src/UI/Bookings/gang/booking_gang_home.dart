@@ -421,6 +421,7 @@ class _BookingGangHomePageState extends State<BookingGangHomePage> {
   /*Continue service*/
   _continueService() async{
     FirstTime? discountFirstTime = await servicesBookings.fistBuild();
+    provider.percentFirstTime = 0;
     if(discountFirstTime?.first == 0){
       providerBookings.selectDiscount  = ((discountFirstTime?.discount?[0].discountPercent??0).toDouble())/100;
       provider.percentFirstTime = discountFirstTime?.discount?[0].discountPercent??0;

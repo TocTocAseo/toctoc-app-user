@@ -25,6 +25,10 @@
             android:screenOrientation="portrait"
             android:theme="@style/Theme.AppCompat.Light.NoActionBar"/>
 
+        <meta-data
+            android:name="com.google.firebase.messaging.default_notification_icon"
+            android:resource="@mipmap/icon_push" />
+
         <!--key Maps-->
         <meta-data android:name="com.google.android.geo.API_KEY"
             android:value="AIzaSyARRTTlYq6tG1FLsJC9YyuR9NSRQpGRR2A"/>

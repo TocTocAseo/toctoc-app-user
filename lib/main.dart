@@ -3,9 +3,11 @@ import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:http/http.dart';
 import 'package:provider/provider.dart';
+import 'package:toc_toc/src/Models/Notifications/data_get_notifications.dart';
 import 'package:toc_toc/src/Providers/provider_Orders.dart';
 import 'package:toc_toc/src/Providers/provider_bookings.dart';
 import 'package:toc_toc/src/Providers/provider_create_order.dart';
@@ -24,6 +26,11 @@ import 'package:toc_toc/src/Utils/colors.dart';
 import 'package:toc_toc/src/Utils/preferences_user.dart';
 import 'package:toc_toc/src/Utils/singleton.dart';
 import 'package:toc_toc/src/Utils/utils.dart';
+import 'package:rxdart/rxdart.dart';
+
+FlutterLocalNotificationsPlugin flutterLocalNotificationsPlugin = FlutterLocalNotificationsPlugin();
+final BehaviorSubject<ReceivedNotificationVO> didReceiveLocalNotificationSubject = BehaviorSubject<ReceivedNotificationVO>();
+final BehaviorSubject<String> selectNotificationSubject = BehaviorSubject<String>();
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -32,6 +39,26 @@ void main() async {
   await NotificationsPushServices.initializeApp();
   final servicesOnboarding = new ServicesOnboarding();
   await servicesOnboarding.accessToken();
+
+  var initializationSettingsAndroid = AndroidInitializationSettings('@mipmap/icon_push');
+  var initializationSettingsIOS = IOSInitializationSettings(
+      requestAlertPermission: false,
+      requestBadgePermission: false,
+      requestSoundPermission: false,
+      onDidReceiveLocalNotification:
+          (int? id, String? title, String? body, String? payload) async {
+        didReceiveLocalNotificationSubject.add(ReceivedNotificationVO(
+            id: id, title: title, body: body, payload: payload));
+      });
+  var initializationSettings = InitializationSettings(
+      android: initializationSettingsAndroid, iOS: initializationSettingsIOS);
+  await flutterLocalNotificationsPlugin.initialize(initializationSettings,
+      onSelectNotification: (String? payload) async {
+        if (payload != null) {
+          debugPrint('notification payload: ' + payload);
+        }
+        selectNotificationSubject.add(payload!);
+      });
 
   runApp(ChangeNotifierProvider(
       create: (BuildContext context) { return ProviderGlobal(); },
@@ -47,6 +74,7 @@ class StateMyApp extends State<MyApp> {
   final singleton = Singleton();
   final prefs = PreferencesUser();
   final GlobalKey<ScaffoldMessengerState> scaffoldKey = GlobalKey<ScaffoldMessengerState>();
+  final GlobalKey<NavigatorState> navigatorKey = GlobalKey<NavigatorState>();
 
   @override
   void initState() {
@@ -55,11 +83,16 @@ class StateMyApp extends State<MyApp> {
     WidgetsBinding.instance!.addPostFrameCallback((_) async {
 
     });
-    NotificationsPushServices.messagesStream.listen((event) {
-      print("MyApp: ${event}");
-      context.read<ProviderGlobal>().icon = "ic_bell_notifications.png";
-    }
-    );
+    NotificationsPushServices.dataNotification.listen((event) {
+      print("MyApp: ${event['isLocal']}");
+      if(event['isLocal']){
+        _showNotification(event['title'],event['description']);
+      }else{
+        _launchNotification(event['type']);
+      }
+
+    });
+
 
   }
 
@@ -150,6 +183,66 @@ class StateMyApp extends State<MyApp> {
             return Center(
               child: CircularProgressIndicator(color: CustomColors.blue),
             );
+          }
+        });
+  }
+
+  void _showNotification(String title, String description) async {
+    var androidPlatformChannelSpecifics = AndroidNotificationDetails(
+        'your channel id', 'your channel name', channelDescription: 'your channel description',
+        importance: Importance.max, priority: Priority.high);
+    var iOSPlatformChannelSpecifics = IOSNotificationDetails(
+        presentAlert: true, presentBadge: true, presentSound: true);
+    var platformChannelSpecifics = NotificationDetails(
+        android: androidPlatformChannelSpecifics,
+        iOS: iOSPlatformChannelSpecifics);
+    await flutterLocalNotificationsPlugin.show(
+        0, title, description, platformChannelSpecifics,
+        payload: 'Default_Sound');
+  }
+
+  _launchNotification(String typeNotification ){
+
+    switch (typeNotification){
+      case 'notification':
+      //navigatorKey.currentState!.pushNamed('notifications');
+        break;
+      case 'event':
+      //navigatorKey.currentState!.pushNamed('event');
+        break;
+      case 'communication':
+      //navigatorKey.currentState!.pushNamed('communication');
+        break;
+      case 'stereo'://Request quotation user
+      //navigatorKey.currentState!.pushNamed('stereo');
+        break;
+      case 'directory':
+      //navigatorKey.currentState!.pushNamed('directory');
+        break;
+      default:
+      // navigatorKey.currentState!.pushNamed('notifications');
+        break;
+    }
+
+
+  }
+
+  void flutterInitLocalNotification() async {
+    const AndroidInitializationSettings initializationSettingsAndroid =
+    AndroidInitializationSettings('@mipmap/ic_push');
+    final IOSInitializationSettings initializationSettingsIOS =
+    IOSInitializationSettings(
+        requestAlertPermission: true,
+        requestBadgePermission: true,
+        requestSoundPermission: true);
+    final InitializationSettings initializationSettings =
+    InitializationSettings(
+        android: initializationSettingsAndroid,
+        iOS: initializationSettingsIOS);
+    await flutterLocalNotificationsPlugin.initialize(initializationSettings,
+        onSelectNotification: (String? payload) async {
+          if (payload != null) {
+            debugPrint('notification payload: $payload');
           }
         });
   }
