@@ -363,7 +363,7 @@ class BookingHomeSummary extends State<BookingHomeSummaryPage> {
 
   /*Continue creation service*/
   _continueCreateService() {
-      if(providerHome.serviceSelect!.name== "Servicios especificos"){
+      if(providerHome.serviceSelect!.name== "Servicios especificos" || providerHome.serviceSelect!.type == "puntuales"){
         functions.openBookingHomeCustomServiceSpecific(context);
       }else{
         functions.openBookingHomeCustomService(context);
