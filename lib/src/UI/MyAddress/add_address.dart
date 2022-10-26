@@ -748,6 +748,7 @@ class AddAddress extends State<AddAddressPage>{
   _cities() {
     validators.connectionStatus(context, _eventCities);
   }
+
   _eventCities() async {
     var request = await (servicesAddress.cities(this.context, provider.stateSelect==null?'0':provider.stateSelect!.id.toString(), _eventTimeOut));
     if(request!.items![0]!=null){

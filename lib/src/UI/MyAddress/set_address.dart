@@ -18,6 +18,7 @@ import 'package:toc_toc/src/Utils/strings.dart';
 import 'package:toc_toc/src/Utils/validators.dart';
 import 'package:diacritic/diacritic.dart';
 import 'package:location/location.dart';
+import 'package:location/location.dart' as loc;
 
 class SetAddressPage extends StatefulWidget {
   final bool can;
@@ -34,6 +35,7 @@ class SetAddress extends State<SetAddressPage>
   final servicesAddress = new ServicesAddress();
   AnimationController? _controllerAnimation;
   late GoogleMapController mapController;
+
   CameraPosition _initialPosition = CameraPosition(
     target: LatLng(0.0, -0.0),
     zoom: 1,
@@ -41,7 +43,7 @@ class SetAddress extends State<SetAddressPage>
 
   @override
   void initState() {
-    getPermissions();
+  // getPermissionGps();
     _controllerAnimation = AnimationController(
         vsync: this, duration: Duration(milliseconds: 1500));
     _controllerAnimation!.value = 0;
@@ -51,16 +53,10 @@ class SetAddress extends State<SetAddressPage>
       provider.viewEmpty = false;
       provider.enableGeoCode = false;
       provider.viewMarker = false;
+
     });
-    initView();
     _initAnimation();
     super.initState();
-  }
-
-  initView() async {
-    Future.delayed(const Duration(milliseconds: 1500), () {
-      _geocodeFromAddressToCor();
-    });
   }
 
   @override
@@ -113,7 +109,7 @@ class SetAddress extends State<SetAddressPage>
                   child: Container(
                     width: MediaQuery.of(context).size.width,
                     height: MediaQuery.of(context).size.height,
-                    child: _map(context),
+                    child:_map(context)
                   ),
                 ),
                 Visibility(
@@ -194,6 +190,7 @@ class SetAddress extends State<SetAddressPage>
       initialCameraPosition: _initialPosition,
       onMapCreated: (controller) {
         mapController = controller;
+        _geocodeFromAddressToCor();
       },
     );
   }
@@ -212,6 +209,10 @@ class SetAddress extends State<SetAddressPage>
         LatLng(provider.latAddress, provider.lonAddress), 16.0));
     Future.delayed(const Duration(milliseconds: 1500), () {
       provider.viewMarker = true;
+    });
+
+    setState(() {
+
     });
   }
 
@@ -297,7 +298,33 @@ class SetAddress extends State<SetAddressPage>
     provider.loadingBtn = true;
     compareCountry();
   }
-  getPermissions(){
+
+
+
+  getPermissionGps() async {
+    loc.Location location = new loc.Location();
+    bool _serviceEnabled;
+    PermissionStatus _permissionGranted;
+    LocationData _locationData;
+    _serviceEnabled = await location.serviceEnabled();
+
+    if (!_serviceEnabled) {
+      _serviceEnabled = await location.requestService();
+      if (!_serviceEnabled) {
+        return;
+      }
+    }
+
+    _permissionGranted = await location.hasPermission();
+    if (_permissionGranted == PermissionStatus.denied) {
+      _permissionGranted = await location.requestPermission();
+      if (_permissionGranted != PermissionStatus.granted) {
+        loc.LocationData locationData;
+        locationData = await location.getLocation();
+        //getLocation(locationData);
+        return;
+      }
+    }
 
   }
 }

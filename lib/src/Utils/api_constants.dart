@@ -9,13 +9,13 @@ class ApiConstants {
 
   //static const String urlBase =
 
-  static const String urlBase =                   'http://toctocapi.inkubo.co:50039/v1/';
-  static const String urlPayment =               'http://toctocapi.inkubo.co:50039/payment/';
-//  static const String urlBase =                     'http://192.168.1.38:50039/v1/';
+  //static const String urlBase =                   'http://toctocapi.inkubo.co:50039/v1/';
+  //static const String urlPayment =               'http://toctocapi.inkubo.co:50039/payment/';
+  //static const String urlBase =                     'http://toctocapi.inkubo.co:50039/v1/';
 
   /*Production environment*/
- // static const String urlBase =                 'http://api.toctocaseo.com/v1/';
-  //static const String urlPayment =               'http://api.toctocaseo.com/payment/';
+  static const String urlBase =                 'http://api.toctocaseo.com/v1/';
+  static const String urlPayment =               'http://api.toctocaseo.com/payment/';
 
 
 
