@@ -1,13 +1,21 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_staggered_animations/flutter_staggered_animations.dart';
+import 'package:page_transition/page_transition.dart';
 import 'package:provider/provider.dart';
 import 'package:pull_to_refresh/pull_to_refresh.dart';
 import 'package:toc_toc/src/Models/data_address_VO.dart';
+import 'package:toc_toc/src/Models/data_dates_create_order.dart';
+import 'package:toc_toc/src/Providers/provider_bookings.dart';
+import 'package:toc_toc/src/Providers/provider_create_order.dart';
+import 'package:toc_toc/src/Providers/provider_home.dart';
 import 'package:toc_toc/src/Providers/provider_my_address.dart';
 import 'package:toc_toc/src/Services/services_address.dart';
+import 'package:toc_toc/src/Services/services_create_order.dart';
+import 'package:toc_toc/src/UI/Home/home.dart';
 import 'package:toc_toc/src/UI/MyAddress/Widgets/widgets_my_address.dart';
 import 'package:toc_toc/src/UI/Widgets/container_no_internet.dart';
+import 'package:toc_toc/src/UI/Widgets/dialog_default.dart';
 import 'package:toc_toc/src/UI/Widgets/menu_drawer.dart';
 import 'package:toc_toc/src/UI/Widgets/widgets_custom.dart';
 import 'package:toc_toc/src/Utils/back_handle.dart';
@@ -27,9 +35,16 @@ class MyAddress extends State<MyAddressPage>{
   final prefs = PreferencesUser();
   final GlobalKey<ScaffoldState> _scaffoldKey = new GlobalKey<ScaffoldState>();
   late ProviderMyAddress provider;
+  late ProviderBookings providerBookings;
   final servicesAddress = new ServicesAddress();
   var limit = 10;
   RefreshController refreshController = RefreshController(initialRefresh: false);
+  late ProviderHome providerHome;
+  late ProviderCreateOrder providerCreateOrder;
+  late ProviderMyAddress providerMyAddress;
+  final servicesCreateOrder = ServicesCreateOrder();
+
+
   @override
   void initState() {
     provider = Provider.of<ProviderMyAddress>(this.context,listen: false);
@@ -52,7 +67,11 @@ class MyAddress extends State<MyAddressPage>{
   @override
   Widget build(BuildContext context) {
     singleton.contextGlobal = context;
+    providerCreateOrder = Provider.of<ProviderCreateOrder>(context);
+    providerHome = Provider.of<ProviderHome>(context);
     provider = Provider.of<ProviderMyAddress>(this.context);
+    providerBookings = Provider.of<ProviderBookings>(context);
+    providerMyAddress = Provider.of<ProviderMyAddress>(context);
     return WillPopScope(
       onWillPop: backHandle.callToast,
       child: Scaffold(
@@ -165,14 +184,111 @@ class MyAddress extends State<MyAddressPage>{
       ),
     );
   }
+
 _selectAddres(DataAddressInfoVO item) {
   provider.addressSelect = item;
-  if(widget.can){
-    functions.openProfessionals(context);
+  //__
+  if(providerHome.serviceSelect?.type == "gang"){
+    _createOrder();
   }else{
-    (){};
+    if(widget.can){
+      functions.openProfessionals(context);
+    }else{
+          (){};
+    }
   }
+
 }
+
+  String typeService() {
+
+    providerBookings.serviceTypeId =
+        providerBookings.typesServiceSelect?.id ?? 0;
+
+    switch (providerHome.serviceSelect?.type ?? "") {
+      case "puntuales":
+        return Strings.specific;
+      case "general":
+        return Strings.general;
+      case "gang":
+        return Strings.gang;
+      default:
+        return Strings.general;
+    }
+  }
+
+  _createOrder() async {
+    var machineId;
+    var priceMachine;
+    if (providerBookings.addMachine) {
+      machineId = providerBookings.machines?[0].id;
+      priceMachine = providerBookings.machines?[0].price;
+    } else {
+      machineId = 0;
+      priceMachine = 0;
+    }
+    //Added list gifts
+    List<GiftCreateOrder>? giftList = [];
+    giftList = [];
+    //Create list of dates
+    List<DataDatesCreateOrder> dates = [];
+    providerBookings.daysServiceDifferentHour.forEach((value) {
+      DataDatesCreateOrder dat = DataDatesCreateOrder(
+          date: value.date,
+          totalperday:
+          int.parse(providerBookings.typesServiceSelect?.price ?? "0"),
+          startHour: providerBookings.startHourGang,
+          endHour: 0,
+          activities: [],
+          areas: []);
+      dates.add(dat);
+    });
+    var realTotal = double.parse(providerBookings.valueService?.costTotal ?? "0").toInt() +(priceMachine
+    )- (providerCreateOrder.itemValidateCoupon?.discountValue ?? 0);
+
+    int? request = await servicesCreateOrder.serviceCreateOrder(
+        context,
+        "",
+        providerMyAddress.addressSelect!.id!,
+        providerBookings.serviceTypeId,
+        providerBookings.comments,
+        machineId,
+        dates,
+        (providerCreateOrder.itemValidateCoupon?.id??0).toString(),
+        realTotal.toInt(),
+        providerBookings.tip,
+        double.parse(providerBookings.valueService?.discount ?? "0").toInt(),
+        providerCreateOrder.itemValidateCoupon?.discountValue ?? 0,
+        providerBookings.countMeters,
+        giftList,
+        typeService());
+    if (request != 0) {
+      providerCreateOrder.createOrderId = request ?? 0;
+
+      bool? addImage = await servicesCreateOrder.serviceAddImage(context, providerBookings.imageGang!, providerCreateOrder.createOrderId );
+      if(addImage??false){
+
+        //show alert Nos estaremos comunicando contigo
+       // functions.openPayment(context);
+        dialogDefault(context, "", Strings.weContact, Strings.accept, (){
+          Navigator.of(context).pushReplacement(PageTransition(
+              type: PageTransitionType.bottomToTop,
+              curve: Curves.decelerate,
+              duration: Duration(milliseconds: 500),
+              child: HomePage()));
+        });
+      }else{
+        functions.openSnackBarInfo(
+            context, Strings.error_create_order, CustomColors.red, 'ic_sad.png');
+      }
+
+    } else {
+      functions.openSnackBarInfo(
+          context, Strings.error_create_order, CustomColors.red, 'ic_sad.png');
+    }
+  }
+
+
   _footer() {
     return Container(
       height: 70,
@@ -229,7 +345,8 @@ _selectAddres(DataAddressInfoVO item) {
     var request = await (servicesAddress.address(this.context, limit, provider.page, _eventTimeOutAddress) );
     if(request!.items!=null){
       await Future.delayed(Duration(milliseconds: 500));
-      for(var item in request.items!){provider.addAddress = item;}
+      for(var item in request.items!){provider.addAddress
+      = item;}
       //provider.totalPage=request.totalPages;
       provider.loadingView = false;
       provider.viewEmpty = false;

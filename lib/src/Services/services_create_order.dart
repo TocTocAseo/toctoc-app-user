@@ -60,7 +60,7 @@ class ServicesCreateOrder {
       String type) async {
 
     Map jsonData = {
-      "professional": professionalId,
+      "professional": professionalId,//null
       "address": addressId,
       "propertyServiceType": propertyServiceTypeId,
       "comments": comments,

@@ -2109,8 +2109,8 @@ Widget itemArea(
                         child: Container(
                             child: Image(
                           image: AssetImage('assets/images/ic_less.png'),
-                          width: 20,
-                          height: 20,
+                          width: 30,
+                          height: 30,
                           fit: BoxFit.cover,
                         ))),
                     Expanded(
@@ -2131,8 +2131,8 @@ Widget itemArea(
                         child: Container(
                             child: Image(
                           image: AssetImage('assets/images/ic_more.png'),
-                          width: 20,
-                          height: 20,
+                          width: 30,
+                          height: 30,
                           fit: BoxFit.cover,
                         ))),
                   ],
@@ -2148,7 +2148,8 @@ Widget itemArea(
                     padding:
                         const EdgeInsets.symmetric(horizontal: 15, vertical: 5),
                     child: Text(
-                      item.hours.toString() + " horas",
+                     // item.hours.toString() + " horas",
+                    item.quantityUpdate.toString()  == "" || item.quantityUpdate.toString()  == "1" ? item.hours.toString() + " hora" :  item.quantityUpdate.toString() +" horas",
                       style: TextStyle(
                           fontFamily: Strings.font_book,
                           fontSize: Dimens.fontSize16,

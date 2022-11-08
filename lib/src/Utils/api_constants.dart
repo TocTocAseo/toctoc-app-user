@@ -10,8 +10,8 @@ class ApiConstants {
   //static const String urlBase =
 
   //static const String urlBase =                   'http://toctocapi.inkubo.co:50039/v1/';
-  //static const String urlPayment =               'http://toctocapi.inkubo.co:50039/payment/';
-  //static const String urlBase =                     'http://toctocapi.inkubo.co:50039/v1/';
+  //static const String urlPayment =               'http://toctocapi.inkubo.co/payment/';
+  //static const String urlBase =                     'http://toctocapi.inkubo.co/v1/';
 
   /*Production environment*/
   static const String urlBase =                 'http://api.toctocaseo.com/v1/';
@@ -25,6 +25,7 @@ class ApiConstants {
     var headerAccessToken =                       {"Content-Type": "application/json", 'X-TOC-Access-Token': accessToken};
     return headerAccessToken;
   }
+
   Map getHeaderAuthToken(String authToken)      {
     var headerAuthToken =                       {"Content-Type": "application/json", 'X-TOC-Auth-Token': authToken};
     return headerAuthToken;
