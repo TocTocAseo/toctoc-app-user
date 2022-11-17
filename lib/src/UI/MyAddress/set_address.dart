@@ -233,6 +233,7 @@ class SetAddress extends State<SetAddressPage>
       Future.delayed(const Duration(milliseconds: 1000), () {
         provider.address = locationAddress;
         provider.loadingMarker = false;
+        compareCountry();
       });
     }
   }
@@ -296,10 +297,8 @@ class SetAddress extends State<SetAddressPage>
   /*Event for add address*/
   _eventAddAddress() async {
     provider.loadingBtn = true;
-    compareCountry();
+    _geocodeFromCorToAddress();
   }
-
-
 
   getPermissionGps() async {
     loc.Location location = new loc.Location();

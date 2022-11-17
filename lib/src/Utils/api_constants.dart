@@ -18,7 +18,6 @@ class ApiConstants {
   static const String urlPayment =               'http://api.toctocaseo.com/payment/';
 
 
-
   static const String key_encrypt =               'UnMgmGNjuM8LjmMKWznskPBdhMwnablJ';
   static const int timeOut =                      40;
   Map getHeaderAccessToken(String accessToken)    {

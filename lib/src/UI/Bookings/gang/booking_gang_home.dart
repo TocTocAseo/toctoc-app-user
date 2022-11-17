@@ -326,7 +326,7 @@ class _BookingGangHomePageState extends State<BookingGangHomePage> {
                 },
                 onDaySelected: (daySelected, dayFocus){
                   bool holy = false;
-                  provider.holidayList!.forEach((element) {
+                  provider.holidayList?.forEach((element) {
                     if(element.holiday == DateFormat('yyyy-MM-dd').format(daySelected)){
                       holy = true;
                       return;

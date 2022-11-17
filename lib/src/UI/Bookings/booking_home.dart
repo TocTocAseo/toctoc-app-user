@@ -431,7 +431,7 @@ class BookingHome extends State<BookingHomePage> {
               },
               onDaySelected: (daySelected, dayFocus){
                  bool holy = false;
-                provider.holidayList!.forEach((element) {
+                provider.holidayList?.forEach((element) {
                   if(element.holiday == DateFormat('yyyy-MM-dd').format(daySelected)){
                    holy = true;
                     return;

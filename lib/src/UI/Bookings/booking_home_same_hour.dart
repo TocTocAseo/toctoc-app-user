@@ -189,7 +189,7 @@ class BookingHomeSameHour extends State<BookingHomeSameHourPage> {
                       child: itemDayServiceSameHour(
                           context,
                           utils.formatDate(
-                              provider.daysService[index]!.toString()),
+                              provider.daysService[index].toString()),
                           (provider.rangeServiceSelect!.open!) +
                               ' - ' +
                               (provider.rangeServiceSelect!.close!),

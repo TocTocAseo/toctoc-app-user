@@ -23,8 +23,8 @@ class HistorialOrders extends StatefulWidget {
 }
 
 class _HistorialOrdersState extends State<HistorialOrders> {
-  DateTime _startDate = DateTime.now();
-  DateTime _finishDate = DateTime.now();
+  DateTime? _startDate ;
+  DateTime? _finishDate ;
   final prefs = PreferencesUser();
   final GlobalKey<ScaffoldState> _scaffoldKey = new GlobalKey<ScaffoldState>();
   final servicesOrder = new ServicesOrder();
@@ -34,6 +34,8 @@ class _HistorialOrdersState extends State<HistorialOrders> {
 
   RefreshController refreshController =
   RefreshController(initialRefresh: false);
+
+
   @override
   void initState() {
     providerOrders = Provider.of<ProviderOrders>(this.context, listen: false);
@@ -173,8 +175,8 @@ class _HistorialOrdersState extends State<HistorialOrders> {
 /*Refresh list*/
   void _onRefresh() async {
     await Future.delayed(Duration(milliseconds: 1000));
-    _startDate = DateTime.now();
-    _finishDate = DateTime.now();
+   // _startDate = DateTime.now();
+   // _finishDate = DateTime.now();
     refreshController.refreshCompleted();
     hasData = false;
     setState(() {
@@ -275,12 +277,15 @@ class _HistorialOrdersState extends State<HistorialOrders> {
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    Text(
-                      DateFormat("yyyy-MM-dd").format(_startDate) ==
-                              DateFormat("yyyy-MM-dd").format(DateTime.now())
-                          ? "Fecha inicio"
-                          : DateFormat("yyyy-MM-dd")
-                              .format(_startDate)
+                    _startDate == null ? Text(
+                   "Fecha inicio",
+                      style: TextStyle(
+                          fontFamily: Strings.font_medium,
+                          fontSize: Dimens.fontSize13,
+                          color: CustomColors.gray),
+                    ): Text(
+                          DateFormat("yyyy-MM-dd")
+                              .format(_startDate!)
                               .toString(),
                       style: TextStyle(
                           fontFamily: Strings.font_medium,
@@ -301,7 +306,7 @@ class _HistorialOrdersState extends State<HistorialOrders> {
                 showDatePicker(
                         context: context,
                         initialDate:
-                            _startDate == null ? DateTime.now() : _startDate,
+                           DateTime.now(),// _startDate == null ? DateTime.now() : _startDate,
                         firstDate: DateTime(2020),
                         lastDate: DateTime.now())
                     .then((date) => {
@@ -344,11 +349,11 @@ class _HistorialOrdersState extends State<HistorialOrders> {
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
                     Text(
-                      DateFormat("yyyy-MM-dd").format(_finishDate) ==
-                              DateFormat("yyyy-MM-dd").format(DateTime.now())
+                      _finishDate ==
+                             null
                           ? "Fecha final"
                           : DateFormat("yyyy-MM-dd")
-                              .format(_finishDate)
+                              .format(_finishDate!)
                               .toString(),
                       style: TextStyle(
                           fontFamily: Strings.font_medium,
@@ -369,9 +374,10 @@ class _HistorialOrdersState extends State<HistorialOrders> {
                 showDatePicker(
                         context: context,
                         initialDate:
-                            _finishDate == null ? DateTime.now() : _finishDate,
-                        firstDate: _startDate,
-                        lastDate: DateTime.now()
+                           // _finishDate == null ? DateTime.now() : _finishDate,
+                        DateTime.now(),
+                        firstDate:  DateTime.now(),//_startDate,
+                        lastDate: DateTime.now().add(Duration(days: 90))
                         // DateTime.now()
                         )
                     .then((date) => {
@@ -391,26 +397,18 @@ class _HistorialOrdersState extends State<HistorialOrders> {
   }
 
   _eventSearchHistory() async {
-    if (DateFormat("yyyy-MM-dd").format(_startDate) ==
-            DateFormat("yyyy-MM-dd").format(DateTime.now()) ||
-        DateFormat("yyyy-MM-dd").format(_finishDate) ==
-            DateFormat("yyyy-MM-dd").format(DateTime.now())) {
-      functions.openSnackBarInfoYellow(context, Strings.no_date_history,
-          CustomColors.yellow, 'ic_prevention.png');
+    List<ItemsHistoryOrder>? request =
+    await (servicesOrder.serviceGetHistoryOrder(
+        context,
+        DateFormat("yyyy-MM-dd").format(_startDate ?? DateTime.now()).toString(),
+        DateFormat("yyyy-MM-dd").format(_finishDate ?? DateTime.now()).toString()));
+    if (request != null) {
+      hasData = true;
+      providerOrders.listHistoryOrder = request;
     } else {
-      List<ItemsHistoryOrder>? request =
-          await (servicesOrder.serviceGetHistoryOrder(
-              context,
-              DateFormat("yyyy-MM-dd").format(_startDate).toString(),
-              DateFormat("yyyy-MM-dd").format(_finishDate).toString()));
-      if (request != null) {
-        hasData = true;
-        providerOrders.listHistoryOrder = request;
-      } else {
-        hasData = false;
-        functions.openSnackBarInfo(
-            context, Strings.no_orders_history, CustomColors.red, 'ic_sad.png');
-      }
+      hasData = false;
+      functions.openSnackBarInfo(
+          context, Strings.no_orders_history, CustomColors.red, 'ic_sad.png');
     }
   }
 
