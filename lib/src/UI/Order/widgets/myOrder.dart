@@ -33,6 +33,7 @@ class _MyOrderState extends State<MyOrder> {
   void initState(){
     providerOrders = Provider.of<ProviderOrders>(this.context, listen: false);
     WidgetsBinding.instance!.addPostFrameCallback((_) async {
+      providerOrders.listHistoryOrder = [];
       _getOrders();
     });
     super.initState();

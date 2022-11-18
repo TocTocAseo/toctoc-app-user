@@ -1,3 +1,4 @@
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_staggered_animations/flutter_staggered_animations.dart';
 import 'package:intl/intl.dart';
@@ -39,6 +40,9 @@ class _HistorialOrdersState extends State<HistorialOrders> {
   @override
   void initState() {
     providerOrders = Provider.of<ProviderOrders>(this.context, listen: false);
+    WidgetsBinding.instance?.addPostFrameCallback((timeStamp) {
+      providerOrders.listHistoryOrder = [];
+    });
     super.initState();
   }
 

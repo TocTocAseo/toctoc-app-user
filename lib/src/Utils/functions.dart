@@ -48,6 +48,7 @@ import 'package:toc_toc/src/UI/Onboarding/select_access.dart';
 import 'package:toc_toc/src/UI/Onboarding/terms_conditions.dart';
 import 'package:toc_toc/src/UI/Onboarding/tour.dart';
 import 'package:toc_toc/src/UI/Onboarding/welcome.dart';
+import 'package:toc_toc/src/UI/Order/callBack_payment.dart';
 import 'package:toc_toc/src/UI/Order/detail_subOrder.dart';
 import 'package:toc_toc/src/UI/Order/historial_orders.dart';
 import 'package:toc_toc/src/UI/Order/search_order.dart';
@@ -431,6 +432,14 @@ class Functions {
         curve: Curves.decelerate,
         duration: Duration(milliseconds: 500),
         child: HomePage()));
+  }
+
+  openDialogPayment(BuildContext context) {
+    Navigator.of(context).pushReplacement(PageTransition(
+        type: PageTransitionType.bottomToTop,
+        curve: Curves.decelerate,
+        duration: Duration(milliseconds: 500),
+        child: CallBackPayments()));
   }
 
   /*View Booking Home*/

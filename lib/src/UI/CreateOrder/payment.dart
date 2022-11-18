@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'dart:convert';
+import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
@@ -42,6 +43,8 @@ class _PaymentPageState extends State<PaymentPage> {
         Provider.of<ProviderMyAddress>(this.context, listen: false);
     WidgetsBinding.instance!.addPostFrameCallback((_) {});
 
+    if (Platform.isAndroid) WebView.platform = SurfaceAndroidWebView(); // <<== THIS
+
     super.initState();
   }
 
@@ -57,6 +60,7 @@ class _PaymentPageState extends State<PaymentPage> {
     providerMyAddress = Provider.of<ProviderMyAddress>(this.context);
     return Scaffold(
       key: _scaffoldKey,
+      resizeToAvoidBottomInset: true,
       body: Builder(
         builder: (context) {
           return _body(context);
@@ -106,7 +110,7 @@ class _PaymentPageState extends State<PaymentPage> {
                     ) {
                  singleton.idItemMenu=1;
                   Navigator.pushReplacement(context,
-                      functions.openHome(context));
+                      functions.openDialogPayment(context));
                 }else if(request.url.contains("http://secure2.payco.co/callback_app?ref_payco=")){
                   Navigator.pop(context);
                 }
