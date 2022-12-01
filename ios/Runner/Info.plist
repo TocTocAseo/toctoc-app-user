@@ -52,11 +52,11 @@
 	<dict>
 		<key>NSAllowsArbitraryLoads</key>
 		<true/>
+		<key>NSAllowsArbitraryLoadsForMedia</key>
+		<true/>
 		<key>NSAllowsArbitraryLoadsInWebContent</key>
 		<true/>
 	</dict>
-	<key>NSAppleMusicUsageDescription</key>
-	<string>La aplicación requiere este permiso para darte una mejor experiencia.</string>
 	<key>NSBluetoothAlwaysUsageDescription</key>
 	<string>La aplicación requiere este permiso para darte una mejor experiencia.</string>
 	<key>NSBluetoothPeripheralUsageDescription</key>
@@ -65,8 +65,6 @@
 	<string>La aplicación requiere este permiso para darte una mejor experiencia.</string>
 	<key>NSCameraUsageDescription</key>
 	<string>La aplicación requiere permisos para acceder a la cámara y configurar tus fotos.</string>
-	<key>NSContactsUsageDescription</key>
-	<string>La aplicación requiere permiso para acceder a tus contactos y permitir comunicarte con ellos.</string>
 	<key>NSLocationAlwaysAndWhenInUseUsageDescription</key>
 	<string>La aplicación requiere permisos de ubicación para agregar tu dirección.</string>
 	<key>NSLocationAlwaysUsageDescription</key>
@@ -75,14 +73,10 @@
 	<string>La aplicación requiere permisos de ubicación para agregar tu dirección.</string>
 	<key>NSLocationWhenInUseUsageDescription</key>
 	<string>La aplicación requiere permisos de ubicación para agregar tu dirección.</string>
-	<key>NSMotionUsageDescription</key>
-	<string>La aplicación requiere este permiso para darte una mejor experiencia.</string>
 	<key>NSPhotoLibraryAddUsageDescription</key>
 	<string>La aplicación requiere permisos para acceder a las fotos para configurar tu foto de perfil.</string>
 	<key>NSPhotoLibraryUsageDescription</key>
 	<string>La aplicación requiere permisos para acceder a las fotos para configurar tu foto de perfil.</string>
-	<key>NSSpeechRecognitionUsageDescription</key>
-	<string>La aplicación requiere este permiso para darte una mejor experiencia.</string>
 	<key>UIBackgroundModes</key>
 	<array>
 		<string>fetch</string>
@@ -107,5 +101,15 @@
 	<false/>
 	<key>io.flutter.embedded_views_preview</key>
 	<string>YES</string>
+	<key>NSSpeechRecognitionUsageDescription</key>
+	<string>recognize speech</string>
+	<key>NSContactsUsageDescription</key>
+	<string>Use your contacts</string>
+	<key>kTCCServiceMediaLibrary</key>
+	<string>User your music </string>
+	<key>NSMotionUsageDescription</key>
+	<string>Use your motion description</string>
+	<key>NSAppleMusicUsageDescription</key>
+	<string>User your media description</string>
 </dict>
 </plist>

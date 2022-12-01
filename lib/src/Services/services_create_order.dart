@@ -61,7 +61,7 @@ class ServicesCreateOrder {
 
     Map jsonData = {
       "professional": professionalId,//null
-      "address": addressId,
+      "address": addressId == 0 ? "" : addressId,
       "propertyServiceType": propertyServiceTypeId,
       "comments": comments,
       "machine": machineId,

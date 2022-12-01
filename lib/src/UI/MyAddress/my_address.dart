@@ -187,7 +187,6 @@ class MyAddress extends State<MyAddressPage>{
 
 _selectAddres(DataAddressInfoVO item) {
   provider.addressSelect = item;
-  //__
   if(providerHome.serviceSelect?.type == "gang"){
     _createOrder();
   }else{
@@ -197,10 +196,9 @@ _selectAddres(DataAddressInfoVO item) {
           (){};
     }
   }
-
 }
 
-  String typeService() {
+ String typeService() {
 
     providerBookings.serviceTypeId =
         providerBookings.typesServiceSelect?.id ?? 0;

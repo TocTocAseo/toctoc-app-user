@@ -192,7 +192,7 @@ class KnowWant extends State<KnowWantPage> {
               margin: EdgeInsets.only(top: 70),
               child: SmartRefresher(
                 enablePullDown: true,
-                enablePullUp: true,
+                enablePullUp: false,
                 footer: ClassicFooter(
                   loadingText: 'Cargando...',
                   textStyle: TextStyle(
@@ -207,7 +207,7 @@ class KnowWant extends State<KnowWantPage> {
                 physics: BouncingScrollPhysics(),
                 controller: refreshController,
                 onRefresh: _onRefresh,
-                onLoading: _onLoading,
+
                 child: SingleChildScrollView(
                   child: _items(),
                 ),
@@ -242,7 +242,7 @@ class KnowWant extends State<KnowWantPage> {
   /*Refresh list loading*/
   void _onLoading() async {
     await Future.delayed(Duration(milliseconds: 1000));
-    init();
+   // init();
     refreshController.loadComplete();
   }
   _items() {
@@ -685,7 +685,6 @@ class KnowWant extends State<KnowWantPage> {
 
   /*Function dialog select days*/
   _functionDialogHome() {
-
     functions.openHome(context);
   }
 }

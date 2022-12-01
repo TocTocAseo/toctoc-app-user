@@ -90,6 +90,7 @@ class _PaymentPageState extends State<PaymentPage> {
         total.toString() +
         "/" +
         tempName+"/"+direction;
+    print("la url de pago es $url");
     return SafeArea(
         child: Container(
       height: MediaQuery.of(context).size.height,
@@ -97,7 +98,7 @@ class _PaymentPageState extends State<PaymentPage> {
       color: CustomColors.white,
       child:
             WebView(
-              initialUrl: url,
+              initialUrl: Uri.encodeFull(url),
               javascriptMode: JavascriptMode.unrestricted,
               onWebViewCreated: (WebViewController webViewController) {
                 _controller.complete(webViewController);

@@ -4,13 +4,21 @@ import 'package:animate_do/animate_do.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_staggered_animations/flutter_staggered_animations.dart';
+import 'package:page_transition/page_transition.dart';
 import 'package:provider/provider.dart';
+import 'package:toc_toc/src/Models/data_dates_create_order.dart';
 import 'package:toc_toc/src/Models/data_machines_VO.dart';
 import 'package:toc_toc/src/Providers/provider_bookings.dart';
+import 'package:toc_toc/src/Providers/provider_create_order.dart';
 import 'package:toc_toc/src/Providers/provider_home.dart';
+import 'package:toc_toc/src/Providers/provider_my_address.dart';
+import 'package:toc_toc/src/Services/services_address.dart';
 import 'package:toc_toc/src/Services/services_bookings.dart';
+import 'package:toc_toc/src/Services/services_create_order.dart';
 import 'package:toc_toc/src/UI/Bookings/Widgets/widgets_bookings.dart';
+import 'package:toc_toc/src/UI/Home/home.dart';
 import 'package:toc_toc/src/UI/MyAddress/Widgets/widgets_my_address.dart';
+import 'package:toc_toc/src/UI/Widgets/dialog_default.dart';
 import 'package:toc_toc/src/UI/Widgets/drop_down.dart';
 import 'package:toc_toc/src/UI/Widgets/widgets_custom.dart';
 import 'package:toc_toc/src/Utils/colors.dart';
@@ -36,11 +44,16 @@ class _CreatedGangServicePageState extends State<CreatedGangServicePage> with Ti
   var _controllerComment = TextEditingController();
   var _commentFocus = FocusNode();
   var limit = 10;
-  var startHour = "17:00";
+  var startHour = "7:00";
   var _controllerMeter = TextEditingController();
   var _meterFocus = FocusNode();
   var _controllerHours = TextEditingController();
   var _hoursFocus = FocusNode();
+
+  final servicesAddress = new ServicesAddress();
+  late ProviderCreateOrder providerCreateOrder;
+  late ProviderMyAddress providerMyAddress;
+  final servicesCreateOrder = ServicesCreateOrder();
 
   //Image
   AnimationController? _controllerImage;
@@ -77,6 +90,8 @@ class _CreatedGangServicePageState extends State<CreatedGangServicePage> with Ti
   Widget build(BuildContext context) {
     providerBookings = Provider.of<ProviderBookings>(this.context);
     providerHome = Provider.of<ProviderHome>(this.context);
+    providerCreateOrder = Provider.of<ProviderCreateOrder>(context);
+    providerMyAddress = Provider.of<ProviderMyAddress>(context);
     return Scaffold(
       key: _scaffoldKey,
       body: Builder(
@@ -395,6 +410,7 @@ class _CreatedGangServicePageState extends State<CreatedGangServicePage> with Ti
                         child: btnCustom(
                             context,
                             _validationContinueService,
+
                             Strings.continue_tour,
                             CustomColors.blueDark,
                             CustomColors.blueDark,
@@ -743,7 +759,7 @@ class _CreatedGangServicePageState extends State<CreatedGangServicePage> with Ti
     validators.customServiceGang(context,
    providerBookings.typesServiceSelect ==null? false: true, providerBookings.startHourGang,
       providerBookings.countMeters, providerBookings.imageGang == null ?true: false,
-        openDetailGang
+      openDetailGang
     );
   }
   openDetailGang(){
@@ -759,4 +775,6 @@ class _CreatedGangServicePageState extends State<CreatedGangServicePage> with Ti
     }
     return null;
   }
+
+
 }
