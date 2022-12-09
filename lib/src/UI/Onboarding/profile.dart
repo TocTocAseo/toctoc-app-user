@@ -437,7 +437,7 @@ class Profile extends State<ProfilePage>
           color: CustomColors.blackText),
       maxLines: 1,
       textAlign: TextAlign.start,
-      keyboardType: TextInputType.number,
+      keyboardType: TextInputType.numberWithOptions(signed: true, decimal: true),//TextInputType.number,
       focusNode: _phoneFocus,
     );
   }

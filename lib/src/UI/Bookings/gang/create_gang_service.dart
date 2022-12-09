@@ -569,7 +569,7 @@ class _CreatedGangServicePageState extends State<CreatedGangServicePage> with Ti
           color: CustomColors.blackText),
       maxLines: 1,
       textAlign: TextAlign.start,
-      keyboardType: TextInputType.number,
+      keyboardType: TextInputType.numberWithOptions(signed: true, decimal: true),//TextInputType.number,
       focusNode: _meterFocus,
     );
   }
@@ -603,7 +603,7 @@ class _CreatedGangServicePageState extends State<CreatedGangServicePage> with Ti
           color: CustomColors.blackText),
       maxLines: 1,
       textAlign: TextAlign.start,
-      keyboardType: TextInputType.number,
+      keyboardType: TextInputType.numberWithOptions(signed: true, decimal: true),//TextInputType.number,
       focusNode: _hoursFocus,
     );
   }
