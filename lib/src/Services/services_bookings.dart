@@ -17,6 +17,7 @@ import 'package:toc_toc/src/Utils/api_constants.dart';
 import 'package:toc_toc/src/Utils/functions.dart';
 import 'package:toc_toc/src/Utils/preferences_user.dart';
 import 'package:http/http.dart' as http;
+import 'package:toc_toc/src/Utils/strings.dart';
 
 class ServicesBookings {
   final prefs = PreferencesUser();
@@ -103,9 +104,38 @@ class ServicesBookings {
       return helperProviderBookings.helperHolidaysService(context, response);
     } catch (_) {
       print(_);
-      return null;
+      return [];
     }
   }
+
+
+  Future<List<HolidaysItems>?> holidays2() async {
+
+    final response = await http.get(Uri.parse(ApiConstants.holidays),
+        headers:
+        apiConstants.getHeaderAuthToken(prefs.authToken.toString())
+        as Map<String, String>?)
+
+        .timeout(const Duration(seconds: ApiConstants.timeOut))
+        .catchError((value) {
+      throw "Ha ocurrido un error de parte nuestra, por favor vuelve a intentarlo.";
+    });
+    Map<String, dynamic> decodeJson = json.decode(response.body);
+
+      if (decodeJson['code'] == 100) {
+        Holidays data = Holidays.fromJson(decodeJson);
+
+        if (data.data!.items!.isEmpty) {
+          return [];
+        } else {
+          return data.data!.items;
+        }
+      } else {
+        return [];
+        //throw decodeJson['message'];
+      }
+    }
+
 
   /*Machine service*/
   Future<List<DataMachinesInfoVO>?> machineService(BuildContext context) async {

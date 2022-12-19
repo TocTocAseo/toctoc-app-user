@@ -68,7 +68,8 @@ class HelperServicesBookings {
     Holidays data = Holidays.fromJson(decodeJSON);
     if (data.code.toString() == "100") {
       if (data.data!.items!.isEmpty) {
-        print(data.data!.items);
+       // print(data.data!.items);
+        return [];
       } else {
         return data.data!.items;
       }

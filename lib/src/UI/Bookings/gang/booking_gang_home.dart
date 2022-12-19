@@ -49,8 +49,7 @@ class _BookingGangHomePageState extends State<BookingGangHomePage> {
     providerHome = Provider.of<ProviderHome>(this.context, listen: false);
     providerBookings = Provider.of<ProviderBookings>(this.context, listen: false);
     WidgetsBinding.instance!.addPostFrameCallback((_) async{
-      List<HolidaysItems>? holidayList = await servicesBookings.holidays(context);
-      provider.holidayList = holidayList;
+      _callHolidays();
       provider.selectedDays = {};
       provider.loadingView = true;
       provider.selectSameHour = false;
@@ -68,6 +67,22 @@ class _BookingGangHomePageState extends State<BookingGangHomePage> {
   void dispose() {
     super.dispose();
   }
+
+  _callHolidays() {
+    validators.connectionStatus(context, getHolidays);
+  }
+
+
+  void getHolidays() async {
+        List<HolidaysItems>? holyDays =  await servicesBookings.holidays2().then((value) {
+          provider.holidayList = value;
+        }, onError: (error) {
+
+        });
+
+
+    }
+
 
   @override
   Widget build(BuildContext context) {
@@ -321,7 +336,7 @@ class _BookingGangHomePageState extends State<BookingGangHomePage> {
                 formatAnimationCurve: Curves.easeInOut,
                 selectedDayPredicate: (DateTime day) {
                   if (day.isAfter(DateTime.now())){
-                    return provider.selectedDaysContainsKey(day);
+                    return  provider.selectedDaysContainsKey(day);
                   } else { return false;}
                 },
                 onDaySelected: (daySelected, dayFocus){

@@ -49,9 +49,9 @@ class BookingHome extends State<BookingHomePage> {
     provider = Provider.of<ProviderBookings>(this.context, listen: false);
     providerHome = Provider.of<ProviderHome>(this.context, listen: false);
     WidgetsBinding.instance!.addPostFrameCallback((_) async{
-      List<HolidaysItems>? holidayList = await servicesBookings.holidays(context);
+      _callHolidays();
       provider.discountFirstTime = 0;
-      provider.holidayList = holidayList;
+
       provider.daysService = [];
       provider.loadingView = true;
       provider.selectSameHour = false;
@@ -67,6 +67,22 @@ class BookingHome extends State<BookingHomePage> {
     _initCreateService();
     _typeServices();
     super.initState();
+  }
+
+
+  _callHolidays() {
+    validators.connectionStatus(context, getHolidays);
+  }
+
+
+  void getHolidays() async {
+    List<HolidaysItems>? holyDays =  await servicesBookings.holidays2().then((value) {
+      provider.holidayList = value;
+    }, onError: (error) {
+
+    });
+
+
   }
 
   @override

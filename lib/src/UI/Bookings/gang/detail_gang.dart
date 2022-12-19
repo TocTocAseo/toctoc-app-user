@@ -13,6 +13,7 @@ import 'package:toc_toc/src/UI/Widgets/widgets_custom.dart';
 import 'package:toc_toc/src/Utils/colors.dart';
 import 'package:toc_toc/src/Utils/functions.dart';
 import 'package:toc_toc/src/Utils/preferences_user.dart';
+import 'package:toc_toc/src/Utils/strings.dart';
 import 'package:toc_toc/src/Utils/utils.dart';
 import 'package:toc_toc/src/Utils/validators.dart';
 
@@ -29,18 +30,21 @@ class _DetailGangPageState extends State<DetailGangPage> {
   final servicesBookings = new ServicesBookings();
   @override
   void initState() {
-    WidgetsBinding.instance!.addPostFrameCallback((_) {});
     providerHome = Provider.of<ProviderHome>(this.context, listen: false);
     providerBookings =
         Provider.of<ProviderBookings>(this.context, listen: false);
-    providerBookings.daysService = [];
-    providerBookings.selectedDays!.entries
-        .map((e) => providerBookings.addDayService = e.key)
-        .toList();
-    providerBookings.daysService.sort((dayA, dayB) => dayA!.compareTo(dayB!));
-    _initDays();
-    _calculateCostService();
-    _contactWhatsAppService();
+    WidgetsBinding.instance!.addPostFrameCallback((_) {
+      providerBookings.daysService = [];
+      providerBookings.selectedDays!.entries
+          .map((e) => providerBookings.addDayService = e.key)
+          .toList();
+      providerBookings.daysService.sort((dayA, dayB) => dayA!.compareTo(dayB!));
+      _initDays();
+      _calculateCostService();
+      _contactWhatsAppService();
+    });
+
+
     super.initState();
   }
 
@@ -83,7 +87,38 @@ class _DetailGangPageState extends State<DetailGangPage> {
                 child: Column(
                   children: [_listDayService(),
                   _whatsappService(),
-                  _footer()],
+                  Visibility(
+                    visible: providerHome.serviceSelect?.type != "gang",
+                      child: _footer()),
+                  Visibility(
+                    visible: providerHome.serviceSelect?.type == "gang",
+                      child: GestureDetector(
+                        onTap: (){
+                          _valueContinueCreateService();
+                        },
+                        child: Container(
+                          width: double.infinity,
+                          margin: EdgeInsets.symmetric(vertical: 30,horizontal: 40),
+                          padding: EdgeInsets.symmetric(horizontal: 10,vertical: 12),
+                          decoration: BoxDecoration(
+                            borderRadius: BorderRadius.circular(8),
+                            border: Border.all(color: Colors.white),
+                            color: CustomColors.blueBackground
+                          ),
+                          child: Text(
+                            "Continuar",
+                            textAlign: TextAlign.center,
+                            style: TextStyle(
+                              fontSize: 15,
+                              color: Colors.white,
+                              fontFamily: Strings.font_medium
+                            ),
+                          ),
+                        ),
+                      )
+                  )
+
+                  ],
                 ),
               ),
             ),

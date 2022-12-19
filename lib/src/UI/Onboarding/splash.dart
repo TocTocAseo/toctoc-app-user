@@ -18,7 +18,12 @@ class Splash extends State<SplashPage> with SingleTickerProviderStateMixin{
     _controllerAnimation = AnimationController(vsync: this,duration: Duration(milliseconds: 3500));
     _controllerAnimation!.value=0;
     _initAnimation();
-    Future.delayed(const Duration(milliseconds: 4000),(){validateView();});
+    Future.delayed(const Duration(milliseconds: 4000),(){
+      if(mounted){
+        validateView();
+      }
+
+    });
     super.initState();
   }
 
