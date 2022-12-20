@@ -79,10 +79,7 @@ class _BookingGangHomePageState extends State<BookingGangHomePage> {
         }, onError: (error) {
 
         });
-
-
     }
-
 
   @override
   Widget build(BuildContext context) {
