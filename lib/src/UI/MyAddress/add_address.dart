@@ -76,7 +76,8 @@ class AddAddress extends State<AddAddressPage>{
     Future.delayed(const Duration(milliseconds: 2500),(){
       provider.loadingView = false;
 
-      provider.addTypeVia = DataTypesViaVO(typeViaId: 1, typeViaName: 'Carrera');
+      //provider.addTypeVia = DataTypesViaVO(typeViaId: 1, typeViaName: 'Carrera');
+      provider.addTypeVia = DataTypesViaVO(typeViaId: 1, typeViaName: 'cra');
       provider.addTypeVia = DataTypesViaVO(typeViaId: 2, typeViaName: 'Calle');
       provider.addTypeVia = DataTypesViaVO(typeViaId: 3, typeViaName: 'Diagonal');
 

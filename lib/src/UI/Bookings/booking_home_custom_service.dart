@@ -597,7 +597,7 @@ class BookingHomeCustomService extends State<BookingHomeCustomServicePage> {
               item.area!.quantityUpdate = item.area!.quantityUpdate - 1;
               functions.openSnackBarInfo(
                   context,
-                  "mas " + Strings.warning_limit_hours,
+                  Strings.warning_limit_hours,
                   CustomColors.red,
                   'ic_sad.png');
             }

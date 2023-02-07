@@ -219,6 +219,7 @@ class Strings {
   static const String checkDifferentRoutie =      'Por favor seleciona si quiere la misma rutina para todos los dias';
   static const String tip =                       'Propina';
   static const String warning_limit_hours =       'Las horas seleccionadas superan las horas del servicio';
+  static const String errorEmptyLocation =       'No se han encontrado resultados';
 
   /*Specific service*/
   static const String des_specific_service =     'Limpieza profunda, donde un grupo de profesionales llegan a tu hogar para realizar un servicio de manera más ágil y al detalle.';

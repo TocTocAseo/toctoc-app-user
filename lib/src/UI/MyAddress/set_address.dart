@@ -199,21 +199,40 @@ class SetAddress extends State<SetAddressPage>
   void _geocodeFromAddressToCor() async {
     provider.loadingMarker = false;
     final query = provider.address;
-    var addresses =
-        await GeocodingPlatform.instance.locationFromAddress(query!);
-    var result = addresses.first;
+    print("Query ==== $query");
+
+        await GeocodingPlatform.instance.locationFromAddress(query!).then((value) {
+          if(value.isNotEmpty){
+            var result = value.first;
+            print("Result: ___${result}");
+
+            provider.latAddress = result.latitude;
+            provider.lonAddress = result.longitude;
+
+            mapController.animateCamera(CameraUpdate.newLatLngZoom(
+                LatLng(provider.latAddress, provider.lonAddress), 16.0));
+            Future.delayed(const Duration(milliseconds: 1500), () {
+              provider.viewMarker = true;
+            });
+            setState(() {
+
+            });
+          }else{
+            functions.openSnackBarInfo(
+                context,
+                Strings.errorEmptyLocation,
+                CustomColors.red,
+                'ic_sad.png');
+          }
+        }).onError((error, stackTrace) {
+          print("Error ______ $error");
+        });
+
     //city = result.locality;
-    provider.latAddress = result.latitude;
-    provider.lonAddress = result.longitude;
-    mapController.animateCamera(CameraUpdate.newLatLngZoom(
-        LatLng(provider.latAddress, provider.lonAddress), 16.0));
-    Future.delayed(const Duration(milliseconds: 1500), () {
-      provider.viewMarker = true;
-    });
 
-    setState(() {
 
-    });
+
+
   }
 
   /*Geocode the coordinates to address*/
