@@ -8,7 +8,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_staggered_animations/flutter_staggered_animations.dart';
 import 'package:google_sign_in/google_sign_in.dart';
 import 'package:http/http.dart' as http;
-import 'package:flutter_login_facebook/flutter_login_facebook.dart';
+//import 'package:flutter_login_facebook/flutter_login_facebook.dart';
 import 'package:provider/provider.dart';
 import 'package:sign_in_with_apple/sign_in_with_apple.dart';
 import 'package:toc_toc/src/Providers/provider_onboarding.dart';
@@ -33,7 +33,7 @@ class SelectAccess extends State<SelectAccessPage> {
   ProviderOnboarding? provider;
   final servicesOnboarding = new ServicesOnboarding();
   final FirebaseAuth _firebaseAuth = FirebaseAuth.instance;
-  var fbLogin = FacebookLogin();
+  //var fbLogin = FacebookLogin();
 
   @override
   void initState() {
@@ -234,7 +234,7 @@ class SelectAccess extends State<SelectAccessPage> {
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
                     btnCustomCircular(context, 'assets/images/ic_facebook.png',
-                        CustomColors.white, 45, _openLoginFacebook),
+                        CustomColors.white, 45,(){}),// _openLoginFacebook),
                     SizedBox(width: 30),
                     Visibility(
                         visible: utils.platformDevice(context) ==
@@ -314,7 +314,7 @@ class SelectAccess extends State<SelectAccessPage> {
   }
 
   /*View login facebook*/
-  void _openLoginFacebook() async {
+  /*void _openLoginFacebook() async {
 
     final res = await fbLogin.logIn(permissions: [
       FacebookPermission.publicProfile,
@@ -336,7 +336,7 @@ class SelectAccess extends State<SelectAccessPage> {
 
   void signOutFb() async{
     await fbLogin.logOut();
-  }
+  }*/
 
   void getUserInfoFB(BuildContext context, String token) async{
     final response = await http.get(Uri.parse('https://graph.facebook.com/v2.12/me?fields=name,first_name,last_name,email,picture,gender,birthday&access_token=$token'));

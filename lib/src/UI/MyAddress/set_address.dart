@@ -1,6 +1,8 @@
 import 'package:animate_do/animate_do.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:location_geocoder/location_geocoder.dart';
+
 import 'package:geocoding/geocoding.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:lottie/lottie.dart';
@@ -19,6 +21,8 @@ import 'package:toc_toc/src/Utils/validators.dart';
 import 'package:diacritic/diacritic.dart';
 import 'package:location/location.dart';
 import 'package:location/location.dart' as loc;
+
+
 
 class SetAddressPage extends StatefulWidget {
   final bool can;
@@ -195,45 +199,45 @@ class SetAddress extends State<SetAddressPage>
     );
   }
 
-  /*Geocode the address to coordinates*/
+
+/*
+ void _geocodeFromAddressToCor(String value) async {
+    final query = value;//providerConfig.address;
+    var addresses = await GeocodingPlatform.instance.locationFromAddress(query);
+    var result = addresses.first;
+    providerConfig.latitudeUser = result.latitude;
+    providerConfig.longitudeUser = result.longitude;
+    mapController.animateCamera(CameraUpdate.newLatLngZoom(LatLng(providerConfig.latitudeUser??0.0, providerConfig.longitudeUser??-0.0), 15.0));
+    Future.delayed(const Duration(milliseconds: 1000), () {
+      providerConfig.viewMarker = true;
+    });
+  }
+ */
+
   void _geocodeFromAddressToCor() async {
     provider.loadingMarker = false;
-    final query = provider.address;
-    print("Query ==== $query");
-
-        await GeocodingPlatform.instance.locationFromAddress(query!).then((value) {
-          if(value.isNotEmpty){
-            var result = value.first;
-            print("Result: ___${result}");
-
-            provider.latAddress = result.latitude;
-            provider.lonAddress = result.longitude;
-
-            mapController.animateCamera(CameraUpdate.newLatLngZoom(
-                LatLng(provider.latAddress, provider.lonAddress), 16.0));
-            Future.delayed(const Duration(milliseconds: 1500), () {
-              provider.viewMarker = true;
-            });
-            setState(() {
-
-            });
-          }else{
-            functions.openSnackBarInfo(
-                context,
-                Strings.errorEmptyLocation,
-                CustomColors.red,
-                'ic_sad.png');
-          }
-        }).onError((error, stackTrace) {
-          print("Error ______ $error");
-        });
-
-    //city = result.locality;
+    final query = provider.address ?? "";
 
 
+    const _apiKey = 'AIzaSyAPiF8hTdD9snzgrXNEtC_nQVI7uF4rJ3A';
+    final LocatitonGeocoder geocoder = LocatitonGeocoder(_apiKey);
+    final address = await geocoder.findAddressesFromQuery(query);
+    print(address.first.coordinates);
+
+    provider.latAddress = address.first.coordinates.latitude ?? 0.0;
+    provider.lonAddress = address.first.coordinates.longitude ?? 0.0;
+
+    mapController.animateCamera(CameraUpdate.newLatLngZoom(
+        LatLng(provider.latAddress, provider.lonAddress), 16.0));
+    Future.delayed(const Duration(milliseconds: 1500), () {
+      provider.viewMarker = true;
+    });
 
 
   }
+
+  /*Geocode the address to coordinates*/
+
 
   /*Geocode the coordinates to address*/
   void _geocodeFromCorToAddress() async {

@@ -32,7 +32,7 @@ class ImagePickerHandler {
   }
 
   Future cropImage(File image) async {
-    File? croppedFile = await ImageCropper.cropImage(
+    File? croppedFile = await ImageCropper().cropImage(
       sourcePath: image.path,
       maxWidth: 512,
       maxHeight: 512,

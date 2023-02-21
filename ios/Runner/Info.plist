@@ -79,6 +79,10 @@
 	<string>La aplicación requiere permisos de ubicación para agregar tu dirección.</string>
 	<key>NSLocationWhenInUseUsageDescription</key>
 	<string>La aplicación requiere permisos de ubicación para agregar tu dirección.</string>
+    
+    
+
+    
 	<key>NSMotionUsageDescription</key>
 	<string>Use your motion description</string>
 	<key>NSPhotoLibraryAddUsageDescription</key>
@@ -114,5 +118,11 @@
 	<string>YES</string>
 	<key>kTCCServiceMediaLibrary</key>
 	<string>User your music </string>
+    <key>NSLocalNetworkUsageDescription</key>
+    <string>Allow Flutter tools on your computer to connect and debug app</string>
+    <key>NSBonjourServices</key>
+    <array>
+        <string>_dartobservatory._tcp</string>
+    </array>
 </dict>
 </plist>
