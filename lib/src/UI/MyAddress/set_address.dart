@@ -200,21 +200,28 @@ class SetAddress extends State<SetAddressPage>
   }
 
 
-/*
- void _geocodeFromAddressToCor(String value) async {
-    final query = value;//providerConfig.address;
+
+ void _geocodeFromAddressToCor() async {
+   provider.loadingMarker = false;
+   final query = provider.address ?? "";
+
     var addresses = await GeocodingPlatform.instance.locationFromAddress(query);
     var result = addresses.first;
-    providerConfig.latitudeUser = result.latitude;
-    providerConfig.longitudeUser = result.longitude;
-    mapController.animateCamera(CameraUpdate.newLatLngZoom(LatLng(providerConfig.latitudeUser??0.0, providerConfig.longitudeUser??-0.0), 15.0));
-    Future.delayed(const Duration(milliseconds: 1000), () {
-      providerConfig.viewMarker = true;
-    });
-  }
- */
 
-  void _geocodeFromAddressToCor() async {
+    provider.latAddress = result.latitude;
+    provider.lonAddress = result.longitude;
+
+
+    mapController.animateCamera(CameraUpdate.newLatLngZoom(
+        LatLng(provider.latAddress, provider.lonAddress), 16.0));
+    Future.delayed(const Duration(milliseconds: 1500), () {
+      provider.viewMarker = true;
+    });
+
+ }
+
+
+  /*void _geocodeFromAddressToCor() async {
     provider.loadingMarker = false;
     final query = provider.address ?? "";
 
@@ -234,7 +241,7 @@ class SetAddress extends State<SetAddressPage>
     });
 
 
-  }
+  }*/
 
   /*Geocode the address to coordinates*/
 
