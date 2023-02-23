@@ -201,7 +201,7 @@ class SetAddress extends State<SetAddressPage>
 
 
 
- void _geocodeFromAddressToCor() async {
+ /*void _geocodeFromAddressToCor() async {
    provider.loadingMarker = false;
    final query = provider.address ?? "";
 
@@ -218,15 +218,15 @@ class SetAddress extends State<SetAddressPage>
       provider.viewMarker = true;
     });
 
- }
+ }*/
 
 
-  /*void _geocodeFromAddressToCor() async {
+  void _geocodeFromAddressToCor() async {
     provider.loadingMarker = false;
     final query = provider.address ?? "";
 
 
-    const _apiKey = 'AIzaSyAPiF8hTdD9snzgrXNEtC_nQVI7uF4rJ3A';
+    const _apiKey = 'AIzaSyAXEizCrxWc2q58sICNByeVt1mQRq7LFRk';
     final LocatitonGeocoder geocoder = LocatitonGeocoder(_apiKey);
     final address = await geocoder.findAddressesFromQuery(query);
     print(address.first.coordinates);
@@ -241,7 +241,7 @@ class SetAddress extends State<SetAddressPage>
     });
 
 
-  }*/
+  }
 
   /*Geocode the address to coordinates*/
 
