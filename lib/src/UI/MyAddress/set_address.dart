@@ -288,10 +288,13 @@ class SetAddress extends State<SetAddressPage>
   compareCountry() async {
     String? temp = removeDiacritics(tempCity ?? "");
     String citySelect = removeDiacritics(provider.citySelect?.name ?? "");
-    if (temp == citySelect ||
+    /*
+     if (temp == citySelect ||
         (citySelect.contains("DC") && temp == "DC") ||
         (citySelect.contains("Bogota") &&
-            temp == "Bogota")) {
+            temp == "Bogota"))
+     */
+   // if(citySelect.contains("Bogota")) {
       var request = await servicesAddress.addAddress(
           context,
           provider.newAddress!,
@@ -306,11 +309,11 @@ class SetAddress extends State<SetAddressPage>
       } else {
         provider.loadingBtn = false;
       }
-    } else {
+    }/* else {
       provider.loadingBtn = false;
       functions.openDialogDifferentCity(context, _cancelRemove, _confirmRemove);
-    }
-  }
+    }*/
+ //}
 
   /*Cancel delete item*/
   _cancelRemove() {
