@@ -325,15 +325,21 @@ class _CreatedGangServicePageState extends State<CreatedGangServicePage> with Ti
           child: Container(
             child: Stack(
               children: [
-                ClipRRect(borderRadius: BorderRadius.all(Radius.circular(10)),
+                providerBookings.imageGang != null ? ClipRRect(
+                  borderRadius: BorderRadius.all(Radius.circular(10)),
                   child: FadeInImage(
                     height: 100,
                     width: 100,
                     fit: BoxFit.cover,
                     placeholder: AssetImage('assets/images/ic_image.png'),
-                    image:( providerBookings.imageGang!=null ?
-                    FileImage(providerBookings.imageGang!): AssetImage ("assets/images/ic_image.png"))as ImageProvider<Object>
+                    image:( providerBookings.imageGang != null ?
+                    FileImage(providerBookings.imageGang!) : AssetImage("assets/images/ic_image.png")) as ImageProvider<Object>
                   ),
+                ) : Image(
+                  height: 100,
+                  width: 100,
+                  fit: BoxFit.cover,
+                  image: AssetImage('assets/images/ic_image.png'),
                 )
               ],
             ),
