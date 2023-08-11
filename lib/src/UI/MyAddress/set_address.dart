@@ -51,7 +51,7 @@ class SetAddress extends State<SetAddressPage>
     _controllerAnimation = AnimationController(
         vsync: this, duration: Duration(milliseconds: 1500));
     _controllerAnimation!.value = 0;
-    provider = Provider.of<ProviderMyAddress>(this.context, listen: false);
+   // provider = Provider.of<ProviderMyAddress>(this.context, listen: false);
     WidgetsBinding.instance!.addPostFrameCallback((_) {
       provider.loadingMarker = false;
       provider.viewEmpty = false;
@@ -226,7 +226,7 @@ class SetAddress extends State<SetAddressPage>
     final query = provider.address ?? "";
 
 
-    const _apiKey = 'AIzaSyAXEizCrxWc2q58sICNByeVt1mQRq7LFRk';
+    const _apiKey = 'AIzaSyCZAJiqtP7aW_kCOMVETr60HCNqslAlKWw';//'AIzaSyAXEizCrxWc2q58sICNByeVt1mQRq7LFRk';//'';//'';
     final LocatitonGeocoder geocoder = LocatitonGeocoder(_apiKey);
     final address = await geocoder.findAddressesFromQuery(query);
     print(address.first.coordinates);

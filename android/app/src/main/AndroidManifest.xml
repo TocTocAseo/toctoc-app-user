@@ -33,7 +33,7 @@
 
         <!--key Maps-->
         <meta-data android:name="com.google.android.geo.API_KEY"
-            android:value="AIzaSyAXEizCrxWc2q58sICNByeVt1mQRq7LFRk"/>
+            android:value="AIzaSyCZAJiqtP7aW_kCOMVETr60HCNqslAlKWw"/>
 
         <activity
             android:name=".MainActivity"
