@@ -307,7 +307,7 @@ class Strings {
   static const String log_out_message =           '¿Está seguro que deseas cerrar sesión?';
 
   /*Orders*/
-  static const String my_orders =                 'Mis órdenes de compra';
+  static const String my_orders =                 'Reserva';//'Mis órdenes de compra';
   static const String history_order =             'Mi historial de órdenes';
   static const String watch_status =              'Ver Estado';
   static const String rate_service =              'Califica el servicio';

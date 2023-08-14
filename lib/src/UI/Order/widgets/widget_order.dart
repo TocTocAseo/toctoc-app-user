@@ -40,34 +40,15 @@ Widget itemOldOrder(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               SizedBox(height: 10),
-              Row(
-                mainAxisSize: MainAxisSize.min,
-                crossAxisAlignment: CrossAxisAlignment.end,
-                mainAxisAlignment: MainAxisAlignment.spaceAround,
-                children: [
-                  Container(
-                    width: MediaQuery.of(context).size.width*0.4,
-                    child: Text(
-                      "Profesional " + (item?.professional?.fullname ?? ""),
-                      overflow: TextOverflow.ellipsis,
-                      style: TextStyle(
-                          fontFamily: Strings.font_semiBold,
-                          fontSize: Dimens.fontSize19,
-                          color: CustomColors.blue),
-                    ),
-                  ),
-                  SizedBox(width: MediaQuery.of(context).size.width*0.1),
-                  Container(
-                    width: MediaQuery.of(context).size.width*0.3,
-                    child: Text(
-                      "Reserva " + (item?.id ?? 001).toString(),
-                      style: TextStyle(
-                          fontFamily: Strings.font_semiBold,
-                          fontSize: Dimens.fontSize17,
-                          color: CustomColors.blackText),
-                    ),
-                  ),
-                ],
+              Container(
+                width: MediaQuery.of(context).size.width*0.3,
+                child: Text(
+                  "Reserva " + (item?.id ?? 001).toString(),
+                  style: TextStyle(
+                      fontFamily: Strings.font_semiBold,
+                      fontSize: Dimens.fontSize17,
+                      color: CustomColors.blackText),
+                ),
               ),
               SizedBox(height: 10),
               Row(
