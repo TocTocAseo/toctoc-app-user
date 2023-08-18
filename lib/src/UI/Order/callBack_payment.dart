@@ -69,6 +69,16 @@ class _CallBackPaymentsState extends State<CallBackPayments> {
                   ),
                 ),
                 SizedBox(height: 25),
+                Text(
+                  "En los próximos días recibirás tu factura electrónica",
+                  style: TextStyle(
+                      fontSize: 17,
+                      color: CustomColors.blueDark,
+                      fontFamily: Strings.font_light,
+                      fontWeight: FontWeight.normal
+                  ),
+                ),
+                SizedBox(height: 25),
                 btnCustom(context, (){
                   Navigator.of(context).pushAndRemoveUntil(
                       MaterialPageRoute(builder: (context) => HomePage()),
