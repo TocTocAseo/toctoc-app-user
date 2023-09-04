@@ -481,6 +481,9 @@ class Profile extends State<ProfilePage>
     Navigator.pop(context);
     Future callDeleteAccount = servicesOnboarding.serviceDeleteAccount(context);
     await callDeleteAccount.then((call){
+      prefs.uidUser="0";
+      prefs.dataUser = "0";
+      singleton.idItemMenu=1;
       Navigator.of(context).pushAndRemoveUntil(
           MaterialPageRoute(builder: (context) => LoginPage()),
               (Route<dynamic> route) => false);
