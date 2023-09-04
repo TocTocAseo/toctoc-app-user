@@ -11,6 +11,9 @@ import 'package:toc_toc/src/Models/data_user_VO.dart';
 import 'package:toc_toc/src/Providers/provider_onboarding.dart';
 import 'package:toc_toc/src/Services/services_onboarding.dart';
 import 'package:toc_toc/src/UI/Onboarding/Widgets/widgets_onboarding.dart';
+import 'package:toc_toc/src/UI/Onboarding/login.dart';
+import 'package:toc_toc/src/UI/Widgets/Dialog_cancel_order.dart';
+import 'package:toc_toc/src/UI/Widgets/dialog_logout.dart';
 import 'package:toc_toc/src/UI/Widgets/menu_drawer.dart';
 import 'package:toc_toc/src/UI/Widgets/widgets_custom.dart';
 import 'package:toc_toc/src/Utils/colors.dart';
@@ -19,6 +22,11 @@ import 'package:toc_toc/src/Utils/functions.dart';
 import 'package:toc_toc/src/Utils/image_picker_handler.dart';
 import 'package:toc_toc/src/Utils/preferences_user.dart';
 import 'package:toc_toc/src/Utils/strings.dart';
+
+import '../../Utils/singleton.dart';
+import '../../Utils/utils.dart';
+import '../../Utils/validators.dart';
+import '../Widgets/dialog_know.dart';
 
 class ProfilePage extends StatefulWidget {
   @override
@@ -40,6 +48,7 @@ class Profile extends State<ProfilePage>
   final servicesOnboarding = new ServicesOnboarding();
   AnimationController? _controllerImage;
   late ImagePickerHandler imagePicker;
+  Singleton singleton = Singleton();
 
   @override
   void initState() {
@@ -53,7 +62,7 @@ class Profile extends State<ProfilePage>
     var decodeJSON = jsonDecode(prefs.dataUser);
     dataUser = DataUserVO.fromJson(decodeJSON);
     provider = Provider.of<ProviderOnboarding>(this.context, listen: false);
-    WidgetsBinding.instance!.addPostFrameCallback((_) {});
+    WidgetsBinding.instance.addPostFrameCallback((_) {});
     _controllerName.text = dataUser.user!.fullname!;
     _controllerEmail.text = dataUser.user!.email!;
     String phone ="";
@@ -354,6 +363,24 @@ class Profile extends State<ProfilePage>
                             false)),
                   ],
                 ),
+                SizedBox(height: 10),
+                Row(
+                  children: [
+                    Expanded(
+                        child: btnCustom(
+                            context,
+                            _deleteAccountDialog,
+                            Strings.deleteAccount,
+                            CustomColors.blueDark,
+                            CustomColors.blueDark,
+                            CustomColors.white,
+                            Strings.font_book,
+                            Dimens.fontSize19,
+                            TextAlign.center,
+                            20,
+                            false)),
+                  ],
+                ),
               ],
             ),
           )),
@@ -447,6 +474,32 @@ class Profile extends State<ProfilePage>
     _scaffoldKey.currentState!.openDrawer();
   }
 
+
+  _serviceDeleteAccount()async {
+
+    /*Update photo*/
+    Navigator.pop(context);
+    Future callDeleteAccount = servicesOnboarding.serviceDeleteAccount(context);
+    await callDeleteAccount.then((call){
+      Navigator.of(context).pushAndRemoveUntil(
+          MaterialPageRoute(builder: (context) => LoginPage()),
+              (Route<dynamic> route) => false);
+    },onError: (error){
+      functions.openSnackBarInfo(context, Strings.errorOcurred,
+          CustomColors.red, 'ic_sad.png');
+    });
+
+
+  }
+
+
+  _deleteAccount() {
+    validators.connectionStatus(context, _serviceDeleteAccount);
+  }
+
+
+
+
   /*Save info user*/
   _saveUser()async {
     provider.imageUser = provider.dataUserRegister.photo;
@@ -511,6 +564,14 @@ class Profile extends State<ProfilePage>
       }
     }
 
+  }
+
+
+  _deleteAccountDialog(){
+
+
+    dialogDeleteAccount(context, Strings.sureDeleteAccount, Strings.continue_tour,
+        _deleteAccount);
   }
 
   /*Change password*/

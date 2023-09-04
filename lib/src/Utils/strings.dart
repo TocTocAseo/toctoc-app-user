@@ -79,6 +79,7 @@ class Strings {
   static const String message_tour_3 =            'Agenda el servicio en el día y la hora que lo necesites.';
   static const String skip =                      'Omitir';
   static const String continue_tour =             'Continuar';
+  static const String sureDeleteAccount =          '¿Estás seguro de eliminar la cuenta?';
   static const String welcome =                   '¡Bienvenido!';
   static const String want_enter =                '¿Cómo quieres ingresar?';
   static const String email =                     'Correo electrónico';
@@ -251,6 +252,7 @@ class Strings {
   /*Profile*/
   static const String update_data =               'Actualiza tus datos';
   static const String save =                      'Guardar';
+  static const String deleteAccount =              'Eliminar cuenta';
   static const String change_password =           'Cambiar contraseña';
   static const String password_old =              'Contraseña actual';
   static const String password_new =              'Nueva contraseña';
@@ -331,6 +333,7 @@ class Strings {
   /*Notifications*/
   static const String error_delete_notification = 'No se pudo eliminar tu notificacion';
   static const String acept_notification =        'Tu notificacion ha sido eliminada con exito';
+  static const String errorOcurred =        'Ha ocurrido un error, por favor intentalo mas tarde';
 
   /*Epayco*/
  static const String responce_epayco =            'http://secure2.payco.co/callback_app';

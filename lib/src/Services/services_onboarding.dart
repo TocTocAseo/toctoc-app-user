@@ -293,6 +293,31 @@ class ServicesOnboarding {
     }
   }
 
+//Update Profile
+  Future<dynamic> serviceDeleteAccount(
+      BuildContext context) async {
+
+    try {
+      var request = await http
+          .delete(Uri.parse(ApiConstants.apiDeleteAccount),
+          headers:  apiConstants.getHeaderAuthToken(prefs.authToken.toString())
+          as Map<String, String>?)
+          .timeout(const Duration(seconds: ApiConstants.timeOut));
+
+
+      var decodeJSON = jsonDecode(request.body);
+
+      if(decodeJSON['code'] == 100){
+        return '';
+      }else{
+        throw decodeJSON['message'];
+      }
+    } catch (_) {
+     throw Strings.errorOcurred;
+    }
+  }
+
+
   //Update Profile
   Future<bool?> serviceUpdateProfile(
       BuildContext context, String fullName, String phone) async {

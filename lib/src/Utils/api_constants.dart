@@ -40,6 +40,7 @@ class ApiConstants {
   static const String apiValidatePhone =          urlBase + 'onboarding/verify-phone';
   static const String apiRegister =               urlBase + 'onboarding/create-account';
   static const String apiUpdateProfile =          urlBase + 'onboarding/update-profile';
+  static const String apiDeleteAccount =          urlBase + 'onboarding/delete-account';
   static const String apiUpdatePhoto =            urlBase + 'onboarding/upload-photo';
   static const String apiServices =               urlBase + 'service/property-list';
   static const String apiFirstTime =              urlBase + 'service/first-order';
