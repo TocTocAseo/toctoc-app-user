@@ -35,7 +35,7 @@ class BookingHome extends State<BookingHomePage> {
   late ProviderBookings provider;
   late ProviderHome providerHome;
   final servicesBookings = new ServicesBookings();
-  DateTime selectedDayTemp = DateTime.now();
+  DateTime selectedDayTemp = DateTime.now().add(Duration(days: 2));
   ScrollController controllerScroll = new ScrollController();
   bool viewCalendarComplete = false;
   bool closeView = false;
@@ -304,8 +304,6 @@ class BookingHome extends State<BookingHomePage> {
                   ? gridViewLoading(this.context, 2, 2.5,
                       itemLoadingTypeServices(this.context))
                   : Container(
-
-
                       margin: EdgeInsets.only(left: 30, right: 30),
                       child: AnimationLimiter(
                         child: GridView.builder(
@@ -435,7 +433,7 @@ class BookingHome extends State<BookingHomePage> {
               //firstDay: DateTime(2021,11,10),
               firstDay: DateTime.now().add(Duration(days: 2)),
               lastDay: DateTime.now().add(Duration(days: 90)),
-              focusedDay: DateTime.now().add(Duration(days: 2)),
+              focusedDay:selectedDayTemp,// DateTime.now().add(Duration(days: 2)),
               rangeStartDay: DateTime.now().add(Duration(days: 2)),
               locale: 'es_ES',
               formatAnimationCurve: Curves.easeInOut,
@@ -447,15 +445,21 @@ class BookingHome extends State<BookingHomePage> {
 
               onDaySelected: (daySelected, dayFocus){
                  bool holy = false;
-                provider.holidayList?.forEach((element) {
+                 if(provider.holidayList?.isNotEmpty ?? false){
+                   int index = provider.holidayList!.indexWhere((element) => element.holiday == DateFormat('yyyy-MM-dd').format(daySelected));
+                    if(index != -1){
+                      holy = true;
+                    }
+                 }
+                /*provider.holidayList?.forEach((element) {
                   if(element.holiday == DateFormat('yyyy-MM-dd').format(daySelected)){
                    holy = true;
                     return;
                   }
-                });
+                });*/
                 if(!holy){
                   selectedDayTemp = daySelected;
-                  _onDaySelected(DataDates(date:daySelected),dayFocus);
+                  _onDaySelected(DataDates(date:daySelected),daySelected);
                   print(provider.selectedDays);
                 }
               },

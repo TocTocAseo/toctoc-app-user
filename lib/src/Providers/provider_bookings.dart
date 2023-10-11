@@ -341,7 +341,7 @@ class ProviderBookings with ChangeNotifier{
   }
   set addSelectedDays(DateTime daySelect) {
     List<Event> events = [Event(title: 'Servicio')];
-    this._selectedDays!.addAll({daySelect:events});
+    _selectedDays!.addAll({daySelect:events});
     notifyListeners();
   }
   set removeSelectedDays(DateTime daySelect) {

@@ -14,6 +14,8 @@ Widget itemProfessional(
     DataServiceProfessionalInfoVO? item,
     Function function,
     Function functionSelect) {
+
+  print('Photo professional ${item?.photoUrl} name ${item?.fullname }');
   return Column(
     children: [
       btn.Bounce(
@@ -47,8 +49,7 @@ Widget itemProfessional(
                     children: [
                       Center(
                         child: Image(
-                          image:
-                              AssetImage('assets/images/img_logo_toctoc.png'),
+                          image:AssetImage('assets/images/img_logo_toctoc.png'),
                           fit: BoxFit.contain,
                           height: 40,
                           width: 40,

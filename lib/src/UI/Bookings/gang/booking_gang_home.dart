@@ -35,7 +35,7 @@ class _BookingGangHomePageState extends State<BookingGangHomePage> {
   late ProviderHome providerHome;
   late ProviderBookings providerBookings;
   final servicesBookings = new ServicesBookings();
-  DateTime selectedDayTemp = DateTime.now();
+  DateTime selectedDayTemp = DateTime.now().add(Duration(days: 2));
   ScrollController controllerScroll = new ScrollController();
   bool viewCalendarComplete = false;
   bool closeView = false;
@@ -327,7 +327,7 @@ class _BookingGangHomePageState extends State<BookingGangHomePage> {
                 //firstDay: DateTime(2021,11,10),
                 firstDay: DateTime.now().add(Duration(days: 2)),
                 lastDay: DateTime.utc(2080, 3, 14),
-                focusedDay: DateTime.now().add(Duration(days: 2)),
+                focusedDay:selectedDayTemp, //DateTime.now().add(Duration(days: 2)),
                 rangeStartDay: DateTime.now().add(Duration(days: 2)),
                 locale: 'es_ES',
                 formatAnimationCurve: Curves.easeInOut,
