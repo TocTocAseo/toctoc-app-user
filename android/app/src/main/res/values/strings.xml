@@ -2,7 +2,8 @@
 <resources>
 
     <string name="app_name">toctoc</string>
-    <string name="facebook_app_id">577951346769218</string>
-    <string name="fb_login_protocol_scheme">fb577951346769218</string>
+    <string name="facebook_app_id">1389576071627676</string>
+    <string name="fb_login_protocol_scheme">fb1389576071627676</string>
+    <string name="facebook_client_token">69d498515376079f2096b44f8147881b</string>
 
 </resources>
