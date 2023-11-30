@@ -58,7 +58,7 @@ Widget itemSelectorHour(
                 child: Text(
                   item.serviceType?.name ?? "",
                   textAlign: TextAlign.start,
-                  maxLines: 1,
+                  maxLines: 3,
                   overflow: TextOverflow.ellipsis,
                   style: TextStyle(
                       fontFamily: Strings.font_book,
@@ -77,7 +77,7 @@ Widget itemSelectorHour(
             ),
           ),
           SizedBox(height: 2),
-          Row(
+          /*Row(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
              /* Container(
@@ -99,7 +99,7 @@ Widget itemSelectorHour(
                     color: CustomColors.blackText),
               ),
             ],
-          ),
+          ),*/
         ],
       ),
     ),

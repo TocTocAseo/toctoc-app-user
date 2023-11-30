@@ -27,7 +27,7 @@
 		<dict>
 			<key>CFBundleURLSchemes</key>
 			<array>
-				<string>fb577951346769218</string>
+				<string>fb1389576071627676</string>
 			</array>
 		</dict>
 	</array>
@@ -36,9 +36,11 @@
 	<key>EnableBackgroundLocationUpdates</key>
 	<true/>
 	<key>FacebookAppID</key>
-	<string>577951346769218</string>
+	<string>1389576071627676</string>
+    <key>FacebookClientToken</key>
+    <string>69d498515376079f2096b44f8147881b</string>
 	<key>FacebookDisplayName</key>
-	<string>Toc Toc</string>
+	<string>TocTocaseo</string>
 	<key>LSApplicationQueriesSchemes</key>
 	<array>
 		<string>fbapi</string>

@@ -113,7 +113,8 @@ class Welcome extends State<WelcomePage> with SingleTickerProviderStateMixin{
                         SizedBox(height: 25),
                         Row(
                           children: [
-                            Expanded(child: btnCustom(context, _eventContinueLogin, Strings.log_in, CustomColors.blue, CustomColors.blue, CustomColors.white, Strings.font_semiBold, Dimens.fontSize19, TextAlign.center, 20, false)),
+                            Expanded(child:
+                            btnCustom(context, _eventContinueLogin, Strings.log_in, CustomColors.blue, CustomColors.blue, CustomColors.white, Strings.font_semiBold, Dimens.fontSize19, TextAlign.center, 20, false)),
                           ],
                         )
                       ],

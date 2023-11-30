@@ -4,7 +4,7 @@ import 'dart:ui';
 import 'package:animate_do/animate_do.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
-//import 'package:flutter_login_facebook/flutter_login_facebook.dart';
+import 'package:flutter_login_facebook/flutter_login_facebook.dart';
 import 'package:flutter_staggered_animations/flutter_staggered_animations.dart';
 import 'package:google_sign_in/google_sign_in.dart';
 import 'package:provider/provider.dart';
@@ -39,7 +39,7 @@ class Login extends State<LoginPage> {
   final servicesOnboarding = new ServicesOnboarding();
   //Auth facebook y google
   final FirebaseAuth _firebaseAuth = FirebaseAuth.instance;
-  //var fbLogin = FacebookLogin();
+  var fbLogin = FacebookLogin();
 
   @override
   void initState() {
@@ -173,7 +173,7 @@ class Login extends State<LoginPage> {
                   crossAxisAlignment: CrossAxisAlignment.center,
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    btnCustomCircular(context, 'assets/images/ic_facebook.png', CustomColors.white, 45, (){}),//_openLoginFacebook),
+                    btnCustomCircular(context, 'assets/images/ic_facebook.png', CustomColors.white, 45, _openLoginFacebook),//_openLoginFacebook),
                     SizedBox(width:30),
                     Visibility(visible:utils.platformDevice(context)==Strings.platform_android?true:false,child: btnCustomCircular(context, 'assets/images/ic_google.png', CustomColors.white, 45, (){
                       _openLoginGoogle();
@@ -306,7 +306,7 @@ class Login extends State<LoginPage> {
     await Future.delayed(Duration(milliseconds: 150));
     functions.openVerificationCodePhone(context);
   }
-  /*void _openLoginFacebook() async {
+  void _openLoginFacebook() async {
     final res = await fbLogin.logIn(permissions: [
       FacebookPermission.publicProfile,
       FacebookPermission.email,
@@ -324,12 +324,13 @@ class Login extends State<LoginPage> {
         break;
     }
   }
+
   void signOutFb() async{
     await fbLogin.logOut();
-  }*/
+  }
 
   void getUserInfoFB(BuildContext context, String token) async{
-    final response = await http.get(Uri.parse('https://graph.facebook.com/v2.12/me?fields=name,first_name,last_name,email,picture,gender,birthday&access_token=$token'));
+    final response = await http.get(Uri.parse('https://graph.facebook.com/v2.12/me?fields=name,first_name,last_name,email&access_token=$token'));
     final profile = json.decode(response.body);
     if(profile['email'] != null && profile['name'] != null){
       var request = await servicesOnboarding.validateEmail(context,profile['email'],
