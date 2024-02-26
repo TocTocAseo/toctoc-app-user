@@ -36,6 +36,7 @@ class ProviderBookings with ChangeNotifier{
   List<PropertyServiceArea> _secondaryAreas = [];
   List<DataMachinesInfoVO>? _machines =[];
   Area? _areaSelect;
+  List<Area> _areasSelect = [];
   ItemsActivity? _activitySelect;
   Area? _primaryAreaSelect;
   Area? _secondaryAreaSelect;
@@ -69,6 +70,25 @@ class ProviderBookings with ChangeNotifier{
   String? _coupon;
   int _serviceTypeId =0;
   File? _imageGang;
+
+
+  List<Area> get areasSelect => _areasSelect;
+
+  validateSelectArea(Area area){
+
+    int index = _areasSelect.indexWhere((element) => element.id == area.id);
+    if(index != -1){
+      _areasSelect.removeWhere((element) => element.id == area.id);
+    }else{
+      _areasSelect.add(area);
+    }
+    notifyListeners();
+  }
+
+  set areasSelect(List<Area> value) {
+    _areasSelect = value;
+    notifyListeners();
+  }
 
   File? get imageGang {
     return _imageGang;

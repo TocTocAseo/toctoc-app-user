@@ -5,6 +5,7 @@ import 'package:flutter_staggered_animations/flutter_staggered_animations.dart';
 import 'package:provider/provider.dart';
 import 'package:toc_toc/src/Models/data_service_date_different_hour.dart';
 import 'package:toc_toc/src/Providers/provider_bookings.dart';
+import 'package:toc_toc/src/Providers/provider_home.dart';
 import 'package:toc_toc/src/Services/services_bookings.dart';
 import 'package:toc_toc/src/UI/Bookings/Widgets/widgets_bookings.dart';
 import 'package:toc_toc/src/UI/Onboarding/Widgets/widgets_onboarding.dart';
@@ -25,11 +26,13 @@ class BookingHomeDifferentHour extends State<BookingHomeDifferentHourPage>{
   final GlobalKey<ScaffoldState> _scaffoldKey = new GlobalKey<ScaffoldState>();
   late ProviderBookings provider;
   final servicesBookings = new ServicesBookings();
+  late ProviderHome providerHome;
 
   @override
   void initState() {
     provider = Provider.of<ProviderBookings>(this.context,listen: false);
-    WidgetsBinding.instance!.addPostFrameCallback((_) {
+    providerHome = Provider.of<ProviderHome>(this.context,listen: false);
+    WidgetsBinding.instance.addPostFrameCallback((_) {
       provider.dayServiceDifferentHourSelect = null;
       provider.daysService = [];
       provider.selectedDays!.entries.map((e) => provider.addDayService=e.key).toList();
@@ -85,7 +88,7 @@ class BookingHomeDifferentHour extends State<BookingHomeDifferentHourPage>{
               child: SnackBarInternet(),
             ),
             /*App Bar*/
-            appBarWithoutMenuSubtitle(context,Strings.house,provider.typesServiceSelect?.serviceType?.name??''),
+            appBarWithoutMenuSubtitle(context,providerHome.serviceSelect?.name ?? Strings.house,provider.typesServiceSelect?.serviceType?.name??''),
           ],
         ),
       ),
@@ -160,9 +163,9 @@ class BookingHomeDifferentHour extends State<BookingHomeDifferentHourPage>{
                   verticalOffset: 50.0,
                   curve: Curves.decelerate,
                   child: FadeInAnimation(
-                      child: itemDayServiceDifferentHour(context,provider.daysServiceDifferentHour[index],
-                          provider.daysService[index],_removeDayService,_addHourService)
-                  ),
+                      child: provider.daysServiceDifferentHour.isNotEmpty ? itemDayServiceDifferentHour(context,provider.daysServiceDifferentHour[index],
+                          provider.daysService[index],_removeDayService,_addHourService): Container()
+                  ) ,
                 )
             );
           },

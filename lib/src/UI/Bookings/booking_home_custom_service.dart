@@ -38,7 +38,7 @@ class BookingHomeCustomService extends State<BookingHomeCustomServicePage> {
   var _countFocus = FocusNode();
   final servicesBookings = new ServicesBookings();
   // the sum of selected areas
-  int sum = 0;
+  int totalHoursAreas = 0;
 
   @override
   void initState() {
@@ -56,6 +56,7 @@ class BookingHomeCustomService extends State<BookingHomeCustomServicePage> {
       provider.summaryService = null;
       provider.summaryServices = [];
       providerCreateOrder.dates = [];
+      provider.areasSelect.clear();
       _areasService();
     });
     super.initState();
@@ -159,14 +160,15 @@ class BookingHomeCustomService extends State<BookingHomeCustomServicePage> {
                             Alignment.center,
                             CustomColors.blackText),
                         SizedBox(height: 5),
-                        labelText(
+
+                       /* labelText(
                             context,
                             Strings.protocol_clean,
                             Strings.font_semiBold,
                             Dimens.fontSize23,
                             TextAlign.center,
                             Alignment.center,
-                            CustomColors.blackText),
+                            CustomColors.blackText),*/
                         labelText(
                             context,
                             provider.typesServiceSelect?.serviceType?.name ??
@@ -179,7 +181,7 @@ class BookingHomeCustomService extends State<BookingHomeCustomServicePage> {
                         SizedBox(height: 10),
                         labelText(
                             context,
-                            '¡Podrás disfrutar un servicio premium e impecable! Durante este tiempo una de nuestras profesionales se encargará de la limpieza y desinfección de tu hogar de acuerdo a tus prioridades.',
+                            providerHome.serviceSelect?.description ??  '¡Podrás disfrutar un servicio premium e impecable! Durante este tiempo una de nuestras profesionales se encargará de la limpieza y desinfección de tu hogar de acuerdo a tus prioridades.',
                             Strings.font_medium,
                             Dimens.fontSize15,
                             TextAlign.center,
@@ -209,7 +211,7 @@ class BookingHomeCustomService extends State<BookingHomeCustomServicePage> {
                              width: MediaQuery.of(context).size.width*0.8,
                              child: labelText(
                                  context,
-                                 Strings.selectImage,
+                                Strings.textCustomService,
                                  Strings.font_medium,
                                  Dimens.fontSize16,
                                  TextAlign.center,
@@ -244,7 +246,7 @@ class BookingHomeCustomService extends State<BookingHomeCustomServicePage> {
                       children: [
                         SizedBox(height: 15),
                         Visibility(
-                          visible:provider.daysService.length>1,
+                          visible:provider.daysService.length> 1,
                           child: Column(
                             children: [
                               itemCheckSameDifferentRoutine(
@@ -398,6 +400,7 @@ class BookingHomeCustomService extends State<BookingHomeCustomServicePage> {
                           context,
                           provider.areas[index].area!,
                           provider.areas[index].id,
+                          provider.areasSelect.contains(provider.areas[index].area!),
                           _lessQuantity,
                           _moreQuantity,
                           _openDetailAreaPrimary,
@@ -524,9 +527,38 @@ class BookingHomeCustomService extends State<BookingHomeCustomServicePage> {
   }
 
   /*Select Area Primary*/
-  _selectArea(Area item, int idItemArea) {
-    int temp = 0;
-    for (var item in provider.areas) {
+  _selectArea(Area area, int idItemArea) {
+    print("Hours service ${provider.typesServiceSelect?.serviceType?.hours}");
+
+    if(provider.areasSelect.contains(area)){
+      //remueve el area por lo que se procede a restar del total de horas  y la cantidad se deja en 1
+      totalHoursAreas -= area.quantityUpdate * area.hours!;
+      area.quantityUpdate = 1;
+      provider.validateSelectArea(area);
+    }else{
+      //Se valida la cantidad * horas del area y se suma para validar s se puede seleccionar o no el area
+      totalHoursAreas += area.quantityUpdate * area.hours!;
+      if(totalHoursAreas <= provider.typesServiceSelect!.serviceType!.hours!){
+        //Se agrega el area por que si paso la validacion de ques menor a las horas del servicio
+        provider.validateSelectArea(area);
+      }else{
+        //No se agrega el area y se muestra que exede el maximo de horas
+        functions.openSnackBarInfo(
+            context,
+            "menos "+Strings.warning_limit_hours,
+            CustomColors.red,
+            'ic_sad.png');
+      }
+      totalHoursAreas = 0;
+      provider.areasSelect.forEach((element) {
+        totalHoursAreas += element.quantityUpdate * element.hours!;
+      });
+    }
+
+
+    print("Total hours $totalHoursAreas");
+
+    /*for (var item in provider.areas) {
         if (item.id == idItemArea) {
           if (!(item.area?.select ?? false)) {
             temp = sum +(item.area?.hours??0);
@@ -551,13 +583,25 @@ class BookingHomeCustomService extends State<BookingHomeCustomServicePage> {
           }
       }else{
       }
-    }
+    }*/
   }
 
 
   /*Less quantity of area*/
   _lessQuantity(Area itemArea, int idItemArea) {
-    provider.areaSelect = itemArea;
+
+    if(provider.areasSelect.contains(itemArea)){
+      if(itemArea.quantityUpdate >=2){
+        itemArea.quantityUpdate = itemArea.quantityUpdate  - 1;
+        totalHoursAreas -= itemArea.hours!;
+      }
+      print("Total hours $totalHoursAreas");
+    }
+    setState(() {
+
+    });
+
+    /*provider.areaSelect = itemArea;
     for (var item in provider.areas) {
       if (item.id == idItemArea) {
         if (item.area!.quantityUpdate > 1) {
@@ -578,13 +622,33 @@ class BookingHomeCustomService extends State<BookingHomeCustomServicePage> {
           }
         }
       }
-    }
+    }*/
   }
 
   /*More quantity of area*/
   _moreQuantity(Area itemArea, int idItemArea) {
-    provider.areaSelect = itemArea;
-    for (var item in provider.areas) {
+   // provider.areaSel ect = itemArea;
+
+    if(provider.areasSelect.contains(itemArea)){
+      //int totalIfAdded = totalHoursAreas + itemArea.hours!;
+      if(totalHoursAreas < provider.typesServiceSelect!.serviceType!.hours!){
+        itemArea.quantityUpdate = itemArea.quantityUpdate +1;
+        totalHoursAreas += itemArea.hours!;
+      }else{
+        functions.openSnackBarInfo(
+            context,
+            "menos "+Strings.warning_limit_hours,
+            CustomColors.red,
+            'ic_sad.png');
+      }
+    }
+    print("Total hours $totalHoursAreas");
+
+    setState(() {
+
+    });
+
+   /* for (var item in provider.areas) {
       if (item.id == idItemArea) {
           if (provider.areaSelect!.select == true) {
             item.area!.quantityUpdate = item.area!.quantityUpdate + 1;
@@ -603,22 +667,25 @@ class BookingHomeCustomService extends State<BookingHomeCustomServicePage> {
             }
           }
       }
-    }
+    }*/
   }
 
   /*Summary service*/
   _summaryService() {
-    if(provider.daysService.length ==1){
+
+   if(provider.daysService.length ==1){
       provider.checkDifferentRoutineService = true;
     }
     provider.summaryService = null;
     List<PropertyServiceArea> areasSelected = [];
-    for (var item in provider.areas) {
+    areasSelected = provider.areas.where((element) => provider.areasSelect.contains(element.area)).toList();
+
+   /* for (var item in provider.areas) {
       if (item.area!.select!) {
         areasSelected.add(item);
       }
-    }
-    if (areasSelected.length != 0) {
+    }*/
+    if (provider.areasSelect.length != 0) {
       provider.summaryService = null;
       List<DataSummaryServiceInfoVO> itemsService = [];
       itemsService.add(DataSummaryServiceInfoVO(

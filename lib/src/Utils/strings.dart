@@ -136,7 +136,7 @@ class Strings {
   static const String my_profile =                'Mi perfíl';
   static const String home =                      'Home';
   static const String notifications =             'Notificaciones';
-  static const String my_historial_orders =               'Mi historial de órdenes';
+  static const String my_historial_orders =        'Mi historial de servicios';
   static const String my_address =                'Mis direcciones';
   static const String center_help =               'Centro de ayuda';
   static const String you_know =                  'Te queremos conocer';
@@ -221,6 +221,7 @@ class Strings {
   static const String tip =                       'Propina';
   static const String warning_limit_hours =       'Las horas seleccionadas superan las horas del servicio';
   static const String errorEmptyLocation =       'No se han encontrado resultados';
+  static const String textCustomService =       'Haz clic sobre cada imagen para seleccionar las áreas en que deseas que nuestra profesional toc toc trabaje. También podrás escoger el tiempo que requieres por área.';
 
   /*Specific service*/
   static const String des_specific_service =     'Limpieza profunda, donde un grupo de profesionales llegan a tu hogar para realizar un servicio de manera más ágil y al detalle.';
@@ -309,8 +310,8 @@ class Strings {
   static const String log_out_message =           '¿Está seguro que deseas cerrar sesión?';
 
   /*Orders*/
-  static const String my_orders =                 'Reserva';//'Mis órdenes de compra';
-  static const String history_order =             'Mi historial de órdenes';
+  static const String my_orders =                 'Mis próximos servicios';//'Mis órdenes de compra';
+  static const String history_order =             'Mi historial de servicios';
   static const String watch_status =              'Ver Estado';
   static const String rate_service =              'Califica el servicio';
   static const String rating_professional =       '¿Qué tan satisfecho quedaste con el servicio?';

@@ -995,6 +995,7 @@ _calculateBenefit(ItemsGift item) {
 /*Item Machine*/
 Widget itemMachine(
     BuildContext context, DataMachinesInfoVO? machine, Function onOk) {
+  print("mACHINE URL ${machine?.photoUrl }");
   return Container(
     color: CustomColors.grayLightBackground.withOpacity(1),
     padding: EdgeInsets.symmetric(vertical: 10),
@@ -1021,6 +1022,13 @@ Widget itemMachine(
                           'https://picsum.photos/250?image=9',
                       height: 100,
                       width: 100,
+                      imageErrorBuilder: (_,__,___){
+                        return Container(
+                          height: 100,
+                          width: 100,
+                          color: Colors.transparent,
+                        );
+                      },
                     ),
                   ),
                 ],
@@ -1980,10 +1988,14 @@ Widget itemArea(
     BuildContext context,
     Area item,
     int? idArea,
+    bool select,
     Function functionLess,
     Function functionMore,
     Function function,
     Function functionSelect) {
+
+  int totalQuantity = item.hours! * item.quantityUpdate;
+
   return Container(
     child: Stack(
       children: [
@@ -1998,7 +2010,7 @@ Widget itemArea(
             decoration: BoxDecoration(
                 color: CustomColors.grayBackground,
                 border: Border.all(
-                    color: item.select!
+                    color: select
                         ? CustomColors.blueLightLabel
                         : CustomColors.grayBackground,
                     width: 1),
@@ -2016,7 +2028,7 @@ Widget itemArea(
                   ),
                 ),
                 Visibility(
-                  visible: item.select!,
+                  visible:select,
                   child: Container(
                     height: 145,
                     width: 145,
@@ -2089,15 +2101,21 @@ Widget itemArea(
                     fontSize: Dimens.fontSize16,
                     color: CustomColors.blackText),
               ),
-              Visibility(
+             /* Visibility(
                   visible: item.quantityUpdate == 0 ? false : true,
                   child: Padding(
                     padding: EdgeInsets.only(left: 15, right: 15),
                     child: Divider(
                       color: CustomColors.grayBorder,
                     ),
-                  )),
+                  )),*/
               /*Count*/
+              Padding(
+                padding: EdgeInsets.only(left: 15, right: 15),
+                child: Divider(
+                  color: CustomColors.grayBorder,
+                ),
+              ),
               Container(
                 padding: EdgeInsets.only(left: 25, right: 25),
                 child: Row(
@@ -2149,7 +2167,7 @@ Widget itemArea(
                         const EdgeInsets.symmetric(horizontal: 15, vertical: 5),
                     child: Text(
                      // item.hours.toString() + " horas",
-                    item.quantityUpdate.toString()  == "" || item.quantityUpdate.toString()  == "1" ? item.hours.toString() + " hora" :  item.quantityUpdate.toString() +" horas",
+                     "$totalQuantity horas",  //  item.quantityUpdate.toString()  == "" || item.quantityUpdate.toString()  == "1" ? item.hours.toString() + " hora" :  item.quantityUpdate.toString() +"horas",
                       style: TextStyle(
                           fontFamily: Strings.font_book,
                           fontSize: Dimens.fontSize16,
@@ -2165,7 +2183,7 @@ Widget itemArea(
 }
 
 /*Item other areas*/
-Widget itemOtherArea(BuildContext context, Area item, int? idArea,
+/*Widget itemOtherArea(BuildContext context, Area item, int? idArea,
     Function function, Function functionSelect) {
   return Container(
     child: Stack(
@@ -2281,7 +2299,7 @@ Widget itemOtherArea(BuildContext context, Area item, int? idArea,
       ],
     ),
   );
-}
+}*/
 
 /*TextField*/
 Widget textFieldBooking(BuildContext context, Widget textField) {

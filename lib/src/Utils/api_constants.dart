@@ -7,11 +7,9 @@ final String authToken =            prefs.authToken.toString();
 
 class ApiConstants {
 
-  //static const String urlBase =
-
-  //static const String urlBase =                   'http://toctocapi.inkubo.co/v1/';
+//Dev
   //static const String urlPayment =               'http://toctocapi.inkubo.co/payment/';
-  //static const String urlBase =                     'http://toctocapi.inkubo.co/v1/';
+ // static const String urlBase =                     'http://toctocapi.inkubo.co/v1/';
 
   /*Production environment*/
   static const String urlBase =                 'https://api.toctocaseo.com/v1/';

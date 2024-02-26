@@ -16,6 +16,8 @@ import 'package:toc_toc/src/Utils/functions.dart';
 import 'package:toc_toc/src/Utils/preferences_user.dart';
 import 'package:toc_toc/src/Utils/strings.dart';
 
+import '../../Providers/provider_home.dart';
+
 class BookingHomeCustomServiceConfirmationPage extends StatefulWidget {
   @override
   _BookingHomeCustomServiceConfirmationPageState createState() =>
@@ -27,6 +29,7 @@ class _BookingHomeCustomServiceConfirmationPageState
   final prefs = PreferencesUser();
   final GlobalKey<ScaffoldState> _scaffoldKey = new GlobalKey<ScaffoldState>();
   late ProviderBookings provider;
+  late ProviderHome providerHome;
   var _controllerComment = TextEditingController();
   var _commentFocus = FocusNode();
   final servicesBookings = new ServicesBookings();
@@ -47,6 +50,7 @@ class _BookingHomeCustomServiceConfirmationPageState
   @override
   Widget build(BuildContext context) {
     provider = Provider.of<ProviderBookings>(this.context);
+    providerHome = Provider.of<ProviderHome>(this.context);
     return Scaffold(
       key: _scaffoldKey,
       body: Builder(
@@ -248,7 +252,11 @@ class _BookingHomeCustomServiceConfirmationPageState
             Container(
               child: Column(
                 children: [
-                  _addMachine(),
+                  Visibility(
+                    child: _addMachine(),
+                    visible: providerHome.serviceSelect?.hasMachine ?? true,
+                  ),
+                  //_addMachine(),
                   SizedBox(height: 10),
                   Container(
                     padding: EdgeInsets.symmetric(horizontal: 20),
@@ -411,7 +419,9 @@ class _BookingHomeCustomServiceConfirmationPageState
       }
       return Column(
         children: [
-          Text(Strings.addSteamMachine),
+          Visibility(
+            visible:provider.machines?.isNotEmpty ?? false ,
+              child: Text(Strings.addSteamMachine)),
           SizedBox(height: 20),
           hasData
               ? Column(

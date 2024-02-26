@@ -356,7 +356,11 @@ class _CreatedGangServicePageState extends State<CreatedGangServicePage> with Ti
     return Container(
       child: Column(
         children: [
-          _addMachine(),
+          Visibility(
+            visible: providerHome.serviceSelect?.hasMachine ?? true,
+            child:_addMachine() ,
+          ),
+
           SizedBox(height: 20),
           Container(
             padding: EdgeInsets.symmetric(horizontal: 20),

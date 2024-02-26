@@ -39,7 +39,7 @@ class BookingHomeSummary extends State<BookingHomeSummaryPage> {
     provider = Provider.of<ProviderBookings>(this.context, listen: false);
     providerHome = Provider.of<ProviderHome>(this.context, listen: false);
     providerBookings = Provider.of<ProviderBookings>(this.context, listen: false);
-    WidgetsBinding.instance!.addPostFrameCallback((_) async {
+    WidgetsBinding.instance.addPostFrameCallback((_) async {
       List<ItemsGift>? list = await servicesBookings.giftService(
           context,
           provider.selectedDays!.length.toString(),

@@ -169,7 +169,8 @@ class Area {
   int? _hours;
   List<AreaSections>? _areaSections;
   int quantityUpdate = 1;
-  bool? select = false;
+
+ // bool? select = false;
 
   int? get id => _id;
   String? get name => _name;

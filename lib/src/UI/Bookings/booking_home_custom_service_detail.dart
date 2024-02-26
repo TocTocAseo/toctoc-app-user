@@ -262,11 +262,14 @@ class BookingHomeCustomServiceDetail
         padding: EdgeInsets.only(top: 30, bottom: 30),
         child: Column(
           children: [
-            Container(
-              child: Column(
-                children: [
-                  _addMachine(),
-                ],
+            Visibility(
+              visible: providerHome.serviceSelect?.hasMachine ?? false,
+              child: Container(
+                child: Column(
+                  children: [
+                    _addMachine(),
+                  ],
+                ),
               ),
             ),
             SizedBox(height: 10),
@@ -377,7 +380,9 @@ class BookingHomeCustomServiceDetail
       }
       return Column(
         children: [
-          Text(Strings.addSteamMachine),
+          Visibility(
+            visible: provider.machines?.isNotEmpty ?? false,
+              child: Text(Strings.addSteamMachine)),
           SizedBox(height: 20),
           hasData
               ? Column(

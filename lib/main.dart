@@ -60,10 +60,12 @@ void main() async {
         selectNotificationSubject.add(payload!);
       });
 
-  runApp(ChangeNotifierProvider(
+  runApp(MyApp());
+
+ /*runApp(ChangeNotifierProvider(
       create: (BuildContext context) { return ProviderGlobal(); },
       child: MyApp()
-  ));
+  ));*/
 }
 
 class MyApp extends StatefulWidget {
@@ -105,6 +107,88 @@ class StateMyApp extends State<MyApp> {
         statusBarIconBrightness: Brightness.light));
     SystemChrome.setPreferredOrientations(
         [DeviceOrientation.portraitUp, DeviceOrientation.portraitDown]);
+
+    return MultiProvider(
+      providers: [
+        ChangeNotifierProvider(
+          create: (context) => ProviderOnboarding(),
+        ),
+        ChangeNotifierProvider(
+          create: (context) => ProviderHome(),
+        ),
+        ChangeNotifierProvider(
+          create: (context) => ProviderHelpCenter(),
+        ),
+        ChangeNotifierProvider(
+          create: (context) => ProviderNotifications(),
+        ),
+        ChangeNotifierProvider(
+          create: (context) => ProviderMyAddress(),
+        ),
+        ChangeNotifierProvider(
+          create: (context) => ProviderKnow(),
+        ),
+        ChangeNotifierProvider(
+          create: (context) => ProviderBookings(),
+        ),
+        ChangeNotifierProvider(
+          create: (context) => ProviderProfessionals(),
+        ),
+        ChangeNotifierProvider(
+          create: (context) => ProviderCreateOrder(),
+        ),
+        ChangeNotifierProvider(
+          create: (context) => ProviderOrders(),
+        ),
+
+        ChangeNotifierProvider(
+          create: (context) => ProviderGlobal(),
+        ),
+      ],
+      child: MaterialApp(
+        navigatorKey: NotifContext.navigatorKey,
+        title: 'P2P',
+        scaffoldMessengerKey: scaffoldKey,
+          builder: (BuildContext context, Widget? child) {
+            final MediaQueryData data = MediaQuery.of(context);
+            return FeatureDiscovery(
+              recordStepsInSharedPreferences: true,
+              child: MediaQuery(
+                data: data.copyWith(textScaleFactor: 1.0),
+                child: child!,
+              ),
+            );
+          },
+
+        localizationsDelegates: [
+          // this line is important
+          //RefreshLocalizations.delegate,
+          DefaultCupertinoLocalizations.delegate,
+          GlobalWidgetsLocalizations.delegate,
+          GlobalMaterialLocalizations.delegate,
+          GlobalCupertinoLocalizations.delegate,
+        ],
+        localeResolutionCallback:
+            (Locale? locale, Iterable<Locale> supportedLocales) {
+          return locale;
+        },
+        supportedLocales: [
+          const Locale('en', 'US'),
+          const Locale('es', 'ES'),
+        ],
+        locale: Locale('es', 'ES'),
+        theme: ThemeData(
+          primarySwatch: Colors.blue,
+        ),
+        debugShowCheckedModeBanner: false,
+        initialRoute: 'splash',
+        routes: <String,WidgetBuilder>{
+          'splash':(_) => SplashPage()
+        },
+        //home: const MyHomePage(title: 'Flutter Demo Home Page'),
+      ),
+    );
+
     return FutureBuilder<FirebaseApp>(
         future: Firebase.initializeApp(),
         builder: (context, snapshot) {
@@ -142,19 +226,23 @@ class StateMyApp extends State<MyApp> {
                   create: (context) => ProviderOrders(),
                 ),
 
+                ChangeNotifierProvider(
+                  create: (context) => ProviderGlobal(),
+                ),
+
               ],
               child: MaterialApp(
-                scaffoldMessengerKey: scaffoldKey,
+                /*scaffoldMessengerKey: scaffoldKey,
                 builder: (BuildContext context, Widget? child) {
                   final MediaQueryData data = MediaQuery.of(context);
                   return FeatureDiscovery(
-                    recordStepsInSharedPreferences: false,
+                    recordStepsInSharedPreferences: true,
                     child: MediaQuery(
                       data: data.copyWith(textScaleFactor: 1.0),
                       child: child!,
                     ),
                   );
-                },
+                },*/
                 debugShowCheckedModeBanner: false,
                 localizationsDelegates: [
                   // this line is important
@@ -169,6 +257,9 @@ class StateMyApp extends State<MyApp> {
                   const Locale('en', 'US'),
                   const Locale('es', 'ES'),
                 ],
+                theme: ThemeData(
+                  primarySwatch: Colors.blue,
+                ),
                 localeResolutionCallback:
                     (Locale? locale, Iterable<Locale> supportedLocales) {
                   return locale;
@@ -245,5 +336,22 @@ class StateMyApp extends State<MyApp> {
             debugPrint('notification payload: $payload');
           }
         });
+  }
+}
+
+class NotifContext {
+  static GlobalKey<NavigatorState> navigatorKey = GlobalKey<NavigatorState>();
+
+  static BuildContext? _context;
+
+  static void init(BuildContext context) {
+    _context = context;
+  }
+
+  static BuildContext get context {
+    if (_context == null) {
+      throw Exception("NotifContext: El contexto no ha sido inicializado. Llama a init antes de acceder al contexto.");
+    }
+    return _context!;
   }
 }

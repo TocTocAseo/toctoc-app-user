@@ -52,7 +52,7 @@ class SetAddress extends State<SetAddressPage>
         vsync: this, duration: Duration(milliseconds: 1500));
     _controllerAnimation!.value = 0;
    // provider = Provider.of<ProviderMyAddress>(this.context, listen: false);
-    WidgetsBinding.instance!.addPostFrameCallback((_) {
+    WidgetsBinding.instance.addPostFrameCallback((_) {
       provider.loadingMarker = false;
       provider.viewEmpty = false;
       provider.enableGeoCode = false;

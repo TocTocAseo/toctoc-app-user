@@ -38,12 +38,14 @@ class AddAddress extends State<AddAddressPage>{
   var _controllerAddressNumberThree = TextEditingController();
   var _controllerAddressName = TextEditingController();
   var _controllerAddressNeighborhood = TextEditingController();
+  var _controllerBloc = TextEditingController();
   var _controllerAddressIndicators = TextEditingController();
   var _addressNumberOneFocus = FocusNode();
   var _addressNumberTwoFocus = FocusNode();
   var _addressNumberThreeFocus = FocusNode();
   var _addressNameFocus = FocusNode();
   var _addressNeighborhoodFocus = FocusNode();
+  var _addressBlocFocus = FocusNode();
   var _addressIndicatorsFocus = FocusNode();
 
   @override
@@ -171,11 +173,21 @@ class AddAddress extends State<AddAddressPage>{
               labelText(context, Strings.state, Strings.font_semiBold, Dimens.fontSize19, TextAlign.start, Alignment.centerLeft, CustomColors.blueDark),
               SizedBox(height: 5),
               fieldSelectDropAddress(context, dropDownSates()),
+
               SizedBox(height: 25),
+
               labelText(context, Strings.city, Strings.font_semiBold, Dimens.fontSize19, TextAlign.start, Alignment.centerLeft, CustomColors.blueDark),
               SizedBox(height: 5),
               fieldSelectDropAddress(context, dropDownCities()),
+
               SizedBox(height: 25),
+
+              labelText(context, Strings.property, Strings.font_semiBold, Dimens.fontSize19, TextAlign.start, Alignment.centerLeft, CustomColors.blueDark),
+              SizedBox(height: 5),
+              fieldSelectDropAddress(context, dropDownProperty()),
+
+              SizedBox(height: 25),
+
               labelText(context, Strings.address, Strings.font_semiBold, Dimens.fontSize19, TextAlign.start, Alignment.centerLeft, CustomColors.blueDark),
               SizedBox(height: 5),
               fieldSelectDropAddress(context, dropDownTypeVia()),
@@ -193,30 +205,50 @@ class AddAddress extends State<AddAddressPage>{
                   Expanded(child: fieldTextAddress(context, textFieldAddressNumberThree())),
                 ],
               ),
+
               SizedBox(height: 25),
-              labelText(context, Strings.property, Strings.font_semiBold, Dimens.fontSize19, TextAlign.start, Alignment.centerLeft, CustomColors.blueDark),
+
+              labelText(context, Strings.block, Strings.font_semiBold, Dimens.fontSize19, TextAlign.start, Alignment.centerLeft, CustomColors.blueDark),
               SizedBox(height: 5),
-              fieldSelectDropAddress(context, dropDownProperty()),
+              fieldTextAddress(context, textFieldBloc()),
+              //fieldSelectDropAddress(context, dropDownTypesProperty()),
+
               SizedBox(height: 25),
-              labelText(context, Strings.name_address, Strings.font_semiBold, Dimens.fontSize19, TextAlign.start, Alignment.centerLeft, CustomColors.blueDark),
-              SizedBox(height: 5),
-              fieldTextAddress(context, textFieldAddressName()),
-              SizedBox(height: 25),
-              labelText(context, Strings.location, Strings.font_semiBold, Dimens.fontSize19, TextAlign.start, Alignment.centerLeft, CustomColors.blueDark),
-              SizedBox(height: 5),
-              fieldSelectDropAddress(context, dropDownDistrict()),
-              SizedBox(height: 25),
+
               labelText(context, Strings.neighborhood, Strings.font_semiBold, Dimens.fontSize19, TextAlign.start, Alignment.centerLeft, CustomColors.blueDark),
               SizedBox(height: 5),
               fieldTextAddress(context, textFieldAddressNeighborhood()),
+
               SizedBox(height: 25),
-              labelText(context, Strings.block, Strings.font_semiBold, Dimens.fontSize19, TextAlign.start, Alignment.centerLeft, CustomColors.blueDark),
+
+              labelText(context, Strings.location, Strings.font_semiBold, Dimens.fontSize19, TextAlign.start, Alignment.centerLeft, CustomColors.blueDark),
               SizedBox(height: 5),
-              fieldSelectDropAddress(context, dropDownTypesProperty()),
+              fieldSelectDropAddress(context, dropDownDistrict()),
+
               SizedBox(height: 25),
+
+              labelText(context, Strings.name_address, Strings.font_semiBold, Dimens.fontSize19, TextAlign.start, Alignment.centerLeft, CustomColors.blueDark),
+              SizedBox(height: 5),
+              fieldTextAddress(context, textFieldAddressName()),
+
+              SizedBox(height: 25),
+
               labelText(context, Strings.indications, Strings.font_semiBold, Dimens.fontSize19, TextAlign.start, Alignment.centerLeft, CustomColors.blueDark),
               SizedBox(height: 5),
               fieldTextAddress(context, textFieldAddressIndicators()),
+
+
+            //
+             /* SizedBox(height: 25),
+
+
+              SizedBox(height: 25),
+
+              SizedBox(height: 25),
+
+
+              SizedBox(height: 25),*/
+
               SizedBox(height: 25),
             ],
           ),
@@ -644,6 +676,35 @@ class AddAddress extends State<AddAddressPage>{
         });
   }
 
+
+  Widget textFieldBloc () {
+    return TextFormField(
+      controller: _controllerBloc,
+      decoration: InputDecoration(
+          contentPadding: EdgeInsets.all(0),
+          fillColor: CustomColors.transparent,
+          border: InputBorder.none,
+          filled: true,
+          hintText: 'Ejm. Bloque, interior',
+          hintStyle: TextStyle(
+              fontFamily: Strings.font_light,
+              fontSize: Dimens.fontSize17,
+              color: CustomColors.grayText.withOpacity(0.21)
+          )
+      ),
+      style: TextStyle(
+          fontFamily: Strings.font_book,
+          fontSize: Dimens.fontSize17,
+          color: CustomColors.blackText
+      ),
+      maxLines: 1,
+      textAlign: TextAlign.start,
+      keyboardType: TextInputType.text,
+      textCapitalization: TextCapitalization.sentences,
+      focusNode: _addressBlocFocus,
+    );
+  }
+
   /*Widget text field address Neighborhood*/
   Widget textFieldAddressNeighborhood () {
     return TextFormField(
@@ -777,7 +838,7 @@ class AddAddress extends State<AddAddressPage>{
   /*View continue add address*/
   _continueAddAddress() {
     validators.registerAddress(context, provider.stateSelect, provider.citySelect, provider.typeViaSelect, _controllerAddressNumberOne.text, _controllerAddressNumberTwo.text, _controllerAddressNumberThree.text,
-        provider.propertySelect, _controllerAddressName.text, provider.districtSelect, _controllerAddressNeighborhood.text, provider.typePropertySelect, _eventCreateAddress);
+        provider.propertySelect, _controllerAddressName.text, provider.districtSelect, _controllerAddressNeighborhood.text, _controllerBloc.text, _eventCreateAddress);
   }
 
   /*Event create new address*/
@@ -795,7 +856,7 @@ class AddAddress extends State<AddAddressPage>{
       typeHouse: provider.propertySelect!.propertyName,
       name: _controllerAddressName.text,
       neighborhood: _controllerAddressNeighborhood.text,
-      numberInterior: provider.typePropertySelect?.typePropertyName??"",
+      numberInterior: _controllerBloc.text,//provider.typePropertySelect?.typePropertyName??"",
       indication: _controllerAddressIndicators.text
     );
     await Future.delayed(Duration(milliseconds: 1500));

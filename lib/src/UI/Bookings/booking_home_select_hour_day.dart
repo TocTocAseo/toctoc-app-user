@@ -5,6 +5,7 @@ import 'package:flutter_staggered_animations/flutter_staggered_animations.dart';
 import 'package:provider/provider.dart';
 import 'package:toc_toc/src/Models/data_range_time_service_VO.dart';
 import 'package:toc_toc/src/Providers/provider_bookings.dart';
+import 'package:toc_toc/src/Providers/provider_home.dart';
 import 'package:toc_toc/src/Services/services_bookings.dart';
 import 'package:toc_toc/src/UI/Bookings/Widgets/widgets_bookings.dart';
 import 'package:toc_toc/src/UI/Onboarding/Widgets/widgets_onboarding.dart';
@@ -25,12 +26,14 @@ class BookingHomeSelectHourDay extends State<BookingHomeSelectHourDayPage>{
   final prefs = PreferencesUser();
   final GlobalKey<ScaffoldState> _scaffoldKey = new GlobalKey<ScaffoldState>();
   late ProviderBookings provider;
+  late ProviderHome providerHome;
   final servicesBookings = new ServicesBookings();
 
   @override
   void initState() {
     provider = Provider.of<ProviderBookings>(this.context,listen: false);
-    WidgetsBinding.instance!.addPostFrameCallback((_) {
+    providerHome = Provider.of<ProviderHome>(this.context,listen: false);
+    WidgetsBinding.instance.addPostFrameCallback((_) {
       provider.loadingView = true;
       provider.viewEmpty = false;
       provider.rangesServices =  [];
@@ -86,7 +89,7 @@ class BookingHomeSelectHourDay extends State<BookingHomeSelectHourDayPage>{
               child: SnackBarInternet(),
             ),
             /*App Bar*/
-            appBarWithoutMenuSubtitleWithoutCurve(context,Strings.house,(provider.typesServiceSelect?.serviceType?.name??"")),
+            appBarWithoutMenuSubtitleWithoutCurve(context,providerHome.serviceSelect?.name ?? Strings.house,(provider.typesServiceSelect?.serviceType?.name??"")),
           ],
         ),
       ),

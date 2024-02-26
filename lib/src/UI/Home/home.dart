@@ -50,7 +50,7 @@ class Home extends State<HomePage> {
     provider = Provider.of<ProviderHome>(this.context, listen: false);
     providerG = Provider.of<ProviderGlobal>(this.context, listen: false);
     providerBookings = Provider.of<ProviderBookings>(this.context, listen: false);
-    WidgetsBinding.instance!.addPostFrameCallback((_) async {
+    WidgetsBinding.instance.addPostFrameCallback((_) async {
       provider.page = 0;
       provider.totalPage = 0;
       provider.loadingView = true;
@@ -92,7 +92,7 @@ class Home extends State<HomePage> {
               canvasColor: Colors.transparent,
             ),
             child: MenuDrawer()),
-        body: Builder(
+        body:Builder(
           builder: (context) {
             return _body(context);
           },
@@ -301,7 +301,10 @@ class Home extends State<HomePage> {
   }
 
   _eventServices() async {
-    provider.services = [];
+    if(provider.page == 0 ){
+      provider.services = [];
+    }
+
     var request = await (servicesBookings.services(
         this.context, limit, provider.page, _eventTimeOutServices));
     if (request!.property != null) {
@@ -319,7 +322,10 @@ class Home extends State<HomePage> {
       } else {
         provider.viewEmpty = true;
         provider.loadingView = false;
-        provider.services = [];
+        if(provider.page == 0){
+          provider.services = [];
+        }
+
       }
     }
   }

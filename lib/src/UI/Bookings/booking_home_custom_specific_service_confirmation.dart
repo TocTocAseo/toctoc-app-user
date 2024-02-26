@@ -5,6 +5,7 @@ import 'package:flutter_staggered_animations/flutter_staggered_animations.dart';
 import 'package:provider/provider.dart';
 import 'package:toc_toc/src/Models/data_machines_VO.dart';
 import 'package:toc_toc/src/Providers/provider_bookings.dart';
+import 'package:toc_toc/src/Providers/provider_home.dart';
 import 'package:toc_toc/src/Services/services_bookings.dart';
 import 'package:toc_toc/src/UI/Bookings/Widgets/widgets_bookings.dart';
 import 'package:toc_toc/src/UI/Onboarding/Widgets/widgets_onboarding.dart';
@@ -27,6 +28,7 @@ class _BookingHomeCustomSpecificServiceConfirmationPageState
   final prefs = PreferencesUser();
   final GlobalKey<ScaffoldState> _scaffoldKey = new GlobalKey<ScaffoldState>();
   late ProviderBookings provider;
+  late ProviderHome providerHome;
   var _controllerComment = TextEditingController();
   var _commentFocus = FocusNode();
   final servicesBookings = new ServicesBookings();
@@ -47,6 +49,7 @@ class _BookingHomeCustomSpecificServiceConfirmationPageState
   @override
   Widget build(BuildContext context) {
     provider = Provider.of<ProviderBookings>(context);
+    providerHome = Provider.of<ProviderHome>(context);
     return Scaffold(
       key: _scaffoldKey,
       body: Builder(
@@ -248,7 +251,11 @@ class _BookingHomeCustomSpecificServiceConfirmationPageState
             Container(
               child: Column(
                 children: [
-                  _addMachine(),
+                  Visibility(
+                    visible: providerHome.serviceSelect?.hasMachine ?? true,
+                    child:_addMachine() ,
+                  ),
+
                   SizedBox(height: 10),
                   Container(
                     padding: EdgeInsets.symmetric(horizontal: 20),
@@ -411,7 +418,9 @@ class _BookingHomeCustomSpecificServiceConfirmationPageState
       }
       return Column(
         children: [
-          Text(Strings.addSteamMachine),
+          Visibility(
+            visible: provider.machines?.isNotEmpty ?? false,
+              child: Text(Strings.addSteamMachine)),
           SizedBox(height: 20),
           hasData
               ? Column(
