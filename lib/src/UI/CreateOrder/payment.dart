@@ -32,6 +32,7 @@ class _PaymentPageState extends State<PaymentPage> {
   final Completer<WebViewController> _controller =
   Completer<WebViewController>();
   @override
+
   void initState() {
     var decodeJSON = jsonDecode(prefs.dataUser);
     dataUser = DataUserVO.fromJson(decodeJSON);

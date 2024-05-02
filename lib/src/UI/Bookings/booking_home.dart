@@ -559,6 +559,7 @@ class BookingHome extends State<BookingHomePage> {
 
   /*Select hours service*/
   _selectTypeService(DataDurationServicesInfoVO itemType) {
+    providerHome.serviceTypeSelect = itemType;
     if (provider.selectedDays!.isEmpty) {
       functions.openSnackBarInfo(context, Strings.no_select_days_service,
           CustomColors.red, 'ic_sad.png');

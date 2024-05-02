@@ -54,9 +54,13 @@ class DataDurationServicesInfoVO {
   DataServiceList? serviceType;
   String? price;
   bool? select = false;
-  DataDurationServicesInfoVO({this.id, this.serviceType, this.price, this.select});
+  String? description;
+
+
+  DataDurationServicesInfoVO({this.id, this.serviceType, this.price, this.select,this.description});
   DataDurationServicesInfoVO.fromJson(Map<String, dynamic> json) {
     id = json['id'];
+    description = json['description'];
     serviceType = json["serviceType"] != null?DataServiceList.fromJson(json['serviceType']) : null;
     price = json['price'].toString();
   }
@@ -64,6 +68,7 @@ class DataDurationServicesInfoVO {
   Map<String, dynamic> toJson() {
     final Map<String, dynamic> data = new Map<String, dynamic>();
     data['id'] = this.id;
+    data['description'] = this.description;
     if(serviceType !=null){
       data['serviceType'] = this.serviceType?.toJson();
     }

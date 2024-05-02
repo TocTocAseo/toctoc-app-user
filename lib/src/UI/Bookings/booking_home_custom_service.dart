@@ -178,15 +178,23 @@ class BookingHomeCustomService extends State<BookingHomeCustomServicePage> {
                             TextAlign.center,
                             Alignment.center,
                             CustomColors.blackText),
-                        SizedBox(height: 10),
-                        labelText(
-                            context,
-                            providerHome.serviceSelect?.description ??  '¡Podrás disfrutar un servicio premium e impecable! Durante este tiempo una de nuestras profesionales se encargará de la limpieza y desinfección de tu hogar de acuerdo a tus prioridades.',
-                            Strings.font_medium,
-                            Dimens.fontSize15,
-                            TextAlign.center,
-                            Alignment.center,
-                            CustomColors.blackText),
+
+                        Visibility(
+                          visible: providerHome.serviceTypeSelect?.description != "",
+                          child: Column(
+                            children: [
+                              SizedBox(height: 10),
+                              labelText(
+                                  context,
+                                  providerHome.serviceTypeSelect?.description ?? '',
+                                  Strings.font_medium,
+                                  Dimens.fontSize15,
+                                  TextAlign.center,
+                                  Alignment.center,
+                                  CustomColors.blackText),
+                            ],
+                          ),
+                        ),
                         SizedBox(height: 23),
                     Container(
                       padding:
