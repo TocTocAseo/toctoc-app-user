@@ -22,7 +22,6 @@ class Splash extends State<SplashPage> with SingleTickerProviderStateMixin{
       if(mounted){
         validateView();
       }
-
     });
     super.initState();
   }
@@ -148,11 +147,10 @@ class Splash extends State<SplashPage> with SingleTickerProviderStateMixin{
     );
   }
 
-  /*Validate which view to show, depending on whether you are logged in or not or if not view tour*/
   validateView() {
     if(prefs.viewTour=='0'){
       functions.openTour(this.context);
-    } else{
+    } else {
       if(prefs.uidUser=='0'){
         functions.openSelectAccess(this.context);
       } else{

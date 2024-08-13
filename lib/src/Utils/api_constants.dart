@@ -11,6 +11,7 @@ class ApiConstants {
   /*static const String urlPayment =               'http://toctocapi.inkubo.co/payment/';
   static const String urlBase =                     'http://toctocapi.inkubo.co/v1/';*/
 
+
   /*Production environment*/
   static const String urlBase =                 'https://api.toctocaseo.com/v1/';
   static const String urlPayment =               'https://api.toctocaseo.com/payment/';

@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:feature_discovery/feature_discovery.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/cupertino.dart';
@@ -34,6 +36,7 @@ final BehaviorSubject<String> selectNotificationSubject = BehaviorSubject<String
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  HttpOverrides.global = MyHttpOverrides();
   final prefs = PreferencesUser();
   await prefs.initPrefs();
   await NotificationsPushServices.initializeApp();
@@ -353,5 +356,13 @@ class NotifContext {
       throw Exception("NotifContext: El contexto no ha sido inicializado. Llama a init antes de acceder al contexto.");
     }
     return _context!;
+  }
+}
+
+class MyHttpOverrides extends HttpOverrides{
+  @override
+  HttpClient createHttpClient(SecurityContext? context){
+    return super.createHttpClient(context)
+      ..badCertificateCallback = (X509Certificate cert, String host, int port)=> true;
   }
 }
