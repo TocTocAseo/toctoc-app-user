@@ -76,6 +76,7 @@ class MyApp extends StatefulWidget {
 }
 
 class StateMyApp extends State<MyApp> {
+
   final singleton = Singleton();
   final prefs = PreferencesUser();
   final GlobalKey<ScaffoldMessengerState> scaffoldKey = GlobalKey<ScaffoldMessengerState>();

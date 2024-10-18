@@ -18,6 +18,8 @@ class ApiConstants {
 
   static const String key_encrypt =               'UnMgmGNjuM8LjmMKWznskPBdhMwnablJ';
   static const int timeOut =                      40;
+
+
   Map getHeaderAccessToken(String accessToken)    {
     var headerAccessToken =                       {"Content-Type": "application/json", 'X-TOC-Access-Token': accessToken};
     return headerAccessToken;

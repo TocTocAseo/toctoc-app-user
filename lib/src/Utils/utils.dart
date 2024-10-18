@@ -20,10 +20,12 @@ class _Utils {
     var iv16 = iv.base16;
     var encrypted = encrypter.encrypt(value, iv: iv);
     var encrypted16 = encrypted.base16;
+
     Map jsonEncrypted = {
       'iv': iv16,
       'encrypted': encrypted16,
     };
+
     return jsonEncrypted;
   }
   /*Platform device*/

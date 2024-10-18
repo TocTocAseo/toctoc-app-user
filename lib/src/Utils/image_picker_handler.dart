@@ -7,6 +7,7 @@ import 'package:toc_toc/src/UI/Widgets/dialog_image_picker.dart';
 
 
 class ImagePickerHandler {
+
   late DialogUploadPhoto imagePicker;
   AnimationController? _controller;
   ImagePickerListener _listener;

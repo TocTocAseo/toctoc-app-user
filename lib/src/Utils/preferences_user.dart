@@ -15,6 +15,7 @@ class PreferencesUser {
   String get accessToken {
     return _prefs.getString('accessToken') ?? "0";
   }
+
   set accessToken(String value) {
     _prefs.setString('accessToken', value);
   }
@@ -31,6 +32,8 @@ class PreferencesUser {
   String get tokenPush {
     return _prefs.getString('tokenPush') ?? "0";
   }
+
+
   set tokenPush(String value) {
     _prefs.setString('tokenPush', value);
   }
@@ -47,6 +50,8 @@ class PreferencesUser {
   String get dataUser {
     return _prefs.getString('dataUser') ?? "0";
   }
+
+
   set dataUser(String value) {
     _prefs.setString('dataUser', value);
   }

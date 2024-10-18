@@ -279,6 +279,7 @@ class ProviderBookings with ChangeNotifier{
   bool get viewEmpty {
     return _viewEmpty;
   }
+
   set viewEmpty(bool viewEmpty) {
     this._viewEmpty = viewEmpty;
     notifyListeners();

@@ -18,6 +18,7 @@ class BookingDetailAreaPage extends StatefulWidget {
   BookingDetailArea createState() => BookingDetailArea();
 }
 class BookingDetailArea extends State<BookingDetailAreaPage>{
+
   final prefs = PreferencesUser();
   final GlobalKey<ScaffoldState> _scaffoldKey = new GlobalKey<ScaffoldState>();
   late ProviderBookings provider;

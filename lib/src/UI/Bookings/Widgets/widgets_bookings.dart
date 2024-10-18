@@ -56,7 +56,7 @@ Widget itemSelectorHour(
               SizedBox(width: 15),
               Expanded(
                 child: Text(
-                  item.serviceType?.name ?? "",
+                  (item.serviceType?.hours ?? 0).toString() + " horas",//item.serviceType?.name ?? "",
                   textAlign: TextAlign.start,
                   maxLines: 3,
                   overflow: TextOverflow.ellipsis,

@@ -164,12 +164,11 @@ class Strings {
   static const  String idShowCoachHelp =          'keyHelp';
   static const  String idShowCoachKnow =          'keyKnow';
   static const  String idShowCoachLogOut =        'keyLogOut';
-
   /*Booking Home*/
   static const String select_days_service =       'Escoge los días en los que deseas tu servicio.';
   static const String duration_service =          'Duración de tu servicio';
   static const String hours_service =             '¿De cuántas horas deseas tu servicio?';
-  static const String more_days_discount =        '¡Entre más días escojas más descuentos tendrás!';
+  static const String more_days_discount =        '';//'¡Entre más días escojas más descuentos tendrás!';
   static const String four_hours =                '4 horas';
   static const String eight_hours =               '8 horas';
   static const String service_same_hour =         'Deseas que todos tus servicios sean a la misma hora.';

@@ -3,7 +3,7 @@ import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:flutter_pdfview/flutter_pdfview.dart';
+//import 'package:flutter_pdfview/flutter_pdfview.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:permission_handler/permission_handler.dart';
 import 'package:toc_toc/src/UI/Widgets/widgets_custom.dart';
@@ -46,7 +46,7 @@ class _TermsConditionsState extends State<TermsConditions> {
   }
 
   Widget _body(BuildContext context) {
-    return SafeArea(
+    return Container();/*SafeArea(
         child: Container(
       width: MediaQuery.of(context).size.width,
       child: Stack(
@@ -82,8 +82,10 @@ class _TermsConditionsState extends State<TermsConditions> {
           appBarWithoutMenuWithoutCurve(context, "Términos y condiciones")
         ],
       ),
-    ));
+    ));*/
   }
+
+
   Future<File> fromAsset(String asset, String filename) async {
     // To open from assets, you can copy them to the app storage folder, and the access them "locally"
     Completer<File> completer = Completer();

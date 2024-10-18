@@ -1,7 +1,7 @@
 import 'package:toc_toc/src/Models/data_cities_VO.dart';
 import 'package:toc_toc/src/Models/data_district_VO.dart';
 
-class ResponseAddress{
+class ResponseAddress {
   int? code;
   DataAddressVO? data;
   bool? status;
