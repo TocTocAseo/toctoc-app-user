@@ -13,12 +13,12 @@ if (flutterRoot == null) {
 
 def flutterVersionCode = localProperties.getProperty('flutter.versionCode')
 if (flutterVersionCode == null) {
-    flutterVersionCode = '6'
+    flutterVersionCode = '8'
 }
 
 def flutterVersionName = localProperties.getProperty('flutter.versionName')
 if (flutterVersionName == null) {
-    flutterVersionName = '1.0.6'
+    flutterVersionName = '1.0.8'
 }
 
 apply plugin: 'com.android.application'
@@ -34,7 +34,7 @@ if (keystorePropertiesFile.exists()) {
 
 
 android {
-    compileSdkVersion 33
+    compileSdkVersion 34
 
     sourceSets {
         main.java.srcDirs += 'src/main/kotlin'
@@ -50,9 +50,9 @@ android {
     defaultConfig {
         applicationId "com.kubo.toctoc"
         minSdkVersion 29
-        targetSdkVersion 33
-        versionCode 5
-        versionName "1.0.5"
+        targetSdkVersion 34
+        versionCode 9
+        versionName "1.0.9"
         multiDexEnabled true
     }
 
