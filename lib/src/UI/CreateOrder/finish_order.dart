@@ -60,10 +60,8 @@ class FinishOrderPageState extends State<FinishOrderPage> {
     providerHome = Provider.of<ProviderHome>(this.context, listen: false);
     providerCreateOrder =
         Provider.of<ProviderCreateOrder>(this.context, listen: false);
-    WidgetsBinding.instance!.addPostFrameCallback((_) {});
+    WidgetsBinding.instance.addPostFrameCallback((_) {});
     callServiceFirstTime();
-
-
     super.initState();
   }
 

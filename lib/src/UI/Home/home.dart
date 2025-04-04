@@ -285,7 +285,8 @@ class Home extends State<HomePage> {
       if(provider.serviceSelect?.type == "gang"){
         functions.openBookingGangHome(context);
       }else{
-        functions.openBookingHome(context);}
+        functions.openBookingHome(context);
+      }
     }else{
       functions.openLogin(context);
     }

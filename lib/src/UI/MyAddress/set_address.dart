@@ -252,11 +252,11 @@ class SetAddress extends State<SetAddressPage>
       provider.loadingMarker = true;
       String? locationAddress = '';
       var addresses = await GeocodingPlatform.instance
-          .placemarkFromCoordinates(provider.latAddress, provider.lonAddress);
-      var result = addresses.first;
-      tempCity = result.administrativeArea;
-      locationAddress = result.street;
-      var locality = result.locality;
+          ?.placemarkFromCoordinates(provider.latAddress, provider.lonAddress);
+      var result = addresses?.first;
+      tempCity = result?.administrativeArea;
+      locationAddress = result?.street;
+      var locality = result?.locality;
       /*var pos = locationAddress!.indexOf(',');
       locationAddress =
           locationAddress.substring(0, pos) + ',' + result.locality!;*/

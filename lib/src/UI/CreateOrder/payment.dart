@@ -97,8 +97,7 @@ class _PaymentPageState extends State<PaymentPage> {
       height: MediaQuery.of(context).size.height,
       width: MediaQuery.of(context).size.width,
       color: CustomColors.white,
-      child:
-            WebView(
+      child:WebView(
               initialUrl: Uri.encodeFull(url),
               javascriptMode: JavascriptMode.unrestricted,
               onWebViewCreated: (WebViewController webViewController) {
@@ -106,7 +105,6 @@ class _PaymentPageState extends State<PaymentPage> {
               },
               navigationDelegate: (NavigationRequest request) {
                 print(request.url);
-                //El contains es temporal
                 if (request.url == Strings.responce_epayco
                    || request.url.contains("https://msecure.epayco.co/response/")
                     ) {
