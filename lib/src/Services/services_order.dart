@@ -11,6 +11,25 @@ class ServicesOrder{
   final prefs = PreferencesUser();
   HelperServicesOrder helperServicesOrder = HelperServicesOrder();
 
+
+
+
+
+  Future<PaymentsStatusOrder?> serviceGetOrderPaymentStatus(BuildContext context, String idOrder)async{
+
+    try {
+      var response = await http.get(Uri.parse("${ApiConstants.apiPaymentStatus}/$idOrder"), headers: apiConstants.getHeaderAuthToken(prefs.authToken.toString())
+      as Map<String, String>?,)
+          .timeout(const Duration(seconds: ApiConstants.timeOut));
+      return helperServicesOrder.helperGetPaymentStatus(context, response);
+    } catch (_) {
+      print(_);
+      return null;
+    }
+
+  }
+
+
   /*Get old orders*/
   Future<List<ItemsHistoryOrder>?>serviceGetHistoryOrder(BuildContext context, String startDate, String endDate)async{
 

@@ -296,6 +296,7 @@ class Strings {
   /*Order*/
   static const String no_date_history =           'Por favor digite el campo de la fecha';
   static const String no_orders_history =         'No se han encontrado ordenes en este rango de fechas';
+  static const String errorGetPaymentStatus =         'No hemos podido obtener el estado de tu pago.';
 
   /*Know Want*/
   static const String have_a_pet =                '¿Tienes mascota?';
@@ -329,6 +330,23 @@ class Strings {
   static const String weContact =               'Nos estaremos comunicando contigo';
 
 
+  /*Texts Payment Status*/
+
+  static const String paid = 'paid';
+  static const String rejected = 'rejected';
+  static const String pending = 'pending';
+
+  static const String paidText = 'Aprobado';
+  static const String rejectedText = 'Rechazado';
+  static const String pendingText = 'Pendiente';
+
+  static const String paidPending = '¡Pago pendiente!';
+  static const String paidApproved = '¡Pago exitoso!';
+  static const String paidRejected = '¡Pago rechazado!';
+
+  static const String descriptionPaidRejected = 'Tu transacción no pudo ser procesada.\nPor favor, verifica los datos de tu método de pago o intenta nuevamente.\n\nSi el problema persiste, contáctanos para ayudarte.';
+  static const String descriptionPaidPending = 'Estamos procesando tu transacción.\n\nRecibirás una notificación una vez se confirme el pago.\nTe recomendamos estar atenta al estado de tu servicio en la app.';
+  static const String descriptionPaidApproved = 'No olvides, estar pendiente del estado de tu servicio el día solicitado.\n\nEn los próximos días recibirás tu factura electrónica';
 
   /*Notifications*/
   static const String error_delete_notification = 'No se pudo eliminar tu notificacion';

@@ -1,17 +1,36 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 import 'package:toc_toc/src/UI/Home/home.dart';
 import 'package:toc_toc/src/UI/Widgets/widgets_custom.dart';
 import 'package:toc_toc/src/Utils/colors.dart';
 import 'package:toc_toc/src/Utils/strings.dart';
 
+import '../../Models/data_history_order.dart';
+import '../../Providers/provider_create_order.dart';
+import '../../Services/services_order.dart';
+import '../../Utils/functions.dart';
+
 class CallBackPayments extends StatefulWidget {
-  const CallBackPayments({Key? key}) : super(key: key);
+  final String orderId;
+  const CallBackPayments({Key? key, required this.orderId}) : super(key: key);
 
   @override
   _CallBackPaymentsState createState() => _CallBackPaymentsState();
 }
 
 class _CallBackPaymentsState extends State<CallBackPayments> {
+
+  final servicesOrder = ServicesOrder();
+  String statusPayment = "";
+  bool loading = false;
+
+  @override
+  void initState() {
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      _eventGetStatusPayment();
+    });
+    super.initState();
+  }
 
 
   @override
@@ -52,7 +71,7 @@ class _CallBackPaymentsState extends State<CallBackPayments> {
                 ),
                 SizedBox(height: 25),
                 Text(
-                  "¡Pago exitoso!",
+                  _getTitle(statusPayment),
                   style: TextStyle(
                     fontSize: 30,
                     color: CustomColors.blueDark,
@@ -61,7 +80,7 @@ class _CallBackPaymentsState extends State<CallBackPayments> {
                 ),
                 SizedBox(height: 25),
                 Text(
-                  "No olvides, estar pendiente del estado de tu servicio el día solicitado.",
+                  _getDescription(statusPayment),
                   style: TextStyle(
                       fontSize: 18,
                       color: CustomColors.blueDark,
@@ -71,7 +90,7 @@ class _CallBackPaymentsState extends State<CallBackPayments> {
                 ),
                 SizedBox(height: 25),
                 Text(
-                  "En los próximos días recibirás tu factura electrónica",
+                  "",
                   style: TextStyle(
                       fontSize: 17,
                       color: CustomColors.blueDark,
@@ -90,8 +109,68 @@ class _CallBackPaymentsState extends State<CallBackPayments> {
             )
             ,
           ),
-        )
+        ),
+        Visibility(
+          visible: loading,
+          child: Positioned(
+            bottom: 250,
+            left: 100,
+            right: 100,
+            child: Center(child: SizedBox(
+                width: 50,
+                height: 50,
+                child: CircularProgressIndicator(color: CustomColors.blue))),
+          ),
+        ),
+
       ],
     );
   }
+
+  String _getTitle(String status){
+    switch(status){
+      case Strings.paid:
+        return Strings.paidApproved;
+      case Strings.pending:
+        return Strings.paidPending;
+      case Strings.rejected:
+        return Strings.paidRejected;
+      default:
+        return "";
+    }
+  }
+
+  String _getDescription(String status){
+    switch(status){
+      case Strings.paid:
+        return Strings.descriptionPaidApproved;
+      case Strings.pending:
+        return Strings.descriptionPaidPending;
+      case Strings.rejected:
+        return Strings.descriptionPaidRejected;
+      default:
+        return "";
+    }
+  }
+
+  _eventGetStatusPayment() async {
+    setState(() {
+      loading = true;
+    });
+    PaymentsStatusOrder? request = await servicesOrder.serviceGetOrderPaymentStatus(context,widget.orderId);
+    if (request != null) {
+      print(request.data?.paymentStatus??"");
+      setState(() {
+        loading = false;
+        statusPayment = request.data?.paymentStatus??"";
+      });
+    } else {
+      setState(() {
+        loading = false;
+      });
+      functions.openSnackBarInfo(
+          context, Strings.errorGetPaymentStatus, CustomColors.red, 'ic_sad.png');
+    }
+  }
+
 }

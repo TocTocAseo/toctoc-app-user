@@ -27,6 +27,43 @@ class HistoryOrder {
 
 }
 
+
+class PaymentsStatusOrder {
+  PaymentsStatusOrder({
+    this.code,
+    this.message,
+    this.data,
+  });
+
+  PaymentsStatusOrder.fromJson(dynamic json) {
+    code = json['code'];
+    message = json['message'];
+    data =
+    json['data'] != null ? DataPaymentStatus.fromJson(json['data']) : null;
+  }
+
+  int? code;
+  String? message;
+  DataPaymentStatus? data;
+
+
+}
+
+class DataPaymentStatus {
+  DataPaymentStatus({
+    this.id,
+    this.paymentStatus,
+  });
+
+  DataPaymentStatus.fromJson(dynamic json) {
+    id = json['id'];
+    paymentStatus = json['paymentStatus'];
+  }
+
+  int? id;
+  String? paymentStatus;
+}
+
 class DataHistoryOrder {
   DataHistoryOrder({
     this.totalItems,

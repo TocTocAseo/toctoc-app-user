@@ -20,7 +20,6 @@ Widget itemOldOrder(
     child: Padding(
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
       child: Container(
-        height: 180,
         decoration: BoxDecoration(
             boxShadow: [
               BoxShadow(
@@ -89,6 +88,27 @@ Widget itemOldOrder(
                         (item?.address?.street ?? "") +
                         " # " +
                         (item?.address?.streetNumber ?? ""),
+                    style: TextStyle(
+                        fontFamily: Strings.font_book,
+                        fontSize: Dimens.fontSize15,
+                        color: CustomColors.blackText),
+                  ),
+                ],
+              ),
+              SizedBox(height: 2),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.start,
+                children: [
+                  Text(
+                    "Estado de pago: ",
+                    style: TextStyle(
+                        fontFamily: Strings.font_semiBold,
+                        fontSize: Dimens.fontSize15,
+                        color: CustomColors.blackText),
+                  ),
+                  SizedBox(width: 5),
+                  Text(
+                   getStatusPayment(item?.paymentStatus??""),
                     style: TextStyle(
                         fontFamily: Strings.font_book,
                         fontSize: Dimens.fontSize15,
@@ -281,3 +301,17 @@ Widget itemOldSubOrder(
     ),
   );
 }
+
+String getStatusPayment(String status){
+  switch(status){
+    case Strings.paid:
+      return Strings.paidText;
+    case Strings.pending:
+      return Strings.pendingText;
+    case Strings.rejected:
+      return Strings.rejectedText;
+    default:
+      return "";
+  }
+}
+

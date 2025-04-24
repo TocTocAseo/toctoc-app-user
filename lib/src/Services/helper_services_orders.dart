@@ -19,4 +19,15 @@ class HelperServicesOrder{
       return null;
     }
   }
+
+
+  Future<PaymentsStatusOrder?> helperGetPaymentStatus (BuildContext context, dynamic response) async{
+    var decodeJSON = jsonDecode(response.body);
+    PaymentsStatusOrder data = PaymentsStatusOrder.fromJson(decodeJSON);
+    if(data.code.toString() =="100"){
+      return data;
+    }else{
+      return null;
+    }
+  }
 }

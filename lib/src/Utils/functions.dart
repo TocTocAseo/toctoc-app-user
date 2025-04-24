@@ -434,12 +434,12 @@ class Functions {
         child: HomePage()));
   }
 
-  openDialogPayment(BuildContext context) {
+  openDialogPayment(BuildContext context,String orderId) {
     Navigator.of(context).pushReplacement(PageTransition(
         type: PageTransitionType.bottomToTop,
         curve: Curves.decelerate,
         duration: Duration(milliseconds: 500),
-        child: CallBackPayments()));
+        child: CallBackPayments(orderId: orderId,)));
   }
 
   /*View Booking Home*/

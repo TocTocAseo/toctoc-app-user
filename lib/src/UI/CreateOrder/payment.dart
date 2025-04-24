@@ -110,7 +110,7 @@ class _PaymentPageState extends State<PaymentPage> {
                     ) {
                  singleton.idItemMenu=1;
                   Navigator.pushReplacement(context,
-                      functions.openDialogPayment(context));
+                      functions.openDialogPayment(context,providerCreateOrder.createOrderId.toString()));
                 }else if(request.url.contains("http://secure2.payco.co/callback_app?ref_payco=")){
                   Navigator.pop(context);
                 }

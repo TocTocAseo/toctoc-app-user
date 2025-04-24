@@ -74,6 +74,8 @@ class ApiConstants {
   static const String apiDeleteNotifications =    urlBase + 'notification/delete';
   static const String apiGetFaq =                 urlBase + 'user/faq';
   static const String apiAddImageGang =           urlBase + 'service/add-order-image';
+
+  static const String apiPaymentStatus =          urlBase + '/orders';
 }
 
 final apiConstants = ApiConstants();
