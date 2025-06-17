@@ -340,13 +340,13 @@ class Strings {
   static const String rejectedText = 'Rechazado';
   static const String pendingText = 'Pendiente';
 
-  static const String paidPending = '¡Pago pendiente!';
-  static const String paidApproved = '¡Pago exitoso!';
-  static const String paidRejected = '¡Pago rechazado!';
+  static const String paidPending = 'Estamos procesando tu pago';
+  static const String paidApproved = 'Tu pago fue aprobado';
+  static const String paidRejected = '¡Ups! Algo no salió bien';
 
-  static const String descriptionPaidRejected = 'Tu transacción no pudo ser procesada.\nPor favor, verifica los datos de tu método de pago o intenta nuevamente.\n\nSi el problema persiste, contáctanos para ayudarte.';
-  static const String descriptionPaidPending = 'Estamos procesando tu transacción.\n\nRecibirás una notificación una vez se confirme el pago.\nTe recomendamos estar atenta al estado de tu servicio en la app.';
-  static const String descriptionPaidApproved = 'No olvides, estar pendiente del estado de tu servicio el día solicitado.\n\nEn los próximos días recibirás tu factura electrónica';
+  static const String descriptionPaidRejected = 'Tu pago fue rechazado. Puede deberse a un error en el medio de pago o a una validación fallida.Te recomendamos intentar nuevamente o comunicarte con tu banco si el problema persiste.';
+  static const String descriptionPaidPending = 'Tu transacción está en proceso de validación. Esto puede tardar unos minutos mientras el banco o la pasarela de pagos nos confirman el estado final.';
+  static const String descriptionPaidApproved = 'Ya estás a un toc toc de ver tus espacios brillar. Recuerda estar pendiente del estado de tu servicio el día programado. Pronto te enviaremos la factura electrónica a tu correo.';
 
   /*Notifications*/
   static const String error_delete_notification = 'No se pudo eliminar tu notificacion';

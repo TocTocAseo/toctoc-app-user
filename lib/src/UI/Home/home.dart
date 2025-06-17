@@ -37,7 +37,7 @@ class Home extends State<HomePage> {
   late ProviderBookings providerBookings;
   late ProviderGlobal providerG;
   final servicesBookings = new ServicesBookings();
-  ConnectionAdmin connectionStatus = ConnectionAdmin.getInstance();
+  ConnectionAdmin connectionStatus = ConnectionAdmin();
   String idShowCoachMenu = 'keyMenu';
   String idShowCoachService = 'keyService';
   RefreshController refreshController =
@@ -46,11 +46,17 @@ class Home extends State<HomePage> {
 
   @override
   void initState() {
-    connectionStatus.initialize('www.google.com');
+   // connectionStatus.initialize('www.google.com');
     provider = Provider.of<ProviderHome>(this.context, listen: false);
     providerG = Provider.of<ProviderGlobal>(this.context, listen: false);
     providerBookings = Provider.of<ProviderBookings>(this.context, listen: false);
     WidgetsBinding.instance.addPostFrameCallback((_) async {
+
+      connectionStatus.checkConnection().then((value) {
+        print("Initial connection status: $value");
+        providerG.hasConnection = value;
+      });
+
       provider.page = 0;
       provider.totalPage = 0;
       provider.loadingView = true;
@@ -80,7 +86,8 @@ class Home extends State<HomePage> {
     singleton.contextGlobal = context;
     provider = Provider.of<ProviderHome>(this.context);
     providerG = Provider.of<ProviderGlobal>(this.context);
-    connectionStatus.connectionListen.listen((value) {
+    connectionStatus.connectionChange.listen((value) {
+      print("validate internet connection $value");
       providerG.hasConnection = value;
     });
     return WillPopScope(

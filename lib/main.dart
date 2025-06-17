@@ -86,7 +86,7 @@ class StateMyApp extends State<MyApp> {
   void initState() {
     utils.versionApp();
     super.initState();
-    WidgetsBinding.instance!.addPostFrameCallback((_) async {
+    WidgetsBinding.instance.addPostFrameCallback((_) async {
 
     });
     NotificationsPushServices.dataNotification.listen((event) {
@@ -151,7 +151,7 @@ class StateMyApp extends State<MyApp> {
       ],
       child: MaterialApp(
         navigatorKey: NotifContext.navigatorKey,
-        title: 'P2P',
+        title: 'TocToc',
         scaffoldMessengerKey: scaffoldKey,
           builder: (BuildContext context, Widget? child) {
             final MediaQueryData data = MediaQuery.of(context);
